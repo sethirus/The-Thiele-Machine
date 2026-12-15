@@ -3900,6 +3900,8 @@ How many places did we need to count? The full-column argument only needs \emph{
 
 Another preparation can do the job of the even one. Suppose each place has positive chance, perhaps very unequal, and the step returns exactly those chances at the finish. The whole chance already in YES stays there. Any positive contribution from outside would make that total go up, contradicting the return to the same chances. Every outside place starts with some weight, so none can have a positive chance of stepping in.
 
+\input{leaky_answer.tex}
+
 What if by ``nothing merges'' we meant we could recover the \emph{starting odds} from the finishing odds? Try two places. YES stays YES. NO stays NO half the time and goes to YES the other half. Start with a chance $a$ of NO. After one step it is $a/2$. Tell me the final chance and I can double it to get the starting one. Yet one bead starting at NO can certainly enter YES, and once there it will stay. Repeat the move and the remaining chance of NO keeps halving. Being able to recover the odds for a crowd of beads doesn't tell me where one particular bead came from.
 
 \subsection{Quantum steps}

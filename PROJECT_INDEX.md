@@ -416,6 +416,10 @@ Read the first column as a permanent identifier. Links point to the strongest cu
 
 - [TOUR](research/frame/ChainTour.v). For arbitrary in-range tables, [the ordered visits](research/uncomputation/algebraic/chains/logspace.md#what-the-ordered-walk-proves) now give the exact circuit length and both counter readings. A fixed sweep implements an invertible turn when each exchange belongs to exactly one group. The remaining proof must identify the actual local turns with those ordered visits and derive the emitted register and one-bit instructions and counts from them.
 
+- [Noisy steps](research/frame/NoisyVisits.v) and [how much room a leaky answer needs](monograph/leaky_answer.tex). The replay covers the four parts of the noisy-step proposition, including infinite sets via finite subsums. With unit row and column totals and leakage at most $e$ from each YES state, a single NO state can enter YES with probability at most $me$ for $m$ YES states. The construction hits every permitted value. The window alone cannot certify either promise. The energy remark now separates the width of a word from the uncertainty actually lost.
+
+- [Quantum steps](research/frame/QuantumVisits.v). The finite unitary argument requires L-91. The shift preserves squared norm by reindexing finite lists. For a positive trace-preserving map that fixes the identity, the proof uses coordinates in an input eigenbasis, a linear diagonal response and positivity on pairs of output coordinates. The finite-dimensional spectral theorem supplies the basis. The closed span on the ladder is represented by sequences vanishing on the nonpositive integers. Both reductions are explained in the math specification.
+
 ### Evidence already available
 
 The following describes the earlier edition's proof scopes. The new completion register above controls sign-off.

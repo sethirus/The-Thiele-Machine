@@ -71,3 +71,29 @@ def test_chair_check_stops_at_failure(monkeypatch, stage):
     with pytest.raises(subprocess.CalledProcessError):
         check_chairs.main()
     assert calls == ["coqc", "coqc", "coqc", "coqc", "coqchk", "lake"][:stage]
+
+
+def test_eighty_yes_places_and_the_missing_promises():
+    """Check the printed 81-place table in fractions, including both failure cases."""
+    entry, leak = Fraction(4, 5), Fraction(1, 100)
+    assert 79 * leak < entry == 80 * leak
+    # Index zero is NO. The other eighty places all display YES.
+    rows = [[1 - entry] + [leak] * 80]
+    for i in range(1, 81):
+        row = [leak] + [0] * 80
+        row[i] = 1 - leak
+        rows.append(row)
+    assert all(sum(row) == 1 and min(row) >= 0 for row in rows)
+    assert all(sum(column) == 1 for column in zip(*rows, strict=True))
+    assert sum(rows[0][1:]) == entry
+    assert all(row[0] <= leak for row in rows[1:])
+
+    # Dropping the column promise allows a two-state latch.
+    latch = [(1 - entry, entry), (0, 1)]
+    assert all(sum(row) == 1 for row in latch)
+    assert sum(row[1] for row in latch) == Fraction(9, 5)
+    # With unit columns, repeatedly probing YES 1 misses YES 2's leakage.
+    biased = [(1 - entry, 0, entry), (0, 1, 0), (entry, 0, 1 - entry)]
+    assert all(sum(row) == 1 for row in biased)
+    assert all(sum(column) == 1 for column in zip(*biased, strict=True))
+    assert biased[1][0] <= leak < biased[2][0]

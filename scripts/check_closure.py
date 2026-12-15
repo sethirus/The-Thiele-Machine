@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "be1b4feae117ba4bd877391d635009398ff3b002de7352af4b0dee57d8c46bc2"
+INVENTORY_DIGEST = "cf5c0d675af6835838efece415d3b9ee0651b82d81cb7d166b5493defbd2b7c7"
 
 
 @dataclass(frozen=True)
@@ -1088,8 +1088,8 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "4f4c02b03dbddcc635e38e1513b54783364f1e5c3406256a32c64348adced261",
-    SPEC: "04e547e35983501195654943daf2eba9a73b9dbd4f2d3c4de43a1133a66a6960",
+    BOOK: "b7eaf77c8cee17dc6e95813f3f6fa61a328935ec7066352d94b2d70915ee022a",
+    SPEC: "6d513e9f2c0e7ddced1ca90fece59581b5b01a4e3e262915ecb45c4bd702f7ae",
     MAP: "79b78e24d9dc26288841eca3b586c7442b5f6d0bf961a522d1cf543c62436efa",
 }
 
@@ -1442,7 +1442,7 @@ CHAIR_EVIDENCE = {
     **{name: pin for name, pin in ROOM_EVIDENCE.items() if name.startswith(LEAN + "/")},
     "research/frame/Chairs.lean": "5fb4c94307e98351bed1a71879a458e9169dbc9fa49012d056b830eaa36116d1",
     "research/frame/check_chairs.py": "d0af89e878d8b9badf5999b457e8828715f890bc2fcc565fb12cf525c6a9ae65",
-    "tests/test_chairs.py": "883397d74d1f5cd4f426fc73e75e4cb838be3b509d7260b4b2da3cebfd6a099b",
+    "tests/test_chairs.py": "656d392eb142e923cbc37af2b2566384932c1a80e4ab7c825cfa6e4852930f5c",
     "tests/test_book_ledger.py": "491d1d6dc8f10901976ea32e8388111cd4caf35bc604fe46048d2e194b8bf79c",
     "tests/test_book_checks.py": "ed61302d8d5a424ae1562b11692145e70261eca7f8b1ff5f75920af26b5c0530",
     "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
@@ -1788,13 +1788,16 @@ STOPPING_SCOPES = {
 }
 
 THERMAL_EVIDENCE = {
+    "monograph/leaky_answer.tex": "d400dca0c15a637f1c173c55fd65bbdf2f5be7481b804d869f4d8420054c8f7d",
+    "research/frame/NoisyVisits.v": "48ac56940a778ce7937407bb6a7e6ad5de897517b4f53fa7f407e760632251eb",
+    "research/frame/QuantumVisits.v": "f69bbc4a8352c0ef4c448a1e566250ba9ab98793eddafc5180fb701c178c6d8d",
     "research/frame/WholeStep.v": "f83418d1b22811dd37c2704d5d1cd94905f94f3b03dfa1e454a6814a0ae20c97",
     "research/frame/whole_step.md": "df1a4597d785343df94463f111348a0659a3bc379c74db494b2f5c6032d4009b",
     "monograph/checks/ch00_free_alone.v": "7e47d69577d08ca8903b6464aaee35c6afeb5643094f7d467ed68324d0ede2e1",
     "monograph/checks/ch00_free_alone.py": "b30f765db42e2df0cb845c7889669e0c490b875c3e6b40708d1ec858119e1830",
     "research/frame/SmallPiles.v": "141ecf0502935cc4f286453ce97ef3cc482035e807754e971b9dbaf54add775d",
     **WRITTEN,
-    "research/frame/check_thermal.py": "8dc48a3a35686d7fc2fec4a57a1857211a46ec2baaec308ef7b71d9535d327d0",
+    "research/frame/check_thermal.py": "81e788b3147f8284983c1a79399db7dca35c7f49543ec3e3e985df05273524a6",
     "coq/kernel/nfi/UniversalCertificationCost.v": "77e044962562770fe1c5dbc417aacd21d810962c05c468d859d7148a014889cf",
     "coq/kernel/nfi/CommitmentVsErasure.v": "f6b77b168c45d04755eb586067cbea84d48ff7babc605e695e3b55a1d493c390",
     "coq/kernel/nfi/PermanentCertification.v": "0bc1a8ff2d6ca6773b7f5e487f75fee39c77b83f2467f0ffd987eaa7202ff277",
@@ -1822,6 +1825,9 @@ THERMAL_EVIDENCE = {
     "monograph/checks/ch20_heat_floor.py": "eb1ef677385cb13fd95c81685b9e6db0a8905d480232b9e43b1eea2483de0c81",
 }
 THERMAL_SCOPES = {
+    "X:thiele_machine_math_spec:spec:leaky-answer": "66122d1569eb91c3750e9b955a02df5ee1bbe9fcaf18f331e244d6066454f526",
+    "X:thiele_machine_math_spec:spec:noisy": "baa9f71238b2784622b46fc1e0dbed6c0407cc07c8e6b20eaba1d51a36d2cd49",
+    "X:thiele_machine_math_spec:spec:quantum": "3db7614928958ccc7f340748e59d1e6bab5880cba2fbf8b01653a46770d276c5",
     "X:thiele_machine_math_spec:spec:raise-bits": "b4958a24b5ad22344def5567c4d9e71e0d2287996435fed94340b16be47285a3",
     "X:thiele_machine_math_spec:spec:settlement-counts": "407d466c886221cb47b08337d78dce1326ed5c4637f2b77d3346f8623a4f0b8b",
     "X:thiele_machine_math_spec:spec:log-line": "554530fc9873c89b600512f29db15bd0f79ce0577b8c2602b93f33772b8f6b3c",
@@ -3055,7 +3061,13 @@ REVIEWS = {
     ),
     **{key: Review(scope, STOPPING_EVIDENCE, BatchReplay("research/frame/check_stopping.py", key))
        for key, scope in STOPPING_SCOPES.items()},
-    **{key: Review(scope, THERMAL_EVIDENCE, BatchReplay("research/frame/check_thermal.py", key))
+    "L-91": Review(
+        "f28d91217bf67e12104548ccdac86d0b20e8ec32ce917145fd1eae03abaec239",
+        CHAIR_EVIDENCE,
+        replay_support,
+    ),
+    **{key: Review(scope, THERMAL_EVIDENCE, BatchReplay("research/frame/check_thermal.py", key),
+                   requires=("L-91",) if key == "X:thiele_machine_math_spec:spec:quantum" else ())
        for key, scope in THERMAL_SCOPES.items()},
     **{key: Review(scope, METER_EVIDENCE, BatchReplay("research/frame/check_meter.py", key))
        for key, scope in METER_SCOPES.items()},
@@ -3441,11 +3453,6 @@ REVIEWS = {
         "8a962e933cc23484e28152fdc64e11ccd3dfe4e10b94b82c1aaec532398859ce",
         CHAIR_EVIDENCE,
         replay_even,
-    ),
-    "L-91": Review(
-        "f28d91217bf67e12104548ccdac86d0b20e8ec32ce917145fd1eae03abaec239",
-        CHAIR_EVIDENCE,
-        replay_support,
     ),
     "L-91b": Review(
         "d565458049eeeca2edb072c61a6daf75414ab09414b8a1d1cc3c981bb48548b5",

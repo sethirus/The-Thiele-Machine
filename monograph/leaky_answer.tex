@@ -1,0 +1,37 @@
+\paragraph{How much room does a leaky answer need?}
+Suppose I lend you a box with a little window. All you can see in it is YES or NO.
+You find a way to set it up at NO that gives you YES eight times in ten, on average, after one tick.
+I tell you that wherever it is inside when it says YES, the chance of losing that answer
+on the next tick is at most one in a hundred. How many different places can there be behind the word YES?
+
+I left out a rather important detail. With a latch I could do the whole business with
+one place for YES and one for NO. Just leave YES alone and let NO go over to YES
+with chance $0.8$. Look down the YES column. It adds up to $1.8$.
+
+Now give me the rule that each column adds up to one. Try to get away with a single YES
+place. Its own row has already taken at least $0.99$ of that column. Where am I going
+to put the $0.8$?
+
+Lay out all $m$ YES columns side by side. Together they can take $m$.
+Each YES row puts at least $1-\varepsilon$ somewhere in those columns, where
+$\varepsilon$ is the most leakage we allow from any YES place.
+That leaves at most
+\[
+                  m-m(1-\varepsilon)=m\varepsilon
+\]
+for \emph{all} the NO rows together. So if just one of them puts in $r$,
+we need $r\le m\varepsilon$. At zero leakage nobody gets in.
+At one in a hundred we need at least eighty YES places for that $0.8$,
+and the place we started from makes eighty-one.
+
+Will eighty-one do? Give each YES place a penny out of every dollar
+starting at NO. Have each send a penny of its own dollar back to NO.
+Leave the rest of each dollar where it started. Count it up. Everybody
+finishes with a dollar. In general, with $m\ge1$, send $r/m$ each way
+between NO and each YES and leave the rest in place. Since $0\le r\le1$
+and $r/m\le\varepsilon$, this works for every allowed entry chance.
+
+Mind which part you learned by looking through the window. A hundred trials
+from your favourite YES place could miss another one that leaks like a sieve.
+You need grounds for the guarantee across the YES places and for the column rule.
+The count tells you what must be behind the window if both promises hold.

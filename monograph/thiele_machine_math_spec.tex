@@ -3484,9 +3484,27 @@ $c_y=1$, $q$ is not even and Lemma~\ref{spec:log-line} gives $H(q)<\log_2N$. The
 $q(y)^2\le\sum_xP(x,y)p(x)^2$. Summing over $y$ and using $\sum_yP(x,y)=1$ gives $\sum_xp(x)^2$.
 (d) $\pi(Y)=\sum_{y\in Y}\sum_x\pi(x)P(x,y)=\sum_{x\in Y}\pi(x)+\sum_{x\notin Y}\pi(x)\sum_{y\in Y}P(x,y)$,
 and $\pi(Y)\le1$ is finite, so the last sum is $0$; with $\pi(x)>0$, every $P(x,y)=0$.
+
+For clarity, define a nonnegative sum as the supremum of the finite subsums.
+Either order of summation gives the supremum over finite rectangles. Indeed, for a finite
+nonempty list of rows with finite totals, approximate each total within any prescribed
+positive error divided by the number of rows, then take the union of the chosen column
+lists. Enlarging a list never decreases its sum. An infinite row total already gives
+unbounded rectangles. The same argument works with rows and columns exchanged.
+Thus the exchanges in (a), (c) and (d) do not require a finite outside.
 \end{proof}
 
 \argued{sec:keeping}
+
+\begin{corollary}[Room for a leaky answer]\label{spec:leaky-answer} \kind{shown}
+Under the row and column rules of Proposition~\ref{spec:noisy}, let $|Y|=m\ge1$
+be finite and suppose $\sum_{y\in Y}P(x,y)\ge1-\varepsilon$ for every $x\in Y$,
+with $0\le\varepsilon\le1$. For $o\notin Y$, the entry probability
+$r=\sum_{y\in Y}P(o,y)$ is at most $\min(1,m\varepsilon)$.
+Every value from zero to this bound is attained with just one outside state.
+\end{corollary}
+
+\input{leaky_answer.tex}
 
 \begin{proposition}[Quantum steps]\label{spec:quantum} \kind{shown}
 Let $\mathcal H$ be a finite-dimensional complex inner product space, $Y\subseteq\mathcal H$ a subspace (the
@@ -3506,12 +3524,35 @@ one supported in $Y^\perp$.
 \begin{proof}
 (a) $U$ is one-to-one and $\dim UY=\dim Y$, so $UY=Y$. For $v\in Y^\perp$ and $y\in Y$,
 $\langle Uv,Uy\rangle=\langle v,y\rangle=0$, so $Uv\perp UY=Y$.
-(b) By inspection.
-(c) Let $P_Y$ and $P_\perp$ be the projections. $\Phi(P_Y)$ is supported in $Y$ and has trace $\dim Y$, so
-$\mathrm{Tr}(P_Y\Phi(P_Y))=\dim Y=\mathrm{Tr}(P_Y\Phi(\mathbf 1))$, hence $\mathrm{Tr}(P_Y\Phi(P_\perp))=0$.
-A density operator $\rho$ supported in $Y^\perp$ has $0\le\rho\le P_\perp$, so
-$0\le P_Y\Phi(\rho)P_Y\le P_Y\Phi(P_\perp)P_Y$, which has trace $0$; so $P_Y\Phi(\rho)P_Y=0$, and since
-$\Phi(\rho)\ge0$, $\Phi(\rho)P_Y=0$.
+(b) In coordinates $(Uv)_j=v_{j-1}$. This is linear. Moving every finite list of indices
+down one preserves the sum of squared moduli on the corresponding list, and every finite
+list occurs this way. Taking suprema gives $\|Uv\|^2=\|v\|^2$. The opposite shift is
+its inverse, so $U$ is unitary. The closed span here consists exactly of sequences
+zero at every $j\le0$: coordinate evaluation is continuous, and truncating such a
+sequence gives finite combinations converging in norm. For $j\le0$ also $j-1\le0$,
+so the shift preserves $Y$. Yet the unit vector at zero is perpendicular to every
+sequence in $Y$ and shifts to the unit vector at one.
+
+(c) Fix the NO input $\rho$ to be tested. Use an orthonormal basis of $Y$ followed
+by an eigenbasis of $\rho$ on $Y^\perp$ (possible since $\rho$ is positive and
+supported there). Write $E_i$ for the projector onto basis vector $i$, and $P_Y$
+for the sum of the first $m=\dim Y$ projectors. For a diagonal preparation with
+weights $a_i$ in this basis, its output YES weight is
+\[
+ f(a)=\mathrm{Tr}\left(P_Y\Phi\left(\sum_i a_i E_i\right)\right).
+\]
+This is linear in the weights. Each individual basis input has nonnegative output
+YES weight by positivity. For a YES basis input it is one by trace preservation
+and the support assumption. All the basis projectors sum to the identity. Thus
+their output YES weights sum to $\mathrm{Tr}(P_Y\Phi(\mathbf 1))=m$.
+The YES inputs already supply $m$, leaving zero for every NO basis input.
+The eigenvalues of $\rho$ give weights only on those NO inputs, so $f=0$ for
+$\rho$ as well. This tests coherent inputs too, since the basis may depend on $\rho$.
+Finally put $B=\Phi(\rho)$. The YES diagonal entries of $B$ are nonnegative
+and sum to zero. Positivity gives $|B_{ij}|^2\le B_{ii}B_{jj}$ by the two-coordinate
+principal minors. Every YES row and column therefore vanishes, which is precisely
+support in $Y^\perp$. An empty YES list gives the same conclusion immediately,
+and with no NO directions there is no such input.
 \end{proof}
 
 \argued{sec:keeping}
@@ -6030,14 +6071,19 @@ in Coq, on the standard library's real numbers for the logarithm, in
 \end{remark}
 
 \begin{remark}[Energy]\label{spec:energy}
-Demaine, Lynch, Mirano and Tyagi charge an instruction the bits it destroys. A merge on the strip forgets
-one register of $w$ bits, so a chain of $N$ steps in $S$ registers destroys at least $w$ times the marks of
-Theorem~\ref{spec:wall} or, at Turing's pace, of Theorem~\ref{spec:pacewall}, and at a pace between the two
-the fewest marks $M$ with $T_{\min}(N,S,M)$ within the time allowed, read off Proposition~\ref{spec:prices};
-under the three conditions of Section~\ref{spec:ch20} each such bit hands the bath at least $kT\ln2$, on
-average over the preparation. For the two graphs they name without a long path,
-Proposition~\ref{spec:wide} gives the count instead: nothing for the transform in exact arithmetic, and
-$\log_2n!$ bits for a sorter.
+Demaine, Lynch, Mirano and Tyagi charge for bits destroyed. In the strip model with
+$S\ge2$ registers, price each unconditional wipe of an unrestricted $w$-bit register at
+$w$ bits. The charge for reaching $N$ is at least $w$ times the mark floor of
+Theorem~\ref{spec:wall} or, at Turing's pace, of Theorem~\ref{spec:pacewall}.
+At an intermediate deadline use $w$ times the smallest $M$ for which
+$T_{\min}(N,S,M)$ meets it, by Proposition~\ref{spec:prices}.
+A known word can lose zero uncertainty on wiping. To infer an average heat floor
+of $wkT\ln 2$ for a wipe, the preparation must actually lose $w$ bits of entropy
+in the whole retained system and satisfy the three bath conditions of
+Section~\ref{spec:ch20}. Adding such floors requires those premises at each wipe.
+For the two graphs without a long path, Proposition~\ref{spec:wide} counts logical
+loss, zero for the invertible transform in exact arithmetic and $\log_2(n!)$ for
+sorting all permutations of distinct keys without retaining their original order.
 \end{remark}
 
 
@@ -6179,10 +6225,16 @@ For clearing $n$ bits, take $P$ to be all $2^n$ words and prepare the rest in on
 \par\noindent\textit{Argued in Chapters~\ref{B-sec:point} and~\ref{B-sec:shown-chosen} of the book.}\par
 
 \begin{remark}[What follows from it]\label{spec:thesis-consequences} \kind{shown, given the thesis, by the results cited; the collapse sentence cited (Carlesso and five coauthors)}
-By Proposition~\ref{spec:noisy}, and for quantum steps Proposition~\ref{spec:quantum}(c), on finitely many states
-such a step cannot raise a reading that stays, so a
-reading raised and kept for good needs an unending supply of states outside the ones that carry it. Where the
-whole step is one-to-one, Proposition~\ref{spec:outside-room} gives the size of that room. Where the room is
+Assume the thesis. By Proposition~\ref{spec:noisy}(a), entry into a closed YES set
+requires infinitely many YES states of the whole. By Proposition~\ref{spec:quantum}(c)
+entry into a permanent YES subspace likewise rules out a finite-dimensional whole.
+For a fixed finite carrier of the reading, the outside must therefore have unbounded
+room: two finite factors give a finite product (finite dimension for a tensor product).
+The qualification about the carrier matters. The bilateral shift in
+Proposition~\ref{spec:quantum}(b) can have all its room in the carrier itself and
+an outside of dimension one. Where the whole step is one-to-one and the inside
+finish is fixed, Proposition~\ref{spec:outside-room} counts the outside finishes.
+Where the room is
 taken from a heat bath under the conditions of Theorem~\ref{spec:thermal-floor}, it costs at least $k_BT$ per
 natural unit of the memory's entropy lost, on average. What would contradict the thesis is a closed system
 whose step concentrates the even spread; collapse models that thermalize toward a temperature of their own are

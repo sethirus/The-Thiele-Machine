@@ -12729,17 +12729,50 @@ that add to zero because all the shares together still add to one. Squaring one 
               from outside would make that total go up, contradicting the return to the same
               chances. Every outside place starts with some weight, so none can have a positive
               chance of stepping in.
-                  What if by “nothing merges” we meant we could recover the starting odds from
-              the finishing odds? Try two places. YES stays YES. NO stays NO half the time and
-              goes to YES the other half. Start with a chance a of NO. After one step it is a/2. Tell
-              me the final chance and I can double it to get the starting one. Yet one bead starting
-              at NO can certainly enter YES, and once there it will stay. Repeat the move and the
-              remaining chance of NO keeps halving. Being able to recover the odds for a crowd
-              of beads doesn’t tell me where one particular bead came from.
-                                                                                                 21.3 Quantum steps   331
+
+              How much room does a leaky answer need? Suppose I lend you a box with
+              a little window. All you can see in it is YES or NO. You find a way to set it up at
+              NO that gives you YES eight times in ten, on average, after one tick. I tell you that
+              wherever it is inside when it says YES, the chance of losing that answer on the next
+              tick is at most one in a hundred. How many different places can there be behind the
+              word YES?
+                  I left out a rather important detail. With a latch I could do the whole business
+              with one place for YES and one for NO. Just leave YES alone and let NO go over to
+              YES with chance 0.8. Look down the YES column. It adds up to 1.8.
+                                                                              21.3 Quantum steps   331
+
+
+   Now give me the rule that each column adds up to one. Try to get away with a
+single YES place. Its own row has already taken at least 0.99 of that column. Where
+am I going to put the 0.8?
+   Lay out all m YES columns side by side. Together they can take m. Each YES row
+puts at least 1 − ε somewhere in those columns, where ε is the most leakage we
+allow from any YES place. That leaves at most
+
+                                  m − m(1 − ε) = mε
+for all the NO rows together. So if just one of them puts in r, we need r ≤ mε. At
+zero leakage nobody gets in. At one in a hundred we need at least eighty YES places
+for that 0.8, and the place we started from makes eighty-one.
+   Will eighty-one do? Give each YES place a penny out of every dollar starting at
+NO. Have each send a penny of its own dollar back to NO. Leave the rest of each
+dollar where it started. Count it up. Everybody finishes with a dollar. In general,
+with m ≥ 1, send r/m each way between NO and each YES and leave the rest in
+place. Since 0 ≤ r ≤ 1 and r/m ≤ ε, this works for every allowed entry chance.
+   Mind which part you learned by looking through the window. A hundred trials
+from your favourite YES place could miss another one that leaks like a sieve. You
+need grounds for the guarantee across the YES places and for the column rule. The
+count tells you what must be behind the window if both promises hold.
+   What if by “nothing merges” we meant we could recover the starting odds from
+the finishing odds? Try two places. YES stays YES. NO stays NO half the time and
+goes to YES the other half. Start with a chance a of NO. After one step it is a/2. Tell
+me the final chance and I can double it to get the starting one. Yet one bead starting
+at NO can certainly enter YES, and once there it will stay. Repeat the move and the
+remaining chance of NO keeps halving. Being able to recover the odds for a crowd
+of beads doesn’t tell me where one particular bead came from.
 
 
 21.3 Quantum steps
+
 Rest a sheet of paper flat on the table. Put a pencil through a hole in it at a right
 angle, or just hold the pencil upright if it’s a good table. Call the directions along
 the paper YES. The pencil points in a NO direction. Lift the whole arrangement and
@@ -12747,46 +12780,44 @@ tilt it, as in the drawing. The pencil is still at right angles to the paper. No
 rule that matters: the YES directions must stay in their original plane. Put the sheet
 flat again and turn it like a clock hand on the table. Can that turn lay the upright
 pencil down on the table? It can’t do it and keep the right angle.
-
-
-
-
-                yes
-  THE SHEET
-
-                                yes
-
-
-
-
-  no
-
-                                                      S T I L L AT R I G H T A N G L E S T O A L L O F I T
-                              TURN THE WHOLE ARRANGEMENT
-
-  Tilt the paper and its pencil together. The red pencil still sticks straight out of the paper. Now try the
-           different turn in the text. If the paper stays flat on the table, can the pencil lie down?
-    Here’s what carries over to a quantum memory. Picture a pure state as an arrow
-of length one. The direction stands for how this preparation will answer tests. These
-are directions in the mathematical description; I can turn the paper over without
-turning any actual quantum bit. To test for one particular direction, ask how much
-of the prepared arrow lies along it. This quantity is called the overlap. The square
-of its magnitude gives the chance of YES. An arrow along the test direction passes
-for certain. An arrow at right angles to it never passes. One halfway between those
-two directions, at 45 degrees in our paper example, passes half the time. That’s why
-we need chances even when we have specified the prepared arrow.
-    A reversible quantum step of the kind we’re using acts linearly on the arrows and
-keeps their lengths and overlaps. Linearly means you can add two arrows first and
-then take the step, or take the step on each and add the results. Such an invertible
-step is called unitary. Pick a slice of directions for our YES test. As with the sheet,
-scaling and adding arrows in the slice keeps you in it. A state lying entirely in that
-slice is certain YES. One at right angles to every direction in the slice is certain NO.
 332   21 Keeping without the heat
 
 
+
+
+                               yes
+                 THE SHEET
+
+                                               yes
+
+
+
+
+                 no
+
+                                                                     S T I L L AT R I G H T A N G L E S T O A L L O F I T
+                                             TURN THE WHOLE ARRANGEMENT
+
+                 Tilt the paper and its pencil together. The red pencil still sticks straight out of the paper. Now try the
+                          different turn in the text. If the paper stays flat on the table, can the pencil lie down?
+                  Here’s what carries over to a quantum memory. Picture a pure state as an arrow
+              of length one. The direction stands for how this preparation will answer tests. These
+              are directions in the mathematical description; I can turn the paper over without
+              turning any actual quantum bit. To test for one particular direction, ask how much
+              of the prepared arrow lies along it. This quantity is called the overlap. The square
+              of its magnitude gives the chance of YES. An arrow along the test direction passes
+              for certain. An arrow at right angles to it never passes. One halfway between those
+              two directions, at 45 degrees in our paper example, passes half the time. That’s why
+              we need chances even when we have specified the prepared arrow.
+                  A reversible quantum step of the kind we’re using acts linearly on the arrows and
+              keeps their lengths and overlaps. Linearly means you can add two arrows first and
+              then take the step, or take the step on each and add the results. Such an invertible
+              step is called unitary. Pick a slice of directions for our YES test. As with the sheet,
+              scaling and adding arrows in the slice keeps you in it. A state lying entirely in that
+              slice is certain YES. One at right angles to every direction in the slice is certain NO.
               Other arrows can have a chance of either reading. The permanence rule says every
               certain YES stays certain YES on the next step.
-                   There’s one detail to settle before the right-angle argument works. After the step,
+                  There’s one detail to settle before the right-angle argument works. After the step,
               the old YES directions have to fill the whole YES slice, with nothing missing. Why
               would they? On our flat sheet, two arrows pointing in independent directions are
               enough to build any arrow in the sheet. In the quantum case pick a finite list long
@@ -12794,79 +12825,79 @@ slice is certain YES. One at right angles to every direction in the slice is cer
               independent. If one new arrow could be built from the others, running the linear
               step backwards would do the same to the old ones. All the new arrows still lie in
               YES and there are just as many independent ones as before. They fill it.
-                   Now take a NO arrow. Before the step it has zero overlap with every one of those
-              YES arrows. After the step the overlaps are still zero. Since the new YES arrows
-              fill YES, the stepped NO arrow has no part in YES either. Step again and the same
-              holds. A finite YES slice can hold on to its answer under a unitary step. What it can’t
-              do under that same step is admit a new YES from NO.
-                   Where did finite size come in? Exactly once, when a full finite list still filled the
-              YES slice after the step. Try our endless ladder, numbered in both directions. Give
-              each rung a quantum state at right angles to all the other rungs. Shift every rung
-              up by one, carrying along any combination of them. Lengths and overlaps stay the
-              same, and shifting down undoes the step. Mark rungs 1 and above YES. After the
-              shift all those states are still YES, but their images start at 2. There’s a vacancy at 1.
-              A state on rung 0 can step into it and stay on the YES side forever. That is exactly
-              the space the finite proof couldn’t find.
-                   Could any irreversible operation do that job in a finite memory? Try reading
-              a quantum bit as 0 or 1 and throwing away the result. It can spoil information
-              that would have shown up in a different test. For instance, a bit prepared halfway
-              between the two reading directions could originally pass a test for its own direction
-              every time. After the discarded reading, half the runs give 0 and half give 1. Either
-              arrow makes the same 45-degree angle with our original direction. Test for that
-              direction again and now only half the runs pass. Its odds on the 0-or-1 test itself
-              haven’t changed. Wiping out that relation between the two components is called
-              complete dephasing in this reading.
-                   There is still a chair count we can do. In a finite memory choose a full list of
-              mutually perpendicular state arrows. Choose some of them to fill YES and the rest
-              to fill NO. Prepare them all equally often. This is the completely even mixture: each
-              direction in any such full list has the same chance when tested. Reading 0 or 1 and
-              forgetting the result leaves that mixture even. Suppose our step preserves this even
-              mixture and also keeps every YES certain. With m YES arrows among d arrows
-              altogether, m/d of the starts are certain YES. Those trials already supply all the
-              m/d chance of YES the even finishing mixture allows. A NO start has no chance
                                                                               21.3 Quantum steps   333
 
 
+     Now take a NO arrow. Before the step it has zero overlap with every one of those
+YES arrows. After the step the overlaps are still zero. Since the new YES arrows
+fill YES, the stepped NO arrow has no part in YES either. Step again and the same
+holds. A finite YES slice can hold on to its answer under a unitary step. What it can’t
+do under that same step is admit a new YES from NO.
+     Where did finite size come in? Exactly once, when a full finite list still filled the
+YES slice after the step. Try our endless ladder, numbered in both directions. Give
+each rung a quantum state at right angles to all the other rungs. Shift every rung
+up by one, carrying along any combination of them. Lengths and overlaps stay the
+same, and shifting down undoes the step. Mark rungs 1 and above YES. After the
+shift all those states are still YES, but their images start at 2. There’s a vacancy at 1.
+A state on rung 0 can step into it and stay on the YES side forever. That is exactly
+the space the finite proof couldn’t find.
+     Could any irreversible operation do that job in a finite memory? Try reading
+a quantum bit as 0 or 1 and throwing away the result. It can spoil information
+that would have shown up in a different test. For instance, a bit prepared halfway
+between the two reading directions could originally pass a test for its own direction
+every time. After the discarded reading, half the runs give 0 and half give 1. Either
+arrow makes the same 45-degree angle with our original direction. Test for that
+direction again and now only half the runs pass. Its odds on the 0-or-1 test itself
+haven’t changed. Wiping out that relation between the two components is called
+complete dephasing in this reading.
+     There is still a chair count we can do. In a finite memory choose a full list of
+mutually perpendicular state arrows. Choose some of them to fill YES and the rest
+to fill NO. Prepare them all equally often. This is the completely even mixture: each
+direction in any such full list has the same chance when tested. Reading 0 or 1 and
+forgetting the result leaves that mixture even. Suppose our step preserves this even
+mixture and also keeps every YES certain. With m YES arrows among d arrows
+altogether, m/d of the starts are certain YES. Those trials already supply all the
+m/d chance of YES the even finishing mixture allows. A NO start has no chance
 left to contribute. We can put any one NO direction we want to test on our list
 and complete it with perpendicular directions. So no such direction can enter, and
 randomizing over NO directions can’t get us in either.
-    What about a measurement whose result is kept? Now there’s another thing in
+     What about a measurement whose result is kept? Now there’s another thing in
 the room: whatever holds the outcome. Ignoring the result and returning it to a
 reader are different instructions. To work out the payment in a particular apparatus
 we’d have to follow that record too.
-    Some theories propose that a quantum state can spontaneously settle on a more
+     Some theories propose that a quantum state can spontaneously settle on a more
 definite position. The proposed process is called collapse. Several experiments look
 for noise or radiation it would add even when nobody is trying to take a reading.
-The commonly tested versions add noise but leave the identity operator unchanged.
-The identity operator is the mathematical instruction that sends each arrow to
-itself. In a finite memory, dividing it by the number of independent directions
-gives exactly the even mixture we just tested. Some other versions also cool the
-system. In those versions, Matteo Carlesso and five coauthors write, “the system
-eventually thermalizes to a temperature T0 , which is a further collapse parameter.”
-In other words, the model sets a temperature its system tends toward. The XENON
-collaboration reports that a wider range of settings in these versions remains to be
-tested.
-
-  Question               What was tested
-  What came back?       Rauer, Erne, Schweigler, Cataldini, Tajik and Schmiedmayer
-                        (2018) studied an isolated gas of thousands of atoms. They
-                        measured how closely the phases, like the timings of waves,
-                        lined up across the gas. Part of that pattern returned twice,
-                        a little less strongly each time. They measured a collective
-                        property. The experiment did not establish that the whole gas
-                        had returned to its original state.
-  What noise would      Vinante and colleagues (2017) cooled a cantilever, a tiny beam
-  collapse add?         fixed at one end, to within thousandths of a degree of absolute
-                        zero. They found force noise of unknown origin. Its size
-                        was compatible with a collapse model; that alone couldn’t
-                        tell them its cause. In 2021 Donadi, Piscicchia, Curceanu,
-                        Diósi, Laubenstein and Bassi looked at Gran Sasso for radiation
-                        predicted by a gravity-driven collapse model. They didn’t
-                        see the predicted signal and ruled out the version with no
-                        adjustable settings.
 334   21 Keeping without the heat
 
 
+               The commonly tested versions add noise but leave the identity operator unchanged.
+               The identity operator is the mathematical instruction that sends each arrow to
+               itself. In a finite memory, dividing it by the number of independent directions
+               gives exactly the even mixture we just tested. Some other versions also cool the
+               system. In those versions, Matteo Carlesso and five coauthors write, “the system
+               eventually thermalizes to a temperature T0 , which is a further collapse parameter.”
+               In other words, the model sets a temperature its system tends toward. The XENON
+               collaboration reports that a wider range of settings in these versions remains to be
+               tested.
+
+                 Question                 What was tested
+                 What came back?         Rauer, Erne, Schweigler, Cataldini, Tajik and Schmiedmayer
+                                         (2018) studied an isolated gas of thousands of atoms. They
+                                         measured how closely the phases, like the timings of waves,
+                                         lined up across the gas. Part of that pattern returned twice,
+                                         a little less strongly each time. They measured a collective
+                                         property. The experiment did not establish that the whole gas
+                                         had returned to its original state.
+                 What noise would        Vinante and colleagues (2017) cooled a cantilever, a tiny beam
+                 collapse add?           fixed at one end, to within thousandths of a degree of absolute
+                                         zero. They found force noise of unknown origin. Its size
+                                         was compatible with a collapse model; that alone couldn’t
+                                         tell them its cause. In 2021 Donadi, Piscicchia, Curceanu,
+                                         Diósi, Laubenstein and Bassi looked at Gran Sasso for radiation
+                                         predicted by a gravity-driven collapse model. They didn’t
+                                         see the predicted signal and ruled out the version with no
+                                         adjustable settings.
                  Which settings          The XENON collaboration (2026) also looked for radiation,
                  survived a second test? using a dark matter detector. It found no signal attributable
                                          to collapse. In a model called continuous spontaneous local-
@@ -12879,36 +12910,34 @@ tested.
                  there?                  terms of a system’s energy and size. Applying it requires
                                          physical assumptions. It gives us no measured count of the
                                          states in the memory we put on the table.
-
-
-                   When the proof above used finitely many independent YES directions, that was
-               an assumption we put into the model. You can see where it enters by looking at the
-               first YES rung just after the shift. Who can step into that vacancy?
-
-
-               21.4 Can you give the pair back?
-              Put a zero in the box. The shake we’re about to give this box can go on all night and
-              leave the zero looking just as it did at bedtime. Come back in the morning and ask
-              for a zero and you’ve set the box a remarkably easy exam. Let’s give it something
-              harder to keep.
-                  Prepare two quantum bits together. We want the particular pair that has equal
-              parts “both zero” and “both one,” with a plus sign between those parts. If you read
-              the two digits, they’ll agree. Two matching coins in envelopes could manage that
-              much. Here’s a different test you can make on another pair prepared the same
-              way. Take the whole pair as one arrow and test for that original direction, just as
-              we tested one arrow against another on the sheet. The original pair passes every
-              time. A pair simply prepared as both zero, or simply as both one, has only half
-              its squared length along our test direction. It passes half the time. Even choosing
-              secretly between those two preparations doesn’t improve the score. The plus sign
-              stands for a relation between the parts that a list of matching digits leaves out.
-                  Put one bit of the pair in a safe and shut the door. Hand the other to the person
-              with the box. They can use the other bits already in their box to help look after it.
-              At the end they hand one bit back. We open the safe and give those two bits the
-              joint test. Now the person has a good reason to look after the bit we gave them. A
-              perfectly nice zero from somewhere else is going to have trouble with this exam.
                                                                                      21.4 Can you give the pair back?   335
 
 
+    When the proof above used finitely many independent YES directions, that was
+an assumption we put into the model. You can see where it enters by looking at the
+first YES rung just after the shift. Who can step into that vacancy?
+
+
+21.4 Can you give the pair back?
+Put a zero in the box. The shake we’re about to give this box can go on all night and
+leave the zero looking just as it did at bedtime. Come back in the morning and ask
+for a zero and you’ve set the box a remarkably easy exam. Let’s give it something
+harder to keep.
+    Prepare two quantum bits together. We want the particular pair that has equal
+parts “both zero” and “both one,” with a plus sign between those parts. If you read
+the two digits, they’ll agree. Two matching coins in envelopes could manage that
+much. Here’s a different test you can make on another pair prepared the same
+way. Take the whole pair as one arrow and test for that original direction, just as
+we tested one arrow against another on the sheet. The original pair passes every
+time. A pair simply prepared as both zero, or simply as both one, has only half
+its squared length along our test direction. It passes half the time. Even choosing
+secretly between those two preparations doesn’t improve the score. The plus sign
+stands for a relation between the parts that a list of matching digits leaves out.
+    Put one bit of the pair in a safe and shut the door. Hand the other to the person
+with the box. They can use the other bits already in their box to help look after it.
+At the end they hand one bit back. We open the safe and give those two bits the
+joint test. Now the person has a good reason to look after the bit we gave them. A
+perfectly nice zero from somewhere else is going to have trouble with this exam.
                    the original
                        pair          every tick, each bit’s phase is flipped with chance p
 
@@ -12927,35 +12956,35 @@ tested.
 Follow the dashed line from the safe to the box. Which half is exposed to the noise? Each of the n bits inside
 takes its own chance p of a sign flip at every tick. Until the final test, nobody supplies a fresh bit or takes a
                                              reading from outside.
-    What’s a shake? On one bit, a sign flip leaves the 0 part of the arrow alone and
-changes the sign of the 1 part. Give it a bit prepared halfway between the 0 and
-1 directions. The plus sign gives us a diagonal pointing one way; the minus sign
-gives us the other diagonal, at right angles to the first. A test for the first diagonal
-tells them apart even though the usual digit test gives fifty-fifty on either one. Toss a
-fair coin and apply the sign change on heads. Keep the coin toss secret. Whichever
-diagonal we sent in, we get an even mixture of the two diagonals back. This is the
-complete washout of phase we met on the sheet.
-    Now try a gentler noise. Each tick, each bit in the box gets a sign change with
-chance one in four. The choices are independent. Give the person three bits of room
-altogether, including the one from the pair. They can rearrange the three reversibly
-between ticks. Nobody hands in a fresh bit or reads the box for them.
-    There’s a quick way to see the trouble with promising a perfect return. Make the
-one-in-four shake with two fair coins. The first coin decides whether to do anything
-at all. On heads, use the second coin to decide whether to flip the sign. Two heads
-have chance one in four, just as required. But look at the trials where the first coin
-says heads on all three bits. That happens one time in eight on average. On those
-trials every bit gets the full fair-coin washout. What’s left in the box is an ordinary
-chance distribution over strings of three digits. For each string the safe has some
-state of its own. Whatever we do to the box from then on, for each of those strings
-the bit we return and the bit in the safe are prepared separately.
-    Can two separately prepared arrows pass our joint test every time? Pick the safe
-arrow first. If it’s a zero, the best partner you could give it is a zero, and even that
-pair passes only half the time. Try tilting the safe arrow. Projecting our original pair
-along the new direction still has chance one half, because the safe on its own shows
-an even mixture. You can see why by reading the partner in the digit directions
 336   21 Keeping without the heat
 
 
+                  What’s a shake? On one bit, a sign flip leaves the 0 part of the arrow alone and
+              changes the sign of the 1 part. Give it a bit prepared halfway between the 0 and
+              1 directions. The plus sign gives us a diagonal pointing one way; the minus sign
+              gives us the other diagonal, at right angles to the first. A test for the first diagonal
+              tells them apart even though the usual digit test gives fifty-fifty on either one. Toss a
+              fair coin and apply the sign change on heads. Keep the coin toss secret. Whichever
+              diagonal we sent in, we get an even mixture of the two diagonals back. This is the
+              complete washout of phase we met on the sheet.
+                  Now try a gentler noise. Each tick, each bit in the box gets a sign change with
+              chance one in four. The choices are independent. Give the person three bits of room
+              altogether, including the one from the pair. They can rearrange the three reversibly
+              between ticks. Nobody hands in a fresh bit or reads the box for them.
+                  There’s a quick way to see the trouble with promising a perfect return. Make the
+              one-in-four shake with two fair coins. The first coin decides whether to do anything
+              at all. On heads, use the second coin to decide whether to flip the sign. Two heads
+              have chance one in four, just as required. But look at the trials where the first coin
+              says heads on all three bits. That happens one time in eight on average. On those
+              trials every bit gets the full fair-coin washout. What’s left in the box is an ordinary
+              chance distribution over strings of three digits. For each string the safe has some
+              state of its own. Whatever we do to the box from then on, for each of those strings
+              the bit we return and the bit in the safe are prepared separately.
+                  Can two separately prepared arrows pass our joint test every time? Pick the safe
+              arrow first. If it’s a zero, the best partner you could give it is a zero, and even that
+              pair passes only half the time. Try tilting the safe arrow. Projecting our original pair
+              along the new direction still has chance one half, because the safe on its own shows
+              an even mixture. You can see why by reading the partner in the digit directions
               and keeping its result hidden. Half the safe bits are then zeros and half are ones.
               A reading on the partner with its result hidden cannot change what you see in the
               safe alone. Asking for a particular partner as well can only lower that chance. That’s
@@ -12970,33 +12999,33 @@ an even mixture. You can see why by reading the partner in the digit directions
               sealed box can keep getting it? That takes a different count. Measure how much the
               uncertainty would go up if we washed away all the phases in the box, counting the
               safe and box together before and after. Call that difference the coherence, counted
-              in bits. For this one-in-four noise a tick leaves at most a quarter of the coherence it
-              finds. A perfect score would still need at least one bit after every tick. To leave one
-              it would have to start the tick with at least four. At least three bits would have gone
-              into uncertainty. Two such ticks would need room for at least six bits of uncertainty.
-              The three bits in the box and the one in the safe can hold only four. We already
-              caught the perfect promise on the first tick. The advantage of the uncertainty count
-              is that it still works when the promise allows a few misses.
-                  Page 556 works out the quarter, how much coherence a particular pass rate needs,
-              and what happens if someone can hand the box a clean bit.
-
-
-               21.5 How much room keeping takes
-
-              Put three cards on the table. Write 1 on the first, 2 on the second and 0 on the third.
-              Every press on our machine makes the display read 0. Put in the third card and
-              it stays exactly as it was. What we’d like to buy is two presses during which the
-              machine can still tell where each step came from. How many whole states does that
-              take? A whole state includes whatever the box keeps behind the display.
-                  Try drawing a trail from the 1. Draw a place for the start, another for the first
-              press, another for the second. The last two both display 0. Could they secretly be
-              the same whole state? Then the step out of the 1 and the step out of the first 0
-              would land together. That is exactly what we asked our machine to avoid. Draw the
-              trail from the 2 alongside it. Could its second place be the third place on the first
-              trail? Walk back one press from that proposed meeting. You’d have to identify the 2
-              with a state that displays 0. Try the other possible meetings the same way.
                                                                                 21.5 How much room keeping takes   337
 
+
+in bits. For this one-in-four noise a tick leaves at most a quarter of the coherence it
+finds. A perfect score would still need at least one bit after every tick. To leave one
+it would have to start the tick with at least four. At least three bits would have gone
+into uncertainty. Two such ticks would need room for at least six bits of uncertainty.
+The three bits in the box and the one in the safe can hold only four. We already
+caught the perfect promise on the first tick. The advantage of the uncertainty count
+is that it still works when the promise allows a few misses.
+    Page 556 works out the quarter, how much coherence a particular pass rate needs,
+and what happens if someone can hand the box a clean bit.
+
+
+21.5 How much room keeping takes
+Put three cards on the table. Write 1 on the first, 2 on the second and 0 on the third.
+Every press on our machine makes the display read 0. Put in the third card and
+it stays exactly as it was. What we’d like to buy is two presses during which the
+machine can still tell where each step came from. How many whole states does that
+take? A whole state includes whatever the box keeps behind the display.
+    Try drawing a trail from the 1. Draw a place for the start, another for the first
+press, another for the second. The last two both display 0. Could they secretly be
+the same whole state? Then the step out of the 1 and the step out of the first 0
+would land together. That is exactly what we asked our machine to avoid. Draw the
+trail from the 2 alongside it. Could its second place be the third place on the first
+trail? Walk back one press from that proposed meeting. You’d have to identify the 2
+with a state that displays 0. Try the other possible meetings the same way.
 
            S TA RT I N G D I S P L AY                    ALL THESE SHOW 0
 
@@ -13017,33 +13046,33 @@ Start at 1, 4 and 7 in turn. After two presses you can still tell where each ste
                                How many different places now send you to 7?
    Follow the numbers under the places in the drawing. Start at place 1, press
 twice and you visit 2 and 3. Place 4 is the start displaying 2, and from there the
-two presses visit 5 and 6. The numbers under those dots are addresses, like house
-numbers: a dot labelled 5 doesn’t show a 5 on the machine. It shows 0. The third
-card starts the machine at place 7. Press however many times you like and it still sits
-at 7. On the third press from places 1 and 4, follow the red dashed arrows. At that
-point 3, 6 and 7 all send us to 7. The drawing promises two presses and delivers
-two.
-   Why couldn’t a cleverer drawing do it with six places? Ask the question for N
-distinct starts and T presses. We compare all the states we can reach before press T,
-even ones reached at different times or on different runs. If two of them have the
-same next state, our promise says they must already have been the same state. That’s
-what lets us walk backwards from any proposed meeting within the T presses. On a
-trail that begins away from 0, the start is the only place that can display anything
-other than 0. If two trails from such starts meet, walk both back together until one
-reaches its start. If they took different numbers of presses, that start would have to
-display 0. If they took the same number, you’d be looking at the very same start at
-the very same press. That deals with repeats on one trail as well. Each start away
-from 0 therefore needs T + 1 places of its own, counting the start.
-   What about a start that already rests at 0? We mean one that stays in the same
-whole state when pressed. It can’t be on somebody else’s trail. If they got to its chair
-after five presses, say, start it in that chair and press five times too. Now walk the
-two trials back together. They’d have to have begun in the same chair. Each resting
-start needs one place of its own.
-   Say L of our N starts are resting. Put down one place for each of the N starts,
-then T extra places for each of the N − L that move off. That’s N + T ( N − L). With
 338   21 Keeping without the heat
 
 
+              two presses visit 5 and 6. The numbers under those dots are addresses, like house
+              numbers: a dot labelled 5 doesn’t show a 5 on the machine. It shows 0. The third
+              card starts the machine at place 7. Press however many times you like and it still sits
+              at 7. On the third press from places 1 and 4, follow the red dashed arrows. At that
+              point 3, 6 and 7 all send us to 7. The drawing promises two presses and delivers
+              two.
+                 Why couldn’t a cleverer drawing do it with six places? Ask the question for N
+              distinct starts and T presses. We compare all the states we can reach before press T,
+              even ones reached at different times or on different runs. If two of them have the
+              same next state, our promise says they must already have been the same state. That’s
+              what lets us walk backwards from any proposed meeting within the T presses. On a
+              trail that begins away from 0, the start is the only place that can display anything
+              other than 0. If two trails from such starts meet, walk both back together until one
+              reaches its start. If they took different numbers of presses, that start would have to
+              display 0. If they took the same number, you’d be looking at the very same start at
+              the very same press. That deals with repeats on one trail as well. Each start away
+              from 0 therefore needs T + 1 places of its own, counting the start.
+                 What about a start that already rests at 0? We mean one that stays in the same
+              whole state when pressed. It can’t be on somebody else’s trail. If they got to its chair
+              after five presses, say, start it in that chair and press five times too. Now walk the
+              two trials back together. They’d have to have begun in the same chair. Each resting
+              start needs one place of its own.
+                 Say L of our N starts are resting. Put down one place for each of the N starts,
+              then T extra places for each of the N − L that move off. That’s N + T ( N − L). With
               one resting start it’s one plus a row of T + 1 for each other start. Three starts and
               two presses gave us seven. You can build the larger machine the same way. Keep
               each resting start fixed. Give each other start its own row, with 0 showing on every
@@ -13060,33 +13089,33 @@ then T extra places for each of the N − L that move off. That’s N + T ( N �
                  How many bits buy those places? Each bit doubles the number of addresses. With
               two starts, one resting, a million presses need a million and two addresses. Nineteen
               bits give 524,288; twenty give 1,048,576. Twenty will do it. For one resting start,
-              count the doublings needed to reach 1 + ( T + 1)( N − 1) addresses, rounding up
-              to the next whole bit if necessary. That’s what taking its base-two logarithm and
-              rounding up means. A fresh place every time needn’t mean soldering on a fresh bit
-              every time.
-                 Charles Bennett showed in 1989 how a reversible computer could save space by
-              undoing some intermediate work and doing it again when needed. It pays for that
-              saving in time. Here we keep pressing the same reset and insist on being able to
-              trace each step back. Reusing one of the places we counted would give us precisely
-              the meeting we just tried to draw.
-                 There’s a related way to count for several machines. Imagine that several
-              computers keep copies of the same counter and can accept updates while they’re
-              out of touch. When they meet, they’ll need enough information to make their copies
-              agree. In 2014 Sebastian Burckhardt and three coauthors showed that the extra
-              information a copy has to keep grows with the number of computers. They also
-              studied sets whose members can be removed. Their proof builds runs the copies
-              have to tell apart. That’s a family resemblance worth noticing. What we counted
-              here is the exact number of places in one box after a given number of presses.
-
-
-               21.6 Two boxes and one bill
-
-               I owe you a rather peculiar pair of machines. You can try every start, press the
-               button as often as you please and inspect every bill. I still won’t have told you how
-               much room to leave behind the machines.
                                                                         21.6 Two boxes and one bill   339
 
 
+count the doublings needed to reach 1 + ( T + 1)( N − 1) addresses, rounding up
+to the next whole bit if necessary. That’s what taking its base-two logarithm and
+rounding up means. A fresh place every time needn’t mean soldering on a fresh bit
+every time.
+   Charles Bennett showed in 1989 how a reversible computer could save space by
+undoing some intermediate work and doing it again when needed. It pays for that
+saving in time. Here we keep pressing the same reset and insist on being able to
+trace each step back. Reusing one of the places we counted would give us precisely
+the meeting we just tried to draw.
+   There’s a related way to count for several machines. Imagine that several
+computers keep copies of the same counter and can accept updates while they’re
+out of touch. When they meet, they’ll need enough information to make their copies
+agree. In 2014 Sebastian Burckhardt and three coauthors showed that the extra
+information a copy has to keep grows with the number of computers. They also
+studied sets whose members can be removed. Their proof builds runs the copies
+have to tell apart. That’s a family resemblance worth noticing. What we counted
+here is the exact number of places in one box after a given number of presses.
+
+
+21.6 Two boxes and one bill
+
+I owe you a rather peculiar pair of machines. You can try every start, press the
+button as often as you please and inspect every bill. I still won’t have told you how
+much room to leave behind the machines.
     Each has a lid and three drawers marked A, B and C. A pointer picks out one
 drawer. The window tells you whether the lid is open or shut. Write down the
 drawer before you start. Put the lid up. Press CLOSE twice.
@@ -13104,75 +13133,74 @@ tell where they were just before I pressed it. Start the extra part blank every 
 start a trial. Leave it connected between presses. Count how many different settings
 that extra part needs. If you’ve put a clock back there, I want to count its settings
 too.
-    Try the second box. Here are seven finishes at shut A. I left a space in the last
-row on purpose. Start shut at A and the whole works could sit perfectly still. We
-can only count on getting one setting out of that row.
-                   Start open A after one press after two presses
-                   Start open B after one press after two presses
-                   Start open C after one press after two presses
-                   Start shut A                      after two presses
-    Why keep the first column of finishes apart from the second? Suppose two of the
-whole finishes agree. Undo one press. In one trial the lid is now open. In the other
-it’s still shut. How on earth did we get two different yesterdays out of exactly the
-same today?
-    Here’s the count for any number T of presses. Allow any finite list of open places
-and shut places. Each open place goes to a particular shut place on the first press.
-Each shut place stays where it is. Find the shut place with the most open starts
-leading to it. Call that number k. Make a row like the ones above for each of those
-starts, with T finishes per row. Add the finish after T presses from that very shut
-place. Equal times can’t give the same whole finish from different starts. For unequal
-times undo the shorter run. You get the same impossible pair of lids. All 1 + kT
-finishes agree on the inside, so we need at least that many settings outside.
-    We can make do with exactly that many. Give the open starts going to each shut
-place numbers from 1 up to at most k. Use the same numbers again at the next shut
-place. The pointer tells us which list to read. Give the outside a blank and tickets
-with two numbers, the number on the list and the press we just made.
 340   21 Keeping without the heat
 
 
-                   Starting open with a blank, shut the lid, set the pointer as promised and take the
-               right ticket for press one. Each press advances the ticket. Here’s the part I like. One
-               press past the promise takes us right back to the open start with its blank. We’ve
-               made a little circle. The circles never touch because the shut place and the first
-               number on the ticket together tell us which open start we used. Leave everything
-               off the circles alone, including every shut start with its blank. Now every press can
-               be undone. At zero presses just leave the blank alone.
-                   So the first box needs three outside settings for our two presses. It can use the
-               very same two tickets at A, B and C. The second needs seven. Give me a hundred
-               drawers and the answer is three against two hundred and one. You could have had
-               a receipt for every press. Which number on the receipt would have told you that?
+                  Try the second box. Here are seven finishes at shut A. I left a space in the last
+              row on purpose. Start shut at A and the whole works could sit perfectly still. We
+              can only count on getting one setting out of that row.
+                                 Start open A after one press after two presses
+                                 Start open B after one press after two presses
+                                 Start open C after one press after two presses
+                                 Start shut A                      after two presses
+                  Why keep the first column of finishes apart from the second? Suppose two of the
+              whole finishes agree. Undo one press. In one trial the lid is now open. In the other
+              it’s still shut. How on earth did we get two different yesterdays out of exactly the
+              same today?
+                  Here’s the count for any number T of presses. Allow any finite list of open places
+              and shut places. Each open place goes to a particular shut place on the first press.
+              Each shut place stays where it is. Find the shut place with the most open starts
+              leading to it. Call that number k. Make a row like the ones above for each of those
+              starts, with T finishes per row. Add the finish after T presses from that very shut
+              place. Equal times can’t give the same whole finish from different starts. For unequal
+              times undo the shorter run. You get the same impossible pair of lids. All 1 + kT
+              finishes agree on the inside, so we need at least that many settings outside.
+                  We can make do with exactly that many. Give the open starts going to each shut
+              place numbers from 1 up to at most k. Use the same numbers again at the next shut
+              place. The pointer tells us which list to read. Give the outside a blank and tickets
+              with two numbers, the number on the list and the press we just made.
+                  Starting open with a blank, shut the lid, set the pointer as promised and take the
+              right ticket for press one. Each press advances the ticket. Here’s the part I like. One
+              press past the promise takes us right back to the open start with its blank. We’ve
+              made a little circle. The circles never touch because the shut place and the first
+              number on the ticket together tell us which open start we used. Leave everything
+              off the circles alone, including every shut start with its blank. Now every press can
+              be undone. At zero presses just leave the blank alone.
+                  So the first box needs three outside settings for our two presses. It can use the
+              very same two tickets at A, B and C. The second needs seven. Give me a hundred
+              drawers and the answer is three against two hundred and one. You could have had
+              a receipt for every press. Which number on the receipt would have told you that?
 
 
                21.7 How much do I have to leave you?
-
-              Suppose I lend you the car with half a tank of gas. You work out that you can just
-              about get to my house on half a tank. Lovely. I live at the top of a hill and I can
-              coast down to the filling station in the morning.
-                  I had rather hoped you’d bring it back with half a tank.
-                  There’s a question missing from my arithmetic every time I divide all the room
-              I’ve got by what one more step will cost. How much of that room did I promise
-              somebody they’d still have when I got there?
-                  Here’s how to do the sum even if I don’t know which way you’ll go. At each place
-              write down how much has to be left if you stop there. Beside each road write what
-              you’ll use on the way, less anything you’ll pick up. A stop at the pumps can make
-              that number negative. Include in the description of a place anything that changes
-              the deal, even how many days you’ve got the car. We’re counting one thing at a time,
-              in the same units all the way through.
-                  Take any finite trip. Add up the numbers on the roads and add what you owe at
-              the end. Count staying home as a trip too. Now try to write a single allowance at
-              each place that will cover every trip from there. Here are two checks you can do
-              without going any farther than the next place.
-               1. Can I stop here and leave what I promised?
-               2. Whichever road I take, can I pay for it and still arrive with the allowance written
-                  at the other end?
-              If both answers are yes everywhere, I’m covered. Start at the very last stop of your
-              trip and work backwards. At each step the second check buys the road and the rest
-              of the trip together.
-                  Here’s the lovely part. Suppose the totals from each place have some finite ceiling.
-              Write the lowest ceiling at each place. Staying home takes care of the first check.
-                                                                                   21.8 Two levers   341
+               Suppose I lend you the car with half a tank of gas. You work out that you can just
+               about get to my house on half a tank. Lovely. I live at the top of a hill and I can
+               coast down to the filling station in the morning.
+                                                            21.7 How much do I have to leave you?   341
 
 
+    I had rather hoped you’d bring it back with half a tank.
+    There’s a question missing from my arithmetic every time I divide all the room
+I’ve got by what one more step will cost. How much of that room did I promise
+somebody they’d still have when I got there?
+    Here’s how to do the sum even if I don’t know which way you’ll go. At each place
+write down how much has to be left if you stop there. Beside each road write what
+you’ll use on the way, less anything you’ll pick up. A stop at the pumps can make
+that number negative. Include in the description of a place anything that changes
+the deal, even how many days you’ve got the car. We’re counting one thing at a time,
+in the same units all the way through.
+    Take any finite trip. Add up the numbers on the roads and add what you owe at
+the end. Count staying home as a trip too. Now try to write a single allowance at
+each place that will cover every trip from there. Here are two checks you can do
+without going any farther than the next place.
+1. Can I stop here and leave what I promised?
+2. Whichever road I take, can I pay for it and still arrive with the allowance written
+   at the other end?
+If both answers are yes everywhere, I’m covered. Start at the very last stop of your
+trip and work backwards. At each step the second check buys the road and the rest
+of the trip together.
+    Here’s the lovely part. Suppose the totals from each place have some finite ceiling.
+Write the lowest ceiling at each place. Staying home takes care of the first check.
 Take the price of any road off the ceiling here. What’s left covers every trip from
 the far end, since I could have taken that road first. So what’s left is at least the
 lowest ceiling there. That’s the second check. Nobody can write a smaller allowance
@@ -13189,27 +13217,27 @@ dial setting. Try instead telling the box from outside which press is the first.
 can use the one-press circles once and do absolutely nothing on all the later presses.
 For any positive number of presses, 1 + k settings suffice and the first press already
 needs them all. Somebody else is keeping track of the time.
-    We’ll catch ourselves making my half-tank mistake with the noisy box in Ap-
-pendix H. Even just after the very last tick, there has to be something left for the
-person who wants their answer back.
-
-
-21.8 Two levers
-Give our box two levers and a little window. The window can show 0, 1 or 2. The
-left lever clears a 1 to 0. The right clears a 2 to 0. In every other case the digit stays
-as it was. Try both orders starting at 1. Left then right shows 0 then 0. Right then
-left shows 1 then 0. Same final digit. Did the whole box end up in the same place?
-We haven’t built the inside yet. We get to find out what that extra promise would
-cost.
-    Start one trial at each digit. Call the three starting places A (shows 1), B (shows
-2) and Z (shows 0). They include everything the box keeps. Pick a number T of
-pulls we’re going to allow. We can start again and try any order up to that many
-pulls. As before, two different places reached in fewer than T pulls must lead to
-different places when we use the same lever on both. A left arrow and a right arrow
-may meet. We only ask to get a step back once we know which lever did it.
 342   21 Keeping without the heat
 
 
+                  We’ll catch ourselves making my half-tank mistake with the noisy box in Ap-
+               pendix H. Even just after the very last tick, there has to be something left for the
+               person who wants their answer back.
+
+
+               21.8 Two levers
+              Give our box two levers and a little window. The window can show 0, 1 or 2. The
+              left lever clears a 1 to 0. The right clears a 2 to 0. In every other case the digit stays
+              as it was. Try both orders starting at 1. Left then right shows 0 then 0. Right then
+              left shows 1 then 0. Same final digit. Did the whole box end up in the same place?
+              We haven’t built the inside yet. We get to find out what that extra promise would
+              cost.
+                  Start one trial at each digit. Call the three starting places A (shows 1), B (shows
+              2) and Z (shows 0). They include everything the box keeps. Pick a number T of
+              pulls we’re going to allow. We can start again and try any order up to that many
+              pulls. As before, two different places reached in fewer than T pulls must lead to
+              different places when we use the same lever on both. A left arrow and a right arrow
+              may meet. We only ask to get a step back once we know which lever did it.
 
 
                          each whole state stands
@@ -13236,29 +13264,29 @@ may meet. We only ask to get a step back once we know which lever did it.
                Pull left from the start showing 1, then try left from the start showing 0. Find the peg for both finishes. How
                                             many beads must it have to tell those finishes apart?
                   The drawing lays the three possible readings from our window across a tabletop,
-              one peg for each reading. A bead stands for one whole state. The digit under its peg
-              says what you see at the window. How many beads does the 0 peg need? Before
-              we’ve pulled anything, it already has Z. Pull left from Z and from A. Both finishes
-              must show 0, and they must be different. So there’s room for at least two beads
-              on the 0 peg after one pull. Now collect all the places showing 0 that any trial can
-              reach in at most one pull. Pull left from each of them and from A again. The finishes
-              all show 0, and again they’re all different. There has to be at least one more bead
-              than the previous count. We’re counting possible places across trials. An individual
-              trial doesn’t make a new bead each time somebody touches the lever.
-                  Keep doing that up to T pulls. There are at least T + 1 places showing 0, plus A
-              and B, so at least T + 3 in all. Try a box with exactly that many. Lay out the zero
-              places in one row with Z first. Either lever advances one along the row, stopping
-              at its far end. Left sends A to Z and holds B still. Right sends B to Z and holds A
-              still. The only trouble retracing one lever is at the far end where two arrows of that
-              lever meet. You can’t pull from that end within the promised number of pulls, even
-              starting at Z. So the row delivers exactly what we asked for.
-                  Now try our two orders on that row, with at least one pull allowed. Start at A.
-              Left then right takes us to Z and on to the next zero place. Right then left leaves us
-              at A and then takes us to Z. The same 0 shows through the window, but we can put
-              a finger on two different places in the row. Asking that the orders end at the same
+               one peg for each reading. A bead stands for one whole state. The digit under its peg
+               says what you see at the window. How many beads does the 0 peg need? Before
                                                                                  21.8 Two levers   343
 
 
+we’ve pulled anything, it already has Z. Pull left from Z and from A. Both finishes
+must show 0, and they must be different. So there’s room for at least two beads
+on the 0 peg after one pull. Now collect all the places showing 0 that any trial can
+reach in at most one pull. Pull left from each of them and from A again. The finishes
+all show 0, and again they’re all different. There has to be at least one more bead
+than the previous count. We’re counting possible places across trials. An individual
+trial doesn’t make a new bead each time somebody touches the lever.
+    Keep doing that up to T pulls. There are at least T + 1 places showing 0, plus A
+and B, so at least T + 3 in all. Try a box with exactly that many. Lay out the zero
+places in one row with Z first. Either lever advances one along the row, stopping
+at its far end. Left sends A to Z and holds B still. Right sends B to Z and holds A
+still. The only trouble retracing one lever is at the far end where two arrows of that
+lever meet. You can’t pull from that end within the promised number of pulls, even
+starting at Z. So the row delivers exactly what we asked for.
+    Now try our two orders on that row, with at least one pull allowed. Start at A.
+Left then right takes us to Z and on to the next zero place. Right then left leaves us
+at A and then takes us to Z. The same 0 shows through the window, but we can put
+a finger on two different places in the row. Asking that the orders end at the same
 whole place, wherever we start, is called asking that the levers commute. We can
 ask it even at a place beyond the part of the box where we promised to keep states
 apart.
@@ -13281,76 +13309,77 @@ but where can we start the trial that shows 0? Try putting Z anywhere on the lef
 trail, including under the button. Start there and we can reach the button in at
 most T − 1 pulls, because Z got a head start of at least one place. Now left from
 the button and left from its predecessor both land on the button. Both moves fall
-inside the promise. That’s the forbidden meeting. The same goes for the right trail,
-so Z needs its own place after all. Either way the two trails, the starts and the zero
-reading need at least 2T + 2 places between them.
-What if pulling right at A leaves the 1 in the window but changes something inside?
-We now have a second start for an experiment with the left lever, A-prime, one pull
-away and still showing 1. Lay out the following pieces:
-• Pull left from A up to T times. Keep the T zero places visited after a pull.
-• Pull left from A-prime up to T − 1 times. Keep those T − 1 zero places. We spent
-  the first pull reaching A-prime.
- • Pull left T times from Z and keep just the finish.
-There’s no double counting. Walk back from any proposed coincidence on the first
-two trails until you get to one of their 1 starts. Either you’re comparing 1 with 0,
-or you’d have to say A and A-prime were the same start. Do the same against the
-finish from Z. Walking back as many pulls as the 1 trail took still leaves the other
-trial showing 0. So the pieces give T + ( T − 1) + 1 = 2T zero places. Put back
-A, A-prime and B for a total of at least 2T + 3. If left secretly moves B we get the
-same count with the hands swapped. That argument didn’t even use commuting. A
 344   21 Keeping without the heat
 
 
+              inside the promise. That’s the forbidden meeting. The same goes for the right trail,
+              so Z needs its own place after all. Either way the two trails, the starts and the zero
+              reading need at least 2T + 2 places between them.
+              What if pulling right at A leaves the 1 in the window but changes something inside?
+              We now have a second start for an experiment with the left lever, A-prime, one pull
+              away and still showing 1. Lay out the following pieces:
+               • Pull left from A up to T times. Keep the T zero places visited after a pull.
+               • Pull left from A-prime up to T − 1 times. Keep those T − 1 zero places. We spent
+                 the first pull reaching A-prime.
+                • Pull left T times from Z and keep just the finish.
+               There’s no double counting. Walk back from any proposed coincidence on the first
+               two trails until you get to one of their 1 starts. Either you’re comparing 1 with 0,
+               or you’d have to say A and A-prime were the same start. Do the same against the
+               finish from Z. Walking back as many pulls as the 1 trail took still leaves the other
+               trial showing 0. So the pieces give T + ( T − 1) + 1 = 2T zero places. Put back
+               A, A-prime and B for a total of at least 2T + 3. If left secretly moves B we get the
+               same count with the hands swapped. That argument didn’t even use commuting. A
                hidden move of the idle lever can’t beat the 2T + 2 floor. At zero promised pulls the
                three starts suffice, with both levers acting just as they do on the visible digits.
-                  Let’s build the promised four-place box for one pull. In the table, start A shows 1,
+                   Let’s build the promised four-place box for one pull. In the table, start A shows 1,
                start B shows 2 and start Z shows 0. E is another place showing 0.
-                            Place   Window      Left sends it to      Right sends it to   A start?
-                              A        1               E                     A              yes
-                              B        2               B                     Z              yes
-                              Z        0               Z                     E              yes
-                              E        0               E                     E               no
-              Cover the last row. On the three starts, left gives E, B, Z, three different finishes.
-              Right gives A, Z, E, also three. Uncover E and both columns have a repeat. Now try
-              both orders on each row. From B, for example, left first leaves you at B and then
-              right takes you to Z. Right first takes you to Z and then left leaves you there. Both
-              orders really do give the same whole state.
-                  We can make a box like this for any positive T. Lay out two rows of T zero places
-              each. Left walks A onto the first row and advances along it, stopping at its end.
-              Left holds B and the whole second row still. Right walks B onto the second row
-              and advances along it, with one last arrow from its end to the end of the first row.
-              Right holds A and the whole first row still. Start the zero trial at the first place of the
-              second row. Try following the two levers in either order. On the first row and at A,
-              right holds both the start and the finish of every left arrow still. On the second and
-              at B, left holds both ends of every right arrow still, even the last arrow across to the
-              first row’s end. So the orders agree everywhere. In either lever’s column the only
-              repeated finish is the end of the first row. One predecessor of that repeat is the end
-              itself. Starting from any of our three starts, it takes at least T pulls to reach that end,
-              so no press out of it is covered by the promise. Two rows and two starts give exactly
-              2T + 2.
-                  Go back to A for a minute. Pull right. The window says 1. Pull right again. It says
-              1. I could keep you here all afternoon demonstrating how well that lever doesn’t
-              work.
-                  Suppose you can take the lid off. The first pull took us to A-prime. The second
-              brought us back to A. At B the left lever really does leave the works alone. Keep the
-              rule that the two orders agree. How much room does that little trip to A-prime and
-              back take up?
-                                                left
-                                            A             X
-                                    right                     right          E
-                                                  left
-                                     A-prime              Y                               Z
-                                                right
-                                            B             D               right
+                            Place   Window     Left sends it to   Right sends it to   A start?
+                              A        1              E                  A              yes
+                              B        2              B                  Z              yes
+                              Z        0              Z                  E              yes
+                              E        0              E                  E               no
+               Cover the last row. On the three starts, left gives E, B, Z, three different finishes.
+               Right gives A, Z, E, also three. Uncover E and both columns have a repeat. Now try
+               both orders on each row. From B, for example, left first leaves you at B and then
+               right takes you to Z. Right first takes you to Z and then left leaves you there. Both
+               orders really do give the same whole state.
+                   We can make a box like this for any positive T. Lay out two rows of T zero places
+               each. Left walks A onto the first row and advances along it, stopping at its end.
+               Left holds B and the whole second row still. Right walks B onto the second row
+               and advances along it, with one last arrow from its end to the end of the first row.
+               Right holds A and the whole first row still. Start the zero trial at the first place of the
+               second row. Try following the two levers in either order. On the first row and at A,
+               right holds both the start and the finish of every left arrow still. On the second and
+               at B, left holds both ends of every right arrow still, even the last arrow across to the
+               first row’s end. So the orders agree everywhere. In either lever’s column the only
                                                                                     21.8 Two levers   345
 
+
+repeated finish is the end of the first row. One predecessor of that repeat is the end
+itself. Starting from any of our three starts, it takes at least T pulls to reach that end,
+so no press out of it is covered by the promise. Two rows and two starts give exactly
+2T + 2.
+    Go back to A for a minute. Pull right. The window says 1. Pull right again. It says
+1. I could keep you here all afternoon demonstrating how well that lever doesn’t
+work.
+    Suppose you can take the lid off. The first pull took us to A-prime. The second
+brought us back to A. At B the left lever really does leave the works alone. Keep the
+rule that the two orders agree. How much room does that little trip to A-prime and
+back take up?
+                                 left
+                             A            X
+                     right                    right      E
+                                   left
+                      A-prime             Y                         Z
+                                 right
+                             B            D           right
 
 For two pulls you can build it with those eight places. Trace the three ways into
 E. Left walks along either top row into E. Right switches rows, or walks along the
 bottom row. Leave everything else still. Z has a very quiet afternoon. Try left from X
 and from Y. Both go to E. How did we get away with that? Starting at A, it takes
 both pulls to get to Y. Pulling from Y would be a third pull.
-    Now promise T pulls. Count T places along each top row, including its start,
+   Now promise T pulls. Count T places along each top row, including its start,
 stopping just short of the join in the drawing. The walk backwards we used for A
 and A-prime keeps all 2T places apart. It even gives us one more place on A’s trail if
 we take the last left pull. Set that place aside for a minute. Right switches the two
@@ -13358,36 +13387,36 @@ rows at every column. We can slide a right pull back through all the left pulls 
 which start it gives us. So left moves every one of the 2T places. If it held one on
 the lower of the two rows still, switching rows would give us a place it held still on
 the upper one too.
-    Walk right from B. Count B and the next T places. They’re all different by the
+   Walk right from B. Count B and the next T places. They’re all different by the
 same backwards walk, and left holds every one still. That gives 3T + 1 places so far.
 Remember the extra place we set aside? If it’s off B’s trail we have 3T + 2.
-    If it’s on B’s trail, left holds it still. Left must then hold the end of the other top
+   If it’s on B’s trail, left holds it still. Left must then hold the end of the other top
 row still too, since the two orders agree. Try saving a place by putting Z partway
 along either top row. With that head start we can reach the end in fewer than T
 pulls. Now a left pull from the end and one from its neighbour just behind it meet
 inside the promise. Try putting Z partway along B’s trail instead. Then every place
 on B’s trail is within reach in fewer than T pulls, including the end we set aside.
-Same forbidden meeting. The three row starts show 1, 1 and 2, so Z can’t be any of
-those either. We owe Z a place of its own.
-    Stretch the drawing to fit. Give each top row T places before E and the bottom
-row T places before that same E. Keep Z by itself. The two orders agree even at the
-join, because right leaves E alone. The last place before E on A-prime’s row costs
-one switch and T − 1 left pulls. E itself takes at least T pulls. So of the three places
-left sends to E, only the last place on A’s row can be used in time. Of the two places
-right sends there, only E’s neighbour on B’s row can be used. There are no other
-meetings. That’s 3T + 2 places exactly. Put the lid back. What difference did we
-make to the digits you saw? None. We used T extra places to keep a difference you
-couldn’t see.
-    What if the no-meeting rule has no expiry date? Even a single clearing lever
-needs an endless supply of places, for exactly the reason our reset needed a longer
-row every time we asked for one more press. This time we’re counting how many
-different places we can visit in the first T pulls of that endless machine.
-    Keep the commuting rule. If an idle lever moves its start, our count with A-prime
-already gave 2T + 3. Otherwise, make the two trails from A and B again. Neither
-can repeat anywhere, however far we go. Take two occurrences of the same place
 346   21 Keeping without the heat
 
 
+               Same forbidden meeting. The three row starts show 1, 1 and 2, so Z can’t be any of
+               those either. We owe Z a place of its own.
+                   Stretch the drawing to fit. Give each top row T places before E and the bottom
+               row T places before that same E. Keep Z by itself. The two orders agree even at the
+               join, because right leaves E alone. The last place before E on A-prime’s row costs
+               one switch and T − 1 left pulls. E itself takes at least T pulls. So of the three places
+               left sends to E, only the last place on A’s row can be used in time. Of the two places
+               right sends there, only E’s neighbour on B’s row can be used. There are no other
+               meetings. That’s 3T + 2 places exactly. Put the lid back. What difference did we
+               make to the digits you saw? None. We used T extra places to keep a difference you
+               couldn’t see.
+                   What if the no-meeting rule has no expiry date? Even a single clearing lever
+               needs an endless supply of places, for exactly the reason our reset needed a longer
+               row every time we asked for one more press. This time we’re counting how many
+               different places we can visit in the first T pulls of that endless machine.
+                   Keep the commuting rule. If an idle lever moves its start, our count with A-prime
+               already gave 2T + 3. Otherwise, make the two trails from A and B again. Neither
+               can repeat anywhere, however far we go. Take two occurrences of the same place
                on one trail and back them up to its start. You’d have to give that start both its
                original digit and a 0. Now even the last two places we happened to count can’t be
                shared. Left moves every place on A’s trail to a new place and holds every place on
@@ -13408,81 +13437,82 @@ can repeat anywhere, however far we go. Take two occurrences of the same place
                turns off the second. Neither ever turns a lamp on. Put a finger on the top left of the
                square in the drawing. Start with both lamps lit. Try left then right, then go back
                and try right then left.
-                                                                  left lever
-                                  grid (0, 0)                                                  grid (1, 0)
-                           reads both bits set                                                 reads first bit cleared
+                                                                                                            21.8 Two levers   347
 
 
-                                                       right lever          right lever
-
-                                                                  left lever
-                                  grid (0, 1)                                                  grid (1, 1)
-                     reads second bit cleared                                                  reads both cleared
-                                                                               the very same grid point
-
-               Start at the upper-left dot. Follow left then right, and then try right then left from that same dot. Read the
-                                                           address at both finishes.
-                   The two paths even end at the same address, (1, 1). What are those numbers
-               doing there? Each left pull adds one to the first number; each right pull adds one to
-               the second. The first lamp is on precisely when its number is zero, and the second
-               lamp has the same rule for its number. At (1, 1) both are off, and at (2, 1) both are
-               still off. Those are two different places with the same reading. Extend the grid as
-               far as either number will go. Add a separate place called blank. Its lamps are both
-               off and both levers leave it alone. Begin at any of four places: (0, 0), (1, 0), (0, 1) or
-               blank. That’s one start for each of the four possible lamp pictures.
-                                                                                                      21.8 Two levers   347
+                                                      left lever
+                   grid (0, 0)                                                        grid (1, 0)
+            reads both bits set                                                       reads first bit cleared
 
 
-         blank                              (0, 0)
-                                                      BOTH SET                1   a start
-                             right lever             left lever
-       either lever
-     leaves it alone                                                          2   two more starts
+                                        right lever            right lever
+
+                                                      left lever
+                   grid (0, 1)                                                        grid (1, 1)
+      reads second bit cleared                                                        reads both cleared
+                                                                   the very same grid point
+
+Start at the upper-left dot. Follow left then right, and then try right then left from that same dot. Read the
+                                            address at both finishes.
+    The two paths even end at the same address, (1, 1). What are those numbers
+doing there? Each left pull adds one to the first number; each right pull adds one to
+the second. The first lamp is on precisely when its number is zero, and the second
+lamp has the same rule for its number. At (1, 1) both are off, and at (2, 1) both are
+still off. Those are two different places with the same reading. Extend the grid as
+far as either number will go. Add a separate place called blank. Its lamps are both
+off and both levers leave it alone. Begin at any of four places: (0, 0), (1, 0), (0, 1) or
+blank. That’s one start for each of the four possible lamp pictures.
+
+           blank                             (0, 0)
+                                                         BOTH SET                 1     a start
+                              right lever              left lever
+        either lever
+      leaves it alone                                                             2     two more starts
 
 
-                                                                              3   new at the first pull
+                                                                                  3     new at the first pull
 
 
-                                                                              4   new at the second pull
-               SECOND BIT                   BOTH                  FIRST BIT
-                 CLEARED                   CLEARED                CLEARED
+                                                                                  4     new at the second pull
+                SECOND BIT                   BOTH                     FIRST BIT
+                   CLEARED                  CLEARED                   CLEARED
 
 
-                       1 and 2 and 3 and 4 grid points, and the blank: eleven
+                        1 and 2 and 3 and 4 grid points, and the blank: eleven
 
 Put a finger on each starting ring in turn. Follow at most two arrows from it. Count every place you can
                        stop, including where you began. Did you count the blank?
-    Count all the grid places one could visit in at most two pulls. Sort them by the
+   Count all the grid places one could visit in at most two pulls. Sort them by the
 sum of their two numbers. Sum zero gives just (0, 0). Sum one gives two places.
 Sum two gives (0, 2), (1, 1) and (2, 0). Sum three gives four places. Why can we
 reach that last row in two pulls? Two of our starts already have sum one. For any
-place in the last row, choose a nonzero coordinate and start with its first unit already
-supplied. Ten grid places in all, and blank makes eleven.
-    For t pulls we get the rows of lengths 1 through t + 2. Each pull adds one to the
-sum, and the same head start lets us reach everything with sum at most t + 1. To
-add the row lengths write the list a second time backwards underneath. Each pair
-adds to t + 3, and there are t + 2 pairs. Divide by two since we counted the list
-twice. Including blank gives 1 + (t + 2)(t + 3)/2.
-    Can any other mechanism light those same lamps and keep the steps apart in less
-room? Try counting by lamp pictures. After j pulls, gather all the places we could
-already have reached with just the first lamp off. Give each of them a left pull. They
-stay in that reading. Give the both-lit start a left pull too. These must all land in
-different places with just the first lamp off. So at the next depth this group gets at
-least one larger. It began with one place, and after j pulls it has at least j + 1. Swap
-hands for the same count with just the second lamp off.
-    Now gather the places already showing both lamps off. Pull right from each,
-and also from each place showing just the first lamp off. Those finishes all show
-both off. Right has to send them to different places. At the next depth the both-off
-group therefore grows by at least j + 1. It started at one. After t pulls it holds at
-least 1 + 1 + 2 + · · · + t, or 1 + t(t + 1)/2. Add one both-lit start and at least t + 1
-places for each of the two one-lamp groups. At two pulls that’s four both-off, one
-both-lit and three in each of the other groups, for eleven again. For any t the sum is
 348   21 Keeping without the heat
 
 
+              place in the last row, choose a nonzero coordinate and start with its first unit already
+              supplied. Ten grid places in all, and blank makes eleven.
+                  For t pulls we get the rows of lengths 1 through t + 2. Each pull adds one to the
+              sum, and the same head start lets us reach everything with sum at most t + 1. To
+              add the row lengths write the list a second time backwards underneath. Each pair
+              adds to t + 3, and there are t + 2 pairs. Divide by two since we counted the list
+              twice. Including blank gives 1 + (t + 2)(t + 3)/2.
+                  Can any other mechanism light those same lamps and keep the steps apart in less
+              room? Try counting by lamp pictures. After j pulls, gather all the places we could
+              already have reached with just the first lamp off. Give each of them a left pull. They
+              stay in that reading. Give the both-lit start a left pull too. These must all land in
+              different places with just the first lamp off. So at the next depth this group gets at
+              least one larger. It began with one place, and after j pulls it has at least j + 1. Swap
+              hands for the same count with just the second lamp off.
+                  Now gather the places already showing both lamps off. Pull right from each,
+              and also from each place showing just the first lamp off. Those finishes all show
+              both off. Right has to send them to different places. At the next depth the both-off
+              group therefore grows by at least j + 1. It started at one. After t pulls it holds at
+              least 1 + 1 + 2 + · · · + t, or 1 + t(t + 1)/2. Add one both-lit start and at least t + 1
+              places for each of the two one-lamp groups. At two pulls that’s four both-off, one
+              both-lit and three in each of the other groups, for eleven again. For any t the sum is
               1 + (t + 2)(t + 3)/2, exactly what we built. This time commuting came with the
               cheapest box.
-                 For a check where you can turn over every stone, try listing the small boxes.
+                  For a check where you can turn over every stone, try listing the small boxes.
               With the three-digit display the smallest commuting boxes have four places at one
               pull and six at two. With two lamps even one pull takes seven places. Those small
               searches agree with the counts; the arguments above are what let us go on to any
@@ -13490,7 +13520,6 @@ both-lit and three in each of the other groups, for eleven again. For any t the 
 
 
                21.9 Keeping every history
-
               Take the little reset box again. It shows 1. Before I press, write 1 on a slip and put
               it on a spike. I press, and now it shows 0. Next time I press, write down the 0 I
               found and put that slip on top of the first one. Hand me the box and the spike. I can
@@ -13499,33 +13528,32 @@ both-lit and three in each of the other groups, for eleven again. For any t the 
               step that changes more than the window. Write down the old state of the original
               machine, including its hidden parts. The rest of the pile already saves the older slips.
               We don’t need to photocopy the pile onto the next slip.
-
-                                                                                   where you
-                                                                                   just were
-
-
-                                                        the oldest
-
-
-                     after one step         after two                after three                full: where does
-                                                                                                the next slip go?
-
-               Try the picture with three slips. Lift the top one: what was the old state, and what was the old pile? When
-                                               the spike fills up, where will the next slip go?
-                 Now two different starts for this enlarged machine can’t give the same finish.
-              Give me that finish and the top slip and the remaining pile reconstruct a single start.
-              The machine in the window can visit 0 over and over. The whole arrangement never
-              repeats: even two piles of nothing but zeros have different lengths after different
-              numbers of presses. What happens when the spike is full? We can stop, get a longer
-              spike, or start throwing slips out. If we keep pressing with the same finite memory,
-              we can’t keep extending this exact record forever. On the press that throws away the
-              oldest slip, two piles that differed only on that slip can finally give the same finish.
-                 Suppose I watched the window but never saw the spike. Two different digits
-              in the window can both become 0. Whether the old digit disappeared from the
-              apparatus depends on what happened to the slip. To put a heat number on the
                                                                                       21.10 The inside as a space   349
 
 
+                                                                    where you
+                                                                    just were
+
+
+                                         the oldest
+
+
+      after one step         after two                after three                full: where does
+                                                                                 the next slip go?
+
+Try the picture with three slips. Lift the top one: what was the old state, and what was the old pile? When
+                                the spike fills up, where will the next slip go?
+   Now two different starts for this enlarged machine can’t give the same finish.
+Give me that finish and the top slip and the remaining pile reconstruct a single start.
+The machine in the window can visit 0 over and over. The whole arrangement never
+repeats: even two piles of nothing but zeros have different lengths after different
+numbers of presses. What happens when the spike is full? We can stop, get a longer
+spike, or start throwing slips out. If we keep pressing with the same finite memory,
+we can’t keep extending this exact record forever. On the press that throws away the
+oldest slip, two piles that differed only on that slip can finally give the same finish.
+   Suppose I watched the window but never saw the spike. Two different digits
+in the window can both become 0. Whether the old digit disappeared from the
+apparatus depends on what happened to the slip. To put a heat number on the
 press I’d also need the preparations, the physical memory and the way the press was
 carried out, just as we did with the bead.
 
@@ -13542,40 +13570,39 @@ two. The bottom row never turns it. Put a finger over everything after tick six.
 you tell the bottom row from a row that first turns on tick one thousand? Move
 your finger to tick 999. They still agree. At tick one thousand you’d finally see a
 difference.
-                      TICK    1     2    3    4     5    6
-
-         turns at tick one
-
-         turns at tick two
-                                                                         the later it turns,
-        turns at tick three
-                                                                         the longer it agrees
-         turns at tick four                                              with the one that
-                                                                         never does
-
-
-             never turns
-
-
-
-                                    THE SAME HISTORIES AS DOTS
-
-
-
-           tick one                     tick two         tick three tick four        never turns
-
- Cover the pictures after tick six. Which two histories could still agree on everything showing? Each dot
-                below stands for a whole history, including all the ticks under your hand.
-   Now look below the cups. Each dot stands for a whole strip, however many
-ticks it takes to tell that strip from another. We put two histories close when their
-beginnings agree for a long time. The dot for a turn at tick one thousand belongs
-near the dot for never turning. It isn’t the same dot. We still have that thousandth
-picture to tell them apart. That’s the sense in which histories form a space here. You
-can ask which histories are near a given one without having to believe a very small
-cup is living inside a dot.
 350   21 Keeping without the heat
 
+                                     TICK    1     2    3    4     5    6
 
+                        turns at tick one
+
+                        turns at tick two
+                                                                                        the later it turns,
+                       turns at tick three
+                                                                                        the longer it agrees
+                        turns at tick four                                              with the one that
+                                                                                        never does
+
+
+                            never turns
+
+
+
+                                                   THE SAME HISTORIES AS DOTS
+
+
+
+                          tick one                     tick two         tick three tick four        never turns
+
+                Cover the pictures after tick six. Which two histories could still agree on everything showing? Each dot
+                               below stands for a whole history, including all the ticks under your hand.
+                  Now look below the cups. Each dot stands for a whole strip, however many
+              ticks it takes to tell that strip from another. We put two histories close when their
+              beginnings agree for a long time. The dot for a turn at tick one thousand belongs
+              near the dot for never turning. It isn’t the same dot. We still have that thousandth
+              picture to tell them apart. That’s the sense in which histories form a space here. You
+              can ask which histories are near a given one without having to believe a very small
+              cup is living inside a dot.
                   Can a short piece of a strip identify the entire history? Try down, down, up. Once
               we’ve seen the third tick, everything else on that strip has to be up. Call a history
               isolated, or standing alone, if a beginning of finite length identifies it that way. Now
@@ -13592,22 +13619,22 @@ cup is living inside a dot.
               the same past. On the next tick one waits and one climbs, and after that they can
               both wait. The past alone can’t pick one of them. So reaching zero height is exactly
               what makes a finite beginning enough to identify a history.
-                  Try clearing our table of strips. In one round we take away all the strips that
-              stand alone among the ones still on the table. Start with the one cup. Round one
-              takes every history in which it ever turns. Now look at the never-turns strip. A
-              minute ago it had neighbors as close as we liked. We’ve just taken every one of them
-              away. There’s only one strip left to pick, so round two takes it and the table is empty.
-                  Put down a second cup, also upside down. We’ll read the number of cups upright.
-              For the drawing, turn them from left to right, at most one per tick. Say the first one
-              turns at tick three. All the different things the second cup might do from there make
-              a copy of our entire one-cup picture: turn next tick, turn one later, or never turn.
-              Make a separate copy for every possible time of the first turn. Wait longer for the
-              first turn and the whole copy agrees longer with the strip where neither cup ever
-              moves. Adding one more cup to any row does the same thing. Choose the waiting
-              time for its first turn; the remaining cups still have all their old choices.
                                                                                          21.10 The inside as a space   351
 
 
+    Try clearing our table of strips. In one round we take away all the strips that
+stand alone among the ones still on the table. Start with the one cup. Round one
+takes every history in which it ever turns. Now look at the never-turns strip. A
+minute ago it had neighbors as close as we liked. We’ve just taken every one of them
+away. There’s only one strip left to pick, so round two takes it and the table is empty.
+    Put down a second cup, also upside down. We’ll read the number of cups upright.
+For the drawing, turn them from left to right, at most one per tick. Say the first one
+turns at tick three. All the different things the second cup might do from there make
+a copy of our entire one-cup picture: turn next tick, turn one later, or never turn.
+Make a separate copy for every possible time of the first turn. Wait longer for the
+first turn and the whole copy agrees longer with the strip where neither cup ever
+moves. Adding one more cup to any row does the same thing. Choose the waiting
+time for its first turn; the remaining cups still have all their old choices.
                      the first cup goes up at tick one   at tick two   at tick three
 
      every history
@@ -13638,22 +13665,22 @@ beginning must now wait too. This one is identified and goes in round k + 1.
     What if a strip always has at least k + 1 moves left? Pick any length of beginning
 and copy it. From there follow a longest climb until exactly k moves remain, then
 wait forever. This new strip survives the first k rounds, since it never goes below k.
-It’s different from our strip, which never goes that low. However long a beginning
-you inspect, there’s still a neighbor. That proves the rule for the next round. If a
-history is known to sit still from a given tick on, and its remaining height there is
-three, it survives three rounds and goes in the fourth. The heights earlier on were at
-least three. Replace three by any height and the same count works. From a fixed
-start of height d, round d leaves just the history that always waits. Any climb at all
-would have lowered its height. One more round clears the table.
-    Let’s count something we could actually draw in an afternoon: just the first three
-ticks with two cups down at the start. Keep the one-cup-per-tick rule. Mark the ticks
-where the count goes up. There are seven possible lists: no marks; one mark at 1, 2
-or 3; two marks at 1 and 2, 1 and 3, or 2 and 3. The list of tick numbers gives back
-the entire beginning. With more cups or more ticks, choose any set of tick numbers
-up to the number of cups available.
 352   21 Keeping without the heat
 
 
+              It’s different from our strip, which never goes that low. However long a beginning
+              you inspect, there’s still a neighbor. That proves the rule for the next round. If a
+              history is known to sit still from a given tick on, and its remaining height there is
+              three, it survives three rounds and goes in the fourth. The heights earlier on were at
+              least three. Replace three by any height and the same count works. From a fixed
+              start of height d, round d leaves just the history that always waits. Any climb at all
+              would have lowered its height. One more round clears the table.
+                  Let’s count something we could actually draw in an afternoon: just the first three
+              ticks with two cups down at the start. Keep the one-cup-per-tick rule. Mark the ticks
+              where the count goes up. There are seven possible lists: no marks; one mark at 1, 2
+              or 3; two marks at 1 and 2, 1 and 3, or 2 and 3. The list of tick numbers gives back
+              the entire beginning. With more cups or more ticks, choose any set of tick numbers
+              up to the number of cups available.
                   What changes if both cups can turn at once? Lay two buttons and three tick
               marks in a row. Put a button just before the tick on which its cup turns. Leave
               the unused buttons after the last tick. Two buttons followed by three marks says
@@ -13681,23 +13708,26 @@ up to the number of cups available.
               instruction. Given the coin and which instruction was used, try undoing it. Yet if
               either face can be the start and either instruction can be chosen each tick, every
               binary strip occurs. Having room to run a rule and having room to file a separate slip
-              for every run are different demands. There’s a similar distinction about time. With
-              two cups a history can turn at most twice. That tells me nothing about when the last
-              turn will come. If you tell me a strip waits for good from tick 100 on, I can use the
-              height there to find its removal round. A hundred pictures of an upside-down cup
-              alone can’t give me that promise.
-                  Mathematicians Georg Cantor and Ivar Bendixson studied the operation we’ve
-              been doing with our strips: remove the isolated points, then look again at what’s
-              left. I learned it from Anush Tserunyan’s lecture notes. I haven’t read their originals.
-              Ville Salo and Ilkka Törmä have a related result for lists that run in both directions.
-              Our strips have a start, and their legal climbs come from a record. What I haven’t
-              found in print is this particular way of reading the removal round straight off the
-              record: count how many moves of height remain where the strip settles, then add
-              one.
                                                                    21.11 The counter and the heat   353
 
 
+for every run are different demands. There’s a similar distinction about time. With
+two cups a history can turn at most twice. That tells me nothing about when the last
+turn will come. If you tell me a strip waits for good from tick 100 on, I can use the
+height there to find its removal round. A hundred pictures of an upside-down cup
+alone can’t give me that promise.
+    Mathematicians Georg Cantor and Ivar Bendixson studied the operation we’ve
+been doing with our strips: remove the isolated points, then look again at what’s
+left. I learned it from Anush Tserunyan’s lecture notes. I haven’t read their originals.
+Ville Salo and Ilkka Törmä have a related result for lists that run in both directions.
+Our strips have a start, and their legal climbs come from a record. What I haven’t
+found in print is this particular way of reading the removal round straight off the
+record: count how many moves of height remain where the strip settles, then add
+one.
+
+
 21.11 The counter and the heat
+
 I’d like to put a thermometer next to our counter. We’ve watched the number click
 up from zero to one. Can that click tell us how much the room will warm up? Before
 we plug anything in, try making a price list on paper. Give every possible step a
@@ -13721,24 +13751,24 @@ even when our counter stands still.
     It matters which way we read the numbers. Saying how many joules we mean by
 one unit tells us how to convert a price. Promising that a step gives off at most its
 price puts a ceiling on heat. Landauer’s argument in the last chapter puts a floor on
-average heat when a reset throws away uncertainty under the stated conditions. A
-conversion, a ceiling and a floor do three different jobs.
-    Try the smallest permanent flag. YES stays YES and NO goes to YES. That’s the
-reset from the bead experiment: put the bead on the chosen side, whichever side it
-started on. If it was equally likely to start on either side, we’ve removed a whole
-yes-or-no answer’s worth of uncertainty. If we knew its starting side already, that
-uncertainty was zero. The arrows alone can’t tell us which preparation Bérut and
-his colleagues put in the apparatus. On a larger finite machine, suppose there are
-m YES places and k newcomers from NO, with k at least one. All m + k starts land
-among the m YES places. Two arrows must meet somewhere; a particular newcomer
-might still have a landing all to itself. For equally likely starts the uncertainty falls
-by at least log2 ((m + k)/m) bits: the old spread was over m + k places, and even
-the largest possible final uncertainty, for an even spread over those landings, is only
-log2 m bits. To turn that loss into a heat bound we still need the bath and the other
-conditions of Chapter 20. Keeping the flag hasn’t supplied a second law of heating.
 354   21 Keeping without the heat
 
 
+               average heat when a reset throws away uncertainty under the stated conditions. A
+               conversion, a ceiling and a floor do three different jobs.
+                   Try the smallest permanent flag. YES stays YES and NO goes to YES. That’s the
+               reset from the bead experiment: put the bead on the chosen side, whichever side it
+               started on. If it was equally likely to start on either side, we’ve removed a whole
+               yes-or-no answer’s worth of uncertainty. If we knew its starting side already, that
+               uncertainty was zero. The arrows alone can’t tell us which preparation Bérut and
+               his colleagues put in the apparatus. On a larger finite machine, suppose there are
+               m YES places and k newcomers from NO, with k at least one. All m + k starts land
+               among the m YES places. Two arrows must meet somewhere; a particular newcomer
+               might still have a landing all to itself. For equally likely starts the uncertainty falls
+               by at least log2 ((m + k)/m) bits: the old spread was over m + k places, and even
+               the largest possible final uncertainty, for an even spread over those landings, is only
+               log2 m bits. To turn that loss into a heat bound we still need the bath and the other
+               conditions of Chapter 20. Keeping the flag hasn’t supplied a second law of heating.
                    Here’s a count we can check by following one run. Use one fixed rule: each place
                has one arrow out. Watch a finite number of ticks. Draw the arrows you actually saw.
                If two different starts on your sheet land at the same place, put one red ring around
@@ -13764,25 +13794,27 @@ conditions of Chapter 20. Keeping the flag hasn’t supplied a second law of hea
                landings. Do two starts of this larger machine ever land together? Try NO at noon
                and YES at noon. Both land at YES one tick past noon. Keep both drawings on the
                table so you can see which arrows you’re counting.
-
-                     THE MACHINE
-                                                                       WITH A CLOCK IN IT
-
-                         no               yes
-                                                                       no at 0        yes at 1       yes at 2
+                                                                                        21.12 What you’re entitled to   355
 
 
+      THE MACHINE
+                                                        WITH A CLOCK IN IT
 
-                          1            two lead here:                            three snapshots of one run:
-                     a receipt:          one mark                                each shows a different time
-                    charged one
+          no               yes
+                                                        no at 0        yes at 1       yes at 2
 
 
 
-               Both drawings on the table. On the left, no and yes both lead to yes, one mark, and the receipt at no covers
-               it. On the right, follow one run. Its clock tells two visits apart. Try a second start at the same time to check
-                                                     whether the whole rule still merges.
-                                                                  21.12 What you’re entitled to   355
+           1            two lead here:                            three snapshots of one run:
+      a receipt:          one mark                                each shows a different time
+     charged one
+
+
+
+Both drawings on the table. On the left, no and yes both lead to yes, one mark, and the receipt at no covers
+it. On the right, follow one run. Its clock tells two visits apart. Try a second start at the same time to check
+                                      whether the whole rule still merges.
+
 
 
 21.12 What you’re entitled to
@@ -13796,7 +13828,7 @@ place just before we joined and another from its neighbor on the loop. They come
 from different places and we saw both arrows on our run. So either two arrows on
 the run meet or we go somewhere new on every tick. We didn’t have to know how
 many places there were to draw that conclusion.
-    Now give me only finitely many cards. If the instruction sends a NO card to
+   Now give me only finitely many cards. If the instruction sends a NO card to
 YES, what happens on the old YES cards? Suppose it never takes a YES back to NO.
 Spread out all the old YES cards and all the newcomers from NO. If k cards are new,
 we’ve set out k more cards than there are YES places for them to land. Somewhere,
@@ -13807,26 +13839,26 @@ else. Put a price on every instruction whose arrows meet and a permanent raise
 must have a price. Say the price must cover one binary digit for each halving in the
 biggest pile, rounded up, and we can say how big a price. Both times we had to
 write the price rule down.
-    What if the whole world of the machine works the way we drew it in Chapter
+   What if the whole world of the machine works the way we drew it in Chapter
 0, where you can always tell two different starts apart afterward? Take four cards
 whose arrows all end at the same place. Put a red or a blue ticket beside each one.
 Now there are eight starts. After the move all eight show the same card. To tell them
-apart, the outside needs eight different finishes where it used to have two possible
-starts. It works the same with any finite stock of tickets: multiply the number of
-possible old tickets by the number of cards in the biggest pile. We can actually make
-the new tickets. Number the cards separately within each pile, and write the card’s
-number beside the old ticket. The landing tells us which pile to look in; the number
-tells us which card to take out. We still have the ticket we began with.
-    So if the biggest pile has four cards, adding two binary digits to the ticket is
-enough: 00, 01, 10 or 11. One digit would leave us short. For any nonempty finite
-pile, keep doubling the number of labels, starting at one, until you can label the
-biggest pile. The number of doublings is exactly how many extra digits to reserve.
-That’s the count Dmitri Maslov and Gerhard Dueck made for the extra outputs of a
-reversible circuit. Here we’ve counted places to put information. We could do the
-whole thing with our tickets and never once agree what to charge for a move.
 356   21 Keeping without the heat
 
 
+              apart, the outside needs eight different finishes where it used to have two possible
+              starts. It works the same with any finite stock of tickets: multiply the number of
+              possible old tickets by the number of cards in the biggest pile. We can actually make
+              the new tickets. Number the cards separately within each pile, and write the card’s
+              number beside the old ticket. The landing tells us which pile to look in; the number
+              tells us which card to take out. We still have the ticket we began with.
+                  So if the biggest pile has four cards, adding two binary digits to the ticket is
+              enough: 00, 01, 10 or 11. One digit would leave us short. For any nonempty finite
+              pile, keep doubling the number of labels, starting at one, until you can label the
+              biggest pile. The number of doublings is exactly how many extra digits to reserve.
+              That’s the count Dmitri Maslov and Gerhard Dueck made for the extra outputs of a
+              reversible circuit. Here we’ve counted places to put information. We could do the
+              whole thing with our tickets and never once agree what to charge for a move.
                   Bring the thermometer back. In Chapter 20 we specified how the memory started
               and put it beside a bath in thermal equilibrium above absolute zero. Initially the
               bath carried no information about the memory. The joint step had to preserve
@@ -13854,21 +13886,21 @@ whole thing with our tickets and never once agree what to charge for a move.
               same ring, for free. Wherever your finger lands, one step backward finds the start.
               Now try Stamp. It advances one slot and sets the flag up, for a charge of one even if
               it was up already. Try slot one with the flag each way. Both arrows reach slot two
-              with the flag up. Those two starts are the whole pile at that landing. Every other
-              occupied landing has a pair just like it.
-                  For Jump, choose a slot, say two. The flag keeps its old position. On the outer
-              ring alone, how many places could your finger have come from? All four, including
-              slot two itself. On the inner ring the other four land together at slot two down.
-              Nobody jumps across rings. A jump costs two. To save the old slot we need two
-              binary digits, just as we did for the four cards. Next, Stamp and Jump have piles of
-              one, two and four, so their prices of zero, one and two agree exactly with the extra
-              digits. What the flag stands for is another question. If somebody tells us the flag
-              means a list has been checked, which move did the checking? You can draw all eight
-              states without ever asking to see the list. In Chapters 8 through 12 we asked what
-              evidence would have to travel with that claim.
                                                                                           21.12 What you’re entitled to   357
 
 
+with the flag up. Those two starts are the whole pile at that landing. Every other
+occupied landing has a pair just like it.
+   For Jump, choose a slot, say two. The flag keeps its old position. On the outer
+ring alone, how many places could your finger have come from? All four, including
+slot two itself. On the inner ring the other four land together at slot two down.
+Nobody jumps across rings. A jump costs two. To save the old slot we need two
+binary digits, just as we did for the four cards. Next, Stamp and Jump have piles of
+one, two and four, so their prices of zero, one and two agree exactly with the extra
+digits. What the flag stands for is another question. If somebody tells us the flag
+means a list has been checked, which move did the checking? You can draw all eight
+states without ever asking to see the list. In Chapters 8 through 12 we asked what
+evidence would have to travel with that claim.
                  NEXT                              S TA M P           J U M P, H E R E T O T H E S E C O N D S L O T
 
 
@@ -13904,24 +13936,24 @@ an energy barrier for a very long time and still have a chance of getting over i
 1940 the physicist Hendrik Kramers calculated escape rates for a particle jostled
 in a well. There’s a different reason to be careful in our paper machine. A single
 one-to-one instruction on a finite set is a shuffle. Follow it from NO and eventually
-that very card comes round again. That’s the finite-card version of the recurrence
-argument Ernst Zermelo used in Chapter 2. A long wait at YES on our bench doesn’t
-tell us the flag stays up on every permitted start forever. Our finite count with all
-the YES cards needs exactly that rule about those cards. Our earlier loop argument
-asks less: the flag must stay up eventually on the one endless run we’re actually
-following.
-    Who’s choosing the instructions? Suppose there are just two, swap and wait.
-Start at NO. I call swap once, then wait forever. NO goes to YES on my first call, YES
-goes to YES on my next. Those two arrows in my notebook meet, but look at their
-labels. Swap on its own is reversible. So is wait. Neither instruction has two starts
-that land together. If you put me and my instructions inside the box and specify one
-fixed next step for the whole arrangement, we’re back to the first paragraph. Unless
 358   21 Keeping without the heat
 
 
+               that very card comes round again. That’s the finite-card version of the recurrence
+               argument Ernst Zermelo used in Chapter 2. A long wait at YES on our bench doesn’t
+               tell us the flag stays up on every permitted start forever. Our finite count with all
+               the YES cards needs exactly that rule about those cards. Our earlier loop argument
+               asks less: the flag must stay up eventually on the one endless run we’re actually
+               following.
+                   Who’s choosing the instructions? Suppose there are just two, swap and wait.
+               Start at NO. I call swap once, then wait forever. NO goes to YES on my first call, YES
+               goes to YES on my next. Those two arrows in my notebook meet, but look at their
+               labels. Swap on its own is reversible. So is wait. Neither instruction has two starts
+               that land together. If you put me and my instructions inside the box and specify one
+               fixed next step for the whole arrangement, we’re back to the first paragraph. Unless
                two arrows of the whole run meet, the whole arrangement must go somewhere new
                each tick.
-                  Now try reading the calls from a repeating phrase. Suppose the run shows NO at
+                   Now try reading the calls from a repeating phrase. Suppose the run shows NO at
                some tick after the repetition has begun and eventually shows only YES. Start your
                pencil at that NO. From here to the same beat of the next repetition is one whole
                phrase, even if you started halfway through the printed line. Take a snapshot on
@@ -13935,34 +13967,33 @@ fixed next step for the whole arrangement, we’re back to the first paragraph. 
 
 
                21.13 The shape of the second law
-
-              Put your finger over the dots under the card marked 1 in the drawing. I can read
-              the 1 from across the table. Can I tell which of the four dots you’ve covered is the
-              actual state? They all give me the same picture. In physics a description that groups
-              detailed states under one reading is called a macrostate. The individual possibilities
-              it lumps together are its microstates. A thermometer reading looks much the same
-              to us while the molecules in the room are doing all manner of things.
-                  Now follow the staircase. That’s our machine’s record along one run. It may
-              stay still and it may climb. It can’t go down. Look at the strip of tallies below it.
-              Every climb costs at least one, so whenever the stair rises the total on the strip
-              grows. Other paid moves may grow the total too. Both of those rules came with
-              the machine. We also proved something about its arrows. A finite instruction that
-              sends a NO into a permanently closed YES set must send two starts to one finish
-              somewhere. Charge it for every halving in its biggest pile and you can bound the bits
-              of uncertainty removed over a run by the bill, for any given starting spread and fixed
-              list of instructions. Apply the one-step bound to the spread that each instruction
-              receives and add: the uncertainty left after one step is just the uncertainty we start
-              with on the next. Even if we allow chance in the move, a finite update that preserves
-              an even spread can’t send any positive chance into a YES set that lets none back out.
-              Start with the even spread and the YES share would grow.
-                  Here’s what keeps catching my eye. The second law of thermodynamics says
-              that the entropy of an isolated system doesn’t decrease in a thermodynamic process.
-              Physics groups microscopic arrangements into descriptions we can actually measure.
-              My machine groups states too, and the record has a direction you can draw with an
-              arrow. I suspect the toll and the second law are telling us something about the same
+               Put your finger over the dots under the card marked 1 in the drawing. I can read
+               the 1 from across the table. Can I tell which of the four dots you’ve covered is the
+               actual state? They all give me the same picture. In physics a description that groups
+               detailed states under one reading is called a macrostate. The individual possibilities
+               it lumps together are its microstates. A thermometer reading looks much the same
+               to us while the molecules in the room are doing all manner of things.
+                   Now follow the staircase. That’s our machine’s record along one run. It may
+               stay still and it may climb. It can’t go down. Look at the strip of tallies below it.
+               Every climb costs at least one, so whenever the stair rises the total on the strip
+               grows. Other paid moves may grow the total too. Both of those rules came with
+               the machine. We also proved something about its arrows. A finite instruction that
+               sends a NO into a permanently closed YES set must send two starts to one finish
                                                                                21.13 The shape of the second law   359
 
 
+somewhere. Charge it for every halving in its biggest pile and you can bound the bits
+of uncertainty removed over a run by the bill, for any given starting spread and fixed
+list of instructions. Apply the one-step bound to the spread that each instruction
+receives and add: the uncertainty left after one step is just the uncertainty we start
+with on the next. Even if we allow chance in the move, a finite update that preserves
+an even spread can’t send any positive chance into a YES set that lets none back out.
+Start with the even spread and the YES share would grow.
+    Here’s what keeps catching my eye. The second law of thermodynamics says
+that the entropy of an isolated system doesn’t decrease in a thermodynamic process.
+Physics groups microscopic arrangements into descriptions we can actually measure.
+My machine groups states too, and the record has a direction you can draw with an
+arrow. I suspect the toll and the second law are telling us something about the same
 business of keeping a result. That’s my guess. There’s no temperature on a playing
 card, and nothing in the staircase says how much energy went where. Even the
 tallies are there because I chose a price rule. Chapter 20 needed Landauer’s physical
@@ -13997,21 +14028,21 @@ other ruler give different readings? Of course, if it uses the color of the card
 if we ask it to use only the two counts?
     Here are the other rules for the ruler. Renaming the cards is free. Putting beside
 them a second pack about which we know nothing is free. If we’ve been watching a
-pair, we may cover up the second part and read just the first for free. None of those
-operations may increase the reading. And if we place two independently specified
-packs side by side, every possible card in one can pair with every possible card in
-the other. We want the readings to add.
-    First try a pack of known size whose card is already completely identified. Call
-its reading G (n) for a pack of n cards. Two known packs of sizes n and m make one
-known card out of nm, so G (nm) = G (n) + G (m). Also a known card out of a bigger
-pack is worth at least as much as one out of a smaller pack. Here’s the little trick
-that shows it. Start with one known card in a pack of eight and add a completely
-unknown pack of three. There are three possible pairs among twenty-four. Reshuffle
-the twenty-four labels into a rectangle with three rows and eight columns so the
-three possible pairs lie in the first row. Cover up the columns. We now have a known
 360   21 Keeping without the heat
 
 
+              pair, we may cover up the second part and read just the first for free. None of those
+              operations may increase the reading. And if we place two independently specified
+              packs side by side, every possible card in one can pair with every possible card in
+              the other. We want the readings to add.
+                  First try a pack of known size whose card is already completely identified. Call
+              its reading G (n) for a pack of n cards. Two known packs of sizes n and m make one
+              known card out of nm, so G (nm) = G (n) + G (m). Also a known card out of a bigger
+              pack is worth at least as much as one out of a smaller pack. Here’s the little trick
+              that shows it. Start with one known card in a pack of eight and add a completely
+              unknown pack of three. There are three possible pairs among twenty-four. Reshuffle
+              the twenty-four labels into a rectangle with three rows and eight columns so the
+              three possible pairs lie in the first row. Cover up the columns. We now have a known
               row out of three, all by free moves. Replace eight and three by any bigger and
               smaller sizes; the smaller number of possible pairs always fits across that first row.
                   Pick the unit so a known card out of two reads one. Then a known card out of
@@ -14040,25 +14071,25 @@ three possible pairs lie in the first row. Cover up the columns. We now have a k
               the columns can only increase that fraction, since every occupied row could hold at
               most one full row of possibilities. And fractions multiply across independent packs,
               so the logarithms add. In the equal-weight counting picture Ludwig Boltzmann used,
-              log a measures the entropy up to units and an additive constant. Our ruler measures
-              how far that count sits below the full pack.
-                  There’s a whole-bit bill we can try on the same table. Keep the pack size fixed
-              and ask to cut the number of possible cards from five to two without losing any
-              distinction in the whole arrangement. For help you get extra bits all prepared
-              at zero. After the move the two allowed cards with one extra bit offer just four
-              different finishes. Where would the fifth start go? With two extra bits there are
-              eight finishes to choose from. Give each of the five starts its own finish, using both
-              allowed cards. Then match the remaining starts and finishes of the whole box in any
-              order; we’ve made a reversible shuffle. In general, to go from a possible cards to b
-              with 1 ≤ b < a, double b until it reaches or passes a. That’s the exact number of
-              prepared bits needed: fewer can’t hold all the starts, and once they fit the matching
                                                 21.14 At the bottom: what I suspect and can’t prove   361
 
 
+log a measures the entropy up to units and an additive constant. Our ruler measures
+how far that count sits below the full pack.
+    There’s a whole-bit bill we can try on the same table. Keep the pack size fixed
+and ask to cut the number of possible cards from five to two without losing any
+distinction in the whole arrangement. For help you get extra bits all prepared
+at zero. After the move the two allowed cards with one extra bit offer just four
+different finishes. Where would the fifth start go? With two extra bits there are
+eight finishes to choose from. Give each of the five starts its own finish, using both
+allowed cards. Then match the remaining starts and finishes of the whole box in any
+order; we’ve made a reversible shuffle. In general, to go from a possible cards to b
+with 1 ≤ b < a, double b until it reaches or passes a. That’s the exact number of
+prepared bits needed: fewer can’t hold all the starts, and once they fit the matching
 constructs the move. Even five down to four needs one whole bit. If there’s only one
 possible card already, there’s no further narrowing to buy. A posted toll may still
 charge us for pressing the button.
-   Austin Hulse, Benjamin Schumacher and Michael Westmoreland studied rules
+    Austin Hulse, Benjamin Schumacher and Michael Westmoreland studied rules
 under which a measure of information is fixed up to its unit. Gilad Gour and
 his coauthors studied what can be done with states carrying different amounts of
 information, including the case of evenly spread chances. The doubling argument
@@ -14071,33 +14102,32 @@ brought me to the table.
 
 
 21.14 At the bottom: what I suspect and can’t prove
-
 This is underneath the arguments, so read it with the lights on. It’s why I care. Flip
 a coin in a crowded room. While it’s in the air, ask somebody what to write on the
 board. Wait for it to land: heads. Our chalk keeper draws a head. Someone near
 the back sees it and tells the person beside them. Now wipe the board. Have you
 taken the result away from everybody who was there?
-    When I first read about measurement in physics I kept running together five
+   When I first read about measurement in physics I kept running together five
 different things that happened in that room. There was the question, the landing,
 the chalk mark, the copies and the people who could compare what they saw. Put
 them in a row and the people I’ve been reading have different places to stand. Carlo
 Rovelli, whose coin we tried in Chapter 6, wants the unpredictable choice to come
 to rest where we can read it. Give him the landing. Wojciech Zurek, whose light
 we followed in Chapter 19, asks how many different parts of the surroundings can
-carry a readable copy. Two people can find out which face is showing from different
-bits of the light. Give him the copies.
-    Niels Bohr, the Danish physicist whose institute in Copenhagen was where quan-
-tum mechanics got argued into shape, leans on the mark. In a talk at Columbia
-University’s bicentennial in October 1954, printed in his 1958 book Atomic Physics
-and Human Knowledge, he said “every atomic phenomenon is closed in the sense
-that its observation is based on registrations obtained by means of suitable amplifi-
-cation devices with irreversible functioning such as, for example, permanent marks
-on a photographic plate.” The mark on the plate remains there when the exposure is
-over. We can take the plate away and show somebody. A door that swings one way.
-I first found that line quoted in a 2026 paper by Mauro Dorato and Jan Faye, and
 362   21 Keeping without the heat
 
 
+              carry a readable copy. Two people can find out which face is showing from different
+              bits of the light. Give him the copies.
+                  Niels Bohr, the Danish physicist whose institute in Copenhagen was where quan-
+              tum mechanics got argued into shape, leans on the mark. In a talk at Columbia
+              University’s bicentennial in October 1954, printed in his 1958 book Atomic Physics
+              and Human Knowledge, he said “every atomic phenomenon is closed in the sense
+              that its observation is based on registrations obtained by means of suitable amplifi-
+              cation devices with irreversible functioning such as, for example, permanent marks
+              on a photographic plate.” The mark on the plate remains there when the exposure is
+              over. We can take the plate away and show somebody. A door that swings one way.
+              I first found that line quoted in a 2026 paper by Mauro Dorato and Jan Faye, and
               their quotation runs on into a clause about water drops forming in a cloud chamber
               that isn’t on Bohr’s page. The page is worth reading yourself.
                   John Wheeler, the Princeton physicist who made the name “black hole” stick,
@@ -14126,20 +14156,20 @@ I first found that line quoted in a 2026 paper by Mauro Dorato and Jan Faye, and
                the same kind of event physics calls a measurement. The chalk mark looks like a
                good candidate. But Bohr says the registration is irreversible. He doesn’t say two
                particular machine states have merged or put a price on the chalk. Getting from a
-               permanent reading to a merge or a supply of fresh places was our own counting
-               argument, with its own assumptions.
-                  Try my suspicion against the light. Give each new piece of light two distinguish-
-               able finishes, one for heads and one for tails. After copying we still have the coin
-               and a piece of light that tells us what the coin showed. We could keep the two
-               preparations apart all the way through. Copies need somewhere fresh to go, but
-               that example gives no heat floor for the act of looking. And the coin landing? I’d
-               put that with the chalk. Then I tried tossing it again. Coming to rest long enough
-               for someone to find out the answer is a different promise from preserving it through
-               every permitted later move. That’s where the comparison with Rovelli came apart in
-               Chapter 6. Two pieces already stick out, and I’ll leave them sticking out.
                                                21.14 At the bottom: what I suspect and can’t prove   363
 
 
+permanent reading to a merge or a supply of fresh places was our own counting
+argument, with its own assumptions.
+    Try my suspicion against the light. Give each new piece of light two distinguish-
+able finishes, one for heads and one for tails. After copying we still have the coin
+and a piece of light that tells us what the coin showed. We could keep the two
+preparations apart all the way through. Copies need somewhere fresh to go, but
+that example gives no heat floor for the act of looking. And the coin landing? I’d
+put that with the chalk. Then I tried tossing it again. Coming to rest long enough
+for someone to find out the answer is a different promise from preserving it through
+every permitted later move. That’s where the comparison with Rovelli came apart in
+Chapter 6. Two pieces already stick out, and I’ll leave them sticking out.
     John Bell asks for precision in those words. He was a Northern Irish physicist
 working at CERN, the particle-physics laboratory near Geneva, and in 1990 he wrote
 a short, furious essay called “Against ‘measurement’,” with a list of words he said

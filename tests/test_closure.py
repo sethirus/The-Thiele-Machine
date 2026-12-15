@@ -1643,6 +1643,11 @@ def test_thermal_proofs_cover_full_fence_and_memory_cases():
     assert thermal.device("fixed_device") <= claims[thermal.SPEC + "some-input"]
     assert thermal.cases("contribution four_card_map") <= claims[thermal.SPEC + "per-state"]
     assert thermal.cases("even_unique") <= claims[thermal.SPEC + "log-line"]
+    assert thermal.proofs("NoisyVisits", "closed_finite even_step step_order_invariant collision_contract stationary_closed") <= claims[thermal.SPEC + "noisy"]
+    assert thermal.proofs("NoisyVisits", "leaky_bound leaky_attained") <= claims[thermal.SPEC + "leaky-answer"]
+    assert thermal.proofs("QuantumVisits", "ladder_unitary ladder_entry channel_support") <= claims[thermal.SPEC + "quantum"]
+    assert gate.REVIEWS[thermal.SPEC + "quantum"].requires == ("L-91",)
+    assert "monograph/leaky_answer.tex" in gate.REVIEWS[thermal.SPEC + "leaky-answer"].files
     assert thermal.cases("step_accounting_invariant") <= claims["L-79"]
     assert thermal.proofs("ch20_heat_floor_proof.HeatFloorProof",
                           "column_budget bath_support driver_support") <= claims["L-114d"]

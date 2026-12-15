@@ -1,4 +1,4 @@
-"""Fresh Coq replay of the finite memory, pricing and motion arguments."""
+"""Fresh Coq replay of the memory, pricing and motion arguments."""
 from pathlib import Path
 import re
 import subprocess
@@ -22,6 +22,8 @@ SOURCES.update({f"{name}.v": f"monograph/checks/{name}.v" for name in (
 SOURCES["WholeStep.v"] = "research/frame/WholeStep.v"
 SOURCES["SmallPiles.v"] = "research/frame/SmallPiles.v"
 SOURCES["HeatChecks.v"] = "research/frame/HeatChecks.v"
+SOURCES["NoisyVisits.v"] = "research/frame/NoisyVisits.v"
+SOURCES["QuantumVisits.v"] = "research/frame/QuantumVisits.v"
 EXAMPLES = {f"monograph/checks/ch20_{name}.py": "failures: 0 []" for name in ("heat", "heat_floor")}
 
 
@@ -103,6 +105,11 @@ CLAIMS = {
 }
 CLAIMS[SPEC + "settlement-counts"] = CLAIMS["L-107a"]
 CLAIMS[SPEC + "raise-bits"] = CLAIMS["L-74"] | proofs("SmallPiles", "pile_preimage equal_second")
+CLAIMS[SPEC + "noisy"] = proofs("NoisyVisits", """
+    closed_finite even_step step_order_invariant collision_contract stationary_closed""")
+CLAIMS[SPEC + "leaky-answer"] = proofs("NoisyVisits", "leaky_bound leaky_attained")
+# Part (a) also requires the L-91 finite-unitary replay in check_closure.
+CLAIMS[SPEC + "quantum"] = proofs("QuantumVisits", "ladder_unitary ladder_entry channel_support")
 NAMES = sorted(RESET | LIMIT | set.union(*CLAIMS.values()))
 
 
@@ -128,6 +135,13 @@ CONSTRUCTIVE = (proofs("ch20_heat_floor_proof.HeatFloorProof", "bath_support")
 
 
 def allowed(name):
+    # Arbitrary sets use classical membership decisions to take finite unions.
+    if name in (proofs("NoisyVisits", "closed_finite collision_contract leaky_attained stationary_closed")
+                | proofs("QuantumVisits", "ladder_entry channel_support")):
+        base = FULL if name == "NoisyVisits.stationary_closed" else BASE | {"Classical_Prop.classic"}
+        return base | {"Description.constructive_definite_description"}
+    if name in {"NoisyVisits.leaky_bound", "QuantumVisits.ladder_unitary"}:
+        return BASE
     if name in PURE:
         return set()
     if name in CLASSIC:
