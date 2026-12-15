@@ -104,11 +104,106 @@ With n tables and K times (2^ℓ − n − 1) spares, the total is 2K·2^ℓ.
 For the turn itself, tag each pair of exchanged settings by its group.
 On the reverse end use the tag of the predecessor. Exchanging a pair
 preserves that tag, so a sweep through all groups acts exactly once.
-The final phase flip restores the direction bit. This part assumes the
-two turn functions are inverses. It still takes a proof that the
-particular table operations implement those turns and that their orbit
-is precisely the ordered visit list. The [gate tests](../../../../tests/test_bit_tour.py)
-exercise that implementation on bounded inputs.
+The final phase flip restores the direction bit. The [turn proof](../../../frame/LocalTurns.v) connects the local
+rules to the ordered events. The [gate tests](../../../../tests/test_bit_tour.py)
+exercise the emitted operations on bounded inputs.
+
+### Why the local turns give that very list
+
+Give each vertex two cards, one pointing down into it and one pointing
+up out of it. Spread its children in order. Starting at the down card,
+draw an arrow to the first child's down card, then from each child's up
+card to the next child's down card, and from the last up card to the
+parent's up card. With no children draw just one arrow straight across.
+This is exactly the least-child and next-sibling rule. The children of
+value y at level j are the values in increasing order that table j sends
+to y. Every child has exactly one such parent, even when the table is
+constant. Reading that single table suffices in either direction.
+
+Follow those arrows. At a leaf we get the two cards in order. If each
+child takes us through its own list and back to its up card, the arrows
+above put those lists between the parent's two cards in precisely the
+order written down. This is induction on height, including empty lists.
+At the root link the top row in order, then the spare pairs, back to the
+first top card. Cut just before the up card of top value zero. We now
+see its bell, every remaining top branch, the spare pairs and finally
+the part of branch zero before its bell. This is the cut used for the
+counter proof above.
+
+Why is there no second circuit somewhere else? Each card below the top
+has an ancestor one row higher by applying that row's table. Repeating
+gets to a top card. Thus all the cards occur. There are two cards for
+each ordinary vertex and two per spare. That is exactly the length
+already counted, so there are no repetitions. Each card consequently
+has exactly one predecessor and one successor. A reverse turn retraces
+the same arrows. A different starting card only rotates this list.
+Both the counter and the output read the current card before the turn,
+so no extra visit is due on return. The whole list brings the dial back
+to the very same card. The counter advances by K, which is zero modulo
+K, and the corrected output gains precisely the chain answer.
+
+Could we tell from the dial alone that the answer has been found?
+Pick any reading of its cards that can only go up. Take one turn,
+then follow the rest of the circuit home. The reading after that first
+turn has to be at most the reading at home, because each remaining turn
+can only take it higher. And we could have started on any card.
+So the dial alone cannot make even one strict rise in the book's
+ordering. Look at the output wire separately. We promised to give
+the dial back. We never promised to give back the old answer.
+
+### Counting the bit instructions without listing them
+
+How many steps to check five bits? Split them into two and three. A
+split uses four products and calls each side twice. One test takes one
+instruction and two take eight. Three take 4 + 2(1 + 8) = 22. So five
+take 4 + 2(8 + 22) = 64. The two borrowed bits go back each time, even
+if the caller has left a half-finished product in one of them.
+
+Let F(q) count a flip controlled by q tests. An empty test also takes
+one instruction. For q positive take a power of two m with m ≤ q ≤ 2m.
+After log₂ m balanced splits, the m groups have sizes one or two.
+There are 2m − q singles and q − m doubles. Each group is called m
+times, since every split calls each child twice. Above those groups
+the products cost 4(1 + 4 + … + m²/4), zero if m = 1. Hence
+
+    F(q) = 4(m² − 1)/3 + m(2m − q + 8(q − m)).
+    3F(q) + 4 = 7m(3q − 2m) ≤ 8q².
+
+Multiply the gap in the inequality by eight. It is
+q² + 7(3q − 4m)². The [Coq proof](../../../frame/LocalTurns.v)
+checks the formula by induction. For m = 1 use the two small counts.
+Otherwise each half fits the interval for m/2. Add twice the formulas
+for the halves and four products. At a power-of-two boundary either
+choice of m gives the same count.
+
+Here is how [the independent count](bit_tour.py) uses that price.
+Write w for the number of dial bits including the side, b for the
+number of bits per value, K = 2ᵇ and L = 2^(w−1). Two distinct
+departures differing in d places need d neighbour exchanges on the way
+out and d−1 on the way back. Each tests the other w−1 bits plus b
+more for a real input entry. A padded entry and a hook use no input
+test. Call the sum over all prescribed hub exchanges R, including the
+ones whose tests will fail. A turn takes 2R + 3 instructions for the
+two orders, a direction flip and two side flips.
+
+For a reading with e extra input tests let
+
+    A(e) = sum over 0 ≤ j < b of (b−j) F(w + e + 1 + j).
+
+We test the address, the e inputs, one counter bit and j carry bits.
+A carry of length j fits exactly b−j suffixes. Both sides have K possible
+star addresses and one bell address. The counter increment tests the
+direction and row, then its carry. The final repair tests the side, then
+its carry. Thus the total is
+
+    L [2R + 3 + 2(K A(b) + A(0)) + sum_j F(w−b−1+j)] + sum_j F(1+j),
+
+with both sums over the same b indices. All the tests have length at
+most 3w. Each of at most nK² + L exchanges costs at most 2w flips,
+so this gives the printed O(L(nK² + L)w³) bound. The scratch consists
+of the dial, two b-bit words and the same two borrowed bits throughout.
+This counts the fixed program. It leaves open the full correspondence
+between the emitted wire addresses and the abstract turns for all sizes.
 
 ## Verification
 

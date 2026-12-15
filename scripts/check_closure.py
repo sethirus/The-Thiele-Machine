@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "cf5c0d675af6835838efece415d3b9ee0651b82d81cb7d166b5493defbd2b7c7"
+INVENTORY_DIGEST = "f81066b01e99064b5c335a69e3a22b747c1f63621d80308eef869360110ddfd5"
 
 
 @dataclass(frozen=True)
@@ -430,6 +430,19 @@ def replay_paper_clock(root: Path) -> str:
                "tests/test_room_budget.py::test_integer_certificates_for_printed_ceilings",
                "tests/test_phase_lifetime.py::test_pair_through_encoding_changed_controls_and_local_decoder")
     return PAPER_CLOCK
+
+
+def replay_spec_memory(root: Path) -> str:
+    # L-91b has already compiled the four PrintedMemory reports. Check the
+    # full trace norm after a nontrivial decoder with a mixed input.
+    room_cases(root, "tests/test_memory_spec.py::test_decoded_comparison")
+    return SPEC_MEMORY
+
+
+def replay_spec_service(root: Path) -> str:
+    room_cases(root, "tests/test_memory_spec.py::test_scheduled_service",
+               "tests/test_enlargement.py", "tests/test_appointment.py")
+    return SPEC_SERVICE
 
 
 def replay_paper_reserve(root: Path) -> str:
@@ -1088,9 +1101,9 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "b7eaf77c8cee17dc6e95813f3f6fa61a328935ec7066352d94b2d70915ee022a",
-    SPEC: "6d513e9f2c0e7ddced1ca90fece59581b5b01a4e3e262915ecb45c4bd702f7ae",
-    MAP: "79b78e24d9dc26288841eca3b586c7442b5f6d0bf961a522d1cf543c62436efa",
+    BOOK: "f2fad3db74a4ab53fef0ffb41d019f0253c9e495cc777a3c35f40787aa2f76e3",
+    SPEC: "daf024d03d2f480c1b35baa09d65b2a13a795710dd58368143f661e28a570a16",
+    MAP: "d42f18a6da9deadc9aa780b3424ccd1b1b89c9a4b181059284495634dc360afb",
 }
 
 TREE_BRANCHES = {
@@ -1788,6 +1801,10 @@ STOPPING_SCOPES = {
 }
 
 THERMAL_EVIDENCE = {
+    "research/frame/heat_examples.py": "d470f2c916e7c7349237a4ae07948e4d3e906c10635c47b3f4ace57487b0bb6d",
+    "research/frame/HeatTransfer.v": "c68955b696aded12d9ebe244451f337336a8199e72cf0355397c55dcfdbefe21",
+    "monograph/heat_limit.tex": "228fdf4421ea4bca658c4c7db17b591b66b165497a8324b30550bf6172e78280",
+    "monograph/heat_coordinates.tex": "fc290f5e6b3bb6b0e66e9f0e848805b6f0753be93d032fae6196bd2e2451b2e5",
     "monograph/leaky_answer.tex": "d400dca0c15a637f1c173c55fd65bbdf2f5be7481b804d869f4d8420054c8f7d",
     "research/frame/NoisyVisits.v": "48ac56940a778ce7937407bb6a7e6ad5de897517b4f53fa7f407e760632251eb",
     "research/frame/QuantumVisits.v": "f69bbc4a8352c0ef4c448a1e566250ba9ab98793eddafc5180fb701c178c6d8d",
@@ -1797,7 +1814,7 @@ THERMAL_EVIDENCE = {
     "monograph/checks/ch00_free_alone.py": "b30f765db42e2df0cb845c7889669e0c490b875c3e6b40708d1ec858119e1830",
     "research/frame/SmallPiles.v": "141ecf0502935cc4f286453ce97ef3cc482035e807754e971b9dbaf54add775d",
     **WRITTEN,
-    "research/frame/check_thermal.py": "81e788b3147f8284983c1a79399db7dca35c7f49543ec3e3e985df05273524a6",
+    "research/frame/check_thermal.py": "1790517c8b29ce1fc2cfe0992fb63f396e7c94ee762364088fb5e883b548b674",
     "coq/kernel/nfi/UniversalCertificationCost.v": "77e044962562770fe1c5dbc417aacd21d810962c05c468d859d7148a014889cf",
     "coq/kernel/nfi/CommitmentVsErasure.v": "f6b77b168c45d04755eb586067cbea84d48ff7babc605e695e3b55a1d493c390",
     "coq/kernel/nfi/PermanentCertification.v": "0bc1a8ff2d6ca6773b7f5e487f75fee39c77b83f2467f0ffd987eaa7202ff277",
@@ -1825,6 +1842,11 @@ THERMAL_EVIDENCE = {
     "monograph/checks/ch20_heat_floor.py": "eb1ef677385cb13fd95c81685b9e6db0a8905d480232b9e43b1eea2483de0c81",
 }
 THERMAL_SCOPES = {
+    "X:thiele_machine_math_spec:spec:raise-heat": "fa0bc0760d320c1852473bec040f6a5346a5dbb3034deca427f39b498c445722",
+    "X:thiele_machine_math_spec:spec:thermal-floor": "9a27d3bac220bc32f7df511a62be546bb6245b8d1ae2acfa86eef18fd1266847",
+    "L-73d": "81c8069b4e2704b1d74e2580dfdbe738009d17be3769971d15a24382df04d91e",
+    "L-73c": "eda6fbbe28e8f170b73bd355359aae433db18e0021688867febc06d6b17d6b2b",
+    "L-73b": "59ba85b7efc620edbd4752fe465d7d354341781554b6ea98268a7ab309b1d8a9",
     "X:thiele_machine_math_spec:spec:leaky-answer": "66122d1569eb91c3750e9b955a02df5ee1bbe9fcaf18f331e244d6066454f526",
     "X:thiele_machine_math_spec:spec:noisy": "baa9f71238b2784622b46fc1e0dbed6c0407cc07c8e6b20eaba1d51a36d2cd49",
     "X:thiele_machine_math_spec:spec:quantum": "3db7614928958ccc7f340748e59d1e6bab5880cba2fbf8b01653a46770d276c5",
@@ -3037,6 +3059,18 @@ EVENT_ROWS = {
         ("X:thiele_machine_math_spec:spec:five-count", "X:thiele_machine_math_spec:spec:copy-not-system")),
 }
 
+SPEC_MEMORY = "X:thiele_machine_math_spec:spec:dephasing"
+SPEC_SERVICE = "X:thiele_machine_math_spec:spec:dephasing-rate"
+PRINTED_MEMORY = {
+    **WRITTEN,
+    "monograph/checks/ch21_dephasing_after_the_tick.v": "7eea09caea2e93e09633c4bd4e0ccdf0b19b83a13550d60a79733918d21d816e",
+    "tests/test_memory_spec.py": "51238e31480c459e4a9f07ed0dea03123e776c492128b10876d19311f5a207c1",
+    "research/frame/check_memory.py": "62ada1af5ec9988cdeb158afd5b59ea7c99a4c540de02cfc8f27336e64989af5",
+    "tests/test_enlargement.py": "bb39ff663ee8b6b915e91a9030e90acbea9a92deef38fe248e35eadc05337144",
+    "tests/test_appointment.py": "08ff00b2ae2f1563fedfb6c790f29fad3445738b6c3fd315917c37589f036dca",
+    "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
+}
+
 REVIEWS = {
     # Check this independent route before the long certificate searches.
     "PHASE-CODE": Review(
@@ -3217,7 +3251,7 @@ REVIEWS = {
             **WRITTEN,
             "monograph/borrow_counter.tex": "b40cfb704a0ddee3d080eafa871e7c258d54c7df17656b147fc5a525ee55f12f",
             "research/frame/BorrowCounter.v": "77268aa00d7315253fe6e2e3220146ce25b440a335e5d45a5cf5a70e67bceb59",
-            "research/uncomputation/algebraic/chains/logspace.md": "c9441adc66c093bfadd17802b9a2bad6ff84e46a1a78a658d9d9287a8a0d3475",
+            "research/uncomputation/algebraic/chains/logspace.md": "76b618fc641dec2c92be32115aeecf9cad314c95585c9e0485ac21d16558cac0",
             "research/uncomputation/algebraic/chains/logspace.py": "ae75cc1acb328329701789484499ac953ecf9279604ebc09299fa8ad045ee277",
             "tests/test_borrow_counter.py": "02a06713ee4b01ef6ccc24c66c2f3d6af26971098ad7cc9e86db0364a2db2f1d",
         },
@@ -3465,7 +3499,7 @@ REVIEWS = {
             "monograph/checks/quantum/hermitian_resolvent.v": "84b079043b20aa2703ef5c434642b8ee2020a3f3db0b4c3b903566efb7e08825",
             "monograph/checks/ch21_dephasing_share.v": "e3bb1fd8c3f54088455aecc7fbddbb1a1d63a8066ee402fdff34df15519bd383",
             "monograph/checks/ch21_tensor_layer.v": "a790b934c857acf6cc10dabf553bfa8831f773381e35a90142563ce324c6eba7",
-            "monograph/checks/ch21_dephasing_after_the_tick.v": "d64c0f134e6c8e06bec284f9ebc706e8bd6493b8d348cba7256e62f822d55859",
+            "monograph/checks/ch21_dephasing_after_the_tick.v": "7eea09caea2e93e09633c4bd4e0ccdf0b19b83a13550d60a79733918d21d816e",
             "monograph/checks/quantum/entropy_from_matrices.v": "bf8aa1b5f2342e3590fa9387882437a5ab2df018475fd1614d4719c8c3feec70",
             "monograph/checks/ch21_dephasing.py": "417a9050c52a648b9b50cb00f2a383e696e54ac132d9bfb27197d6ce073bf477",
             "research/frame/check_memory.py": "62ada1af5ec9988cdeb158afd5b59ea7c99a4c540de02cfc8f27336e64989af5",
@@ -3507,6 +3541,16 @@ REVIEWS = {
         SEALED_PAPER,
         replay_paper_clock,
         requires=(PAPER_SITE, "L-91b"),
+    ),
+    SPEC_MEMORY: Review(
+        "8ce889d58f57c6555188cce925ce90051f5bd5c48da82c06c8508c16094d5db7",
+        PRINTED_MEMORY, replay_spec_memory,
+        requires=("L-91b", PAPER_CLOCK),
+    ),
+    SPEC_SERVICE: Review(
+        "1918bf2a98ceca6d7b72f0bd5985caa0b114134eaf153e23b9e4ce50aea0a81c",
+        PRINTED_MEMORY, replay_spec_service,
+        requires=(SPEC_MEMORY, "MEMORY", "APPOINTMENT"),
     ),
     "WIDTH": Review(
         "1c9fff76c27abbe32366773f09132cc16ed12f816b872fbc4fa12139fb33e960",
@@ -4566,6 +4610,10 @@ def validate(root: Path, items: dict[str, Obligation], reviews: dict[str, Review
     for key, review in reviews.items():
         if key in FIVE_CLOCK and not {"L-T30", *FIVE_CLOCK[:FIVE_CLOCK.index(key)]}.issubset(review.requires):
             raise ValueError(f"{key}: missing clock comparisons")
+        if key == SPEC_MEMORY and not {"L-91b", PAPER_CLOCK}.issubset(review.requires):
+            raise ValueError("missing matrix and clock checks")
+        if key == SPEC_SERVICE and not {SPEC_MEMORY, "MEMORY", "APPOINTMENT"}.issubset(review.requires):
+            raise ValueError("missing service schedule or enlarged memory")
         if key == "L-91p" and "RESERVOIR-LIMIT" not in review.requires:
             raise ValueError("L-91p: missing full depth proof replay")
         if key == "ODD-CLOCK" and not {"DURATION", "L-91i"}.issubset(review.requires):

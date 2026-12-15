@@ -1,0 +1,41 @@
+\paragraph{Which way do we hold the ruler?}
+There's a trick to getting the quantum case out of the same table.
+I can turn the ruler round between measuring the start and measuring the finish.
+I do have to use the \emph{same} finishing ruler for every row.
+
+A quantum state on a finite space can be written as a mixture of mutually
+perpendicular directions. These are the eigenvectors of its density matrix,
+the array that gives the probabilities for measurements. The weights in
+that mixture are called eigenvalues. Include directions of weight zero
+to fill the space. The number of positive weights is the rank. The entropy
+is the ordinary uncertainty of that list of weights.
+
+At the start use those directions for the memory, the energy directions
+for the bath and the driver's own mixture directions if there is a driver.
+Independence gives us exactly the products of weights we used above.
+At the finish choose the directions of the \emph{finished memory's} mixture.
+Keep the bath and driver rulers as they were. How can I choose that first
+ruler if I don't know the answer yet? I'm working out a bound. I can do
+the calculation for any proposed finish, including the one that actually
+happens. The device never has to find that ruler.
+
+For each starting direction of the whole, prepare just that direction.
+Put the chances of the different joint finishes in its row. The entries are
+nonnegative and sum to one because the step takes states to states.
+Add all the starts with weight one apiece. Their matrices add to the identity,
+an array with a one on each diagonal place and zeros everywhere else.
+A step that takes the identity to itself is called \emph{unital}.
+For such a linear step the rows therefore add to the diagonal of the
+identity in the finishing ruler. That's one in every column. A driver
+returned in its original direction on every trial has zero chance of
+changing its label, so the table never crosses between driver labels.
+
+Now weight the rows by the actual starting chances. Linearity says the
+result is exactly the list of measurement chances at the finish.
+Add over the bath and driver to get the finished memory's eigenvalues.
+Add over the memory and driver to get the final chances of the bath
+energies, counting repeated energy levels separately. These give exactly
+the two quantities the heat proof uses. The chair count gives the rank
+bound too. We never had to suppose the \emph{joint} finish was a mixture
+of those particular perpendicular directions. Only its diagonal in that
+ruler went into the table.

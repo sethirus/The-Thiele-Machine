@@ -133,3 +133,43 @@ def execute(state, gates):
         for i, want in literals:
             change &= state[i] if want else ~state[i]
         state[t] ^= change
+
+
+def flip_cost(tests):
+    """Exact size of a balanced borrowed-bit conjunction without emitting it."""
+    if tests <= 1:
+        return 1
+    # At the penultimate depth all groups have either one or two tests.
+    m = 1 << ((tests - 1).bit_length() - 1)
+    return (4 * (m*m - 1)) // 3 + m * (2*m - tests + 8*(tests - m))
+
+
+def gate_count(tour):
+    """Number of primitive flips, including both sides and the final repair."""
+    b, w, n, k = tour.b, tour.w, tour.n, tour.k
+    K, L = 1 << b, 1 << (w - 1)
+
+    def exchange(src, dst, extra):
+        distance = (src ^ dst).bit_count()
+        return (2*distance - 1)*flip_cost(w - 1 + extra)
+
+    # Layer j of the fixed circuit tests all k real children for every
+    # parent, plus one unconditional exchange per padded child.
+    rotation = 0
+    for j in range(n):
+        for z in range(K):
+            up = 2*((j+1)*K+z)+1
+            rotation += sum(exchange(up, 2*(j*K+y), b) for y in range(k))
+            if z >= k:
+                rotation += exchange(up, 2*(j*K+z), 0)
+    hook = 2*n*K
+    rotation += sum(exchange(hook, child, 0) for child in range(hook+2, L, 2))
+
+    def weighted_add(extra):
+        # A carry of length j occurs in the b-j suffixes of length > j.
+        return sum((b-j)*flip_cost(w+extra+1+j) for j in range(b))
+
+    read = 2*(K*weighted_add(b) + weighted_add(0))
+    bells = sum(flip_cost(w-b-1+j) for j in range(b))
+    repair = sum(flip_cost(1+j) for j in range(b))
+    return L*(read + bells + 2*rotation + 3) + repair

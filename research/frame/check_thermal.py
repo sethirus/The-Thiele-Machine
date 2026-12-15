@@ -24,6 +24,7 @@ SOURCES["SmallPiles.v"] = "research/frame/SmallPiles.v"
 SOURCES["HeatChecks.v"] = "research/frame/HeatChecks.v"
 SOURCES["NoisyVisits.v"] = "research/frame/NoisyVisits.v"
 SOURCES["QuantumVisits.v"] = "research/frame/QuantumVisits.v"
+SOURCES["HeatTransfer.v"] = "research/frame/HeatTransfer.v"
 EXAMPLES = {f"monograph/checks/ch20_{name}.py": "failures: 0 []" for name in ("heat", "heat_floor")}
 
 
@@ -54,8 +55,8 @@ BLANKS = proofs("ch21_still_possible", """settling_takes_settled_bits any_settli
 HEAT = proofs("ch20_heat_floor_proof.HeatFloorProof", """heat_floor_doubly_stochastic
     heat_floor_bijection heat_floor_driver_doubly_stochastic heat_floor_driver_bijection
     support_count column_budget memory_support bath_support driver_support""")
-# The finite calculation is replayable independently of the literature
-# check on quantum channels. A replay here cannot discharge that attribution.
+# The quantum reduction now has its own proof. Attribution and device
+# eligibility remain with SOURCES and BATH respectively.
 RESET = proofs("ch20_driver_and_exact_reset.ExactReset", """
     wrong_finish_floor one_to_one_cannot_reset no_exact_reset_from_a_full_bath""")
 LIMIT = (proofs("ch20_near_reset.NearReset", """
@@ -110,6 +111,20 @@ CLAIMS[SPEC + "noisy"] = proofs("NoisyVisits", """
 CLAIMS[SPEC + "leaky-answer"] = proofs("NoisyVisits", "leaky_bound leaky_attained")
 # Part (a) also requires the L-91 finite-unitary replay in check_closure.
 CLAIMS[SPEC + "quantum"] = proofs("QuantumVisits", "ladder_unitary ladder_entry channel_support")
+EXAMPLES["research/frame/heat_examples.py"] = "Heat coordinates and scales checked"
+COORDINATES = proofs("HeatTransfer", "measured_step spectral_heat step_heat_order_invariant")
+DRIVER = proofs("ch20_driver_and_exact_reset.DriverControl", """
+    driver_step_undoes_itself driver_step_one_to_one driver_step_keeps_bath_and_driver
+    driver_moves_no_heat driver_resets_the_memory driver_apart_from_each
+    driver_not_apart_from_the_pair bath_and_driver_tell_the_memory""")
+CONTROLS = DRIVER | proofs("HeatTransfer", """
+    negative_temperature reset_controls driver_slots equal_levels inverted_swap""")
+UNITS = proofs("HeatTransfer", "entropy_units step_entropy_limit heat_limit price_in_heat")
+CLAIMS["L-73b"] = HEAT | COORDINATES
+CLAIMS["L-73c"] = CONTROLS
+CLAIMS["L-73d"] = HEAT | RESET | LIMIT | COORDINATES
+CLAIMS[SPEC + "thermal-floor"] = CLAIMS["L-73b"] | CLAIMS["L-73d"]
+CLAIMS[SPEC + "raise-heat"] = UNITS | CLAIMS["L-74"] | POSITIVE | CLAIMS[SPEC + "thermal-floor"]
 NAMES = sorted(RESET | LIMIT | set.union(*CLAIMS.values()))
 
 
@@ -120,7 +135,7 @@ def query():
 
 # Exact Coq 8.18 reports. In particular, the infinite-fence case
 # uses excluded middle while the original finite proof does not.
-PURE = (WHOLE | {"SmallPiles.pile_preimage"} | ROOM | COIN | RESET | BLANKS | cases("four_or_eight newcomer")
+PURE = (DRIVER | proofs("HeatTransfer", "reset_controls driver_slots") | WHOLE | {"SmallPiles.pile_preimage"} | ROOM | COIN | RESET | BLANKS | cases("four_or_eight newcomer")
         | device("coarse_merges_nothing some_input_pays") | {"Minimal.NoisyChairs.noisy_chairs"})
 CLASSIC = device("returns_or_fresh every_scale")
 BASE = {"ClassicalDedekindReals.sig_forall_dec", "FunctionalExtensionality.functional_extensionality_dep"}
@@ -136,6 +151,9 @@ CONSTRUCTIVE = (proofs("ch20_heat_floor_proof.HeatFloorProof", "bath_support")
 
 def allowed(name):
     # Arbitrary sets use classical membership decisions to take finite unions.
+    if name in proofs("HeatTransfer", "spectral_heat measured_step"):
+        base = FULL if name == "HeatTransfer.spectral_heat" else BASE | {"Classical_Prop.classic"}
+        return base | {"Description.constructive_definite_description"}
     if name in (proofs("NoisyVisits", "closed_finite collision_contract leaky_attained stationary_closed")
                 | proofs("QuantumVisits", "ladder_entry channel_support")):
         base = FULL if name == "NoisyVisits.stationary_closed" else BASE | {"Classical_Prop.classic"}

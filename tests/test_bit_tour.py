@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 
 from research.uncomputation.algebraic.chains import logspace
-from research.uncomputation.algebraic.chains.bit_tour import Tour, execute
+from research.uncomputation.algebraic.chains.bit_tour import Tour, execute, flip_cost, gate_count
 
 
 def pack(rows, width):
@@ -34,6 +34,7 @@ def audit(tour, program):
 ])
 def test_bit_tour(n, k, gates):
     t = Tour(n, k)
+    assert gate_count(t) == gates
     rng = np.random.default_rng(2026)
     starts = 1 << t.room
     if k == 2:
@@ -93,14 +94,32 @@ def test_coq_tour_algebra(tmp_path):
     result = subprocess.run(["coqc", "-q", source.name], cwd=tmp_path, check=True,
                             text=True, stdout=subprocess.PIPE)
     assert result.stdout.splitlines() == ["Closed under the global context"] * 11
-    subprocess.run(["coqchk", "-silent", source.stem], cwd=tmp_path, check=True)
+    base = tmp_path / "base"
+    base.mkdir()
+    flags = ["-R", "base", "Kernel"]
+    kernel = source.parents[2] / "coq/kernel"
+    for dep in ("nfi/UniversalCertificationCost.v", "foundation/AxCore.v"):
+        local = base / Path(dep).name
+        local.write_bytes((kernel / dep).read_bytes())
+        subprocess.run(["coqc", "-q", *flags, local.relative_to(tmp_path)], cwd=tmp_path, check=True)
+    turns = source.with_name("LocalTurns.v")
+    (tmp_path / turns.name).write_bytes(turns.read_bytes())
+    result = subprocess.run(["coqc", "-q", *flags, turns.name], cwd=tmp_path, check=True,
+                            text=True, stdout=subprocess.PIPE)
+    assert result.stdout.splitlines() == ["Closed under the global context"] * 7
+    subprocess.run(["coqchk", "-silent", *flags, source.stem, turns.stem], cwd=tmp_path, check=True)
     # The two orders disagree. A subtree can also have no children.
     (tmp_path / "Examples.v").write_text("""
 From Coq Require Import List ZArith.
-Require Import ChainTour.
+Require Import ChainTour LocalTurns.
 Import ListNotations OrderedVisits.
 Definition zero (_ : nat) := 0.
 Definition flip (i : nat) := 1-i.
+Example turns : cards 2 [zero;flip] [(3,0);(3,1)] =
+ [leave (2,0);enter (2,1);leave (2,1);enter (3,0);leave (3,0);
+  enter (3,1);leave (3,1);enter (2,0);enter (1,0);enter (0,1);
+  leave (0,1);leave (1,0);enter (1,1);enter (0,0);leave (0,0);leave (1,1)].
+Proof. reflexivity. Qed.
 Example one : signals (around 2 1 [flip;zero] 2) = [first;star;count_ascent].
 Proof. reflexivity. Qed.
 Example wrapped : signals (around 2 1 [zero;flip] 2) = [first;count_ascent;star].
@@ -110,4 +129,11 @@ Proof. reflexivity. Qed.
 Example reversed : readback true 3 7 (rev (around 2 1 [flip;zero] 2)) = (5,8)%Z.
 Proof. reflexivity. Qed.
 """)
-    subprocess.run(["coqc", "-q", "Examples.v"], cwd=tmp_path, check=True)
+    subprocess.run(["coqc", "-q", *flags, "Examples.v"], cwd=tmp_path, check=True)
+
+
+def test_balanced_guard_count():
+    tour = Tour(4, 9)
+    for q in range(66):
+        assert flip_cost(q) == sum(1 for _ in tour.flip(0, [(1, 0)] * q))
+        assert 3*flip_cost(q) + 4 <= 8*max(1, q)**2

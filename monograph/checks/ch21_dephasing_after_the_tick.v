@@ -190,3 +190,100 @@ Proof.
 Qed.
 End ComparisonTime.
 Print Assumptions ComparisonTime.some_comparison.
+
+(** The printed inequalities keep the initial entropy. The comparison
+    indexed by j is the state obtained by washing after layer j, then
+    running the rest of the protocol. D is in bits and distance is
+    the full trace norm. The channel and measurement inequalities
+    are inputs here, checked separately from this scalar calculation. *)
+Module PrintedMemory.
+Lemma below_ratio x y z : 0<z -> x*z<=y -> x<=y/z.
+Proof.
+  intros hz bound. apply (Rmult_le_reg_r z);[auto|].
+  replace (y/z*z) with y by (field;lra). exact bound.
+Qed.
+Section Clock.
+Variables S1 C C1 : nat -> R.
+Variable T : nat.
+Variables M p : R.
+Hypothesis prob : 0 < p < 1.
+Hypothesis gain : forall j, (j<T)%nat -> S1 j+C j-C1 j<=S1 (S j).
+Hypothesis noise : forall j, (j<T)%nat -> C1 j<=(1-2*p)^2*C j.
+Hypothesis cap : S1 T<=M.
+
+Lemma budget D ell :
+  (forall i, (i<T)%nat -> D i<=C1 i) ->
+  (forall i, (i<T)%nat -> ell<=D i) ->
+  4*p*(1-p)*INR T*ell <= (1-2*p)^2*(M-S1 O).
+Proof.
+  intros dpi read.
+  apply (RealBudget.ticks_bound S1 C C1);auto;[lra|].
+  intros j hj. eapply Rle_trans;[apply read|apply dpi];auto.
+Qed.
+
+Theorem decoded D E k F h :
+  (forall i, (i<T)%nat -> D i<=C1 i) ->
+  (forall i, (i<T)%nat -> E<=D i) ->
+  (forall i, (i<T)%nat -> k*F-h<=D i) ->
+  4*p*(1-p)*INR T*E <= (1-2*p)^2*(M-S1 O) /\
+  4*p*(1-p)*INR T*(k*F-h) <= (1-2*p)^2*(M-S1 O).
+Proof. intros. split;apply (budget D);auto. Qed.
+
+Theorem close_layer {X:Type} (family:nat->X) (separable:X->Prop)
+    (distance:X->R) (D:nat->R) :
+  (0<T)%nat ->
+  (forall i, (i<T)%nat -> separable (family i)) ->
+  (forall i, (i<T)%nat -> D i<=C1 i) ->
+  (forall i, (i<T)%nat -> distance (family i)^2<=2*ln 2*D i) ->
+  exists i, (i<T)%nat /\ separable (family i) /\
+    distance (family i)<=sqrt (2*ln 2*(1-2*p)^2*(M-S1 O)/(4*p*(1-p)*INR T)).
+Proof.
+  intros pos sep dpi pinsker.
+  pose (i:=ComparisonTime.least_through D (Nat.pred T)).
+  assert (hi:(i<T)%nat) by
+    (unfold i;pose proof (ComparisonTime.belongs D (Nat.pred T));lia).
+  exists i. split; [exact hi|]. split; [apply sep;auto|].
+  assert (least:forall j,(j<T)%nat->D i<=D j).
+  { intros j hj. apply ComparisonTime.least. lia. }
+  pose proof (budget D _ dpi least) as b.
+  assert (hl:0<ln 2) by (pose proof (ln_increasing 1 2 ltac:(lra) ltac:(lra));rewrite ln_1 in *;lra).
+  assert (ht:0<INR T) by (apply lt_0_INR;auto).
+  eapply Rle_trans;[apply Rle_abs|]. rewrite <-sqrt_Rsqr_abs. apply sqrt_le_1_alt.
+  unfold Rsqr. replace (distance (family i)*distance (family i)) with (distance (family i)^2) by ring.
+  apply Rle_trans with (2*ln 2*D i);[apply pinsker;auto|].
+  apply below_ratio;[destruct prob;repeat apply Rmult_lt_0_compat;lra|].
+  pose proof (Rmult_le_compat_l (2*ln 2) _ _ ltac:(lra) b). nra.
+Qed.
+
+Lemma pair D h :
+  (forall i, (i<T)%nat -> D i<=C1 i) ->
+  (forall i, (i<T)%nat -> 1-h<=D i) -> h<1 ->
+  INR T <= (1-2*p)^2*(M-S1 O)/(4*p*(1-p)*(1-h)).
+Proof.
+  intros dpi bell low. apply below_ratio;[repeat apply Rmult_lt_0_compat;lra|].
+  pose proof (budget D _ dpi bell). nra.
+Qed.
+
+Theorem service D h room a :
+  (forall i, (i<T)%nat -> D i<=C1 i) ->
+  (forall i, (i<T)%nat -> 1-h<=D i) -> h<1 ->
+  M=room+a ->
+  (p=1/2 -> T=O) /\
+  (p<>1/2 -> 4*p*(1-p)*(1-h)/(1-2*p)^2*INR T-(room-S1 O)<=a).
+Proof.
+  intros dpi bell low size. pose proof (budget D _ dpi bell) as b. split.
+  - intro half. rewrite half in b. destruct T as [|m];auto.
+    assert (0<INR (S m)*(1-h)) by (apply Rmult_lt_0_compat; [apply lt_0_INR;lia|lra]). exfalso. nra.
+  - intro ne. replace (4*p*(1-p)*(1-h)/(1-2*p)^2*INR T)
+      with (4*p*(1-p)*INR T*(1-h)/(1-2*p)^2) by (unfold Rdiv;ring).
+    enough (4*p*(1-p)*INR T*(1-h)/(1-2*p)^2<=a+(room-S1 O)) by lra.
+    assert (pos:0<(1-2*p)^2) by (destruct (Rlt_dec p (1/2));nra).
+    apply (Rmult_le_reg_r _ _ _ pos).
+    rewrite Rdiv_def, Rmult_assoc, Rinv_l by lra. subst M. nra.
+Qed.
+End Clock.
+End PrintedMemory.
+Print Assumptions PrintedMemory.decoded.
+Print Assumptions PrintedMemory.close_layer.
+Print Assumptions PrintedMemory.pair.
+Print Assumptions PrintedMemory.service.

@@ -1,0 +1,23 @@
+\paragraph{What if the answer we want has zeros in it?}
+As the actual finishing chances tend to the ones we wanted, the heat
+\emph{floor} tends to the one calculated with those chances. Here's the
+one place I was wary of saying that. My perfect reset has a zero on
+the list. Try asking a calculator for the logarithm of zero.
+
+Take a little positive chance $x\le1$. The same inequality
+$\ln y\le y-1$, with $y=1/\sqrt{x}$, gives
+\[
+  0\le -x\ln x=2x\ln(1/\sqrt{x})\le 2\sqrt{x}-2x\le2\sqrt{x}.
+\]
+So the contribution tends to zero, exactly the value we give it at zero.
+At positive chances ordinary continuity does the job. There are only finitely
+many places on the memory list. Add the limits, subtract from the fixed
+starting uncertainty and multiply by $k_BT$ at the fixed temperature.
+That proves the assertion even if the bath changes size along the way.
+
+A loss of one bit is a loss of $\ln 2$ in these units, since
+$\log_2 x=\ln x/\ln2$. Multiplying by the positive $k_BT\ln 2$ keeps
+the larger of the two bit floors the larger, makes the colliding pair's
+one bit worth $k_BT\ln 2$, and keeps a strictly positive loss positive.
+For an imperfect device these are statements about the limiting lower
+bound. The heat actually delivered can stay well above it.

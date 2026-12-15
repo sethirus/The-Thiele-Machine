@@ -1642,6 +1642,12 @@ def test_thermal_proofs_cover_full_fence_and_memory_cases():
     assert claims["L-80"] == claims[thermal.SPEC + "every-scale"]
     assert thermal.device("fixed_device") <= claims[thermal.SPEC + "some-input"]
     assert thermal.cases("contribution four_card_map") <= claims[thermal.SPEC + "per-state"]
+    assert thermal.HEAT | thermal.COORDINATES <= claims["L-73b"]
+    assert thermal.CONTROLS <= claims["L-73c"]
+    assert thermal.RESET | thermal.LIMIT <= claims["L-73d"]
+    assert claims["L-73d"] <= claims[thermal.SPEC + "thermal-floor"]
+    assert thermal.UNITS | thermal.POSITIVE | claims["L-74"] <= claims[thermal.SPEC + "raise-heat"]
+    assert {"monograph/heat_limit.tex", "monograph/heat_coordinates.tex"} <= gate.THERMAL_EVIDENCE.keys()
     assert thermal.cases("even_unique") <= claims[thermal.SPEC + "log-line"]
     assert thermal.proofs("NoisyVisits", "closed_finite even_step step_order_invariant collision_contract stationary_closed") <= claims[thermal.SPEC + "noisy"]
     assert thermal.proofs("NoisyVisits", "leaky_bound leaky_attained") <= claims[thermal.SPEC + "leaky-answer"]
@@ -2128,3 +2134,22 @@ def test_primary_sources_replay_and_reject_wrong_scan():
     check_turing_source.replay()
     with pytest.raises(ValueError, match="changed scan"):
         check_turing_source.scan(b"not the printed paper")
+
+
+@pytest.mark.parametrize("key,expected", [
+    (gate.SPEC_MEMORY, "missing matrix and clock"),
+    (gate.SPEC_SERVICE, "missing service schedule"),
+])
+def test_printed_memory_requires_each_proof(key, expected):
+    items = gate.inventory(gate.ROOT)
+    review = gate.REVIEWS[key]
+    for dependency in review.requires:
+        missing = tuple(k for k in review.requires if k != dependency)
+        with pytest.raises(ValueError, match=expected):
+            gate.validate(gate.ROOT, items, {
+                **gate.REVIEWS, key: replace(review, requires=missing),
+            })
+    source = gate.ROOT / "monograph/checks/ch21_dephasing_after_the_tick.v"
+    assert source.relative_to(gate.ROOT).as_posix() in review.files
+    assert set(re.findall(r"^Print Assumptions PrintedMemory\.(\w+)\.$",
+                          source.read_text(), re.M)) == {"decoded", "close_layer", "pair", "service"}
