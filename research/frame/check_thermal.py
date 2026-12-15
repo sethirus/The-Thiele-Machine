@@ -16,9 +16,10 @@ SOURCES = {f"Kernel/{name}.v": f"coq/kernel/{folder}/{name}.v" for folder, names
 SOURCES.update({f"Minimal/{name}.v": f"minimal/{name}.v"
                 for name in ("StepLaw", "Recurrence", "NoisyChairs")})
 SOURCES.update({f"{name}.v": f"monograph/checks/{name}.v" for name in (
-    "ch00_free_room", "ch00_free_loopholes", "ch21_still_possible", "ch20_heat_floor_proof",
+    "ch00_free_alone", "ch00_free_room", "ch00_free_loopholes", "ch21_still_possible", "ch20_heat_floor_proof",
     "ch20_driver_and_exact_reset", "ch20_near_reset", "ch20_uniform_piles", "ch20_every_scale",
     "ch20_walker", "ch20_newton")})
+SOURCES["WholeStep.v"] = "research/frame/WholeStep.v"
 SOURCES["SmallPiles.v"] = "research/frame/SmallPiles.v"
 SOURCES["HeatChecks.v"] = "research/frame/HeatChecks.v"
 EXAMPLES = {f"monograph/checks/ch20_{name}.py": "failures: 0 []" for name in ("heat", "heat_floor")}
@@ -68,7 +69,13 @@ INPUT = device("some_input_pays fixed_device") | cases("unequal_costs step_accou
 FENCE = device("coarse_merges_nothing returns_or_fresh every_scale")
 WALK = proofs("ch20_walker", "mean_tick ln_ratio_ge_2v heat_time_twice walker_distance")
 SPEC = "X:thiele_machine_math_spec:spec:"
+WHOLE = (proofs("WholeStep", "undo_keeps_distinctions unitary_distinctions whole_and_display no_common_return")
+         | proofs("ch00_free_alone", """alone_and_able_to_lose_it_shuts_for_nothing
+            alone_and_losing_nothing_it_never_shuts the_forgotten_road_is_kept_outside"""))
+EXAMPLES["monograph/checks/ch00_free_alone.py"] = "failures: 0"
 CLAIMS = {
+    "L-P19": WHOLE | proofs("ch20_newton", "newton_never_forgets_locally newton_never_merges"),
+    "X:thiele_machine_math_spec:remark-after-spec:run-count": WHOLE | HEAT | KNOWN,
     "L-74": RAISE | {"ch20_uniform_piles.uniform_map_second_floor",
                      "Kernel.NecFEntropyTight.nec_f_entropy_bounds_attained"},
     "L-75": PRICING,
@@ -106,7 +113,7 @@ def query():
 
 # Exact Coq 8.18 reports. In particular, the infinite-fence case
 # uses excluded middle while the original finite proof does not.
-PURE = ({"SmallPiles.pile_preimage"} | ROOM | COIN | RESET | BLANKS | cases("four_or_eight newcomer")
+PURE = (WHOLE | {"SmallPiles.pile_preimage"} | ROOM | COIN | RESET | BLANKS | cases("four_or_eight newcomer")
         | device("coarse_merges_nothing some_input_pays") | {"Minimal.NoisyChairs.noisy_chairs"})
 CLASSIC = device("returns_or_fresh every_scale")
 BASE = {"ClassicalDedekindReals.sig_forall_dec", "FunctionalExtensionality.functional_extensionality_dep"}

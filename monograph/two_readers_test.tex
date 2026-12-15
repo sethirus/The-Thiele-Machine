@@ -1,0 +1,25 @@
+\subsection{Same number of receipts. Same result?}
+
+I wanted to try those three rules on the \emph{same} job. Suppose I tell you the story ended with 96 receipts. Did I run out of money or did I run out of things I could say without contradicting myself?
+
+Here's my little experiment. Give me 64 numbered pages. I send a value for each page to each of two readers. That's 128 requests. Reader A gets the page number. Reader B gets the same number, except on the disputed pages, where I put a minus sign in front. Neither has to go first. Shuffle the requests and deal them out one at a time.
+
+I chose the test before dealing. One contradiction in any run rules you out. Then the most receipts wins. Break ties by the lower median processor time per receipt. Still tied? Time the accepted requests in each run, take the delay by which 95 percent are through, and compare the medians. Shorter wins.
+
+I used one local database, SQLite, starting afresh each run. Take turns. Each request either commits a receipt or gets refused. Reopen the database to check what stuck. Try three rules on the same deal.
+
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item Take one credit for every receipt. When I'm broke, refuse me.
+\item Hold one credit for every receipt. When I've tied up all my credits, refuse me. Compare at the end. Keep both deposits on each disputed page where I got both receipts. Give me back the rest.
+\item Look up the page before accepting. If there's already a different answer there, refuse me. No credits needed.
+\end{itemize}
+
+Give me 96 credits and dispute the first 32 pages. The first two rules accept the first 96 requests, even though I get some money back later under the second. The third takes both requests on each of 32 undisputed pages and one on each of the other 32. That's 96 again.
+
+I ran twelve shuffles. Each rule issued 1,152 receipts. Count a page once per run if the two receipts disagreed. I got 213 such pages under the fee, the very same 213 under the bond, and none under the third rule. The bond took 426 credits in the final reckoning. It didn't take back a single receipt.
+
+Here's a check on the scale of that count. Any particular disputed page gets both requests into the first 96 with chance $(96/128)(95/127)$. Once you've put one there, only 95 of the other 127 places are early enough. Multiply by 32 pages and twelve shuffles and you expect about 215. That's an average over possible deals. The 213 came from the actual deals.
+
+I tried zero and four disputes too, then all three with 128 credits. The third rule won all six comparisons by the test I chose. With full funds and no disputes everyone took everything. Only there did the clock decide. Including the final reckoning, the median processor times per receipt were about 66, 62 and 53 millionths of a second in the order above. The times varied and their ranges overlapped. Taking out any one shuffle kept the same winner.
+
+The last clerk could see both readers' business before saying yes. Give them separate notebooks and I've taken away the very thing he used. And I kept trying the same contradictions after losing money. You might have had the good sense to stop.

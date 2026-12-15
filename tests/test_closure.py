@@ -2080,3 +2080,46 @@ def test_reset_bound_needs_complete_reset_and_second_law():
     items[key] = replace(items[key], scope=items[key].scope.replace(r"\sigma(p)\ge0", ""))
     with pytest.raises(ValueError, match="second law"):
         scope.reset_premise(items, book)
+
+
+def test_same_receipt_count_can_hide_conflicting_commitments():
+    from research.policies import analyze
+    groups = analyze.scores(analyze.HERE / "trials.jsonl")
+    assert len(groups) == 18
+    for name, conflicts, spent in (("fee", 213, 1152), ("bond", 213, 426), ("barrier", 0, 0)):
+        rows = groups[32, 96, name]
+        assert [r["n"] for r in rows] == [96] * 12
+        assert sum(r["bad"] for r in rows) == conflicts
+        assert sum(r["spent"] for r in rows) == spent
+    analyze.replay()
+
+
+@pytest.mark.parametrize("change,error", [
+    ("reopened", "durable receipts"),
+    ("contradictions", "conflicting pages"),
+    ("balance", "credit conservation"),
+    ("policy", "trial order"),
+    ("actions", "admission"),
+])
+def test_policy_replay_rejects_changed_observation(change, error):
+    import json
+    from research.policies import analyze
+    with (analyze.HERE / "trials.jsonl").open() as log:
+        next(log)
+        trial = json.loads(next(log))
+    if change == "actions":
+        trial["actions"][0][3] = False
+    elif change == "policy":
+        trial["policy"] = "bond"
+    else:
+        trial[change].append(99)
+    with pytest.raises(ValueError, match=error):
+        analyze.verify(trial, 0, 0, 96, "fee")
+
+
+def test_primary_sources_replay_and_reject_wrong_scan():
+    from research.frame import check_refunds, check_turing_source
+    check_refunds.check(False)
+    check_turing_source.replay()
+    with pytest.raises(ValueError, match="changed scan"):
+        check_turing_source.scan(b"not the printed paper")

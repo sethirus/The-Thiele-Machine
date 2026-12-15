@@ -1088,8 +1088,8 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "4ddd63475a8ef3c1b8e3ad0243aa14f478d70a2f5f883ccebb9afbb50cb295bd",
-    SPEC: "43320f83edd33730fa9fa9f688a72ad9ad6beaed27783ad8e346d00a903604ce",
+    BOOK: "4f4c02b03dbddcc635e38e1513b54783364f1e5c3406256a32c64348adced261",
+    SPEC: "04e547e35983501195654943daf2eba9a73b9dbd4f2d3c4de43a1133a66a6960",
     MAP: "79b78e24d9dc26288841eca3b586c7442b5f6d0bf961a522d1cf543c62436efa",
 }
 
@@ -1788,9 +1788,13 @@ STOPPING_SCOPES = {
 }
 
 THERMAL_EVIDENCE = {
+    "research/frame/WholeStep.v": "f83418d1b22811dd37c2704d5d1cd94905f94f3b03dfa1e454a6814a0ae20c97",
+    "research/frame/whole_step.md": "df1a4597d785343df94463f111348a0659a3bc379c74db494b2f5c6032d4009b",
+    "monograph/checks/ch00_free_alone.v": "7e47d69577d08ca8903b6464aaee35c6afeb5643094f7d467ed68324d0ede2e1",
+    "monograph/checks/ch00_free_alone.py": "b30f765db42e2df0cb845c7889669e0c490b875c3e6b40708d1ec858119e1830",
     "research/frame/SmallPiles.v": "141ecf0502935cc4f286453ce97ef3cc482035e807754e971b9dbaf54add775d",
     **WRITTEN,
-    "research/frame/check_thermal.py": "3e04c6e0b03cab1619aa8c4889aaa132c561d89e299f49bc3c41fd63de3f4305",
+    "research/frame/check_thermal.py": "8dc48a3a35686d7fc2fec4a57a1857211a46ec2baaec308ef7b71d9535d327d0",
     "coq/kernel/nfi/UniversalCertificationCost.v": "77e044962562770fe1c5dbc417aacd21d810962c05c468d859d7148a014889cf",
     "coq/kernel/nfi/CommitmentVsErasure.v": "f6b77b168c45d04755eb586067cbea84d48ff7babc605e695e3b55a1d493c390",
     "coq/kernel/nfi/PermanentCertification.v": "0bc1a8ff2d6ca6773b7f5e487f75fee39c77b83f2467f0ffd987eaa7202ff277",
@@ -4411,6 +4415,74 @@ REVIEWS = {
                    requires=("X:thiele_machine_math_spec:spec:base-fee", "L-65")
                    if key == "RELIANCE" else ("RELIANCE",))
        for key, scope in OBSERVATION_ROWS.items()},
+    "POLICIES": Review(
+        "fc64974fa4fadf6605af06c001fc71e00b72074abd9e27f0d2e9bc9d220f88a6",
+        {
+            **WRITTEN,
+            "research/policies/protocol.md": "442ff88addb6aaeab797ffe745bee7acdd6a76b414206e3d8330f271c2c16a6d",
+            "research/policies/measure.py": "1e35ac715c98a47a071695d1c0da9d0005ff41db4c6ee343cf2831f1be6b2715",
+            "research/policies/trials.jsonl": "95cfff6b030e82026e77133cb1005c62741ff431df5ef099f7d5e969ec643ee0",
+            "research/policies/analyze.py": "dc72e552451bfc90d74c0695f3c8bf642a815d90bc9194c4658889df0d7220b7",
+            "research/policies/results.md": "83c95fb81f2b4bd6df1198f04ff776a5bb3f1fb62db8c3e3bbd3767f2a2a6791",
+            "monograph/two_readers_test.tex": "17a1ef718610ced5396607c36b113223179249783bb27c0df0e00a312deef57e",
+        },
+        BatchReplay("research/policies/analyze.py", "POLICIES"),
+        requires=("L-65", "X:thiele_machine_math_spec:spec:fee-bond-budget"),
+    ),
+    "L-42": Review(
+        "eb586532f6eb38fd0b5ad6148ff82aa244d8f6825434a99419178273dbeca4b0",
+        {
+            **WRITTEN,
+            "research/frame/check_refunds.py": "fed8fc5c719ce4178dda554d833ff828f499f43dd3d68c40cb7854918e20a0fc",
+            "research/frame/refunds.md": "014bb1bfa91932c3ee9b3efc36337354c12b43d68aab7b01eee86f9f0009707b",
+            "monograph/checks/ch11_counter.py": "12e7d689112cd533a336f8d4f6438aee94a7c7f481f185905f21b6966bc3c9a6",
+        },
+        BatchReplay("research/frame/check_refunds.py", "L-42"),
+        requires=("X:thiele_machine_math_spec:spec:gas-arith",),
+    ),
+    "X:thiele_machine_math_spec:spec:turing": Review(
+        "b83e4b6cabae8eab00adf2043bb397d2dfab940f50937a6aed8813cd5371dee8",
+        {
+            **WRITTEN,
+            "research/frame/check_turing_source.py": "1d273c06a815ff58d3d1dbc635aef524a879ac23932aaa07637f805b56ac0313",
+            "research/frame/turing_source.md": "567b112bff52e62b2ec1ddd93b5ffa918e0c761c0df558965652b377b4c147a9",
+            "monograph/checks/ch23_shown.py": "3808a9a5440af3dc0fa4d1562c2355c70110acb9446fe54383a64a15dbccb833",
+        },
+        BatchReplay("research/frame/check_turing_source.py", "X:thiele_machine_math_spec:spec:turing"),
+        requires=(),
+    ),
+    "X:thiele_machine_math_spec:spec:turing-record": Review(
+        "3a37681b736fbbb1afd08b166bffd30c2d4f4d20fefa4d7a61e7280bb185920b",
+        {
+            **WRITTEN,
+            "research/frame/check_turing_source.py": "1d273c06a815ff58d3d1dbc635aef524a879ac23932aaa07637f805b56ac0313",
+            "research/frame/turing_source.md": "567b112bff52e62b2ec1ddd93b5ffa918e0c761c0df558965652b377b4c147a9",
+            "monograph/checks/ch23_shown.py": "3808a9a5440af3dc0fa4d1562c2355c70110acb9446fe54383a64a15dbccb833",
+        },
+        BatchReplay("research/frame/check_turing_source.py", "X:thiele_machine_math_spec:spec:turing-record"),
+        requires=("X:thiele_machine_math_spec:spec:turing", "X:thiele_machine_math_spec:spec:turing-marks"),
+    ),
+    "L-109b": Review(
+        "979d159d87ee0e1968f98c7252f18ef2ce9205e18616d1400dcb000cf40432be",
+        {
+            **WRITTEN,
+            "research/frame/check_turing_source.py": "1d273c06a815ff58d3d1dbc635aef524a879ac23932aaa07637f805b56ac0313",
+            "research/frame/turing_source.md": "567b112bff52e62b2ec1ddd93b5ffa918e0c761c0df558965652b377b4c147a9",
+            "monograph/checks/ch23_shown.py": "3808a9a5440af3dc0fa4d1562c2355c70110acb9446fe54383a64a15dbccb833",
+        },
+        BatchReplay("research/frame/check_turing_source.py", "L-109b"),
+        requires=("X:thiele_machine_math_spec:spec:turing-record",),
+    ),
+    "L-P19": Review(
+        "2958ca340a668dd3268362683e147e92adab29e3683220d97f811f20de57a2ca",
+        THERMAL_EVIDENCE, BatchReplay("research/frame/check_thermal.py", "L-P19"),
+        requires=("L-83", "X:thiele_machine_math_spec:spec:outside-room"),
+    ),
+    "X:thiele_machine_math_spec:remark-after-spec:run-count": Review(
+        "730999135b78dd2040241d9ba476304a2e3e3d24c437ebf8f2f3be15128b671e",
+        THERMAL_EVIDENCE, BatchReplay("research/frame/check_thermal.py", "X:thiele_machine_math_spec:remark-after-spec:run-count"),
+        requires=("L-P19", "X:thiele_machine_math_spec:spec:run-count", "L-19", "L-76", "L-114d"),
+    ),
     "WIRES": Review(
         "08c2ca0321d060267b8258297f6b1c3323dc1f800e399ba35e08b9fcbee26639",
         {
