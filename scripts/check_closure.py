@@ -1110,9 +1110,9 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "f970b8b83239ce08061f3cf9afae89f090cd388b5a0b2947350ae1a8caaeccd9",
-    SPEC: "2256253ec74cdeb64dafa87939a82a4411fc65a2005e9571dac146c19dec9c47",
-    MAP: "d42f18a6da9deadc9aa780b3424ccd1b1b89c9a4b181059284495634dc360afb",
+    BOOK: "f7f8f8369e6d36ebb98c172256de449c1327624497375cc70c3153e0788173bf",
+    SPEC: "9c28e364781118fd702204160e8f936571f7c0a790c0619435b766260ab005ff",
+    MAP: "212eefd6042521204dbce6bbe4210a7816a67749efccdda5ad6fd3b76c01cb1d",
 }
 
 TREE_BRANCHES = {
@@ -4562,6 +4562,22 @@ REVIEWS = {
         BatchReplay("research/borrowed_room/check_wires.py", "WIRES"),
         requires=("L-T29",),
     ),
+    "BORROW": Review(
+        "c016084f22596fc16788ee95ec41b25b02ee8279ba1cbddaa97770bd2fc33827",
+        {
+            **WRITTEN,
+            "monograph/borrowed_word.tex": "93ac97f9e41ce95b614973783fbe2665fe9fc8dda973f074a9085570a6e95a09",
+            "research/borrowed_room/check.py": "172d86b916867742b1bc560749825fc22b3316807cd9c103c7f4f7118e1c4404",
+            "research/borrowed_room/Envelope.v": "49ef9a6cf8816e50152f9e61ecafd7d5d14d0431a839c8f8e5596b76cc6a43e9",
+            "research/borrowed_room/Envelope.lean": "a532aabcbd6f1fd45a5bbe20aebc96d45d0b360ddc48bea2dae754626f1534c0",
+            "research/borrowed_room/check_envelope.py": "2df31ef07a557d506a129bd5c6a4b28f9a623839bbf1f36442280bcb52c0d587",
+            "research/borrowed_room/README.md": "2d00dc0671e9a5181e686c409d4781dd2d5da28b017cf871ed51f7a937ce7de5",
+            "monograph/checks/lean/lean-toolchain": "26df5f74b79af0cd9e298b6583993699a54938d047ba1919428da80d3ae80c6e",
+            "monograph/checks/lean/lake-manifest.json": "aaa8b340faf0af37e64120294bf217d7b83751b213ecf5fd92af4821ede788c6",
+        },
+        BatchReplay("research/borrowed_room/check_envelope.py", "BORROW"),
+        requires=("L-32",),
+    ),
     "RULER": Review(
         "4aa6d62e36e0be7d0ca09c1c943afb422009ffd5c4808646fb3a60c1e5d08878",
         {
@@ -4595,6 +4611,7 @@ REVIEWS = {
 
 # These obligations require distinct evidence in addition to the common reserve.
 RESEARCH_DEPENDENCIES = {
+    "BORROW": {"L-32"},
     "RULER": {"L-36", "X:thiele_machine_math_spec:spec:walking-arrow"},
     "WIRES": {"L-T29"},
     "CAMERA": {"L-63f", "L-117j"},

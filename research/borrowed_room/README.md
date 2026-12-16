@@ -23,3 +23,29 @@ Here is the dimension check for optimality. Perfect return makes the two possibl
 In a qubit sector let the two binary measurement observables have Bloch-vector parts u and v, each of length at most one. The identity parts cancel upon averaging the uniform coin signs. For each sign pair the best encoding aligns its Bloch vector with the signed sum of u and v. The score is therefore at most 1/2 + (|u+v|+|u−v|)/8. The parallelogram identity and Cauchy–Schwarz bound the numerator by 2√2, attained by perpendicular unit vectors. This proves the stated ceiling; shared input-independent randomness only averages strategies. The violation already works with a completely idle borrowed bit, so it detects the classical capacity assumption without demonstrating catalytic use.
 
 [Borrowed-register tree proof, circuits and replay](and-tree.md)
+
+## Replay for BORROW
+
+In both editions [That's my shopping list](../../monograph/borrowed_word.tex)
+gives another proof. It lets a single measurement return the guess and the
+list together. In dimension at most twice the number of equally likely lists,
+count a right guess as +1 and a wrong guess as −1. Cancel that score on a
+wrong return. Pair opposite coin settings and bound their total by the
+matrix inner product inequality. The resulting upper bound is
+2s − 1 − e ≤ 1/√2. With perfect return this proves optimality even for many
+borrowed classical bits. Tightness at intermediate quantum errors is unresolved.
+
+Run `python research/borrowed_room/check_envelope.py` from the repository root.
+The program rebuilds [the classical argument](Envelope.v), rechecks it in
+the Coq kernel, exhausts the four-state encoders and elaborates
+[the quantum argument](Envelope.lean) from source with the book's Lean version.
+The list sizes in the classical count can be padded with unused settings.
+At each fixed tail of the list the two strategies in the proof use exactly
+the eight starts in `endpoints`. Input-independent randomization averages
+the affine inequalities. Giving the decoder a separate copy of the list
+would let it devote both available bits to the coins when k = 1. That
+changes the experiment.
+
+The two-to-one qubit code is a standard random access code. There is no
+priority claim here for either the code or the return bounds. Comparing
+the exact hypotheses with prior work remains part of SOURCES.

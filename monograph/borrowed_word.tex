@@ -1,0 +1,140 @@
+\clearpage
+\subsection{That's my shopping list}
+
+I lend you the back of an envelope. This being a mathematical
+envelope, there's room on the back for precisely one digit, a zero
+or a one. Unfortunately I've written on it.
+
+You're trying to remember how two coins landed. You have one blank
+place of your own. You can read my digit, rub it out, use the place
+for a while, do anything you like. When I come back I'll ask about
+\emph{one} of the coins. I'll toss a third coin then to decide which.
+And I'd like my digit back. I've kept a copy.
+
+If you leave my envelope alone you can remember the first coin
+and take a wild guess at the second. Half the time you get the
+question you wanted. The other half you still have an even chance.
+That's three right answers in four. Can you do better if you borrow
+the whole shopping list?
+
+\paragraph{What survives until I ask?}
+Let the list have $k\ge1$ binary digits. Write $q=2^k$ for the
+number of lists. Make all lists equally likely, independently of
+the two fair coins and the fair question. You have at most $2q$
+different settings when I come back. That includes every scrap of
+information you can use about this trial. You can't see my copy,
+the coins or any notes outside the box. We can agree on random
+numbers in advance, independently of the trial. I'll call a wrong
+list one mistake however many digits you get wrong. Let $s$ be
+the chance of a right coin answer and $e$ the chance of a wrong list.
+
+Fix all the random numbers. For each setting, write down the two
+answers you would give, one to each question. Beside them put the
+list you would return if I asked about the first coin. You've
+written down at most $2q$ triples. There are $4q$ equally likely
+starts. At least half the time something in your triple is wrong.
+You can repeat the argument with the list you'd return for the
+second question. This matters. I never made you promise the same
+list both times.
+
+Add up the chances of the three mistakes. That counts every bad
+triple at least once. Average the two versions and put the random
+numbers back. The coin mistakes contribute $2(1-s)$ and the list
+contributes $e$. Consequently
+\[
+ 2(1-s)+e\ge\tfrac12,\qquad
+ s\le\min(1,\tfrac34+\tfrac12 e).
+\]
+You can have every bit of that allowance. For a fraction
+$\min(1,2e)$ of trials, decided in advance, write the second coin
+over my first digit. Give the list back as it stands. On those
+trials you know both answers and get the list wrong half the time.
+On the rest use your original plan. Here $e$ is the most list
+trouble I'll put up with.
+
+What if I don't trust your account of what you rubbed out? Suppose
+that for each fixed pair of coins, distinct lists still lead to
+distinct settings. At any setting at most one start can have both
+coin guesses right. Its coins must be the guessed pair, and that
+leaves at most one list. Again at least half the starts have a coin
+mistake, even if I never ask for my list. With one borrowed digit,
+each coin pair for which the two lists merge can supply at most
+one extra start with both guesses right. If the fraction of such
+pairs is $c$, at most $4+4c$ of the eight starts have both right.
+Thus $s\le3/4+c/4$, also after averaging. Beating three quarters
+forces a lost distinction inside this box. Some other place could
+still have my digit. We haven't measured any heat.
+
+\paragraph{Give the envelope a quantum neighbour.}
+Keep the list classical and leave it alone. Replace your one blank
+digit by a qubit. There's a familiar trick called a random access
+code. Imagine a compass with four diagonal settings. The first
+coin chooses east or west and the second north or south. Each
+chosen direction gets a component of length $1/\sqrt2$. A qubit
+can use those two components. Reading the requested one gives the
+right sign with chance
+\[
+ s_* = (1+1/\sqrt2)/2,
+\]
+a little over 85 percent. A classical box of the stated size would
+have to give me the wrong list at least $1/\sqrt2-1/2$ of the time
+to match that score. Here my envelope has sat on the table all afternoon.
+
+Here are the matrices so you can check the trick. Use
+\[
+ X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+ Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\quad
+ \rho_{uv}=\tfrac12(I+(uX+vZ)/\sqrt2)
+\]
+for coin signs $u,v=\pm1$. The two squares are $I$ and $XZ+ZX=0$,
+so the last matrix squares to itself and has trace one. It's a
+state. For question one use the two projectors $(I\pm X)/2$ and
+for question two use $(I\pm Z)/2$. Multiply the state by the
+projector for the right sign and take the trace. Both traces give
+$s_*$. Put one copy of this two-dimensional space beside each
+possible list, using mutually perpendicular spaces. Reading which
+space gives back the list exactly.
+
+\paragraph{Could using my list as well improve that score?}
+Allow any quantum encoding in dimension at most $2q$, including
+one which never puts the list in a separate compartment. There
+is no other system at the receiving end correlated with the
+encoding, including a previously shared entangled partner. Fix
+any shared random numbers as before. One measurement for each
+question must supply both the guess and the returned list.
+
+For each possible list $b$, subtract the effect for reporting
+minus and $b$ from the effect for reporting plus and $b$. Call
+the difference $A_b$ for the first question and $B_b$ for the
+second. An effect $P$ is a positive matrix bounded by $I$. A
+state $R$ gives its outcome with probability
+$\langle R,P\rangle=\operatorname{Tr}(RP)$. The effects for
+one question sum to $I$. Write $|H|^2=\operatorname{Tr}(H^2)$
+for Hermitian matrices. This is the sum of the squared absolute
+values of the entries.
+
+For effects $P,Q$ we have $|P-Q|^2\le\operatorname{Tr}(P+Q)$.
+Each eigenvalue between zero and one can only shrink on squaring,
+and $\operatorname{Tr}(PQ)\ge0$ since it is the trace of
+$\sqrt P Q\sqrt P$. Thus each question supplies at most $2q$
+in total squared length. Two states differ by squared length
+at most two by the same argument.
+
+Give a right answer one point, a wrong answer minus one and
+cancel the score if the returned list is wrong. For fixed $b$
+write $R_{uv}$ for the four possible encoded states. Sum the
+expected points over the four starts and both questions. Opposite
+coin pairs put opposite signs on the very same test. Their sum is
+\[
+ \langle R_{++}-R_{--},A_b+B_b\rangle+
+ \langle R_{+-}-R_{-+},A_b-B_b\rangle .
+\]
+Across all lists the $2q$ state differences have total squared
+length at most $4q$. The tests have total squared length at most
+$8q$ since $|A+B|^2+|A-B|^2=2|A|^2+2|B|^2$. Cauchy--Schwarz
+on the lists of entries gives a total at most $4\sqrt2\,q$.
+Divide by $8q$ trials. Cancelling the score changed the average
+by at most $e$. So $2s-1-e\le1/\sqrt2$, also after averaging
+the random numbers. With perfect return this is exactly $s_*$.
+With imperfect return it gives an upper bound. We haven't shown
+that every point on that second line can be reached.
