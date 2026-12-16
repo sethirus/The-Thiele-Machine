@@ -1,8 +1,48 @@
 # Exact tree clocks
 
-How many moves does the reversible pebble game need on a complete binary tree, for a given number of slots and no marks? The paper gives constructions and leaves the exact general tall-tree clock open. This note records exact answers for small trees, the bounds they meet, and one decomposition that holds at the least room.
+How many moves does the reversible pebble game need on a complete binary tree, for a given number of slots and no marks? The paper gives constructions and leaves the asymptotic minimum-room optimum open. This note records exact answers for small trees, the bounds they meet, and one decomposition that holds at the least room.
 
 A tree of height h has N = 2^(h+1) − 1 nodes. A leaf can be placed or lifted at any time. Any other node can be toggled while both its children are held. A placement needs a free slot. **Reach** means the root is first held, with any other pennies still down; this is the cost that matters for a coherent oracle, which runs the play, copies the root and runs the play backward. **Clean** means the root is held alone.
+
+## Four exact clocks at arbitrary stock and budget
+
+[Appendix I.25 and §25.14 of the specification](../../monograph/forest_clock.tex)
+give one recurrence for all heights. Remove the root. The table remembers
+the exact occupied squares in the two branches together. At a picture with
+both child roots and a spare penny, place the root. For a visit, stop here.
+Leaving the answer alone ties up its penny on the way home. Moving the
+answer to a permanent record frees that penny immediately. Copying takes
+one more tick than moving. A record costs one toll in addition to the
+allowed marks for lifts.
+
+Here is what changes on the same fifteen squares. Each entry is a minimum
+number of ticks. An impossible finish has no play at any deadline.
+
+| Pennies | Marks | Visit | Root alone | Move and clear | Copy and clear |
+|---:|---:|---:|---:|---:|---:|
+| 5 | 0 | 29 | impossible | 58 | 59 |
+| 5 | 1 | 25 | 41 | 42 | 43 |
+| 6 | 0 | 24 | 53 | 48 | 49 |
+
+Run from the repository root.
+
+```sh
+python research/uncomputation/decomposition/graphs/check_forest.py
+python -m pytest -q tests/test_forest_clock.py
+python -c 'from research.uncomputation.decomposition.graphs.forest_clock import clocks; print(clocks(3,5,1))'
+```
+
+[Forest](decomposition/graphs/Forest.v) proves the two directions of the
+path recurrence. [Forks](decomposition/graphs/Forks.v) constructs the
+finite trees and proves that a penny per node always suffices.
+[Four](decomposition/graphs/Four.v) computes the least time or proves
+impossibility, then finds the least feasible stock and its optimum.
+The [Python witness generator](decomposition/graphs/forest_clock.py)
+searches just the outward and return distances needed. The tests compare
+it to a separate search that keeps the root, permits repeated visits and
+can delay recording. The table size grows exponentially in the number
+of squares with unrestricted stock. The minimum-room growth rate and
+compact certificates for large numerical instances remain separate questions.
 
 ## How the numbers were found
 

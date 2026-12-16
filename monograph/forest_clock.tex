@@ -1,0 +1,116 @@
+\clearpage
+\subsection{Whose penny is it on the way home?}
+
+Put two pennies on the table and set a third one above them.
+That's the smallest tree with a fork. You've just spent three
+ticks. I'll take the answer now. How long before I can have all
+three pennies back?
+
+If you leave the answer on the tree you'll get two pennies back
+in two more ticks. If you move it to a separate permanent record,
+that takes a tick and releases its penny. Two more ticks empty
+the table. If you copy it into the record instead, somebody still
+has to lift the top penny. We get four different times on a tree
+you could cover with your hand. Three to visit, five to leave the
+answer alone, six to move it and return everything, seven to copy
+it and return everything.
+
+Here is an exact way to get all four times at any height. It has
+a dreadful appetite for paper. The saving is that we can leave
+the top of the tree off the table altogether, and use the same
+pages over again for every deadline. The two branches can take
+turns as often as they like.
+
+\paragraph{Take away the root.}
+What's left is a forest of two trees one height shorter. At
+height zero the forest is empty. Call the empty arrangement $O$.
+Write down every arrangement $B$ in the forest that has both
+child roots occupied and uses fewer than $S$ pennies. These are
+the possible pictures immediately before we place the answer.
+At height zero there's no child test. Even there we need a free
+penny. With no pennies every job is impossible.
+
+Write $D_s(X,Y;a)$ for the following table entry. Put $s$ pennies
+at our disposal and allow up to $a$ marks. How many ticks from
+picture $X$ to picture $Y$ in the forest? Write infinity for an
+impossible trip, including any picture too big for the room.
+Here's how to fill in the table using just addition and taking
+the smaller number.
+
+List the fitting pictures in any order. You can make the list for
+a tree by taking two lists from one height lower, pairing their
+pictures and putting a zero or one above each pair. Begin a leaf
+with the two pictures empty and occupied. Discard anything too
+large as you go. For the forest stop before adding the top digit.
+A move changes just one digit. Placing needs both children, if
+there are any. Lifting without them takes a mark. A paid lift
+where a free one would do can always be replaced by the free one.
+
+On the first page allow no intermediate picture. Enter zero on
+the diagonal and one for an allowed move within the mark allowance.
+Leave the rest at infinity. Make a page for every allowance from
+zero to $M$. For the next picture $Z$ on our list replace each
+old entry $d$ by
+\[
+ d'(X,Y;a)=\min\left(d(X,Y;a),\;
+   \min_{i+j\le a}\{d(X,Z;i)+d(Z,Y;j)\}\right).
+\]
+Use the old pages on the right. Now $Z$ too can be an intermediate
+picture. Why does one use of $Z$ do? If the trip comes there twice,
+cut out everything between the first and last arrival. We're back
+on the very same numbered squares, and neither the ticks nor the
+marks increased. Thus we have either the old trip or two old trips
+meeting at $Z$. Conversely either choice gives the trip advertised.
+Induction down the list gives $D$. Circle the winning choice at
+each step. Reading those circles backwards recovers the actual moves.
+
+\paragraph{Four clocks.}
+Minimize over the pictures $B$ above, and over nonnegative integers
+$i,j$ with $i+j\le M$. There is one stock $S$ for the whole job.
+The marks below pay only for lifts. Either permanent record also
+costs its one toll.
+\[
+\begin{aligned}
+ R &= 1+\min_B D_S(O,B;M),\\
+ C &= 1+\min_{B,i,j}\{D_S(O,B;i)+D_{S-1}(B,O;j)\},\\
+ W &= 2+\min_{B,i,j}\{D_S(O,B;i)+D_S(B,O;j)\},\\
+ W_{\rm copy} &= W+1 .
+\end{aligned}
+\]
+An empty minimum is infinity. $R$ is the first visit. $C$ leaves
+the root alone. $W$ moves the answer into the record and clears
+the table. The fourth clock copies it and clears the table.
+
+Cut a visit just before its first placement at the root. For a
+clean finish cut just before its \emph{last} placement there.
+Erase every earlier move at the root. Nothing below it needs that
+penny. Every remaining move therefore still fits and its children
+are just as they were. After the last placement the root holds
+one penny all the way home. That explains the $S-1$. Both
+pieces can be joined by placing the root, so both bounds are exact.
+
+For a permanent answer take the first root placement, move the
+answer immediately and cross out all later instructions at the
+root or record. The remaining moves still fit. If copying, lift
+the root immediately after copying. Its children are still in
+place. Some lift had to occur in order to finish empty, so we
+can afford that tick. Both forms leave all $S$ pennies available
+for the forest trip home. In reverse, join the indicated trips
+with precisely those instructions. This proves the other two
+formulas, including a refusal when there's no way to get home.
+
+With no marks every forest trip runs backwards at the same price.
+So $W=2R$. For $C$ add the two outward times to \emph{the same}
+picture, with $S$ pennies and with $S-1$. Choosing a different
+picture for each is like buying a return ticket from a town you
+never got to. To get the clock in minimum room take the first
+finite answer for that job as $S$ goes from one to the number of
+nodes. At that last stock we can leave every penny down, then
+lift from the top down without a mark. For a clean finish leave
+the very top alone. No larger stock could put a second penny on
+a square.
+
+This finite recurrence doesn't tell me how fast the minimum-room
+clock grows as the trees get taller. The pages remember the
+positions of the pennies. Finding when I can tear most of those
+pages out is the hard part.
