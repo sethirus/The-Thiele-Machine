@@ -10,14 +10,15 @@ variable {S I : Type} [Fintype S] [DecidableEq S] [Fintype I]
 variable (D : Finset S) (f : I → S → S) (k : I → ℕ)
 
 theorem trim (start : D.Nonempty) {m U} (h : Whole D f k m U) :
-    ∃ d < m, ∃ L C, Degree.Cert D f k 1 d L (Fintype.card S) C := by
+    ∃ d < m, ∃ L C, Degree.Cert D f k 1 d L (Fintype.card S) C ∧
+      ∀ y, need D f k (Fintype.card S) y ≤ C 0 y := by
   classical
   let C (j : ℕ) := U (m-j)
   let active := (range (m+1)).filter fun j => ∃ y, 0 < C j y
   have low : 0 ∈ active := by
     obtain ⟨y,hy⟩ := start
     refine mem_filter.mpr ⟨by simp, y, ?_⟩
-    have t := h.init y
+    have t := (grow D f k y (Nat.zero_le _)).trans (h.init y)
     simpa [C,need,hy] using t
   let d := active.max' ⟨0,low⟩
   have hit (j) (hj : j ∈ active) : j < m := by
@@ -28,7 +29,9 @@ theorem trim (start : D.Nonempty) {m U} (h : Whole D f k m U) :
   have lt := hit d hd
   have indexEq (j) (hj : j ≤ d) : m-j = m-(j+1)+1 := by omega
   let L := univ.sup (C 0) + 1
-  refine ⟨d,lt,L,C,by decide,Nat.succ_pos _,?_,(mem_filter.mp hd).2,h.init,?_,?_,?_⟩
+  refine ⟨d,lt,L,C,?_,h.init⟩
+  refine ⟨by decide,Nat.succ_pos _,?_,(mem_filter.mp hd).2,
+    fun y => (grow D f k y (Nat.zero_le _)).trans (h.init y),?_,?_,?_⟩
   · intro y
     by_contra! nz
     have next : d+1 ∈ active := mem_filter.mpr
@@ -56,7 +59,8 @@ theorem trim (start : D.Nonempty) {m U} (h : Whole D f k m U) :
       exact hit _ (by omega)
 
 theorem certificate (pos : ∀ a, 0 < k a) (start : D.Nonempty) (e : Rate D f k 0) :
-    ∃ d < Fintype.card S, ∃ L C, Degree.Cert D f k 1 d L (Fintype.card S) C := by
+    ∃ d < Fintype.card S, ∃ L C, Degree.Cert D f k 1 d L (Fintype.card S) C ∧
+      ∀ y, need D f k (Fintype.card S) y ≤ C 0 y := by
   obtain ⟨p,m,v,r,h⟩ := DeskColumns.columns D f k pos start e
   rw [Real.exp_zero] at h
   obtain ⟨U,hU⟩ := whole pos h
@@ -66,7 +70,7 @@ theorem certificate (pos : ∀ a, 0 < k a) (start : D.Nonempty) (e : Rate D f k 
 theorem classification (pos : ∀ a, 0 < k a) (start : D.Nonempty) (e : Rate D f k 0) :
     ∃ d < Fintype.card S, ∃ A B : ℕ, ∀ t ≥ d + Fintype.card S,
       width D f k t ≤ (t+1)^d * A ∧ (t+1)^d ≤ B * width D f k t := by
-  obtain ⟨d,lt,L,C,h⟩ := certificate D f k pos start e
+  obtain ⟨d,lt,L,C,h,_⟩ := certificate D f k pos start e
   exact ⟨d,lt,by simpa using Degree.bounds h pos⟩
 
 end DeskCritical

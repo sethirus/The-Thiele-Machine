@@ -38,6 +38,10 @@ REPORTS = {
     "DeskProfile": ("extra", "nonzero", "profile"),
     "DeskWave": ("collect", "shift", "lead", "upperRow", "orderRow", "combine", "size", "cover", "rounded", "upper", "follows", "lower"),
     "DeskGrowth": ("ceiling", "floorBound", "classification"),
+    "DeskShape": ("support", "shape"),
+    "DeskResolvent": ("source", "comparison"),
+    "DeskSeries": ("collect", "weighted", "best", "constant"),
+    "DeskPole": ("upper", "lower", "order", "unique", "rule"),
     "ReserveGap": ("formula", "small", "attain", "minimum"),
     "ReserveDesk": ("reading", "machine", "lower", "construct", "fractions", "gap"),
 }
@@ -87,6 +91,7 @@ def replay(tmp):
     print("X:thiele_machine_math_spec:spec:desk-threshold")
     print("X:thiele_machine_math_spec:spec:desk-spectrum")
     print("X:thiele_machine_math_spec:spec:desk-degree")
+    print("X:thiele_machine_math_spec:spec:desk-pole")
     for row, slug in zip("efghij", (
             "quantum-desk", "desk-loss", "desk-forever", "desk-rate", "desk-reserve", "desk-paths")):
         print(f"X:thiele_machine_math_spec:spec:{slug}")

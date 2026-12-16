@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "54d815aed7eb9ea10ddd865b587ae12a3c3fdfe0f323c249de65e43e01af4e73"
+INVENTORY_DIGEST = "6efdc12799d5a1efb431136f09d036d91c68e71626ba0bdd6ce201c91ae0824c"
 
 
 @dataclass(frozen=True)
@@ -1128,8 +1128,8 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "bcfe73e4f6dfd6184d46dd8c2d04ee46e603cb7fc4b024c20c0327fae225bc47",
-    SPEC: "d3c793990f7713fde213b1a07fff7c738b17ce02ffd1434150e522ea0d86a932",
+    BOOK: "27fae6f50489b56d0c59b7376ed46c6810595d390a144c3afb0416d31d69969d",
+    SPEC: "eafec747cecf730b00e3d48a541e531033a819892e3078f5145ed93590bda6ca",
     MAP: "1fea3068a9f825994b51f1e66a5d3a4daecd7c9e4ecd16050cd0e757aefd25e7",
 }
 
@@ -1224,12 +1224,17 @@ OUTSIDE_EVIDENCE = {
 
 
 DESK_LIMIT_EVIDENCE = {
+    "monograph/desk_pole.tex": "4492cac8029a5e73aadd3cec6ea990527459733c05c00ea1235e89173f8fd8c0",
+    "research/frame/DeskPole.lean": "a9b8ca46b49762ea8d09007698f42def6ce60c2c5c6513fa7b3ab34a1338141f",
+    "research/frame/DeskSeries.lean": "3922c165d1ed23d0f695f932186b22fff9c6d511c29afbc88be37f16be67ba6d",
+    "research/frame/DeskResolvent.lean": "43b10e25386fec186377de175d52e3a91688c2ad214ee5aa74ac68f490646cbf",
+    "research/frame/DeskShape.lean": "4bb5a77692bf971d33cdcbb7743c18d1e2f9bf5908a79a1de0c4f04e58140939",
     "monograph/desk_degree.tex": "ec553a79b7e40f5c8cc9ea25fac279b1d89bee510d9ae734943fd6552ba29bd1",
     "research/frame/DeskGrowth.lean": "3d89af5c6d3d140c036020b509cf98ac99f7f28c63c0a7b2b8775ae7f9386187",
     "research/frame/DeskWave.lean": "0797e5f96511cd82bb97d90300738c696c074dab272adcf656e6db5b8100815b",
     "research/frame/DeskProfile.lean": "842ecf603dc5882ce0f4aebeac37d3253b31586eabc0d5e28706e902daa62ed0",
-    "research/frame/DeskCritical.lean": "0eef3961833bd3fb15bbe8bf8b70ea5c65589d53812f023f990b1514f4d064dd",
-    "research/frame/DeskRound.lean": "ec1ab26d042d9c20706247ebe1f54abe3600b396602bc11e9a766c82ca032d20",
+    "research/frame/DeskCritical.lean": "557a2156208fdb112d8108fb86c19949642706fd1cb9662c8b2424cca902ea5a",
+    "research/frame/DeskRound.lean": "fcd7a38ff90b720534786dfc2f3118a1e76be9d15cda81406f903f7503060749",
     "research/frame/DeskColumns.lean": "daf68ba7209fc4e9d2200ba217e971e8acdf588a867e3dc47ec36c01101d83d8",
     "research/frame/DeskClip.lean": "001835a2c0b09062874d934d571a78180a15ebb975c9c2e00a55dc310bd525f4",
     "research/frame/DeskRational.lean": "f6a42e72bb10269a9786ad54e5c27b64a0deb1129f538f4281003789bb1ec180",
@@ -1262,14 +1267,14 @@ DESK_LIMIT_EVIDENCE = {
     "monograph/desk_loss.tex": "cf86fdea649dbec0304acfca73482af7c7cdc58979436a006829f761eaf8cf93",
     "monograph/desk_forever.tex": "f1b4af2fd896595fc309e4dd681793f18de3b2a4ec244f23cf230aae97ce640d",
     "monograph/desk_rate.tex": "4453d67e63e7d58e89b5b74a8a1a0fc1c547bbb8213985bfcea0720f551eeb26",
-    "research/frame/check_desk_limits.py": "fc49364e2cdcf413539c73c22ce782e0d800acbe8a991179aec8201aa20d5d59",
+    "research/frame/check_desk_limits.py": "27e46ec536803d1eca8f6893ce79cc05d227259ddf94fd1d1ffc00e81fc05a73",
     "research/frame/DeskCounts.v": "21db9b142952ac54f39473473811956d0ee9c56a0c8dd5d4f08918ef45e35c06",
     "research/frame/QuantumDesk.lean": "2635023cb325c6d7c901e0a0999c02a1d2787c34e3c0a59466f95e1a326f5dcc",
     "research/frame/DeskLoss.lean": "935047a151bc0e0de80786903773ff29a2a9f53f426f6781894b4f7720629aa2",
     "research/frame/DeskForever.lean": "13725734c9ad90cf74e77977ffce3a701b23b8b06560093c2058c6fdd3b8c3db",
     "research/frame/DeskRate.lean": "e80add0c6f1ab83964d9417a8bbb45d02985c7ea7014c29e4176450c698a299f",
     "research/frame/desk_limits.py": "1c99196416de6f3ad4987d178c77ca95f5822cb7b4f8ad81e3d9855d518a88cf",
-    "research/frame/desk_limits.md": "af160d5aef3c6cf2bf611a2db452185c2d1e381aed063c5b3a8a6543a23bed7c",
+    "research/frame/desk_limits.md": "a6ebb25786e6448dd66e7794129364caeb2ed2c96e98b3663a3d14f4d9a75cec",
     "research/frame/button_room.py": "aaa685fe215fe03e2f1ced1830552626009fe407d6f033b201eedf952926208f",
     "tests/test_book_ledger.py": "491d1d6dc8f10901976ea32e8388111cd4caf35bc604fe46048d2e194b8bf79c",
     "tests/test_desk_limits.py": "734fee4cf4f851c76d96055c3480bd786625616d2bb335583282daa71e78d75e",
@@ -1316,6 +1321,10 @@ DESK_LIMIT_SCOPES = {
     "X:thiele_machine_math_spec:spec:desk-degree": (
         "cae979713528250eae12c57c81a145e3fd16e53136276a55814f48a638eabd05",
         ("X:thiele_machine_math_spec:spec:desk-spectrum",),
+    ),
+    "X:thiele_machine_math_spec:spec:desk-pole": (
+        "8377b3bf747ccc6fc4059b9ff1744b501f37186ff1cc6d35c56c2b262bc12010",
+        ("X:thiele_machine_math_spec:spec:desk-degree",),
     ),
     "L-92h": (
         "a58a9b111771ce78cf76f14f4b5918da6d0eee82a6ef29dd7f330411619633c9",

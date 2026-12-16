@@ -61,7 +61,7 @@ $(I-zP)^{-1}\mathbf 1$ in the [research note](review.tex) has the
 same order at $b=1/z$, since the two vectors differ by a factor
 of $b$. The note's largest positive base is therefore the greatest
 real root of this common polynomial. Its multiplicity minus one
-is the proposed degree. Taking a product in place of the least
+is the degree by [the pole theorem](../../../monograph/desk_pole.tex). Taking a product in place of the least
 common multiple would wrongly add orders from different policies.
 For example, an identity matrix of any positive dimension gives
 $q(b)=b-1$.
@@ -79,5 +79,36 @@ groups at bases 1, 2 and 3/2. Both calculations rely on SymPy for
 exact algebra.
 
 The order theorem in Lean does not assume these programs are correct.
-A formal identification of the degree from the largest pole remains
-separate from the existence proof. No historical priority is asserted.
+[DeskPole.rule](../DeskPole.lean) checks the pole theorem separately.
+It uses a quotient of polynomials on the original reachable states.
+The Python code, grouping and polynomial elimination are outside Lean.
+No historical priority is asserted.
+
+## What the formal proof compares
+
+[DeskShape.shape](../DeskShape.lean) supplies a single degree d for the
+rounded width and the column equations. At zero rate the integer array
+covers the whole column after n steps. This permits R zero there. At
+positive rate the spare column R comes from the extra coefficient.
+
+[DeskResolvent.source](../DeskResolvent.lean) constructs the rational
+response to a column of ones on reachable places from the adjugate and
+characteristic polynomial. Retention with forcing zero on all unreachable
+places gives zero there for b above the boundary. Each real table is
+represented on the live places. The comparison lemma uses the largest
+ratio of a difference to a strictly passing sheet. It checks one
+arbitrary table at a time and makes no assumptions about the sequence
+of winning rows in the rounded recurrence.
+
+[DeskSeries.weighted](../DeskSeries.lean) proves the cancellation for
+the finite weighted sum of the columns. [DeskPole.Order](../DeskPole.lean)
+bounds every absolute response after multiplication by $(b-a)^{d+1}$
+on approach to the maximum base a from above. A single fixed table
+and coordinate stay bounded away from zero after the same multiplication.
+DeskPole.unique checks uniqueness of this exponent. For rational
+functions this is the largest pole order. Factor numerator and
+denominator into powers of b−a times polynomials nonzero at a. The
+remaining quotient approaches a finite nonzero limit. A zero numerator
+contributes no pole. In the note the variable is reciprocal, with
+$1/b-1/a=(a-b)/(ab)$ and a positive boundary, so this substitution
+preserves pole orders.

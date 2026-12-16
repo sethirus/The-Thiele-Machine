@@ -70,7 +70,7 @@ structure Whole (D : Finset S) (f : I → S → S) (k : I → ℕ)
     (m : ℕ) (U : ℕ → S → ℕ) : Prop where
   base : ∀ y, U 0 y = 0
   dead : ∀ y, seed D f k y = 0 → ∀ j ≤ m, U j y = 0
-  init : ∀ y, need D f k 0 y ≤ U m y
+  init : ∀ y, need D f k (Fintype.card S) y ≤ U m y
   pay : ∀ j < m, ∀ a y, (∑ x ∈ univ.filter (fun x => f a x = y), U (j+1) x)
       ≤ (U (j+1) y + U j y) * k a
   fill : ∀ y, (∀ j < m, U j y = 0) ∨ ∃ a, ∀ j < m,
@@ -119,10 +119,8 @@ theorem whole (pos : ∀ a, 0 < k a) (h : Chain D f k 1 p m v r) :
     fun j hj a y => (step j hj a y).1,?_⟩
   · intro y
     apply compare (exactNat _) (close m le_rfl y) (by simpa using one)
-    have low : (need D f k 0 y : ℝ) ≤ seed D f k y := by
-      unfold seed
-      exact_mod_cast grow D f k y (Nat.zero_le _)
-    refine low.trans ((le_mul_of_one_le_left (Nat.cast_nonneg _) sr).trans ?_)
+    change seed D f k y ≤ _
+    refine (le_mul_of_one_le_left (show 0 ≤ seed D f k y from Nat.cast_nonneg _) sr).trans ?_
     rw [mul_assoc]
     exact mul_le_mul_of_nonneg_left (critical D f k h y) ps.le
   · intro y

@@ -105,9 +105,9 @@ maximum of sums is subadditive. The partial sums increase with time
 and the geometric tail starting at 2/3 sums to two, giving the
 factor three used in the test.
 
-The Lean classification is an existence theorem. The six-page
-[note](review.tex) proposes finding d by taking the largest pole order
-over all policies and subtracting one. The Lean proof uses one
-maximizing policy, the reachable seed and a finite array instead.
-Agreement with that separate algorithm on the examples does not
-certify its general implementation. Prior work remains to be checked.
+The [pole theorem](../../../monograph/desk_pole.tex) and
+[DeskPole.rule](../DeskPole.lean) identify the degree as the largest
+pole order minus one. The [calculator](poles.md) uses a separate
+implementation with grouping and exact elimination. The formal proof
+covers the mathematical rule. It does not certify the Python program
+or establish publication priority.

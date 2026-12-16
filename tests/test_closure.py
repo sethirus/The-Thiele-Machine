@@ -2248,3 +2248,15 @@ def test_rounded_degree_requires_critical_and_positive_rate_proofs():
     assert "monograph/desk_degree.tex" in proof.files
     with pytest.raises(ValueError, match="desk-degree: missing"):
         proof.replay(gate.ROOT, {"research/frame/check_desk_limits.py": {previous}})
+
+
+def test_pole_rule_uses_the_same_degree_as_the_rounded_bound():
+    key = "X:thiele_machine_math_spec:spec:desk-pole"
+    previous = "X:thiele_machine_math_spec:spec:desk-degree"
+    proof = gate.REVIEWS[key]
+    assert proof.requires == (previous,)
+    assert {"monograph/desk_pole.tex", "research/frame/DeskShape.lean",
+            "research/frame/DeskResolvent.lean", "research/frame/DeskSeries.lean",
+            "research/frame/DeskPole.lean"} <= proof.files.keys()
+    with pytest.raises(ValueError, match="desk-pole: missing"):
+        proof.replay(gate.ROOT, {"research/frame/check_desk_limits.py": {previous}})

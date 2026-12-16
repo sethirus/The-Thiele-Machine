@@ -1,0 +1,61 @@
+\paragraph{How do I find the power?}
+There's a short calculation for a small desk. Make all the tables
+on reachable places, including the choices to keep an entry. For
+each table $T$ solve the linear equations
+\[
+                    bw=Tw+\mathbf 1
+\]
+with a letter $b$ in place of a number. The last column on the
+right is all ones. Each answer is a fraction of polynomials. Cancel
+common factors. Count how many factors $b-\lambda$ remain in its
+denominator. This count is the order of the pole, zero if there's
+no pole. Take the largest count over all places and tables.
+\emph{Subtract one.} That's $d$.
+
+For instance, take four places, all permitted starts. Give each place
+a button of its own. The first two buttons each bring the first pair
+to their place and leave the second pair alone. The last two buttons
+each bring all four to their place. Give every button one ticket.
+On a column constant within the pairs the winning sums are $2x$ and
+$2x+2y$, where $x,y$ are the two entries. From all ones the counts
+are $2^t$ and $(t+1)2^t$, so $\lambda=2$. The winning table gives
+\[
+                 x=\frac{1}{b-2},\qquad
+                 y=\frac{1}{b-2}+\frac{2}{(b-2)^2}.
+\]
+See the extra factor. It records the first pair feeding the second.
+Without that feed the two pairs can both double forever and the
+largest order is only one.
+
+\paragraph{Why no other table can do better.}
+Fix $b>\lambda$. For any table $T$, if $bs-Ts\le bt-Tt$, then
+$s\le t$. Indeed take a passing sheet $v$ for the strict test.
+Then $bv>Tv$ at every reachable place, retention included.
+If the largest ratio $(s_i-t_i)/v_i$ were positive, call it $M$.
+At a place attaining it,
+$bMv_i\le (T(s-t))_i\le M(Tv)_i<bMv_i$.
+In particular the linear solution $w$ exists by the spectral
+bound and is nonnegative by comparison with zero.
+
+Keep the columns $C_j$ and winning table $P$ from the preceding
+proof. At rate zero put $R=0$. In either case
+\[
+ G(C_j)=PC_j=\lambda(C_j+C_{j+1}),\qquad
+ G(R)+\mathbf1\le\lambda R+C_0.
+\]
+Write $x=b-\lambda$ and take $0<x\le1$. Form
+\[
+               Z(x)=\sum_{j=0}^d x^{d-j}\lambda^j C_j .
+\]
+The same rows win in this sum. Cancel consecutive terms to get
+$bZ-G(Z)=bZ-PZ=x^{d+1}C_0$. Put $Y=Z+x^{d+1}R$.
+For every $T$ we have $bY-TY\ge x^{d+1}\mathbf1$, so comparison
+gives $x^{d+1}w\le Y$. This stays bounded down to $x=0$.
+
+For $T=P$ choose a fixed $K>0$ with $C_0\le K\mathbf1$.
+Comparison the other way gives $Z\le Kx^{d+1}w$. At a positive
+entry of $C_d$, the left side stays above or equal to the positive
+number $\lambda^d C_d$ at that place. Thus the largest order is
+exactly $d+1$. A smaller order would send that product to zero.
+A larger one would make it unbounded. This calculation finds the
+power even when the desk changes its winning rows during the run.

@@ -48,7 +48,8 @@ See the [definition audit](definition_audit.md) for the path formulation of
 92e and the difference between buying a wheel and testing one you own.
 The supplemental proofs check [fixed budgets](FixedWheel.lean),
 [Kraus trials](KrausDesk.lean), [degree certificates](Degree.lean)
-and [integer reserve arithmetic](ReserveGap.lean). The pole calculation and both priority comparisons remain under review.
+and [integer reserve arithmetic](ReserveGap.lean). [DeskPole.rule](DeskPole.lean) relates the degree to the largest pole
+order. Both priority comparisons remain under review.
 [The machine proof](ReserveDesk.lean) gives both directions from the actual
 button table. [Coq](ReserveButtons.v) checks membership against the
 foundation definition. [Try the wiring](growth/reserve.md#try-the-wiring).
