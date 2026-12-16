@@ -122,15 +122,15 @@ Contents
   25.11 What has to stay down to run at full speed? . . . . . . . . . . . . . . . . . . . . 228
   25.12 What if you get to read the row again? . . . . . . . . . . . . . . . . . . . . . . . 232
   25.13 You can have the answer. I want my pennies back. . . . . . . . . . . . . . . . . 235
-  25.14 Whose penny is it on the way home? . . . . . . . . . . . . . . . . . . . . . . . . 270
+  25.14 Whose penny is it on the way home? . . . . . . . . . . . . . . . . . . . . . . . . 273
 
-26 What’s shown, what’s chosen, what’s argued (book chapter 23)                                  271
-  26.1   What did the reader get? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 282
+26 What’s shown, what’s chosen, what’s argued (book chapter 23)                                  274
+  26.1   What did the reader get? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 285
 
 
 
                                                 3
-    26.2   Could the tape clerk keep the whole thing? . . . . . . . . . . . . . . . . . . . . 283
+    26.2   Could the tape clerk keep the whole thing? . . . . . . . . . . . . . . . . . . . . 286
 
 
 1    Notation
@@ -12830,6 +12830,193 @@ even if two walks leave the same number of pennies down, check the spots before 
 come back by the other one.
 
 
+What if neither of us finishes first? Try this with me. You take the right branch. I’ll take
+the left. We get thirteen pennies between us. I’ll even let you have all thirteen to begin with,
+which is extremely generous of me until you find out when I want eleven of them back.
+After 132 moves you leave two pennies, on 5 and 13. I spend 160 moves putting four on 7, 8, 9
+and 10. At this point we’ve made 292 moves between us. Have a look at 1 and 2, the two places
+we need to get to the top. Both empty.
+You add 29, 30 and 62 in 25 moves. Now watch my four pennies. I can put one on 4 because I
+have 9 and 10, and one on 3 because I have 7 and 8. That lets me put one on 1. I can even lift 4
+and 3 again. Your turn. Put one on 14 using 29 and 30, put one on 6 using 13 and 14, lift 14
+and put one on 2. We’re there. Twelve pennies down, one in my hand.
+
+                       turn   moves    most down      occupied at the pause
+                       you      132           13      5, 13
+                       me       160           13      5, 7, 8, 9, 10, 13
+                       you       25           13      add 29, 30, 62
+                       me         5           12      add 1
+                       you        4           12      add 2, 6
+                       top        1           13      add 0
+                       you        4           13      lift 2, 6
+                       me         5           13      lift 1
+                       you       27           13      lift 29, 30, 62
+                       me       168           13      0, 5, 13
+                       you      136           13      0
+
+
+                                                249
+The top goes on at move 327. Read the rest of that table slowly. Our pauses go by in reverse
+order, but the prices don’t. The penny on top has taken a job and won’t be coming back. The
+turn that took you 25 moves going out takes you 27 coming home. My 160 becomes 168 and
+your 132 becomes 136. That’s 327 + 4 + 5 + 27 + 168 + 136 = 667. We’ve saved eighteen moves.
+
+
+The eleven turns. This time number the whole tree just once, from 0 to 126. The number in
+the margin tells you which turn in the table to follow, counting from one. Read the places on
+that line and its continuation lines from left to right. Start with an empty set. For a number
+below 63 check that twice the number plus one and twice the number plus two are both in the
+set. Change membership of just the number you read. Count after each change. The last two
+columns above give the check on each turn, including pennies left by the other player. The
+additions and lifts in the last column give the net change since the previous pause.
+
+ 1 | 118 117 58 116 115 57 28 114 113 56 112 111
+   | 55 112 111 27 13 28 58 118 117 57 116 115
+   | 27 56 114 113 112 111 55 112 111 102 101 50
+   | 100 99 49 100 99 24 98 97 48 96 95 47
+   | 23 48 11 24 104 50 103 102 51 104 106 103
+   | 105 101 52 98 25 52 108 106 107 105 53 108
+   | 110 107 109 97 54 96 26 54 12 95       5 12
+   | 54 26 54 110 109 108 107 53 108 107 106 105
+   | 52 25 52 106 105 104 103 51 104 103 102 101
+   | 50 24 11 24 50 102 101 100 99 49 100 99
+   | 98 97 48 23 48 98 97 96 95 47 96 95
+ 2 | 94 93 46 92 90 89 44 88 87 43 21 44
+   | 91 89 45 88 22 87 10 22 46 94 93 45
+   | 92 91 89 44 21 44 90 89 88 87 43 88
+   | 87 86 85 42 82 81 40 80 79 39 19 40
+   | 84 82 83 81 41 80 20 79        9 20 42 86
+   | 85 41 84 83 82 81 40 19 40 82 81 80
+   | 79 39 80 79 76 75 37 75 74 73 36 72
+   | 71 35 17 36 78 74 77 73 38 72 18 71
+   |   8 18 38 78 77 75 37 76 75 74 73 36
+   | 17 36 74 73 72 71 35 72 71 68 67 33
+   | 68 67 66 65 32 64 63 31 15 32 70 66
+   | 69 65 34 64 16 63       7 16 34 70 69 68
+   | 67 33 68 67 66 65 32 15 32 66 65 64
+   | 63 31 64 63
+ 3 | 122 121 60 120 119 59 29 60 126 122 125 121
+   | 62 126 125 124 123 59 61 120 30 61 124 123
+   | 119
+ 4 |   4   3   1  4   3
+ 5 | 14    6 14   2
+ 6 |   0
+ 7 |   2 14    6 14
+ 8 |   3   4   1  3   4
+ 9 | 123 124 61 30 119 61 120 123 59 119 124 125
+   | 126 62 121 125 122 126 60 29 119 59 119 120
+   | 60 121 122
+10 | 63 64 31 63 64 65 66 32 15 32 65 66
+   | 67 68 33 67 68 69 70 34 69 16          7 63
+   | 16 69 34 64 69 67 70 68 33 65 67 66
+   | 68 32 15 31 63 64 32 65 66 71 72 35
+   | 71 72 73 74 36 17 36 73 74 75 76 37
+   | 75 76 77 78 38 18       8 71 18 72 38 73
+   | 77 74 78 36 17 35 71 72 36 73 74 75
+
+
+                                             250
+   | 76 37 75 76 79 80 39 79 80 81 82 40
+   | 19 40 81 82 83 84 41 83 85 86 42 20
+   |   9 79 20 80 42 81 85 82 86 40 19 39
+   | 79 80 40 81 82 83 41 83 84 87 88 43
+   | 87 88 89 90 44 21 44 89 90 91 92 45
+   | 93 94 46 22 10 87 22 88 45 89 91 90
+   | 92 44 21 43 87 88 44 89 90 46 93 94
+11 | 95 96 47 95 96 97 98 48 23 48 97 98
+   | 99 100 49 99 100 101 102 50 24 11 24 50
+   | 101 102 103 104 51 103 104 105 106 52 25 52
+   | 105 106 107 108 53 107 108 109 110 54 109 26
+   | 110 12    5 95 12 26 107 108 53 96 107 108
+   | 109 110 54 105 109 106 110 52 25 97 52 101
+   | 105 103 106 104 51 102 103 50 104 24 11 98
+   | 24 48 23 47 95 96 48 97 98 99 100 49
+   | 99 100 50 101 102 111 112 55 111 112 113 114
+   | 56 27 56 115 116 57 117 118 58 28 13 111
+   | 28 112 57 56 27 55 111 112 56 113 114 115
+   | 116 58 117 118
+
+
+How could I possibly rule out a shorter walk? Take a photograph just as the penny goes
+on the top for the last time. On the left I have two ways of getting to the photograph. One is
+what I actually did. The other is what I did afterwards, read backwards. The second starts with
+an empty left branch too. It has one penny less to play with. I have the same two lists on the
+right.
+Suppose you could buy the cheapest outward trip to Paris and the cheapest ticket home from
+Rome. There’s a small matter of getting from Paris to Rome. That’s why I price the two lists
+on one side at the same photograph before comparing sides.
+Here is my whole counting recipe. It’s a computer calculation. I include the intermediate
+counts so you can tell where we first disagree if you try it. The test on slips above explains the
+arithmetic. The check on the printed walk and the check on this much larger table are separate.
+The table still awaits formal verification.
+
+  1. Make two cards for a leaf, empty and occupied, one move apart. Build upwards five times.
+     A position is the top bit of the little tree together with its two child cards in either order.
+     Start empty and follow every arrow on either child. Flip the top bit whenever both child
+     tops are occupied. Stay within thirteen. Count the top bit and both child loads in the
+     load.
+
+  2. Put positions of equal load and equal top bit on the same card if their distance lists below
+     agree. Give that card every exit of every position on it. I may just have put Paris and
+     Rome on the same card. That gives me a free ride. It can only make the price I calculate
+     too low. Inductively every real walk has a walk of the same loads and length among the
+     cards. The induction starts at the leaf. On the next tree, a move is either a child move we
+     kept or a top flip whose two permissions we kept.
+
+  3. For the list take the shortest distances from empty with each supply from thirteen down
+     to two, stopping at five on the last tree. Give unreachable positions a separate sign. At
+     height four add distances from the nearest position with at most one penny using supplies
+     ten, nine and eleven. At height five add three more distances. Start with nine pennies,
+     drop to six when at most three are down, and take the cheapest trip with that change.
+     Also use ten dropping to seven at up to three down, and eleven dropping to eight at up to
+
+
+                                               251
+     four down. For each change start the second search from every eligible position at its first
+     search price. These extra numbers decide whom I let ride for free. They impose no rule on
+     the players.
+
+                            height      positions      cards   directed exits
+                                 1              6          6              10
+                                 2             42         36             108
+                                 3          1,327        361           1,634
+                                 4         88,854     12,497         101,174
+                                 5     18,601,715    182,986       1,830,504
+
+  4. Walk the last cards from empty in order of time. Keep the first five peaks on each slip.
+     At load n keep entries through min(n, 5), taking the larger of each old entry and n, with
+     missing entries starting at zero. Round each retained entry below seven up to seven. This
+     rounding disappears in the subtraction below and commutes with taking a larger peak.
+     Drop a slip if that card has one at least as fast with every peak as low or lower. The same
+     update preserves that comparison on every continuation, so this loses no bargain. A return
+     to empty can start afresh. The search ends because there are finitely many cards and slips
+     and the first visit to any pair is cheapest. I get 14,058,017 surviving offers, counting the
+     start.
+
+  5. Take each card with its top occupied and load at most eleven. Pair any two offers on
+     it, charging the sum of the times. The second needs first peak at most twelve. For the
+     first subtract eight from each peak, for the second seven, replacing negatives and missing
+     entries by zeros. Keep the cheapest price at each load for each pair of these five-place lists.
+
+  6. Take two such pairs with loads adding to at most twelve. For the two outward lists a, b
+     reject the bargain if any i, j from one through five have both ai + j > 5 and bj + i > 5.
+     Do the same for the two homeward lists. Adding back what we subtracted shows that
+     every rejection violates the sharing test. Ignoring later entries can only let more bargains
+     through. Add the two prices and one move for the top. Here are the minima by the smaller
+     load.
+
+                        smaller load      1     2      3     4     5     6
+                          moves         713   671    675   667   667   667
+
+Every clean play pays at least the smallest entry if these counts are right. Extra flips of the top
+before its final placement can be left out. No move below it asks for it.
+If the table stands, we know the price exactly. The thirteenth penny saves 723 − 667 = 56 moves.
+The twelfth saved 783 − 723 = 60. That answers the question about diminishing savings for
+these three supplies on this particular tree. On the tree one level down the thirteenth penny
+saves 241 − 225 = 16, so the taller tree gains more from that penny. We still need to check other
+heights and supplies before making either comparison a general rule.
+
+
 Who goes first? I’m going to need four pennies. You’ll need five. We’ve got six.
 I can almost hear the drawer opening. Hang on a minute. Here’s what each of us actually does.
 Read across. Each number tells you how many pennies are out on that side after a move. I’ve
@@ -12838,7 +13025,8 @@ put in the two zeros so we have somewhere to start.
                                 me 0 1 2 3 4 3 2 1 2
                                 you 0 1 2 3 4 5 4 3
 
-If you do your whole job first, you’ll have three pennies down when I ask for four. Try it the
+                                               252
+If you do your whole job first, you’ll have three pennies down when I ask for four. Try it the
 other way round. I can come down from four to one, let you go up to five and back down to
 three, then put my last penny down. We fit. I was in such a hurry to tell you how many pennies
 I needed that I forgot to mention how many I’d be giving back.
@@ -12854,10 +13042,7 @@ What does that save us? A friend turns up with a third list. Do we have to unpic
 arrangement and try every possible way of taking turns all over again?
 Here’s a promise we can make that friend. Look at any instant on a list. If we get as high as u
 there and never go below i from there on, including that instant, write (i, u). Call i the floor.
-
-
-                                                249
-You may lower either number in a true report. For example, the 4 on my list gives (1, 4) and the
+You may lower either number in a true report. For example, the 4 on my list gives (1, 4) and the
 5 on yours gives (3, 5). The floor can be zero.
 Two kinds of report are unavoidable on the combined list.
 
@@ -12866,7 +13051,7 @@ Two kinds of report are unavoidable on the combined list.
    2. Take (i, u) on my side and (j, v) on yours. We owe
 
                                        i + j, min(u + j, i + v) .
-                                                                
+                                                               
 
 
      Why the smaller number? If my high comes second, your j pennies are already spoken for.
@@ -12893,7 +13078,10 @@ still have to check that the spots we leave occupied are the ones the next job c
 
 A way of seeing the comparison. Put two lists starting at zero side by side. Let either
 finger wait as often as you please. Can we get both to the end keeping the first number at most
-the second at every stop? If so, every report on the first list holds on the second. When the first
+
+
+                                               253
+the second at every stop? If so, every report on the first list holds on the second. When the first
 finger reaches the reported high, the second is at least that high. And from there on the second
 can’t dip below the promised floor.
 Suppose instead we’re given that every report carries over. Keep the first finger at zero. Run the
@@ -12910,9 +13098,7 @@ promised comparison.
 I owe you the same photograph. Let me have ten pennies. I’ll do the height-five tree, all
 63 places. No marks. You can have the answer in 140 moves. Now you’d like the other nine
 pennies back. How about 291 moves for the whole business?
-
-                                               250
-Here’s how I got 291. Just before I put the penny on top I want three pennies on the left and
+Here’s how I got 291. Just before I put the penny on top I want three pennies on the left and
 six on the right, with both children of the top covered. My cheapest shopping list says I can do
 that in 139 moves. One more for the top. For coming home I turn the page and look up the
 same order with only nine pennies to spend. Three on the left, six on the right, both children
@@ -12944,10 +13130,11 @@ We’ll even let him keep cheating, up to a point.
    2. On this child’s lines keep slips. A slip gives the number of moves taken and the list of
       highs from the two-finger test. Start with zero moves and a blank list. For every allowed
       move draw up the new slip. Add one to the time. If we now have three pennies down, for
-      instance, strike out everything beyond entry three and raise the first three entries to at
-      least three, filling in any missing ones. In general use the new count in place of three. Stay
-      within the whole supply.
 
+                                                254
+     instance, strike out everything beyond entry three and raise the first three entries to at
+     least three, filling in any missing ones. In general use the new count in place of three. Stay
+     within the whole supply.
    3. Compare slips only on the same line. If another slip takes no longer and has no higher
       entry anywhere, keep that one instead. Keep just one copy of a tie. Work one tick at a
       time until there are no new slips. Lines with the same count, the same answer about their
@@ -12962,9 +13149,7 @@ the top on, or on the way back read in reverse. On a trip that hasn’t emptied 
 remembers the highest count of the whole trip. If I substitute a cheaper slip, copying the next
 move preserves the comparison. We strike out the same entries and raise what’s left to the same
 minimum. So I can copy every further move on the cards, and any partner that fitted before still
-
-                                                251
-fits. The slips can’t go on multiplying forever. Each has at most as many entries as there are
+fits. The slips can’t go on multiplying forever. Each has at most as many entries as there are
 pennies, each entry is at most that supply, and for a particular list we keep only its first time.
 Here’s a way to check the finished pile without taking my word for how I sorted it. Look for
 zero moves and the empty list on the bare card. For every arrow, in both directions, take every
@@ -12984,17 +13169,19 @@ towards the photograph, does have one less penny to spend. This argument even le
 your mind about which half to work on at every tick.
 Here are the counts. The middle two columns count child cards and their slips, once per card,
 including the bare one. Both times count the move onto the top.
-                             pennies cards    slips visit alone
-                                 10 9,012 104,466 140       295
-                                 11 11,857 171,500 125      261
-                                 12 14,473 247,124 116      241
+                            pennies cards    slips visit alone
+                                10 9,012 104,466 140       295
+                                11 11,857 171,500 125      261
+                                12 14,473 247,124 116      241
 To reproduce my bad bargain in the first row, let each child choose any card of the right count
 with its root covered. Three and six give 139. Let them choose afresh for the return. Three and
 six give 151. Keep the cards fixed across the photograph and even our cheating player needs at
 least 295 in all.
 For nine pennies the earlier card test with six columns below the top already suffices. There
 are 730,814 ordered lines at the top. It gives 161 for a visit and 339 for the answer alone. For
-thirteen pennies the counting floors give 113 and 225. There are at least 63 placements on a visit
+
+                                               255
+thirteen pennies the counting floors give 113 and 225. There are at least 63 placements on a visit
 and at least 50 lifts to make them fit. With the top kept, reverse the return to the photograph.
 On each trip to it all 62 lower places must have been touched and at most twelve are still covered.
 That’s at least 62 + 50 moves each way and one for the top.
@@ -13011,13 +13198,9 @@ With one penny on the left and eight on the right I’ve got the two answers I n
 instruction is to put a penny on top.
 You’d think by now I’d count them before I started.
 One lift will do it. On the left use the 339 moves that leave the answer alone. On the right make
-
-                                                252
-the 190-move visit with eight. Here’s which visit I mean. Number the right tree by itself from 0.
+the 190-move visit with eight. Here’s which visit I mean. Number the right tree by itself from 0.
 Ask the numbered-place search for the board
-
                                        0, 1, 2, 5, 6, 13, 14, 29.
-
 It occurs at move 190. Lift 2. Its children 5 and 6 are both there. Spend that penny on the big
 top. The whole trip took 339 + 190 + 1 + 1 = 531 moves.
 Could we have done better by going back and forth between the branches? Keep just the first
@@ -13035,7 +13218,6 @@ slip we give it can only be cheaper and easier to fit than the real thing.
 I get 71,035 slips. On every card with its own top covered, a ≥ 8. Among those, take the cards
 with at most seven pennies, since the other child and the big top need one apiece. Go through
 their slips, keeping the least time in each of these four piles. A slip can go in more than one pile.
-
                                  all a ≤ 8 b ≤ 7 a ≤ 8 and b ≤ 7
                           moves 165    191   339             429
 
@@ -13046,7 +13228,9 @@ they’re the same side we owe at least 429 + 165. Either way, add the move onto
 Nobody gets there before 531.
 Now ask for the other eight pennies back. Read the return in reverse. We have eight places to
 spend on the two branches together. Each first high is at least eight. Take the earlier of those
-two highs. That side never empties again. When the other side gets to eight there’s still at least
+
+                                                 256
+two highs. That side never empties again. When the other side gets to eight there’s still at least
 one down on the first. We’d need nine places below the top. We can visit in 531 moves. We
 can’t leave the answer alone in any number of moves.
 
@@ -13057,15 +13241,13 @@ I shall take longer over the same piece of work.
 Number the two branches separately from 0 again. On the left leave the answer alone. That’s
 295 moves with ten. On the right ask the numbered-place search for
 
-                                       0, 1, 2, 5, 6, 13, 29, 30.
+                                      0, 1, 2, 5, 6, 13, 29, 30.
 
 With nine I get there in 176 moves. Count the pennies on the page. Eight. There’s one on the
 left. Put the tenth on top.
 Now try to take the 176 moves back. Where do I get nine pennies with one on top and one on
 the left? Ask for those same eight places again, this time with only eight pennies to play with.
-
-                                                 253
-We can do it in 190 moves. Read that walk backwards. The right side is clear. I have nine to
+We can do it in 190 moves. Read that walk backwards. The right side is clear. I have nine to
 work with on the left, so back out along the 339-move walk. We’ve taken
 
                                295 + 176 + 1 + 190 + 339 = 1,001
@@ -13098,28 +13280,28 @@ shopping list. Each entry gives the moves for that part only.
 For instance, the 71 and the 75 ask for 0, 1, 5, 13, 14 in the tree at 4, numbered from its
 own top. You have eight pennies for one trip and seven for the other. The whole job takes
 382 + 1 + 400 = 783 moves.
-With twelve there’s a new wrinkle. Here’s the photograph.
 
-                                   1, 2, 4, 5, 6, 7, 8, 9, 21, 22, 46.
+
+
+                                                257
+With twelve there’s a new wrinkle. Here’s the photograph.
+
+                                    1, 2, 4, 5, 6, 7, 8, 9, 21, 22, 46.
 
 Put your finger on 8. It’s there when we meet. On one trip it’s the first little answer we leave.
 On the other trip we won’t have touched that tree by the time we’ve finished the entire job
 under 5 and 6.
 
-  1. With twelve, leave 8 alone in its tree in 35 moves, then 9 alone in its tree in 37. With
-     eleven, skip 8 and do just 9 in 37.
+   1. With twelve, leave 8 alone in its tree in 35 moves, then 9 alone in its tree in 37. With
+      eleven, skip 8 and do just 9 in 37.
+   2. Either way there are ten pennies free. Leave 5 alone in its tree in 103 moves, then 6 alone
+      in its tree in 105.
+   3. Go back to the left branch, the one at 1. The pennies at 5 and 6 stay put. Ask for
+      1, 4, 7, 8, 9, 21, 22, 46 on the left. From 8 and 9 with ten pennies including those two, we
+      can do it in 74 moves. From 9 with nine pennies including that one, we can do it in 121.
+   4. Cover 2. Count the pennies against the photograph.
 
-  2. Either way there are ten pennies free. Leave 5 alone in its tree in 103 moves, then 6 alone
-     in its tree in 105.
-
-  3. Go back to the left branch, the one at 1. The pennies at 5 and 6 stay put. Ask for
-     1, 4, 7, 8, 9, 21, 22, 46 on the left. From 8 and 9 with ten pennies including those two, we
-     can do it in 74 moves. From 9 with nine pennies including that one, we can do it in 121.
-
-  4. Cover 2. Count the pennies against the photograph.
-
-                                                  254
-The two totals are 35 + 37 + 103 + 105 + 74 + 1 = 355 and 37 + 103 + 105 + 121 + 1 = 367. Put
+The two totals are 35 + 37 + 103 + 105 + 74 + 1 = 355 and 37 + 103 + 105 + 121 + 1 = 367. Put
 the penny on top in between and we have 355 + 1 + 367 = 723 moves.
 For any entry you want to check, put the stated starting board on the first line. Make the next
 line by trying each single lift or placement in that little tree, with its stated supply, keeping
@@ -13134,12 +13316,10 @@ washing up. If all you want is to see a penny on 0, let me try that again.
 Keep the numbers on the big tree. Start empty. Read across one line of the table. Work in the
 little tree whose top I’ve named, leaving just that penny in it. Leave all the earlier pennies alone.
 The number underneath each place tells you how many moves to make.
-
-                             eleven pennies 14   5   3          13
-                                 moves      37 103 105          43
-                             twelve pennies 10         9    8   5 7
-                                 moves      35        37   39 105 43
-
+                             eleven pennies 14   5   3                13
+                                 moves      37 103 105                43
+                             twelve pennies 10            9     8   5 7
+                                 moves      35           37    39 105 43
 Why do both lines end in 43? By the time I get to that little tree, three pennies have other jobs
 on the first line and four on the second. Either way I have eight left and a tree of height three.
 It takes me a while to save a penny.
@@ -13152,10 +13332,12 @@ There’s my penny.
 
 With twelve, five are down. Use the seven in hand in the tree at 6. In 76 moves leave 13, 14, 29, 62
 there. I have three pennies left. Put them on 4, 3 and 1. Pick up 4 and 3 again. The four
-pennies on 7 through 10 have done us the courtesy of staying put. Finish as before, down on 6,
+
+                                                   258
+pennies on 7 through 10 have done us the courtesy of staying put. Finish as before, down on 6,
 down on 2, up on 6, down on 0.
 
-                         35 + 37 + 39 + 105 + 43 + 76 + 5 + 3 + 1 = 344.
+                        35 + 37 + 39 + 105 + 43 + 76 + 5 + 3 + 1 = 344.
 
 Here’s a way to check every entry without guessing the route. Use the numbered-place search
 just on the named tree. On line zero put the starting board. On the next line copy each board
@@ -13169,11 +13351,7 @@ Could we get there earlier?
 
 Can I have my penny back any sooner? Let’s try to beat the thousand and one. I’ve
 borrowed your tenth penny. You may feel I’ve had it quite long enough.
-
-
-
-                                                255
-Take the photograph just before the last placement on top. Read the trip home backwards, so
+Take the photograph just before the last placement on top. Read the trip home backwards, so
 we now have two walks to the photograph. Give the first walk ten pennies and the second nine.
 Here’s a question for just the left branch. How cheap can I make my two trips to that part of
 the photograph? I’m quite happy to go there by different roads. I do want to arrive at the same
@@ -13191,7 +13369,6 @@ needs one, and I owe you a place for the big top. Put a prime on the highs for t
 nine. On each card take the least time meeting the first restriction and the least time meeting
 the second, then add. Skip the card if either trip is missing. Take the least sum down the pile.
 A dash leaves that column unrestricted within its supply.
-
                              ten pennies nine pennies both trips
                                   −             −           316
                                   −      a′ ≤ 8, b′ ≤ 7     724
@@ -13201,7 +13378,6 @@ A dash leaves that column unrestricted within its supply.
                                   −          a′ ≤ 8         362
                                 a≤9          a ≤8
                                               ′             366
-
 For instance, to get the 366, look again at the eight places on the right in our walk. We got
 there in 176 with nine pennies and in 190 with eight. The table says what happens when we
 give every other photograph a chance to beat that sum.
@@ -13209,7 +13385,9 @@ The two-finger test still applies. Lowering a high can only make two slips easie
 With nine pennies one branch has b′ ≤ 7. Otherwise the later eight would find at least two
 pennies still down opposite it. In just the same way one branch has a′ ≤ 8. If it’s the same
 branch, the price is at least 724 + 316. If they’re different, look at the trip with ten. One branch
-has a ≤ 9. Depending on which one it is, we owe at least 678 + 362 or 634 + 366. The smallest
+
+                                                259
+has a ≤ 9. Depending on which one it is, we owe at least 678 + 362 or 634 + 366. The smallest
 of the three bills is 1,000. Put the penny on top. There’s your thousand and one.
 
 
@@ -13217,18 +13395,16 @@ What if I only want to see it once? Now keep just the trip with ten. Here are th
 least times on one branch. The middle column limits how many pennies you can leave in the
 photograph. On the way there you can use all ten.
 
-            highs        most down moves              highs        most down moves
-            −                    8   144              a ≤ 9, c ≤ 7         8   221
-            b ≤ 8, c ≤ 7         8   259              b≤8                  8   178
-            c≤7                  8   209              b≤8                  6   180
-            c≤7                  2   212              a ≤ 9, b ≤ 8         6   182
-            b ≤ 9, c ≤ 7         8   219              a≤8                  8   190
-            b ≤ 9, c ≤ 7         2   226              a≤8                  6   192
+            highs        most down moves             highs        most down moves
+            −                    8   144             a ≤ 9, c ≤ 7         8   221
+            b ≤ 8, c ≤ 7         8   259             b≤8                  8   178
+            c≤7                  8   209             b≤8                  6   180
+            c≤7                  2   212             a ≤ 9, b ≤ 8         6   182
+            b ≤ 9, c ≤ 7         8   219             a≤8                  8   190
+            b ≤ 9, c ≤ 7         2   226             a≤8                  6   192
 
 One branch has c ≤ 7. Two eights in that column would need eleven pennies. Call this branch
-
-                                                256
-the left. If it also has b ≤ 8, we owe at least 259 + 144. Otherwise the right has b ≤ 8, since two
+the left. If it also has b ≤ 8, we owe at least 259 + 144. Otherwise the right has b ≤ 8, since two
 nines in the second column won’t fit.
 Try putting your left finger on the second high on the left and your right finger on the first on
 the right. If the left reached ten and the right reached nine, which came last? Ten would meet
@@ -13260,7 +13436,10 @@ Whoever gets to three first keeps at least two. The other fellow is still waitin
 penny. We need five. Our second highs were both three. That’s the entry I threw away.
 
 
-How much did the discount cost us? Take any two lists of counts starting at zero, going
+
+
+                                               260
+How much did the discount cost us? Take any two lists of counts starting at zero, going
 up or down one at a time. Say they end at n and m, both positive, and each fits by itself in s
 places. Give us room for both finishes together, n + m ≤ s. Ask for a rule that always gives
 the right answer by testing just the first k highs on each side, 0 ≤ k ≤ s. Remember that high
@@ -13278,14 +13457,9 @@ Is it always just one penny? I’d have said yes. Give us six. I’ll go up to s
 to three. You go up to five and come back to three. Keep one entry each. Your five fits beside
 my one. In the actual game try sending me up first. When you reach five I’ve still got three.
 Send you first and when I get to six you’ve still got three. Eight is the best we can do.
-
-
-                                               257
-Here’s exactly how far out we can be. Give the longer slip to me, so n ≥ m. If we keep k < n
+Here’s exactly how far out we can be. Give the longer slip to me, so n ≥ m. If we keep k < n
 entries apiece and pass every test there, the most extra pennies the two walks can need is
-
                                          min(m, n − k).
-
 That’s the smaller of the number you finish with and the number I rubbed out.
 For one ceiling let you finish first. Your m pennies stay put and I can do all my work with
 the original s. So m extra always suffice. That settles the ceiling when k = 0. Otherwise, put
@@ -13313,7 +13487,9 @@ it up again, n − k times. It changes none of the highs. That walk still needs 
 we counted. Now even the lengths agree.
 With six pennies, try my two walks. Yours is still up to five and back to three. I can go up to
 six, back to one and up to three. Or I can put one down and pick it up, do that again, then go
-to six and back to three. Count thirteen moves either way. Your slip and mine read exactly the
+
+                                               261
+to six and back to three. Count thirteen moves either way. Your slip and mine read exactly the
 same in the two trials. In one we can finish with six. In the other we need eight. What could
 you circle on those slips to tell me which trial you saw?
 That’s for arbitrary lists of counts. A particular tree might never let me make that climb. And
@@ -13330,10 +13506,8 @@ becomes 3, 3, 0. With ten pennies on the way home the dividing line is seven, so
 the very same three numbers.
 In general subtract s − k, stopping at zero. Call the shortened numbers xi on my slip and yj on
 yours. We have exactly the old test, now with k places on paper. For each i, j from one to k we
-
-                                               258
-need
-                                 xi + j ≤ k     or     i + yj ≤ k.
+need
+                                xi + j ≤ k     or      i + yj ≤ k.
 Indeed any high at most s − k can share with as many as k pennies opposite. A zero passes that
 same test. Above that line we took s − k off both sides.
 Put my 3, 3, 0 on the table. How high can each of your three numbers be? Against your first
@@ -13362,7 +13536,10 @@ penny on the answer on the left. I started with ten and have nine in my hand. I 
 the big top. Should I put it in my pocket now?
 Try it. That leaves eight for the tree on the right. With eight we can’t even get to its answer.
 I’m going to need the penny in my pocket.
-Take it out. Make the 531 moves we just counted, numbering that tree by itself from zero. Here’s
+
+
+                                                262
+Take it out. Make the 531 moves we just counted, numbering that tree by itself from zero. Here’s
 where the nine pennies are.
                                   0, 1, 2, 5, 13, 14, 29, 30, 61.
 Look at 14. Both its children, 29 and 30, are down. Pick up 14. There’s the penny for the big
@@ -13380,8 +13557,8 @@ So we have a way to reach the top of the taller tree in ten places. Leave the an
 left, bring back one penny from the right and put it on top. That’s 1,001 + 532 + 1 = 1,534.
 Could you beat me by working on both sides at once?
 
-                                                259
-Stop the film. Suppose you’ve done it. Let’s watch the shortest play, right up to the first
+
+Stop the film. Suppose you’ve done it. Let’s watch the shortest play, right up to the first
 penny on top. Call the branch you start on the left.
 Once you start a branch it never empties. If it did, I could cut out every move you made there
 up to the time it emptied. Whatever you did on the other side would still work. You’d have
@@ -13408,32 +13585,29 @@ There’s a little trap here. How many pennies do I lend you to do the first job
 have. Try the same recipe one storey lower. The left branch can leave its answer alone with
 eight, but it takes 429 moves. Even a visit on the right takes 190 with the eight left over. We’d
 spend at least 429 + 190 + 1 = 620 on a job we did in 531. Lend the left branch the ninth penny
-and its 429 drops to 339. You still have eight to lend to the right.
+
+
+                                              263
+and its 429 drops to 339. You still have eight to lend to the right.
 
 
 Put the numbers back on the pennies. Before we go any higher, would you do me a
 favour? Get seven pieces of paper and put a number on each.
-
-                                                 0
-                                            ↙         ↘
-                                        1                 2
-                                   ↙        ↘         ↙       ↘
-                                   3        4         5       6
-
+                                                  0
+                                             ↙         ↘
+                                         1                 2
+                                     ↙       ↘         ↙       ↘
+                                     3       4         5       6
 You take the left branch. I’ll take the right. We’ll leave the piece of paper with the zero on it
 strictly alone for a minute.
 Put a penny on 3, one on 4, one on 1 and pick up the penny on 3. I’ll do the same thing on 5, 6,
 2 and 5. Here’s what a friend keeping count for us might have written.
-
-                                  you 0 1 2 3 2 2 2 2 2
-                                   me 0 0 0 0 0 1 2 3 2
-                             together 0 1 2 3 2 3 4 5 4
-
+                                   you 0 1 2 3 2 2 2 2 2
+                                    me 0 0 0 0 0 1 2 3 2
+                              together 0 1 2 3 2 3 4 5 4
 We got all that way with five pennies. Now give our friend only the bottom row. Can he tell
 who went first? Swap our turns and see how long it takes him to notice.
-
-                                                260
-What I want from him is a timetable. I give him our two rows without the waits. He gives us
+What I want from him is a timetable. I give him our two rows without the waits. He gives us
 back the turns. We keep our own shopping lists, 3, 4, 1, 3 and 5, 6, 2, 5. If he says it’s my turn, I
 cross off the next number on mine and turn that spot over, penny to bare paper or bare paper
 to penny.
@@ -13463,8 +13637,8 @@ Now try giving me the zero as well. You put down 1 and I put down 2, with our ch
 place. I can put down 0. Cover your half and ask me to do my list on my own. Where am I
 going to get the 1? That’s why we stopped just short of the top.
 
-
-When can I have my penny back? Here’s another play. This time go all the way.
+                                                 264
+When can I have my penny back? Here’s another play. This time go all the way.
 
                                          3, 4, 1, 5, 6, 2, 0, 3.
 
@@ -13482,9 +13656,7 @@ penny. Skip the old lift and we’re back on the very same board.
 Do this whenever we can get a lift past a placement. We can’t go on forever. For each placement
 count how many moves come after it and add up those numbers. Each exchange knocks at least
 one off the total. The placements stay in order and the finish never changes.
-
-                                                  261
-Try allowing a second placement. Play 3, 4, 1, 3, 5, 6, 2, 0, 3, 1. Just after 0, can I lift 1 a move
+Try allowing a second placement. Play 3, 4, 1, 3, 5, 6, 2, 0, 3, 1. Just after 0, can I lift 1 a move
 early? Its child 3 is missing. I have to put it back first.
 
 
@@ -13516,7 +13688,8 @@ have the two staying counts plus one if the parent stays, and the two present co
 the parent has to come off later.
 
 
-Suppose I’ve been busy on the other side. Can you still give me back the pennies you
+                                                  265
+Suppose I’ve been busy on the other side. Can you still give me back the pennies you
 owe? Take any whole branches where every spot has already been used. Leave their pennies just
 as they were when we stopped the film. Change anything you like outside them. Once we’re
 through using those answers we can bring the selected branches to their final pictures with lifts
@@ -13530,14 +13703,10 @@ for lunch to be over.
 
 Why am I trying to get rid of my last penny? I’ve been pestering you to give me pennies
 back. Here I am with seven in my hand, and look what I do.
-
-                                         3, 4, 1, 3, 5, 6, 2, 0.
-
+                                        3, 4, 1, 3, 5, 6, 2, 0.
 There sit six pennies on seven pieces of paper. I have one left in my hand and a perfectly good
 answer on 0. What was the fourth move for? Cross it out. I could have left the penny on 3.
-
-                                                  262
-The job now takes seven moves instead of eight. I do need all seven pennies now. With six I’d
+The job now takes seven moves instead of eight. I do need all seven pennies now. With six I’d
 have been glad of that fourth move.
 I’d like to know exactly when I can get away with the fewest moves the count allows. No paid
 lifts. We’ve got N spots and S pennies, at least one and at most N . We start with the paper
@@ -13570,7 +13739,9 @@ top. The cost is
 
 Could a quicker way out and a completely different way home do better? Stop just before the
 last placement on 0. We’ve visited every spot below it and left room for one penny. Even if we’ve
-been on 0 before, we owe at least 2(N − 1) − (S − 1) moves so far. Put the penny down. Now
+
+                                                 266
+been on 0 before, we owe at least 2(N − 1) − (S − 1) moves so far. Put the penny down. Now
 read the remaining moves backwards with the penny on 0 hidden. We start empty and end with
 both children covered, in S − 1 places all the way. We owe at least the very same number again.
 To tie the total, that backwards trip has to tie its own count. So it places each penny below 0
@@ -13586,10 +13757,7 @@ down. Same move, same price, same penny. On one I mean to keep it. On the other 
 lift. Shall I throw that first slip away? The second one even promises to give you a penny back.
 Try it on both leaves under 1. Now ask me for a way of leaving both leaves covered for good.
 I’ve just thrown it away twice.
-
-
-                                               263
-Here’s a test I can trust. We’re comparing ways of doing the same branch. We agree about
+Here’s a test I can trust. We’re comparing ways of doing the same branch. We agree about
 whether its top penny stays. The replacement has no more down, no more staying, and every
 report of a high above a floor on the new slip was already on the old one. Count all the weaker
 reports too. If all that holds, keep the new slip and let the old one go.
@@ -13620,7 +13788,10 @@ at the placement count and the number kept is just the sum of the two kept count
 go up.
 An earlier high on a floor survives the lifts exactly when the new finish reaches that floor. The
 only new high we need consider is the count at placement. So the new slip makes no new demand.
-It still fits and the second pile will keep it or a replacement. That takes us up one storey and
+
+
+                                                  267
+It still fits and the second pile will keep it or a replacement. That takes us up one storey and
 proves the claim at every height.
 Finally try either test with a supply within our limit. Use two branches whose top pennies stay.
 For a visit we need room to put down the parent after the two branches fit together. For a clean
@@ -13637,9 +13808,7 @@ the root number 0, and give the children of place v the numbers 2v + 1 and 2v + 
 write its number once. If it must come off later, write its number on a separate list of lifts owed.
 Coming back up, take the two films of actual moves. On each unfinished side find the last highest
 count still ahead, then the last lowest count from there on. Play through that low on the side
-
-                                                  264
-with the bigger fall. Take the left on a tie. Repeat until both films are spent. Put the parent
+with the bigger fall. Take the left on a tie. Repeat until both films are spent. Put the parent
 down. If it stays, perform the owed lifts, parent before child within each branch. Otherwise put
 the parent at the head of the list of lifts owed.
 Stop one storey short of the root and join two films whose top pennies stay. Leave out the
@@ -13648,12 +13817,10 @@ throughout. Put the root down. To clean up, run the shortened film backwards wit
 there. Try that with a child missing and the very next check at the root will catch you.
 Here are the two longest rows. Each time I started over with an empty board and checked both
 children at every move, even on the way back. A leaf has no children to check.
-
                                         first visit    root alone
                        height places pennies moves pennies moves
                          8       511       36      986   37 1,969
                          9     1,023       52 1,994      53 3,985
-
 For instance, the last film has 1,992 moves before the root, one at the root and 1,992 after it.
 Check the two floors above. There isn’t a move to spare in either job at the stock shown. Could
 51 pennies reach the big root in 1,995 moves? That’s a different test. Checking the film for 52
@@ -13673,7 +13840,8 @@ including the move on 0.
                                   n      1     2    3    4      5
                                moves 871 787 783 787 795
 
-Here’s how to get those five numbers. Make the cards as we did for ten pennies. This time keep
+                                                268
+Here’s how to get those five numbers. Make the cards as we did for ten pennies. This time keep
 eight arrival columns, eleven down to four, through height four. At height five keep five, eleven
 down to seven. Keep the rows reachable from empty with eleven. For each, record the number
 down and whether we have the top of the branch. Bring every move across. I get 5,417,821
@@ -13689,9 +13857,7 @@ take the cheapest price for each pair of triples and count. If we’d sorted the
 might be coming home from the wrong house again.
 For column n take a line with n down and one with any number from n through 10 − n. Use
 the allowance slip twice. The other line must fit beside ours going out and it must fit beside
-
-                                               265
-ours coming home. Add the two prices and one for 0. Keep the least total in each column.
+ours coming home. Add the two prices and one for 0. Keep the least total in each column.
 Try the actual walk. In the branch under 1 we spent 101 + 71 + 1 = 173 going out and
 103 + 75 + 1 = 179 coming home. In the branch under 2 we spent 103 + 105 + 1 = 209 and
 105 + 115 + 1 = 221. That leaves seven pennies on one side of the photograph and three on the
@@ -13725,7 +13891,9 @@ the rows at their respective heights.
       most three down, start with its time from empty using nine. From there follow the arrows
       with six. Keep the least total time, including the part with nine.
 
-Leave a dash wherever there’s no way in. I haven’t given anybody a free move in the actual
+
+                                                269
+Leave a dash wherever there’s no way in. I haven’t given anybody a free move in the actual
 game. Two rows that used to get the same card may now get different cards. We still carry over
 every arrow. Nothing requires the real player to start with a penny or to hand three back.
 I get 17,614,861 ordered rows at height five and 111,788 cards. Keep the first four highs on each
@@ -13735,18 +13903,16 @@ coming back. Shorten the four highs by eight and seven respectively, stopping at
 missing places with zeros. For n down on the less crowded side, try n through 11 − n down
 opposite. Check the allowance in both directions of travel. Add one for the top.
 
-                                 n      1   2   3   4   5
-                                moves 777 727 723 723 723
+                                  n      1   2   3   4   5
+                                 moves 777 727 723 723 723
 
 Three bargains at the same price. Which can I actually take home? I can vouch for the one
+under three. Here are the shortened highs on the walk we made, with the moves in parentheses.
 
-
-
-                                                266
-under three. Here are the shortened highs on the walk we made, with the moves in parentheses.
                                       eight down       three down
                                  out 4, 4, 2, 2 (146) 2, 2, 0, 0 (209)
                                 back 4, 2, 2, 2 (158) 3, 3, 0, 0 (209)
+
 On each trip the three side uses the full allowance from the eight side. Count 146 + 209 + 1 +
 158 + 209 = 723. Cut any cheaper walk at its last placement on 0 as before. We’d have to find
 a price at least as cheap in one of the five columns, even if the walk changed sides after every
@@ -13780,7 +13946,9 @@ to make on the strength of that one dot.
 Do that for all the reports on one slip. If a new dot lands in the shade, save the ink. If it lands
 outside, shade its rectangle and rub out any old dots in that rectangle. Leave the shading. We
 can do that with a perfectly clear conscience. Cover a dot and you cover every crossing down
-and to its left as well. So to see whether one patch of shade fits inside another, check just the
+
+                                                 270
+and to its left as well. So to see whether one patch of shade fits inside another, check just the
 dots that made the first patch. To check a limit on room look at their heights. Every dot shades
 a crossing at its own height on the upright axis.
 
@@ -13795,9 +13963,7 @@ That’s the price the two hills together insist on. Try a crossing in the shade
 Neither coordinate of the answer can increase. So trying just the dots covers every report the
 pair can force. And we haven’t claimed a crossing too many, since the dots themselves are
 reports.
-
-                                                 267
-Suppose we have t down at the instant the new penny goes on and e after the lifts. Slide any
+Suppose we have t down at the instant the new penny goes on and e after the lifts. Slide any
 dot lying to the right of e back to e, keeping its height. Add the dot (e, t). That cuts the old
 shade off at the final count and adds exactly what the placement can report. Every old crossing
 up to that floor survives. Any higher floor is broken by the finish.
@@ -13833,7 +13999,7 @@ question we still owe when we go from these counts back to a numbered tree.
 
 
 
-                                               268
+                                                271
 Which ticket can I throw away? Let’s go back to those first visits with eleven and twelve
 pennies. I’ll look after one branch. You need to know what I’ll leave you to work with.
 I’ve come to the same place twice. Here are the counts on my two tickets. I put pennies on
@@ -13869,7 +14035,7 @@ trip I still have to show you the moves.
 
 
 
-                                              269
+                                              272
 25.14    Whose penny is it on the way home?
 
 Put two pennies on the table and set a third one above them. That’s the smallest tree with a
@@ -13921,7 +14087,7 @@ i + j ≤ M . There is one stock S for the whole job. The marks below pay only f
 
 
 
-                                               270
+                                               273
 permanent record also costs its one toll.
                              R = 1 + min DS (O, B; M ),
                                         B
@@ -13973,7 +14139,7 @@ Argued in Chapter 23 of the book.
 Proposition 26.2 (Two machines side by side). [shown] Let (SA , IA , δA ) and (SB , IB , δB ) carry
 boxes rA , rB that never fall and price lists cA , cB that obey the toll. The pair has states SA × SB ,
 
-                                                 271
+                                                 274
 moves IA ⊔ IB , each move acting on its own coordinate, and price cA or cB according to the
 move.
 
@@ -14027,7 +14193,7 @@ either grouping are always, bottom yes, both below yes. Thus these matches and t
 preserve the steps, prices, record comparisons and tests. A one-state yes with no calls has no
 
 
-                                                272
+                                                275
 rise. Deleting its coordinate preserves everything above, beside or below a part. Asking only
 for the upper yes would spoil that result with this blank on top of a cup initially down. An
 unchanging no under a cup blocks its rise, whereas above the cup it cannot.
@@ -14081,7 +14247,7 @@ So after the raise, the run makes two arrows meet among its own states or never 
 
 
 
-                                                 273
+                                                 276
 Proof. Compare xi−d and xj−d for d = 0, 1, . . . , i−k+1. They are equal at d = 0. At d = i−k+1,
 xk−1 has the box down and xj−i+k−1 , with j − i + k − 1 ≥ k, has it up, so they differ. At the
 least d where they differ, p = i − d and q = j − d give xp ̸= xq and xp+1 = xq+1 .
@@ -14132,7 +14298,7 @@ B, each half before stretching needs at least B/2.
 Here’s the one subtlety about adding those halves. Say the two lists together fit a budget C.
 Stop counting the first after any finite subtotal a. Every subtotal of the second fits C − a, since
 
-                                                 274
+                                                 277
 we can wait until both have been reached. So C − a ≥ B/2. Now every subtotal of the first fits
 C − B/2. This too must be at least B/2. Hence C ≥ B. The two lengths really do agree.
 Finally, leave every point where it is except for sending 0 to 1/2. The starts for any piece change
@@ -14185,7 +14351,7 @@ hypothesis of Proposition 26.12(c)] Every physical process that computes with fi
 has an exact description as a machine with one next state for every state, given by a program-
 computable step on a countable set of states, with inputs placed by a computable map, on which
 
-                                                275
+                                                278
 the answer is a computable box that no run from any input ever turns from up to down, on
 accepted and rejected inputs alike. Proposition 26.11 shows that everything in this statement
 but computability holds by definition of any process with final answers and a next state for every
@@ -14240,7 +14406,7 @@ Proof. Every map of that type is a table.
 
 
 
-                                                276
+                                                279
 Remark 26.14 (Turing’s own record). [cited (Turing, 1936)] Turing’s 1936 machines write the
 figures of the computed sequence on alternate squares, and of the rest he wrote, “It will only be
 these rough notes which will be liable to erasure”; the sequence computed is “the subsequence of
@@ -14296,7 +14462,7 @@ out(sn ) = y and sk ∈/ H for every k < n.
 
 
 
-                                                   277
+                                                   280
 Which photograph did I give you? Take the table with no instructions in it. Our clerk
 has already stopped. Take a photograph of the tape, the pencil and the clerk’s place in the
 rulebook. Press the button once. Take another photograph. I defy you to put them in order.
@@ -14350,7 +14516,7 @@ machines. What separates the models is part (c) of Theorem 26.16: the box and th
 no function of the tape’s picture gives.
 
 
-                                                 278
+                                                 281
 Proof. (a) The box only goes up, the first move from a start raises it, and every move costs 1;
 once the box is covered, the moves are exactly the steps of δ, so the run stops at the step where
 δ halts, with the same tape.
@@ -14405,7 +14571,7 @@ Proof. Draw the run from s to t. From t you can carry on along any legal path. E
 could then see was already somewhere you could reach from s, by taking the drawn run first.
 
 
-                                                279
+                                                282
 (a) and (b). A question kept at s has the same answer everywhere you can reach from s. The
 first step can only take possible futures off that list. The question therefore stays kept. Any
 two looks from s on agree. Conversely, if any two looks agree, take the first look right now at s.
@@ -14458,7 +14624,7 @@ today’s textbooks give it] Let f : S → S and xn = f n (x0 ).
      x0 ∈/ H and the run stops showing a, then Ba is open at x0 .
 
 
-                                               280
+                                               283
  (b) (figures) Let ϕ : S → F ∗ give the figures printed so far, in order, with ϕ(f (s)) al-
      ways an extension of ϕ(s), as in Remark 26.14. For a word w ∈ F ∗ , the question
      {s : ϕ(s) begins with w} is kept at every state where it holds. So the sequence computed
@@ -14509,7 +14675,7 @@ server that returns to the state it left has settled nothing alone; the pair it 
 keeps the reply has. A one-to-one machine on infinitely many states can settle things, by never
 repeating a state (Proposition 4.5).
 
-                                               281
+                                               284
 26.1    What did the reader get?
 
 Put two boxes on the table. Press either button and the box prints zero. One of them also adds
@@ -14560,7 +14726,7 @@ before the copy could have shown an empty cell, the copy is where the reader fir
 guarantee.
 
 
-                                               282
+                                               285
 Read a stream instead. Once its first ten letters are out, appending more can never change
 those ten. Suppose all ten were zeros. Can you now guarantee that the stream will stay zero
 forever? After any finite number of zeros it could still start printing ones and carry on doing
@@ -14612,7 +14778,7 @@ Conversely, if we have the program, our clerk can save the starting input and ev
 pressed so far. Each time you press another button, add it to the list, run the program again,
 and read out the new reply and reading. Earlier replies still agree because the box followed the
 
-                                                283
+                                                286
 very same buttons to get there. This clerk may use a ridiculous amount of paper, but every
 reply arrives after finitely many tape moves. If we also promise a fixed drawer of paper or a
 deadline, we have taken on another job.
@@ -14665,7 +14831,7 @@ a decision procedure for ∼ nor a finite-time verdict about an entire infinite 
 space and running time depend on the routines. For necessity of the dialogue criterion, run the
 
 
-                                                284
+                                                287
 proposed simulator on the supplied finite word and collect its observations. For sufficiency, store
 (x, w) after each press, append the next button, and compute the complete dialogue again. Its
 prefix is the dialogue already emitted by determinism. Emit the new entry. The empty word
@@ -14709,5 +14875,5 @@ Argued in Chapter 23 of the book.
 
 
 
-                                               285
+                                               288
 

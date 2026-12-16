@@ -113,3 +113,37 @@ def test_equal_peak_profiles_can_need_different_continuations():
                      if (v in b or len(b) < 4) and
                      (v >= 3 or {2 * v + 1, 2 * v + 2} <= b)}
         assert any(0 in b for b in layer)
+
+
+def test_eleven_turns():
+    """Read the new trip independently of the program that found it."""
+    tex = (ROOT / "monograph/sharing.tex").read_text()
+    body = tex.split(r"\paragraph{The eleven turns.}")[1]
+    block = body.split(r"\begin{verbatim}")[1].split(r"\end{verbatim}")[0]
+    turns = []
+    for line in block.strip().splitlines():
+        label, nums = line.split("|")
+        if label.strip():
+            assert int(label) == len(turns) + 1
+            turns.append([])
+        turns[-1].extend(map(int, nums.split()))
+    trip = sum(turns, [])
+    formal = (CHECKS / "Thirteen.v").read_text().split("Definition turns : list nat := [")[1]
+    assert trip == list(map(int, formal.split("].")[0].split(";")))
+    boards = list(walk(6, 13, trip))
+    assert len(boards) == 667
+    assert trip[326] == 0 and trip.count(0) == 1
+    checkpoints = [
+        (132, 13, {5, 13}), (160, 13, {7, 8, 9, 10}),
+        (25, 13, {29, 30, 62}), (5, 12, {1}), (4, 12, {2, 6}),
+        (1, 13, {0}), (4, 13, {2, 6}), (5, 13, {1}),
+        (27, 13, {29, 30, 62}), (168, 13, {7, 8, 9, 10}), (136, 13, {5, 13}),
+    ]
+    start, expected = 0, set()
+    for turn, (size, peak, changes) in zip(turns, checkpoints, strict=True):
+        assert len(turn) == size
+        assert max(map(len, boards[start:start+size])) == peak
+        expected ^= changes
+        start += size
+        assert boards[start-1] == expected
+    assert boards[-1] == {0}

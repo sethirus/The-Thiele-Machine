@@ -1,0 +1,268 @@
+// Index unordered height-four pairs by the smaller ID, skipping impossible
+// loads. Search for an upper witness with specified pauses. No hypothesis about
+// these pauses enters the independent lower bound in slot_bound.cpp.
+#include <algorithm>
+#include <cstdint>
+#include <ctime>
+#include <iostream>
+#include <stdexcept>
+#include <unordered_map>
+#include <vector>
+using namespace std;
+using U = uint64_t;
+int load(U a) { return __builtin_popcountll(a); }
+int small[1 << 15];
+U canon(int h, U b) {
+  if (!b || !h)
+    return b;
+  if (h == 3)
+    return small[b];
+  int n = (1 << h) - 1;
+  U x = canon(h - 1, (b >> 1) & ((1ULL << n) - 1)),
+    y = canon(h - 1, b >> (1 + n));
+  return (b & 1) | (min(x, y) << 1) | (max(x, y) << (n + 1));
+}
+U deps[63];
+void init(int h, int r) {
+  if (!h)
+    return;
+  int i = r + 1, j = r + (1 << h);
+  deps[r] = (1ULL << i) | (1ULL << j);
+  init(h - 1, i);
+  init(h - 1, j);
+}
+vector<U> nodes;
+int len[16];
+vector<vector<int>> adj;
+vector<int> off[2];
+int size5;
+struct C {
+  int b, i, j;
+  int id() const { return off[b][i] + j - i; }
+};
+C dec(int id) {
+  int b = id >= off[1][0];
+  int i = upper_bound(off[b].begin(), off[b].end(), id) - off[b].begin() - 1;
+  return {b, i, id - off[b][i] + i};
+}
+U value(C c) { return U(c.b) | (nodes[c.i] << 1) | (nodes[c.j] << 32); }
+int mass(C c) { return c.b + load(nodes[c.i]) + load(nodes[c.j]); }
+int idx(int b, int i, int j) {
+  if (i > j)
+    swap(i, j);
+  return off[b][i] + j - i;
+}
+template <class F> void edges(C c, int s, F f) {
+  auto [b, i, j] = c;
+  int n = mass(c);
+  bool full = n >= s;
+  if ((nodes[i] & nodes[j] & 1) && (!full || b))
+    f(idx(!b, i, j));
+  for (int k : adj[i]) {
+    if (full && k > i)
+      break;
+    f(idx(b, k, j));
+  }
+  if (i != j)
+    for (int k : adj[j]) {
+      if (full && k > j)
+        break;
+      f(idx(b, k, i));
+    }
+}
+unordered_map<U, int> ids;
+// Enumerate the exact height-four shapes in order of load. Equal
+// subtrees can be exchanged. Neighbours are sorted so a full board
+// can stop at the first larger ID (all edges change load by one).
+void make() {
+  for (int b = 0; b < 32768; b++) {
+    int x = canon(2, (b >> 1) & 127), y = canon(2, b >> 8);
+    small[b] = (b & 1) | (min(x, y) << 1) | (max(x, y) << 8);
+  }
+  init(4, 0);
+
+  for (int s = 0; s <= 13; s++) {
+    for (int i = 0; i < 32768; i++)
+      if (i == small[i] && load(i) <= s)
+        for (int j = i; j < 32768; j++)
+          if (j == small[j]) {
+            int b = s - load(i) - load(j);
+            if (b < 0 || b > 1)
+              continue;
+            U v = b + (U(i) << 1) + (U(j) << 16);
+            ids[v] = nodes.size();
+            nodes.push_back(v);
+          }
+    len[s] = nodes.size();
+  }
+  adj.resize(nodes.size());
+  for (int i = 0; i < (int)nodes.size(); i++) {
+    U b = nodes[i];
+    for (int k = 0; k < 31; k++)
+      if ((b & deps[k]) == deps[k]) {
+        U y = canon(4, b ^ (1ULL << k));
+        if (load(y) <= 13)
+          adj[i].push_back(ids.at(y));
+      }
+    sort(adj[i].begin(), adj[i].end());
+    adj[i].erase(unique(adj[i].begin(), adj[i].end()), adj[i].end());
+  }
+  for (int b = 0; b <= 1; b++)
+    for (int i = 0; 2 * load(nodes[i]) + b <= 13; i++) {
+      off[b].push_back(size5);
+      size5 += len[13 - b - load(nodes[i])] - i;
+    }
+  cerr << "size " << size5 << " " << nodes.size() << endl;
+}
+using D = vector<short>;
+constexpr int INF = 30000;
+// Distances from empty, or from all eligible pauses at their old prices.
+// Increasing buckets allow unequal starting times without assuming
+// a shortest prefix makes the same moves on the way back.
+D reach(int s, const D *src = nullptr, int cut = 0) {
+  D d(size5, INF);
+  vector<vector<int>> q(1024);
+  if (!src) {
+    d[0] = 0;
+    q[0].push_back(0);
+  } else
+    for (int b = 0; b < 2; b++)
+      for (int i = 0; 2 * load(nodes[i]) + b <= cut; i++)
+        for (int j = i; j < len[cut - b - load(nodes[i])]; j++) {
+          int id = idx(b, i, j);
+          if ((*src)[id] < INF) {
+            d[id] = (*src)[id];
+            q.at(d[id]).push_back(id);
+          }
+        }
+  long long count = 0;
+  for (int t = 0; t < 1023; t++) {
+    if (q[t].empty())
+      continue;
+    if (q[t].size() > 30000)
+      sort(q[t].begin(), q[t].end());
+    for (int id : q[t]) {
+      if (d[id] != t)
+        continue;
+      count++;
+      edges(dec(id), s, [&](int v) {
+        if (d[v] > t + 1) {
+          d[v] = t + 1;
+          q[t + 1].push_back(v);
+        }
+      });
+    }
+    vector<int>().swap(q[t]);
+  }
+  if (!q.back().empty())
+    throw overflow_error("more distance buckets required");
+  cerr << "done " << s << " " << count << " " << d[idx(1, 0, 0)] << " cpu "
+       << clock() / CLOCKS_PER_SEC << endl;
+  return d;
+}
+
+int number[63];
+void assign_heap(int h, int i, int root) {
+  number[i] = root;
+  if (h) {
+    assign_heap(h - 1, i + 1, 2 * root + 1);
+    assign_heap(h - 1, i + (1 << h), 2 * root + 2);
+  }
+}
+int code(U w) {
+  return idx(w & 1, ids.at(canon(4, (w >> 1) & 0x7fffffff)),
+             ids.at(canon(4, w >> 32)));
+}
+// Recover actual numbered moves, never just a path of equivalence
+// classes. Stop at a pause only when its prefix pays the whole price.
+vector<int> undo(U &w, const D &d, int budget, const D *prefix = nullptr,
+                 int cut = 3) {
+  vector<int> v;
+  int t = d[code(w)];
+  if (t >= INF)
+    throw logic_error("unreachable");
+  while (t > 0 && !(prefix && load(w) <= cut && t == (*prefix)[code(w)])) {
+    bool found = false;
+    for (int i = 0; i < 63; i++) {
+      if ((w & deps[i]) != deps[i])
+        continue;
+      U u = w ^ (1ULL << i);
+      if (load(u) > budget || d[code(u)] != t - 1)
+        continue;
+      v.push_back(number[i]);
+      w = u;
+      t--;
+      found = true;
+      break;
+    }
+    if (!found)
+      throw logic_error("lost predecessor");
+  }
+  return v;
+}
+pair<int, int> cheapest(int n, const D &a, const D &b) {
+  pair<int, int> best = {INF, -1};
+  for (int i = 0; 2 * load(nodes[i]) < n; i++) {
+    int m = n - 1 - load(nodes[i]);
+    for (int j = max(i, m ? len[m - 1] : 0); j < len[m]; j++) {
+      int id = idx(1, i, j);
+      best = min(best, make_pair(int(a[id] + b[id]), id));
+    }
+  }
+  if (best.second < 0)
+    throw logic_error("no match");
+  return best;
+}
+int main() {
+  make();
+  D out13 = reach(13), back12 = reach(12);
+  D out11 = reach(11), back10 = reach(10);
+  // R pauses at two. L pauses at four. R pauses again at five.
+  // Finish L with five down, then R with seven. The return uses
+  // these allowances minus the single place taken by the top.
+  D right9 = reach(9, &out13, 2), right8 = reach(8, &back12, 2);
+  D leftOut = reach(8, &out11, 4), leftBack = reach(7, &back10, 4);
+  D rightOut = reach(8, &right9, 5), rightBack = reach(7, &right8, 5);
+  auto left = cheapest(5, leftOut, leftBack),
+       right = cheapest(7, rightOut, rightBack);
+  fill(deps, deps + 63, 0);
+  init(5, 0);
+  U w = value(dec(left.second)), z = w;
+  assign_heap(5, 0, 1);
+  auto l2 = undo(w, leftOut, 8, &out11, 4), l1 = undo(w, out11, 11);
+  auto lb2 = undo(z, leftBack, 7, &back10, 4), lb1 = undo(z, back10, 10);
+  if (w || z)
+    throw logic_error("left not clean");
+  w = z = value(dec(right.second));
+  assign_heap(5, 0, 2);
+  auto r3 = undo(w, rightOut, 8, &right9, 5),
+       r2 = undo(w, right9, 9, &out13, 2), r1 = undo(w, out13, 13);
+  auto rb3 = undo(z, rightBack, 7, &right8, 5),
+       rb2 = undo(z, right8, 8, &back12, 2), rb1 = undo(z, back12, 12);
+  if (w || z)
+    throw logic_error("right not clean");
+  for (auto v : {&r1, &l1, &r2, &l2, &r3})
+    reverse(v->begin(), v->end());
+  vector<int> root{0};
+  // Final replay works on the ungrouped 127 nodes of the whole tree.
+  bool occupied[127] = {};
+  int down = 0, steps = 0;
+  for (auto turn :
+       {&r1, &l1, &r2, &l2, &r3, &root, &rb3, &lb2, &rb2, &lb1, &rb1}) {
+    for (int v : *turn) {
+      if (v < 0 || v >= 127 ||
+          (v < 63 && (!occupied[2 * v + 1] || !occupied[2 * v + 2])))
+        throw logic_error("missing child");
+      occupied[v] = !occupied[v];
+      down += occupied[v] ? 1 : -1;
+      if (down > 13)
+        throw logic_error("too many pennies");
+      steps++;
+      cout << v << " ";
+    }
+    cout << "\n";
+  }
+  if (down != 1 || !occupied[0] || steps != left.first + right.first + 1)
+    throw logic_error("bad finish");
+  cerr << steps << " moves, root alone" << endl;
+}

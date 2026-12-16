@@ -2153,3 +2153,18 @@ def test_printed_memory_requires_each_proof(key, expected):
     assert source.relative_to(gate.ROOT).as_posix() in review.files
     assert set(re.findall(r"^Print Assumptions PrintedMemory\.(\w+)\.$",
                           source.read_text(), re.M)) == {"decoded", "close_layer", "pair", "service"}
+
+
+def test_free_walk_reviews_require_construction_and_converse():
+    from research.frame import check_strips
+    prefix = "X:thiele_machine_math_spec:spec:"
+    play, normal = (prefix + label for label in ("mix-play", "mix-normal"))
+    assert check_strips.SOURCES["FreeWalk.v"] == "research/frame/FreeWalk.v"
+    for key, names in [
+        (play, "carry_query free_predecessor reach_tight descend_tight spare"),
+        (normal, "normal blank stable ceiling attain two_components"),
+    ]:
+        assert check_strips.names("FreeWalk", names) <= check_strips.CLAIMS[key]
+        assert "research/frame/FreeWalk.v" in gate.REVIEWS[key].files
+    assert {play, prefix + "mix-whole", prefix + "mix-free"} <= set(gate.REVIEWS[normal].requires)
+    assert prefix + "mix-read" in gate.REVIEWS[play].requires

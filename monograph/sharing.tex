@@ -76,3 +76,230 @@ Look one move ahead on each list. From those two places to the ends try the same
 You needn't save the whole walk to run the test. For each positive number $i$ up to the supply, keep the biggest count since you were last below $i$. Rub out that entry whenever you go below $i$ again. At index $i$ the stretch we kept never goes below $i$. Test the two sums on all pairs of surviving entries, using the entry itself as the high and its index as the low. A failure still rules the walks out, since the real low can only be higher. Conversely, take any pair of fingers that caught us. Both lows must be positive because each list fits by itself. At each low's index we've kept a stretch at least as long as the one beyond the finger, with a high at least as great. So this shorter test catches us too.
 
 That's a test for two particular walks. Change the walk and you can change the answer. And even if two walks leave the same \emph{number} of pennies down, check the spots before you try to come back by the other one.
+
+\paragraph{What if neither of us finishes first?}
+Try this with me. You take the right branch. I'll take the left.
+We get thirteen pennies between us. I'll even let you have all
+thirteen to begin with, which is extremely generous of me until
+you find out when I want eleven of them back.
+
+After 132 moves you leave two pennies, on 5 and 13. I spend
+160 moves putting four on 7, 8, 9 and 10. At this point we've
+made 292 moves between us. Have a look at 1 and 2, the two
+places we need to get to the top. Both empty.
+
+You add 29, 30 and 62 in 25 moves. Now watch my four pennies.
+I can put one on 4 because I have 9 and 10, and one on 3
+because I have 7 and 8. That lets me put one on 1. I can
+even lift 4 and 3 again. Your turn. Put one on 14 using 29
+and 30, put one on 6 using 13 and 14, lift 14 and put one
+on 2. We're there. Twelve pennies down, one in my hand.
+
+\begin{center}
+\begin{tabular}{lrrl}
+turn & moves & most down & occupied at the pause\\ \hline
+you &132&13&5, 13\\
+me &160&13&5, 7, 8, 9, 10, 13\\
+you &25&13&add 29, 30, 62\\
+me &5&12&add 1\\
+you &4&12&add 2, 6\\
+top &1&13&add 0\\
+you &4&13&lift 2, 6\\
+me &5&13&lift 1\\
+you &27&13&lift 29, 30, 62\\
+me &168&13&0, 5, 13\\
+you &136&13&0
+\end{tabular}
+\end{center}
+
+The top goes on at move 327. Read the rest of that table
+slowly. Our pauses go by in reverse order, but the prices
+don't. The penny on top has taken a job and won't be coming
+back. The turn that took you 25 moves going out takes you 27
+coming home. My 160 becomes 168 and your 132 becomes 136.
+That's $327+4+5+27+168+136=667$. We've saved eighteen moves.
+
+\paragraph{The eleven turns.}
+This time number the \emph{whole} tree just once, from 0 to 126.
+The number in the margin tells you which turn in the table to
+follow, counting from one. Read the places on that line and its
+continuation lines from left to right. Start with an empty set.
+For a number below 63 check that twice the number plus one and
+twice the number plus two are both in the set. Change membership
+of just the number you read. Count after each change. The last
+two columns above give the check on each turn, including pennies
+left by the other player. The additions and lifts in the last
+column give the net change since the previous pause.
+
+\begingroup\small
+\begin{verbatim}
+ 1 | 118 117  58 116 115  57  28 114 113  56 112 111
+   |  55 112 111  27  13  28  58 118 117  57 116 115
+   |  27  56 114 113 112 111  55 112 111 102 101  50
+   | 100  99  49 100  99  24  98  97  48  96  95  47
+   |  23  48  11  24 104  50 103 102  51 104 106 103
+   | 105 101  52  98  25  52 108 106 107 105  53 108
+   | 110 107 109  97  54  96  26  54  12  95   5  12
+   |  54  26  54 110 109 108 107  53 108 107 106 105
+   |  52  25  52 106 105 104 103  51 104 103 102 101
+   |  50  24  11  24  50 102 101 100  99  49 100  99
+   |  98  97  48  23  48  98  97  96  95  47  96  95
+ 2 |  94  93  46  92  90  89  44  88  87  43  21  44
+   |  91  89  45  88  22  87  10  22  46  94  93  45
+   |  92  91  89  44  21  44  90  89  88  87  43  88
+   |  87  86  85  42  82  81  40  80  79  39  19  40
+   |  84  82  83  81  41  80  20  79   9  20  42  86
+   |  85  41  84  83  82  81  40  19  40  82  81  80
+   |  79  39  80  79  76  75  37  75  74  73  36  72
+   |  71  35  17  36  78  74  77  73  38  72  18  71
+   |   8  18  38  78  77  75  37  76  75  74  73  36
+   |  17  36  74  73  72  71  35  72  71  68  67  33
+   |  68  67  66  65  32  64  63  31  15  32  70  66
+   |  69  65  34  64  16  63   7  16  34  70  69  68
+   |  67  33  68  67  66  65  32  15  32  66  65  64
+   |  63  31  64  63
+ 3 | 122 121  60 120 119  59  29  60 126 122 125 121
+   |  62 126 125 124 123  59  61 120  30  61 124 123
+   | 119
+ 4 |   4   3   1   4   3
+ 5 |  14   6  14   2
+ 6 |   0
+ 7 |   2  14   6  14
+ 8 |   3   4   1   3   4
+ 9 | 123 124  61  30 119  61 120 123  59 119 124 125
+   | 126  62 121 125 122 126  60  29 119  59 119 120
+   |  60 121 122
+10 |  63  64  31  63  64  65  66  32  15  32  65  66
+   |  67  68  33  67  68  69  70  34  69  16   7  63
+   |  16  69  34  64  69  67  70  68  33  65  67  66
+   |  68  32  15  31  63  64  32  65  66  71  72  35
+   |  71  72  73  74  36  17  36  73  74  75  76  37
+   |  75  76  77  78  38  18   8  71  18  72  38  73
+   |  77  74  78  36  17  35  71  72  36  73  74  75
+   |  76  37  75  76  79  80  39  79  80  81  82  40
+   |  19  40  81  82  83  84  41  83  85  86  42  20
+   |   9  79  20  80  42  81  85  82  86  40  19  39
+   |  79  80  40  81  82  83  41  83  84  87  88  43
+   |  87  88  89  90  44  21  44  89  90  91  92  45
+   |  93  94  46  22  10  87  22  88  45  89  91  90
+   |  92  44  21  43  87  88  44  89  90  46  93  94
+11 |  95  96  47  95  96  97  98  48  23  48  97  98
+   |  99 100  49  99 100 101 102  50  24  11  24  50
+   | 101 102 103 104  51 103 104 105 106  52  25  52
+   | 105 106 107 108  53 107 108 109 110  54 109  26
+   | 110  12   5  95  12  26 107 108  53  96 107 108
+   | 109 110  54 105 109 106 110  52  25  97  52 101
+   | 105 103 106 104  51 102 103  50 104  24  11  98
+   |  24  48  23  47  95  96  48  97  98  99 100  49
+   |  99 100  50 101 102 111 112  55 111 112 113 114
+   |  56  27  56 115 116  57 117 118  58  28  13 111
+   |  28 112  57  56  27  55 111 112  56 113 114 115
+   | 116  58 117 118
+\end{verbatim}
+\endgroup
+\paragraph{How could I possibly rule out a shorter walk?}
+Take a photograph just as the penny goes on the top for the last time.
+On the left I have two ways of getting to the photograph. One is what
+I actually did. The other is what I did afterwards, read backwards.
+The second starts with an empty left branch too. It has one penny less
+to play with. I have the same two lists on the right.
+
+Suppose you could buy the cheapest outward trip to Paris and the
+cheapest ticket home from Rome. There's a small matter of getting
+from Paris to Rome. That's why I price the two lists on one side
+\emph{at the same photograph} before comparing sides.
+
+Here is my whole counting recipe. It's a computer calculation. I
+include the intermediate counts so you can tell where we first disagree
+if you try it. The test on slips above explains the arithmetic.
+The check on the printed walk and the check on this much larger
+table are separate. The table still awaits formal verification.
+
+\begin{enumerate}
+\item Make two cards for a leaf, empty and occupied, one move apart.
+Build upwards five times. A position is the top bit of the little
+tree together with its two child cards in either order. Start empty
+and follow every arrow on either child. Flip the top bit whenever
+both child tops are occupied. Stay within thirteen. Count the top
+bit and both child loads in the load.
+
+\item Put positions of equal load and equal top bit on the same
+card if their distance lists below agree. Give that card every
+exit of every position on it. I may just have put Paris and Rome
+on the same card. That gives me a free ride. It can only make the
+price I calculate \emph{too low}. Inductively every real walk has
+a walk of the same loads and length among the cards. The induction
+starts at the leaf. On the next tree, a move is either a child move
+we kept or a top flip whose two permissions we kept.
+
+\item For the list take the shortest distances from empty with
+each supply from thirteen down to two, stopping at five on the
+last tree. Give unreachable positions a separate sign. At height
+four add distances from the nearest position with at most one
+penny using supplies ten, nine and eleven. At height five add
+three more distances. Start with nine pennies, drop to six when
+at most three are down, and take the cheapest trip with that
+change. Also use ten dropping to seven at up to three down,
+and eleven dropping to eight at up to four down. For each change
+start the second search from every eligible position at its
+first search price. These extra numbers decide whom I let ride
+for free. They impose no rule on the players.
+
+\begin{center}
+\begin{tabular}{r|rrr}
+height & positions & cards & directed exits\\ \hline
+1 & 6 & 6 & 10\\
+2 & 42 & 36 & 108\\
+3 & 1,327 & 361 & 1,634\\
+4 & 88,854 & 12,497 & 101,174\\
+5 & 18,601,715 & 182,986 & 1,830,504
+\end{tabular}
+\end{center}
+
+\item Walk the last cards from empty in order of time. Keep the
+first five peaks on each slip. At load $n$ keep entries through
+$\min(n,5)$, taking the larger of each old entry and $n$, with
+missing entries starting at zero. Round each retained entry below
+seven up to seven. This rounding disappears in the subtraction
+below and commutes with taking a larger peak. Drop a slip if
+that card has one at least as fast with every peak as low or
+lower. The same update preserves that comparison on every
+continuation, so this loses no bargain. A return to empty can
+start afresh. The search ends because there are finitely many
+cards and slips and the first visit to any pair is cheapest.
+I get 14,058,017 surviving offers, counting the start.
+
+\item Take each card with its top occupied and load at most eleven.
+Pair any two offers on it, charging the sum of the times. The
+second needs first peak at most twelve. For the first subtract
+eight from each peak, for the second seven, replacing negatives
+and missing entries by zeros. Keep the cheapest price at each
+load for each pair of these five-place lists.
+
+\item Take two such pairs with loads adding to at most twelve.
+For the two outward lists $a,b$ reject the bargain if any
+$i,j$ from one through five have both $a_i+j>5$ and $b_j+i>5$.
+Do the same for the two homeward lists. Adding back what we
+subtracted shows that every rejection violates the sharing test.
+Ignoring later entries can only let more bargains through.
+Add the two prices and one move for the top. Here are the minima
+by the smaller load.
+\end{enumerate}
+\begin{center}
+\begin{tabular}{c|rrrrrr}
+smaller load&1&2&3&4&5&6\\ \hline
+moves&713&671&675&667&667&667
+\end{tabular}
+\end{center}
+Every clean play pays at least the smallest entry if these counts
+are right. Extra flips of the top before its final placement can
+be left out. No move below it asks for it.
+
+If the table stands, we know the price exactly. The thirteenth
+penny saves $723-667=56$ moves. The twelfth saved
+$783-723=60$. That answers the question about diminishing
+savings for these three supplies on this particular tree.
+On the tree one level down the thirteenth penny saves
+$241-225=16$, so the taller tree gains more from that
+penny. We still need to check other heights and supplies
+before making either comparison a general rule.

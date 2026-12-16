@@ -242,3 +242,43 @@ frozen_is_cleared. Both choices therefore generate the same next span.
    its pinned status and the lower frozen basis. span_tl_bit makes every
    lower vector zero there. Adding the pivot changes that bit to one,
    so the tail is exactly the claimed kernel.
+
+## Can I get from this board to that one?
+
+Use the same numbered squares and the same number of registers on both
+sides. In this question rows can be added to one another, so a board is
+the space they span. No erasure is allowed. Appendix I asks “Can you
+actually get there?” The specification splits the argument into
+`mix-play` and `mix-normal`.
+
+[FreeWalk.v](FreeWalk.v) uses the query relation of
+[ch22_mixexact.v](../../monograph/checks/ch22_mixexact.v). A walk
+checks all board dimensions, all coordinates and the number of every
+query. Zero is the input, never an answer bit. Moving between two
+different bases of the same space takes no query.
+
+* Playing a board down, (i). `carry_query` inserts the same word in
+  both spaces. Adding a dependent word can leave the space unchanged.
+  The old predecessor is still available. `carry` charges at most
+  one more place throughout a walk.
+* (ii). `ladder` first reaches the square before the halfway point,
+  puts down the halfway penny and undoes its approach while carrying
+  the penny. That gives the next climb a new starting point.
+  `free_predecessor` and `reach_tight` use exactly the larger of
+  the frozen top and the requested square as their coordinate limit.
+  A zero climb needs no move.
+* (iii). `descend_tight` uses only the original board's top.
+  `change_free` treats a pinned word one bit at a time. In the loose
+  case `toggle` undoes the entire approach, including lowering the
+  other rows. The changed word stays beside them on the way back.
+* (iv). `spare` takes that very walk with one more place available.
+  Invariance gives the same frozen board at the larger allowance.
+
+For the normal form, `stable` proves necessity. For sufficiency,
+`normal` joins one descent to the reverse of the other. `blank`
+specializes this to a blank start. `ceiling` rules out every larger
+whole answer and `attain` supplies a walk when the computed reach
+is between one and the paper's end. `two_components` checks both
+directions on one register and two squares. This result concerns
+reachability. It gives no shortest time and makes no promise about
+the contents of individual named rows.

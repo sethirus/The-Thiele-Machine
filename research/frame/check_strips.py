@@ -13,7 +13,7 @@ SOURCES = {"UniversalCertificationCost.v": "coq/kernel/nfi/UniversalCertificatio
 SOURCES.update({name + ".v": f"monograph/checks/{name}.v" for name in (
     "ch22_toll", "ch22_mixexact", "ch22_xor", "ch22_transform", "ch22_rounding",
     "ch22_threshold_clock", "ch22_tree_clock_growth", "ch22_tree_walk", "ch22_tree_floors")})
-for module in ("ClockComparison", "Butterfly", "StripChecks", "WordChecks", "BoardChecks", "DeadlineChecks", "GraphBudget", "Gap", "Orders"):
+for module in ("FreeWalk", "ClockComparison", "Butterfly", "StripChecks", "WordChecks", "BoardChecks", "DeadlineChecks", "GraphBudget", "Gap", "Orders"):
     SOURCES[module + ".v"] = f"research/frame/{module}.v"
 SOURCES["pace_groups.v"] = "monograph/checks/certificates/pace_groups.v"
 EXAMPLES = [f"monograph/checks/ch22_{name}.py" for name in (
@@ -269,6 +269,11 @@ SPEC = {
               "a_clean_finish_pays_its_own_prices a_clean_finish_has_its_own_wall "
               "one_pebble_alone_costs_the_recipe the_merge_recipe_can_be_played") | {"StripChecks.marginal_seventh"},
 }
+SPEC["mix-play"] = names("FreeWalk", """
+    carry_query carry toggle ladder accessible free_predecessor reach_tight change_free
+    descend descend_tight spare""")
+SPEC["mix-normal"] = names("FreeWalk", """
+    backwards normal stable blank ceiling attain two_components""")
 SPEC["wide-reading"] = SPEC["wide"] | ROWS["T12"] | ROWS["T17"]
 CLAIMS = {f"L-{k}": v for k, v in ROWS.items()}
 CLAIMS["X:room_time_erasure:thm:floors"] = ROWS["T34"]
