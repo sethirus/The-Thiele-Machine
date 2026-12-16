@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "0cbdc2bb28d1748a12cf62e13e9772b18b7c7eed1e658dc90cb00fe367598a8c"
+INVENTORY_DIGEST = "5475c6a3761729d04725b4c740914928ad1d7a3504ff0c95e27fcd34a2086f49"
 
 
 @dataclass(frozen=True)
@@ -440,6 +440,48 @@ def replay_binary_chain(root: Path) -> str:
         raise ValueError("Unexpected chain price reports:\n" + result.stdout)
     room_cases(root, "tests/test_chain_blocks.py", "tests/test_chain_prices.py")
     return "BINARY-CHAIN"
+
+
+def replay_two_reads(root: Path) -> str:
+    for edition in (BOOK, SPEC):
+        if (root / edition).read_text().splitlines().count(r"\input{chain_reads.tex}") != 1:
+            raise ValueError("missing two readings in " + edition)
+    source = root / "research/uncomputation/algebraic/chains/AffineChain.lean"
+    output = subprocess.check_output(["lake", "env", "lean", "--root", str(source.parent),
+                                      str(source)], cwd=root / LEAN, text=True)
+    names = ("two_reads", "attainable", "sufficient", "necessary", "restored", "clock")
+    if output.splitlines() != [
+            f"'AffineChain.{name}' depends on axioms: [propext, Classical.choice, Quot.sound]"
+            for name in names]:
+        raise ValueError("Unexpected two-read proof reports:\n" + output)
+    room_cases(root, "tests/test_two_reads.py")
+    return "TWO-READS"
+
+
+def replay_algebraic_chain(root: Path) -> str:
+    base = root / "research/uncomputation/algebraic/chains"
+    output = subprocess.check_output(["lake", "env", "lean", "--root", str(base),
+                                      str(base / "WordChain.lean")], cwd=root / LEAN, text=True)
+    if output.splitlines() != [
+            "'WordChain.corner' does not depend on any axioms",
+            "'WordChain.four' depends on axioms: [propext]",
+            "'WordChain.compose' depends on axioms: [propext]",
+            "'WordChain.rotations' does not depend on any axioms",
+            "'WordChain.affine' depends on axioms: [propext]",
+            "'WordChain.three' depends on axioms: [propext]",
+            "'WordChain.cost' depends on axioms: [propext, Classical.choice, Quot.sound]"]:
+        raise ValueError("Unexpected word proof reports:\n" + output)
+    checks = subprocess.check_output([sys.executable, "strip.py"], cwd=base, text=True)
+    if checks.splitlines()[-1:] != ["strip checks 320 mismatches 0"]:
+        raise ValueError("strip price mismatch")
+    subprocess.run([sys.executable, "pebble_regcheck.py"], cwd=base, check=True,
+                   stdout=subprocess.PIPE)
+    with tempfile.TemporaryDirectory(prefix="chain-tables-") as tmp:
+        subprocess.run([sys.executable, str(base / "analysis.py")], cwd=tmp, check=True,
+                       stdout=subprocess.PIPE)
+        if (Path(tmp) / "tables.md").read_bytes() != (base / "tables.md").read_bytes():
+            raise ValueError("stale chain comparison")
+    return "ALG-CHAIN"
 
 
 def replay_calls(root: Path) -> str:
@@ -1308,8 +1350,8 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "23f6ad924f9c17b87c6a0e999e5132b81f081ce48e8629b9b75f9cc1a3814304",
-    SPEC: "8196f7be7d5386340176d5c7c4488e0659455566b8912a6d4aeacfedc44c5108",
+    BOOK: "621c88634faecb7e5ee2fdf7527f594d57c575f8d6561ea4af0cac03f71bacb6",
+    SPEC: "79525f5bd82e6473ed8c8335ac80702273f94bf2523d15181a94f4f1c26fbcfa",
     MAP: "5c0e07fd6a7c8e206e534338e55e765e9ad7e6b510d760efd255ccd396137fb0",
 }
 
@@ -3878,6 +3920,21 @@ REVIEWS = {
         replay_refill,
         requires=("PHASE-GENERAL",),
     ),
+    "TWO-READS": Review(
+        "46288bf94b441b67fcbcd397f7b1fdea7a615691a5be1fded0937ad1f13854b6",
+        {
+            **WRITTEN,
+            **{name: pin for name, pin in ROOM_EVIDENCE.items() if name.startswith(LEAN + "/")},
+            "monograph/chain_reads.tex": "d758871e9c3f3442ebeffc5fa2e98b4b69bfbf1f99a7e16454fe2251e16e4155",
+            "research/uncomputation/algebraic/chains/AffineChain.lean": "b92616c486642802e44951cadd17427c40ec8e558654e26609b85f6ff59e005a",
+            "research/uncomputation/algebraic/chains/chainprog.py": "7ba403dc687c5cb7e25d46accf6502ca092fa3c1584da4d6d20dc83f8ae4ed21",
+            "research/uncomputation/algebraic/chains/strip.py": "6424d4e9f85fc584d84b9c9b5d27ed7857a3a1def97bb079116e7918013704b5",
+            "tests/test_two_reads.py": "b9fc81e88791109b249b44d8ea77e9cbdbdacbdc68518ff7f446abb28a05b630",
+            "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
+        },
+        replay_two_reads,
+        requires=(),
+    ),
     "BINARY-CHAIN": Review(
         "994c0bf3817150570c6559378d18250d8492e2e79f0fbfbaac49ce76644d9439",
         {
@@ -3886,14 +3943,14 @@ REVIEWS = {
             "tests/conftest.py": ROOM_EVIDENCE["tests/conftest.py"],
             "monograph/chain_prices.tex": "25c546abdd00e7bbd43901646703c9caafc638958285bd8dedc7c010dcd32f9e",
             "research/uncomputation/algebraic/chains/ChainPrices.lean": "5017b425f5834aedfc7a6bace9a2ddd19d741cfea81a223bee7be84586d19cca",
-            "research/uncomputation/algebraic/chains/chainprog.py": "eb0137dec4f8d8bc1ce2f9a111b0f92f8cd0df724158f8f30e1d3d8562037051",
+            "research/uncomputation/algebraic/chains/chainprog.py": "7ba403dc687c5cb7e25d46accf6502ca092fa3c1584da4d6d20dc83f8ae4ed21",
             "research/uncomputation/algebraic/chains/onebit.py": "0dbf2d505ac8793347783da810caf701f8d6b0556e783639fb5ec561aeb23eb4",
             "tests/test_chain_prices.py": "15f96955d997a7a54179576f11ca5d6ffdebff6aa37e85f3be06d0af834b4283",
             "research/uncomputation/algebraic/chains/symmetry.cpp": "0f9087547422182e47e0d14229ff0f52f62d77d838d5d337e3a6ef07a0505441",
             "monograph/binary_chain.tex": "32cf892a5dd1a4b096399ff1213b4b698dc2ca5e4b594914aa307e8f59b8aa8f",
             "research/uncomputation/algebraic/chains/BinaryChain.lean": "676eaa61f0e721c60bbeb30e02a13c075eadae5dd6b8cee70181a454817b8e27",
             "research/uncomputation/algebraic/chains/blocks.py": "b5f22e33275d71af2dae0cf55e846544068ae48accb54312fc947cc4ebc7c125",
-            "research/uncomputation/algebraic/chains/README.md": "5f4d56528fb07ac06a36e485cc25daf2b795accae1cb7d284f424fc57239cd43",
+            "research/uncomputation/algebraic/chains/README.md": "73436e689806a690adda3a89c2369e9e267945f39fb9a3e959dc121f37ba81f8",
             "tests/test_chain_blocks.py": "a4655b57fe8bb9b87dee380d8aa33f09f56a98d1f11b6177cb644cb22b221220",
         },
         replay_binary_chain,
@@ -5456,6 +5513,25 @@ REVIEWS = {
     **{key: Review(scope, VISIT_ROOM_EVIDENCE,
                    BatchReplay("research/frame/check_visit_room.py", key), requires=deps)
        for key, (scope, deps) in VISIT_ROOM_SCOPES.items()},
+    "ALG-CHAIN": Review(
+        "cc75c61866453b405ce26caa3c90dc6b066c93e92d82f4b159598fc322be649a",
+        {
+            **WRITTEN,
+            **{name: pin for name, pin in ROOM_EVIDENCE.items() if name.startswith(LEAN + "/")},
+            "monograph/chain_prices.tex": "25c546abdd00e7bbd43901646703c9caafc638958285bd8dedc7c010dcd32f9e",
+            "monograph/chain_reads.tex": "d758871e9c3f3442ebeffc5fa2e98b4b69bfbf1f99a7e16454fe2251e16e4155",
+            "research/uncomputation/algebraic/chains/WordChain.lean": "7267d89eadc84ca4a56c494a266c78a9e80bb82485a559a504c259df30c1f6fd",
+            "research/uncomputation/algebraic/chains/README.md": "73436e689806a690adda3a89c2369e9e267945f39fb9a3e959dc121f37ba81f8",
+            "research/uncomputation/algebraic/chains/chainprog.py": "7ba403dc687c5cb7e25d46accf6502ca092fa3c1584da4d6d20dc83f8ae4ed21",
+            "research/uncomputation/algebraic/chains/strip.py": "6424d4e9f85fc584d84b9c9b5d27ed7857a3a1def97bb079116e7918013704b5",
+            "research/uncomputation/algebraic/chains/onebit.py": "0dbf2d505ac8793347783da810caf701f8d6b0556e783639fb5ec561aeb23eb4",
+            "research/uncomputation/algebraic/chains/analysis.py": "d2d04cebcc29d298d36dcb6c1a0c5cc2bc7b8db08d179773979d5a2d7c0f4682",
+            "research/uncomputation/algebraic/chains/tables.md": "80a50c06f3d919aa394c68c8ffde4f7d5eb0002f8fe9d76d3051c5eda0a5cfb7",
+            "research/uncomputation/algebraic/chains/pebble_regcheck.py": "b87f6b5dfee73a1276bb50ae62ba6d92d8d6ceeed6a497a2f7c85f795519fb1c",
+        },
+        replay_algebraic_chain,
+        requires=("BINARY-CHAIN", "TWO-READS", "L-T14", "L-T18", "TOUR"),
+    ),
     "TREE-ACROSS": Review(
         "4cab7ad7221d2ce23b011570f31fdc07db082c740deff560890a9d05882a12cb",
         {
@@ -5480,7 +5556,7 @@ REVIEWS = {
 RESEARCH_DEPENDENCIES = {
     PAPER_THRESHOLDS: {"TREE-PLAN"},
     "TREE-ACROSS": {"L-T21"},
-    "ALG-CHAIN": {"BINARY-CHAIN"},
+    "ALG-CHAIN": {"BINARY-CHAIN", "TWO-READS", "L-T14", "L-T18", "TOUR"},
     "MARK-CLOCK": {CENSUS},
     "MARK-DATA": {"MARK-CLOCK"},
     "MARK-BLOCK": {"MARK-CLOCK"},

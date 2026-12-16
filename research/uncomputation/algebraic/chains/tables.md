@@ -1,3 +1,4 @@
+Game ticks and register gates use different input rules. A first-square toggle takes one game tick. The one-item translation in chainprog.py uses 4(k−1) gates for it. See README.md for the common-input test. A dash omits very large direct counts or an infeasible clock.
 
 ### Reversible pebbling at least room, b=1 (k=2)
 
@@ -85,37 +86,37 @@
 
 ### k=3 (b=2): algebra vs pebbling at the same bits
 
-| n | 1-bit BOC ops @3 bits | peb@3 bits (1 slot) | direct ops @4 bits | peb@4 reach marks | ticks | clean marks | ticks | word BOC ops @29 bits | peb@29 reach marks | ticks | clean marks | ticks |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2 | 156 | impossible | 21 | 0 | 2 | 0 | 3 | 18 | 0 | 2 | 0 | 3 |
-| 4 | 1,884 | impossible | 201 | 1 | 6 | 2 | 7 | 74 | 0 | 4 | 0 | 7 |
-| 8 | 22,620 | impossible | 16,401 | 5 | 14 | 6 | 15 | 298 | 0 | 8 | 0 | 15 |
-| 16 | 271,452 | impossible | 1.08e+08 | 13 | 30 | 14 | 31 | 1,194 | 0 | 18 | 0 | 35 |
-| 32 | 3,257,436 | impossible | 4.63e+15 | 29 | 62 | 30 | 63 | 4,778 | 0 | 50 | 0 | 99 |
-| 64 | 3.91e+07 | impossible | - | 61 | 126 | 62 | 127 | 19,114 | 0 | 114 | 0 | 227 |
-| 128 | 4.69e+08 | impossible | - | 125 | 254 | 126 | 255 | 76,458 | 0 | 288 | 0 | 605 |
-| 256 | 5.63e+09 | impossible | - | 253 | 510 | 254 | 511 | 305,834 | 0 | 800 | 0 | 1,629 |
-| 1,024 | 8.11e+11 | impossible | - | 1,021 | 2,046 | 1,022 | 2,047 | 4,893,354 | 0 | 5,960 | 0 | 12,385 |
-| 4,096 | 1.17e+14 | impossible | - | 4,093 | 8,190 | 4,094 | 8,191 | 7.83e+07 | 0 | 50,734 | 0 | 119,975 |
-| 65,536 | 2.42e+18 | impossible | - | 65,533 | 131,070 | 65,534 | 131,071 | 2e+10 | 13 | 2,783,518 | 14 | 3,175,141 |
-| 1,048,576 | 5.02e+22 | impossible | - | 1,048,573 | 2,097,150 | 1,048,574 | 2,097,151 | 5.13e+12 | 253 | 4.85e+07 | 254 | 4.9e+07 |
+| n | 1-bit BOC ops @3 bits | peb@3 bits (1 slot) | 3-call direct ops @4 bits | two reads @4 bits | peb@4 reach marks | ticks | clean marks | ticks | word BOC ops @29 bits | peb@29 reach marks | ticks | clean marks | ticks |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2 | 156 | impossible | 21 | 10 | 0 | 2 | 0 | 3 | 18 | 0 | 2 | 0 | 3 |
+| 4 | 1,884 | impossible | 201 | 46 | 1 | 6 | 2 | 7 | 74 | 0 | 4 | 0 | 7 |
+| 8 | 22,620 | impossible | 16,401 | 766 | 5 | 14 | 6 | 15 | 298 | 0 | 8 | 0 | 15 |
+| 16 | 271,452 | impossible | 1.08e+08 | 196,606 | 13 | 30 | 14 | 31 | 1,194 | 0 | 18 | 0 | 35 |
+| 32 | 3,257,436 | impossible | 4.63e+15 | 1.29e+10 | 29 | 62 | 30 | 63 | 4,778 | 0 | 50 | 0 | 99 |
+| 64 | 3.91e+07 | impossible | - | - | 61 | 126 | 62 | 127 | 19,114 | 0 | 114 | 0 | 227 |
+| 128 | 4.69e+08 | impossible | - | - | 125 | 254 | 126 | 255 | 76,458 | 0 | 288 | 0 | 605 |
+| 256 | 5.63e+09 | impossible | - | - | 253 | 510 | 254 | 511 | 305,834 | 0 | 800 | 0 | 1,629 |
+| 1,024 | 8.11e+11 | impossible | - | - | 1,021 | 2,046 | 1,022 | 2,047 | 4,893,354 | 0 | 5,960 | 0 | 12,385 |
+| 4,096 | 1.17e+14 | impossible | - | - | 4,093 | 8,190 | 4,094 | 8,191 | 7.83e+07 | 0 | 50,734 | 0 | 119,975 |
+| 65,536 | 2.42e+18 | impossible | - | - | 65,533 | 131,070 | 65,534 | 131,071 | 2e+10 | 13 | 2,783,518 | 14 | 3,175,141 |
+| 1,048,576 | 5.02e+22 | impossible | - | - | 1,048,573 | 2,097,150 | 1,048,574 | 2,097,151 | 5.13e+12 | 253 | 4.85e+07 | 254 | 4.9e+07 |
 
 ### k=4 (b=2): algebra vs pebbling at the same bits
 
-| n | 1-bit BOC ops @3 bits | peb@3 bits (1 slot) | direct ops @6 bits | peb@6 reach marks | ticks | clean marks | ticks | word BOC ops @50 bits | peb@50 reach marks | ticks | clean marks | ticks |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2 | 544 | impossible | 36 | 0 | 2 | 0 | 3 | 18 | 0 | 2 | 0 | 3 |
-| 4 | 8,736 | impossible | 596 | 0 | 5 | 0 | 9 | 74 | 0 | 4 | 0 | 7 |
-| 8 | 139,808 | impossible | 152,916 | 1 | 13 | 2 | 17 | 298 | 0 | 8 | 0 | 15 |
-| 16 | 2,236,960 | impossible | 1e+10 | 5 | 29 | 6 | 33 | 1,194 | 0 | 16 | 0 | 31 |
-| 32 | 3.58e+07 | impossible | 4.3e+19 | 13 | 61 | 14 | 65 | 4,778 | 0 | 39 | 0 | 77 |
-| 64 | 5.73e+08 | impossible | - | 29 | 125 | 30 | 129 | 19,114 | 0 | 103 | 0 | 205 |
-| 128 | 9.16e+09 | impossible | - | 61 | 253 | 62 | 257 | 76,458 | 0 | 231 | 0 | 461 |
-| 256 | 1.47e+11 | impossible | - | 125 | 509 | 126 | 513 | 305,834 | 0 | 487 | 0 | 973 |
-| 1,024 | 3.75e+13 | impossible | - | 509 | 2,045 | 510 | 2,049 | 4,893,354 | 0 | 3,421 | 0 | 6,893 |
-| 4,096 | 9.61e+15 | impossible | - | 2,045 | 8,189 | 2,046 | 8,193 | 7.83e+07 | 0 | 21,087 | 0 | 43,519 |
-| 65,536 | 6.3e+20 | impossible | - | 32,765 | 131,069 | 32,766 | 131,073 | 2e+10 | 0 | 897,789 | 0 | 1,843,811 |
-| 1,048,576 | 4.13e+25 | impossible | - | 524,285 | 2,097,149 | 524,286 | 2,097,153 | 5.13e+12 | 0 | 5.62e+07 | 0 | 1.23e+08 |
+| n | 1-bit BOC ops @3 bits | peb@3 bits (1 slot) | 4-call direct ops @6 bits | two reads @6 bits | peb@6 reach marks | ticks | clean marks | ticks | word BOC ops @50 bits | peb@50 reach marks | ticks | clean marks | ticks |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2 | 544 | impossible | 36 | 10 | 0 | 2 | 0 | 3 | 18 | 0 | 2 | 0 | 3 |
+| 4 | 8,736 | impossible | 596 | 46 | 0 | 5 | 0 | 9 | 74 | 0 | 4 | 0 | 7 |
+| 8 | 139,808 | impossible | 152,916 | 766 | 1 | 13 | 2 | 17 | 298 | 0 | 8 | 0 | 15 |
+| 16 | 2,236,960 | impossible | 1e+10 | 196,606 | 5 | 29 | 6 | 33 | 1,194 | 0 | 16 | 0 | 31 |
+| 32 | 3.58e+07 | impossible | 4.3e+19 | 1.29e+10 | 13 | 61 | 14 | 65 | 4,778 | 0 | 39 | 0 | 77 |
+| 64 | 5.73e+08 | impossible | - | - | 29 | 125 | 30 | 129 | 19,114 | 0 | 103 | 0 | 205 |
+| 128 | 9.16e+09 | impossible | - | - | 61 | 253 | 62 | 257 | 76,458 | 0 | 231 | 0 | 461 |
+| 256 | 1.47e+11 | impossible | - | - | 125 | 509 | 126 | 513 | 305,834 | 0 | 487 | 0 | 973 |
+| 1,024 | 3.75e+13 | impossible | - | - | 509 | 2,045 | 510 | 2,049 | 4,893,354 | 0 | 3,421 | 0 | 6,893 |
+| 4,096 | 9.61e+15 | impossible | - | - | 2,045 | 8,189 | 2,046 | 8,193 | 7.83e+07 | 0 | 21,087 | 0 | 43,519 |
+| 65,536 | 6.3e+20 | impossible | - | - | 32,765 | 131,069 | 32,766 | 131,073 | 2e+10 | 0 | 897,789 | 0 | 1,843,811 |
+| 1,048,576 | 4.13e+25 | impossible | - | - | 524,285 | 2,097,149 | 524,286 | 2,097,153 | 5.13e+12 | 0 | 5.62e+07 | 0 | 1.23e+08 |
 
 ### 1-bit matrix-entry BOC: measured exponent log2(ops(2n)/ops(n)) at n=1024 vs 2+log2 k
 

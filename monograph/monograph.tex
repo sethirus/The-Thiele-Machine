@@ -6582,6 +6582,7 @@ Here's a trick of that kind I could actually measure. Don't wait for an empty re
 A chain is the harder test, because it's as deep as it's long. With one-bit values, three one-bit registers still compute a chain of any length with no erasure, in a number of operations growing quadratically with the length. When the number $n$ of links runs through powers of two, the count divided by $n^2$ approaches $16/3$. At 256 links that's 338,589 operations. Three pennies need 125 marks just to get there. With $k$ possible values written in $b\ge2$ bits, $b+1$ one-bit registers do it, and the operations grow like $n$ to the power $2+\log_2 k$. So the trade isn't room against erasures. It's the power in the running time against the width of a value. When a value is as wide as $\log_2 n$ bits, the way a general computation's working state is, that time stops being a fixed power of $n$. Can every computation forget nothing and still keep close to its forward time and room? Buhrman, Tromp and Vit\'anyi compare the simulations that try. Walk round a tree of the chain's configurations, as Lange, McKenzie and Tapp's simulation does, and a few times $\log_2 k+\log_2 n$ bits compute the chain with no erasure in fewer than $8k(n+1)(n+2)$ operations. That's a fixed power of $n$ and of the number of values, but not of their width. These trees and chains don't answer it.
 
 \input{chain_prices.tex}
+\input{chain_reads.tex}
 
 \input{binary_chain.tex}
 

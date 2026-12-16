@@ -2438,3 +2438,23 @@ def test_clean_growth_leaves_both_marginal_questions_live():
                  "CutPrice.v", "cut_price.py", "cut_price.md"]:
         assert gate.MARKS + file in review.files
     assert "marginal saving per additional mark for reach and clean" in gate.inventory(gate.ROOT)["MARK-SPEED"].scope
+
+
+def test_chain_comparisons_require_all_endpoints_and_the_actual_gate_checks(tmp_path, monkeypatch):
+    required = {"BINARY-CHAIN", "TWO-READS", "L-T14", "L-T18", "TOUR"}
+    review = gate.REVIEWS["ALG-CHAIN"]
+    assert required <= set(review.requires)
+    assert required <= gate.RESEARCH_DEPENDENCIES["ALG-CHAIN"]
+    assert "monograph/chain_reads.tex" in gate.REVIEWS["TWO-READS"].files
+    (tmp_path / gate.BOOK).parent.mkdir()
+    for edition in (gate.BOOK, gate.SPEC):
+        (tmp_path / edition).write_text("")
+    for edition in (gate.BOOK, gate.SPEC):
+        with pytest.raises(ValueError, match="missing two readings"):
+            gate.replay_two_reads(tmp_path)
+        (tmp_path / edition).write_text(r"\input{chain_reads.tex}")
+    monkeypatch.setattr(gate.subprocess, "check_output", lambda *a, **kw: "[sorryAx]\n")
+    with pytest.raises(ValueError, match="two-read proof"):
+        gate.replay_two_reads(tmp_path)
+    with pytest.raises(ValueError, match="word proof"):
+        review.replay(tmp_path)

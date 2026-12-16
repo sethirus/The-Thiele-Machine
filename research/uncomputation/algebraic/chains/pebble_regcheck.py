@@ -13,7 +13,7 @@ for k in (2, 3, 4):
         if res is None:
             rows.append((k, N, S, M, clean, 'infeasible')); continue
         T, moves = res
-        P = cp.gen_pebble(moves, S, b)
+        P = cp.gen_pebble(moves, S, b, k)
         B = 3000
         x0 = rng.integers(0, k, size=B); Fs = rng.integers(0, k, size=(B, N, k))
         R = [np.zeros((b, B), dtype=np.int64) for _ in range(S)]
@@ -24,6 +24,8 @@ for k in (2, 3, 4):
         ok = np.array_equal(val, x)
         if clean:
             ok &= all(not np.any(R[i]) for i in range(S) if i != s)
-        assert ok and len(P.ins) == T and T == (strip.price_clean if clean else strip.price_reach)(N, S, M)
-        rows.append((k, N, S, M, clean, T, P.wipes, P.wipes * b, S * b, ok))
+        first = sum(j == 1 and kind != 'wipe' for j, kind in moves)
+        assert len(P.ins) == T + (4*(k-1)-1)*first
+        assert ok and T == (strip.price_clean if clean else strip.price_reach)(N, S, M)
+        rows.append((k, N, S, M, clean, T, len(P.ins), P.wipes, P.wipes * b, S * b, ok))
 for r in rows: print(r)

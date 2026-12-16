@@ -25,7 +25,7 @@ class Prog:
         assert t not in reads and len(reads) <= 2 and len(set(reads)) == len(reads)
         self.ins.append((t, fn, tuple(reads), item))
     def counts(self):
-        return dict(ops=len(self.ins), erasures=0, reg_bits=sum(self.widths), regs=len(self.widths),
+        return dict(ops=len(self.ins), erasures=getattr(self, "wipes", 0), reg_bits=sum(self.widths), regs=len(self.widths),
                     max_reads=max(len(r) for _, _, r, _ in self.ins),
                     bit_updates=sum(self.widths[t] for t, _, _, _ in self.ins))
     def run(self, R, x0, Fs):
@@ -219,8 +219,10 @@ def gen_direct_b2(n):
     return P
 
 # ================= pebbling plays as register programs ==================
-def gen_pebble(moves, S, b):
+def gen_pebble(moves, S, b, k):
     """moves: list of (square j, 'place'|'lift'|'wipe'). S slots of b bits, start zero."""
+    if S < 2 or k < 2 or b != (k - 1).bit_length():
+        raise ValueError("the one-item translation requires at least two slots of the code width")
     P = Prog([b] * S, f'pebble S={S}')
     slot = {}; free = list(range(S))[::-1]; wipes = 0
     for j, kind in moves:
@@ -232,13 +234,33 @@ def gen_pebble(moves, S, b):
         else:
             s = slot.pop(j); free.append(s)
         if j == 1:
-            fn = lambda R, x0, Fs, b=b: np.stack([(Fs[:, 0][np.arange(len(x0)), x0] >> t) & 1 for t in range(b)])
-            P.emit(s, fn, (), 'f1')
+            # A gate may consult f1 OR x0. Borrow one bit of a different
+            # slot, even if occupied. Toggle and restore it for each name.
+            h = (s + 1) % S
+            for i in range(1, k):
+                def read(base, i=i, h=h):
+                    def step(R, x0, Fs):
+                        diff = Fs[:, 0, 0] ^ Fs[:, 0, i]
+                        y = diff * R[h][0]
+                        if base:
+                            y ^= Fs[:, 0, 0]
+                        return np.stack([(y >> t) & 1 for t in range(b)])
+                    return step
+
+                def flip(R, x0, Fs, i=i):
+                    change = np.zeros((b, len(x0)), dtype=np.int64)
+                    change[0] = x0 == i
+                    return change
+
+                P.emit(s, read(i == 1), (h,), 'f1')
+                P.emit(h, flip, (), 'x0')
+                P.emit(s, read(False), (h,), 'f1')
+                P.emit(h, flip, (), 'x0')
         else:
             p = slot[j - 1]
             def fn(R, x0, Fs, j=j, p=p, b=b):
                 xv = sum(R[p][t] << t for t in range(b))
-                y = Fs[:, j - 1][np.arange(len(x0)), xv]
+                y = Fs[:, j - 1][np.arange(len(xv)), xv]
                 return np.stack([(y >> t) & 1 for t in range(b)])
             P.emit(s, fn, (p,), f'f{j}')
     P.wipes = wipes; P.final_slot = slot
@@ -277,3 +299,45 @@ def verify(P, x0, Fs, R0, rep=None):
         exp = R0[i] ^ encode_value(P, x, rep) if i == P.out else R0[i]
         ok &= bool(np.array_equal(R[i], exp))
     return ok
+
+
+def gen_two_reads(k, n):
+    """Direct chain with two (k-1)-bit registers. Each call can swap their roles.
+
+    The root adds a zero-padded binary number. Every other call adds the
+    fixed code 0, e1, ..., e_(k-1). Each emitted gate consults one item.
+    """
+    if k < 2 or n < 0:
+        raise ValueError("expected k >= 2 and n >= 0")
+    width = k - 1
+    prog = Prog([width, width], f'two reads k={k}')
+    prog.out = 0
+
+    def emit(i, dst, binary):
+        def encode(x):
+            if binary:
+                return np.stack([(x >> j) & 1 for j in range(width)])
+            return np.stack([x == j for j in range(1, k)]).astype(np.int64)
+
+        if i == 0:
+            prog.emit(dst, lambda R, x0, Fs: encode(x0), (), 'x0')
+            return
+        src = 1 - dst
+
+        def gate(include_base):
+            def step(R, x0, Fs):
+                table = Fs[:, i-1]
+                base = encode(table[:, 0])
+                result = base.copy() if include_base else np.zeros_like(base)
+                for j in range(1, k):
+                    result ^= (base ^ encode(table[:, j])) & R[src][j-1]
+                return result
+            return step
+
+        prog.emit(dst, gate(True), (src,), f'f{i}')
+        emit(i-1, src, False)
+        prog.emit(dst, gate(False), (src,), f'f{i}')
+        emit(i-1, src, False)
+
+    emit(n, 0, True)
+    return prog

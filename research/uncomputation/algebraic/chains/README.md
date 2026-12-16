@@ -8,13 +8,13 @@ A chain of length n starts from an input value x_0 among k values, b = ⌈log₂
 
 ## How algebra does it
 
-For a fixed k, running the whole chain is composing n functions from k values to k values. Those functions form a finite set closed under composition, so the composition can be done along a balanced tree of depth log₂ n (Barrington; this is why fixed-width iterated products are shallow). Ben-Or and Cleve's identity then evaluates that tree with a constant number of registers and no erasures.
+For a fixed k, running the whole chain is composing n functions from k values to k values. Those functions form a finite set closed under composition, so the composition can be done along a balanced tree of depth ⌈log₂ n⌉. Ben-Or and Cleve's identity then evaluates that tree with a constant number of registers and no erasures.
 
 - **Whole-function registers.** For k = 2 write f(x) = a + bx. Composing gives (a_g + b_g·a_f, b_g·b_f), which is bilinear plus linear over GF(2), so three 2-bit registers do it: 6 bits in (14·4^j + 10)/3 operations for n = 2^j. That's about 4.67·n². For general k use the k×k 0/1 matrix of the function, whose product is exactly bilinear: 3k² + b bits with separate output. Two linear readouts and two evaluations take (14·4^j − 2)/3 operations on n = 2^j tables. The six-bit program above folds a constant input table into its last product instead.
 - **One-bit registers.** Each bit of the answer is a formula in the tables' entries, so the Ben-Or and Cleve construction can work bit by bit. For k = 2, three one-bit registers suffice, with T(n)/n² tending to 16/3 on powers of two. The counts are 15, 69, 295, 1,229, 5,055, 20,629, 83,735 and 338,589 for n = 2 to 256. For general k the program uses b + 1 bits when b ≥ 2 (the output bits act as each other's catalysts), and, on powers of two, about c_k·n^(2 + log₂ k) operations, with c = 32/7, 144/11 and 512/15 for k = 2, 3, 4.
 - **Running along the chain directly** takes time exponential in n: two one-bit registers in 3·2^n − 2 operations for k = 2.
 
-Every program here makes no erasures. Each is checked by running it: exhaustively over all tables, all inputs and all starting register contents for short chains (up to 16.8 million cases), at random for longer ones, and deliberately broken programs are rejected. The constructions are Ben-Or and Cleve's (SIAM J. Comput. 21, 1992) and Cook and Mertz's applied to the chain's composition formula. What is new here is the exact counts set beside the chain law, the b + 1-bit construction with its cost, and the comparison below.
+Every program here makes no erasures. Each is checked by running it: exhaustively over all tables, all inputs and all starting register contents for short chains (up to 16.8 million cases), at random for longer ones, and deliberately broken programs are rejected. The constructions are Ben-Or and Cleve's (SIAM J. Comput. 21, 1992) and Cook and Mertz's applied to the chain's composition formula. The following comparisons count the operations of particular programs. They make no priority claim.
 
 ### Odd lengths
 
@@ -22,9 +22,21 @@ Every program here makes no erasures. Each is checked by running it: exhaustivel
 
 [ChainPrices.lean](ChainPrices.lean) proves the three-bit program for arbitrary composition trees, its two doubling formulas, and the output and price of each matrix bit for a complete list of distinct labels. Each bit can borrow any two other bits, including finished outputs, since the proof returns both helpers unchanged on every starting pattern. The Lean code describes the gates mathematically. [The implementation tests](../../../../tests/test_chain_prices.py) separately compare the Python counts with emitted instructions and run all tables up to the stated small limits.
 
+### Two readings with an unknown helper
+
+[Both editions](../../../../monograph/chain_reads.tex) prove the exact width when the target receives P(r) XOR Q(r XOR E(x)) for arbitrary helper r. For a fixed encoding E to work for every Boolean table on k values, the helper needs at least k−1 bits. Even nonlinear P and Q face that bound. The all-zero word and the k−1 unit vectors attain it. Saving the first word elsewhere changes the question.
+
+[AffineChain.lean](AffineChain.lean) proves the width bound and the recursive program, including restoration and counts. On eight tables the two-reading program uses 766 gates for three or four values, against 16,401 for the three-call construction and 152,916 for the four-call one at the respective same widths of four and six bits. All three are exponential. The two-reading lower bound concerns the stated interface alone. The faster balanced programs use different calls.
+
+[WordChain.lean](WordChain.lean) checks the four products on arbitrary helper contents, matrix composition, the binary linear terms, the three-value rotation and completed table, and the two wide-register clocks. Each ternary coordinate extends to the missing field element by summing the three entries. This agrees with degree-two interpolation since the sums of 1, x and x² over the four field elements vanish. [The implementation tests](../../../../tests/test_two_reads.py) also withhold all undeclared registers and inputs while replaying gates.
+
 ## Against pennies at the same register bits
 
-With k = 2, one bit a value. Algebra makes no erasures in every row.
+With k = 2, one bit a value. Algebra makes no erasures in every row. The penny columns count abstract moves and the algebra columns count gates. For a common task start both blank, finish with the answer alone and charge one input item per gate. The algebraic programs also accept borrowed starts.
+
+A move at square one uses both x₀ and the first table. [The translation](chainprog.py) with at least two slots borrows one bit from another slot and restores it, even when occupied. If the walk takes T moves including h placements or lifts at square one, it emits T + (4(k−1)−1)h gates with the same wipes. For eight links in four slots, a shortest clean zero-wipe walk uses 25 moves including six at square one. This gives 43, 67 and 91 gates at k = 2, 3 and 4. These are upper bounds for compiled walks. With only one register the game can place the first penny, but the gate model cannot in general read two separate inputs in one move.
+
+The gates count a whole table as one item. With b = ⌈log₂ k⌉, charge b bits for x₀ and kb bits for fetching every table in full. The two-read chain takes b·2^n + kb·(2^(n+1)−2) such input bits, and a balanced matrix chain on a power of two takes 2b + 2kb·n². No cost for arithmetic internal to a word gate is included.
 
 | n | algebra, 3 bits: operations | pennies, 3 bits: marks to reach / moves | algebra, 6 bits: operations | pennies, 6 bits: marks to reach / moves |
 |---|---|---|---|---|
@@ -37,9 +49,9 @@ Cleaning up instead of reaching costs pennies one or two more marks in these row
 
 ## What it comes to
 
-1. **Yes, algebra escapes the chain law.** For any fixed number of values, a chain of any length is computed with no erasures in a room that doesn't grow with the chain: 3 bits for one-bit values, b + 1 bits for wider ones. Pennies in that room need marks growing in step with n.
+1. **Yes, algebra escapes the chain law.** For any fixed number of values, a chain of any length is computed with no erasures in a room that doesn't grow with the chain: 3 bits for one-bit values, b + 1 bits for wider ones. With at least two slots, fixed penny room needs marks growing in step with n. A single slot stops after one link.
 2. **The price is time, and the exponent grows with the width of a value.** The matrix-entry method takes Θ(n^(2 + log₂ k)) operations for fixed k against roughly 2n moves for pennies with free marks. Whole-function registers bring the time down to about n² but need 3k² + b bits, which beats the least penny room only once log₂ n is more than about 3k²/b: from n = 64 for k = 2, n = 2^14 for k = 3, n = 2^25 for k = 4.
-3. **So the trade is not room against erasures but time exponent against value width.** For narrow values forgetting is free at polynomial cost. When values are as wide as log n bits, which is what a general computation's working state looks like, the one-bit method's time becomes n^(log n) and stops being polynomial. That is exactly where Buhrman, Tromp and Vitányi's question lives: whether any computation can forget nothing with nearly linear time and room at once.
+3. **The table width matters.** At any fixed width these constructions avoid erasures in polynomial time. When values are as wide as log n bits, which is what a general computation's working state looks like, the one-bit method's time becomes n^(log n) and stops being polynomial. That is exactly where Buhrman, Tromp and Vitányi's question lives: whether any computation can forget nothing with nearly linear time and room at once.
 
 ## Smallest rooms, exactly
 

@@ -51,9 +51,16 @@ def marks_and_time(n, S, clean):
     M = strip.min_marks(n, S, clean)
     return M, price(n, S, M, clean)
 
-def T_word(j): return (7 * 4 ** j - 4) // 3
-def ops_word_linear(n): j = int(math.log2(n)); return 2 * T_word(j) + 2
-def ops_word_const(n): j = int(math.log2(n)); return 2 * T_word(j) + 6
+@functools.lru_cache(None)
+def word(n):
+    if n < 1:
+        raise ValueError("empty composition")
+    if n == 1:
+        return 1
+    return 4 + 2 * word(n//2) + 2 * word(n - n//2)
+
+def ops_word_linear(n): return 2 * word(n) + 2
+def ops_word_const(n): return 2 * word(n) + 6
 def ops_direct_k2(n): return 3 * 2 ** n - 2
 def ops_direct_k3(n): return (5 * 3 ** n - 3) // 2
 def ops_direct_b2(n): return (7 * 4 ** n - 4) // 3
@@ -65,7 +72,7 @@ def fmt(x):
     return f'{x:,}'
 
 out = {}
-lines = []
+lines = ["Game ticks and register gates use different input rules. A first-square toggle takes one game tick. The one-item translation in chainprog.py uses 4(k−1) gates for it. See README.md for the common-input test. A dash omits very large direct counts or an infeasible clock."]
 def table(title, header, rows):
     lines.append(f'\n### {title}\n')
     lines.append('| ' + ' | '.join(header) + ' |')
@@ -106,7 +113,7 @@ for k in (3, 4):
     rows = []
     for j in J:
         n = 2 ** j
-        o1 = onebit.count_ops(k, n, 'mat') if j <= 12 else onebit.count_ops(k, n, 'mat')
+        o1 = onebit.count_ops(k, n, 'mat')
         wb = 3 * k * k + b
         Sw = wb // b
         mw, tw = marks_and_time(n, Sw, False); mwc, twc = marks_and_time(n, Sw, True)
@@ -116,9 +123,9 @@ for k in (3, 4):
             dir_bits, dir_ops = 6, (ops_direct_b2(n) if n <= 40 else None)
         Sd = dir_bits // b
         md, td = marks_and_time(n, Sd, False); mdc, tdc = marks_and_time(n, Sd, True)
-        rows.append((n, o1, 'impossible' if n > 1 else 0, dir_ops, md, td, mdc, tdc, ops_word_linear(n), mw, tw, mwc, twc))
+        rows.append((n, o1, 'impossible' if n > 1 else 0, dir_ops, ops_direct_k2(n) if n <= 40 else None, md, td, mdc, tdc, ops_word_linear(n), mw, tw, mwc, twc))
     table(f'k={k} (b=2): algebra vs pebbling at the same bits',
-          ['n', '1-bit BOC ops @3 bits', 'peb@3 bits (1 slot)', f'direct ops @{dir_bits} bits', f'peb@{dir_bits} reach marks', 'ticks',
+          ['n', '1-bit BOC ops @3 bits', 'peb@3 bits (1 slot)', f'{k}-call direct ops @{dir_bits} bits', f'two reads @{dir_bits} bits', f'peb@{dir_bits} reach marks', 'ticks',
            'clean marks', 'ticks', f'word BOC ops @{3*k*k+b} bits', f'peb@{3*k*k+b} reach marks', 'ticks', 'clean marks', 'ticks'], rows)
 
 # ---------- growth exponents ----------

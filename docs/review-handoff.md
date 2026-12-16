@@ -1,8 +1,8 @@
 # Review after the 78-item checkpoint
 
 The starting revision was f60d3aa. Of the 78 reviews then outstanding,
-25 now have registered checks. The strict rate test, spectral formula, polynomial factor and pole rule add four statements with their own replays. The whole-call proof, the split at stock h + 3, the binary chain and the marked clocks add four reviews. The fastest clean bound adds one more. The register contains 760 obligations.
-Of these, 707 have checks and 53 remain open. These are review counts.
+26 now have registered checks. The strict rate test, spectral formula, polynomial factor and pole rule add four statements with their own replays. The whole-call proof, the split at stock h + 3, the binary chain and the marked clocks add four reviews. The fastest clean bound adds one more. The exact width for two readings adds one review. The register contains 761 obligations.
+Of these, 709 have checks and 52 remain open. These are review counts.
 Several reviews can depend on the same result. The current list always
 comes from `make closure-status`. The hard gate remains
 `make closure` and requires every replay.
@@ -29,6 +29,8 @@ comes from `make closure-status`. The hard gate remains
 | MARK-GROWTH | [Two stock counterexamples and uniform bounds](../research/uncomputation/tree_marks/speed.md) for the fastest clean price, including the smallest feasible stock. [Ordered cuts](../research/uncomputation/tree_marks/cut_price.md) give exact minima of 15 and 16 in the two examples. |
 | MARK-DATA | [General gap and one-mark proofs](../research/uncomputation/tree_marks/gaps.md) in Coq, with explicit child conditions and a certificate for every reported lower bound. |
 | MARK-CLOCK | [All 225 budgets and 232 return files](../research/uncomputation/tree_marks/clocks.md) replay in order of time. Coq checks the pruning theorem and the numbered 753-move play. The lower exclusion is exhaustive C++ search. |
+| TWO-READS | [Helper width](../monograph/chain_reads.tex) is exactly k−1 for all Boolean requests with two additive readings and one fixed code. The Lean proof handles nonlinear readings and checks the recursive program with arbitrary borrowed bits. |
+| ALG-CHAIN | [Word and bit programs](../research/uncomputation/algebraic/chains/README.md) include both clocks for odd splits, a symmetry-reduced two-bit search, and one-item gate translations. Eight links in four slots take 25 game moves. The tested translation takes 43, 67 or 91 gates for two, three or four values. |
 | BINARY-CHAIN | [Two borrowed bits](../research/uncomputation/algebraic/chains/README.md#two-borrowed-bits-and-subexponential-time) suffice for every binary chain in subexponential time, even with single-entry reads. The program and proof both count the target among the two bits. |
 | TREE-CALLS | Exact minimum with whole child calls, a separate lower bound with interleaving, and restoration on arbitrary starting triples. [Proof and scope](../research/uncomputation/algebraic/README.md#how-much-can-a-different-schedule-save). |
 | TOUR | [Wire translation](../research/uncomputation/algebraic/chains/logspace.md#which-wires-does-the-program-actually-use), whole-table reads, address guards, signed carries and restoration. The Python and Coq lists match on three sizes. |
@@ -39,7 +41,7 @@ The thresholds label belongs to the room and erasure paper. The named
 register still specifies the complete burden for each item. An open
 proof may already have partial constructions or supporting calculations.
 
-## Open proof checks (25)
+## Open proof checks (24)
 
 | IDs | What prevents acceptance |
 |---|---|
@@ -57,7 +59,6 @@ proof may already have partial constructions or supporting calculations.
 | MARK-SPEED | The two exact stock predictions fail and the order of growth is proved. Prove or refute diminishing marginal time savings for both goals. |
 | MIX | The bounded reach and distance replays leave the zero-erasure asymptotic clean clock unresolved. |
 | ALG-TREE | Prove optimality or tighten the advertised three-bit schedules under the identical algebraic instruction set, including borrowed contents. Whole calls are settled. [Three borrowed bits with Boolean updates](../research/uncomputation/algebraic/three_reads.md) now need at least 24 moves at height two. The upper bound is 36. |
-| ALG-CHAIN | BINARY-CHAIN covers binary chains in one and two bits. Prove the wider constructions, exclusions and comparisons. Charge bit and word reads consistently before comparing exponents. |
 | HEAT | The conditional results and dome replay do not verify each experimental premise. Reconcile L-73g at original precision, including work versus heat and feedback. |
 | wide-room | Validate the unrestricted persistent-space citation for both the tree and triangle and the conversion to visit space beyond the new T21 range. |
 | tree-poly, tree-poly-reading | Check that least-space identification and the source's exact question, then bind the prefix with a spare at the specified non-jump heights to the timed recursion. |

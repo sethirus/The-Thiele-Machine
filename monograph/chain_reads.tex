@@ -1,0 +1,164 @@
+\subsection{How many bits must the other hand hold?}
+\label{sec:chain-reads}
+
+Try a table with three possible inputs. Write their names as $00$,
+$10$ and $01$. Suppose I let you see a word $r$ in my hand. Then
+I add the name of my answer to it, bit by bit modulo two, and show
+you my hand again. You can read a bit off each showing and add those
+two bits to your answer. Pick your two reading rules in advance.
+Can you get any one bit you like of the next table's answer this way,
+whatever I had in my hand to begin with?
+
+Yes. Write $a,b,c$ for the three entries of the bit you want. On the
+first showing, with $r=(u,v)$, take
+\[
+ a+(a+b)u+(a+c)v.
+\]
+On the second showing use the same rule on the new pair but leave off
+the first $a$. If I added $00$, all you get is $a$. If I added $10$
+you also get $a+b$, leaving $b$. Adding $01$ leaves $c$. Here the
+first coordinate names the second entry. Even $11$ is safe as a
+starting word. You never needed to know what it meant.
+
+Try to squeeze a fourth name in. Let the new table say yes on that
+name alone. If I add nothing, your readings have to cancel. So the
+two rules are the same on every word. If I add either single bit,
+you must still get zero. Your rule must therefore stay the same when
+either bit changes. How, then, can changing both give you a one?
+
+\paragraph{The exact width for two showings.}
+For $k$ names the least width is $k-1$ bits. This allows any two
+reading rules, even nonlinear ones. The names have fixed codes,
+the table can ask any yes-or-no question of a name, and the first
+reading can leave only its contribution to the answer. In particular,
+you cannot save a copy of the first word for comparison.
+
+Give name zero the all-zero code and each other name a bit of its
+own. For entries $a_0,\ldots,a_{k-1}$ use
+\[
+ a_0+\sum_{j=1}^{k-1}(a_j+a_0)r_j
+\]
+and then omit the leading $a_0$ as before. This gives every entry.
+To see why fewer bits won't do, take any proposed codes $e_i$.
+For the question about name $j>0$ alone, call the readings $P,Q$.
+They must satisfy, for every $r$,
+\[
+ P(r)+Q(r+e_i)=[i=j].
+\]
+Add the instance with $i=0$. The first reading cancels. Write
+$x=r+e_0$ and $v_i=e_i+e_0$. Then
+\[
+ Q(x+v_i)+Q(x)=[i=j].
+\]
+Starting at zero, add the $v_i$ for any subset of the nonzero names.
+The change in this $Q$ tells you whether the subset contained $j$.
+We can do that for each $j$, so no two subsets give the same sum.
+All $2^{k-1}$ sums must fit. If the first word could be saved, ordinary
+binary names would suffice. The two readings together would give you
+the whole name by subtraction.
+
+\paragraph{Giving back the borrowed word.}
+Use the rule on all output bits at once. Give each hand $k-1$ bits.
+At the very last table the entries are ordinary binary answers padded
+with zeros. At every earlier table they are the names with a bit
+apiece. Add the first reading to the target. Run the shorter chain
+with the hands exchanged, adding the name to the helper. Add the
+second reading to the target. Run the same shorter chain again.
+It restores the helper and leaves the new target alone because it can
+borrow that hand in any condition. At length zero just add the starting
+input in the requested code. This proves the whole procedure by
+induction.
+
+The move count starts at one and doubles plus two for every table.
+It comes to $3\cdot2^n-2$. Of these moves $2^n$ read the starting
+value. The rest each read one table. For example, eight tables on
+three values take 766 moves in four bits. The direct interpolation
+program that calls the shorter chain three times and reads the table
+three times takes 16,401 moves there. On four values the direct
+four-call program in six bits takes 152,916 moves against the same
+766. These comparisons keep the whole-table read and the number of
+register bits fixed. They describe three particular programs. The
+width proof says nothing against a program that looks more often or
+changes the way it passes the answer between calls.
+
+\paragraph{Checking the other two clocks.}
+For three values, identify the four possible bit pairs with the field
+of four elements. Its nonzero elements are $1,w,w^2$ with $w^2=w+1$.
+Extend a table $f$ on $0,1,w$ by polynomial interpolation to degree
+at most two. Suppose the shorter answer is $x$ and the helper starts
+at $r$. For $j=1,2,3$, add $(w^{-j}+w^{1-j})x$ to the helper, then
+add the table polynomial at $w^j$ times the current helper to the
+target. A requested scale factor on the answer multiplies each of
+these three contributions. The helper telescopes back to $r$.
+The three arguments are $x+w^j(r+x)$. Summing the polynomial values
+leaves just $f(x)$, since both $\sum w^j$ and $\sum w^{2j}$ vanish
+and three copies of a bit sum to that bit. Thus the scaled recursive
+calls work on arbitrary borrowed words.
+
+For four values, write each answer bit as $a+bu+cv+duv$. Start with
+$u$ from the first helper and $v$ from the second. Add the full
+formula, toggle the first helper by the shorter answer, add $bu+duv$,
+toggle the second the same way, add $duv$, undo the first toggle,
+add $cv+duv$, then undo the second. Use the current bits at each
+reading. The four products leave the product of the two changes,
+and the paired linear terms leave those changes separately. Taking
+the low bit from one helper and the high bit from the other therefore
+gives the desired table value. These two clocks start at one and
+obey $D(n+1)=qD(n)+q$ with $q=3,4$ respectively.
+
+\paragraph{A wider register buys a different clock.}
+A whole function on $k$ values fits in a square of $k^2$ bits. Put a
+one in row $y$, column $x$ when $f(x)=y$. In the product of two
+such squares exactly one middle index can contribute to a given
+column, so matrix multiplication modulo two composes the tables.
+Use three square registers. Add the product of the helpers, toggle
+the first by the outside function, add the product, toggle the
+second by the inside function, add the product, undo the first,
+add the product and undo the second. Distributing leaves only the
+product of the two changes, even when neither initial square
+described a function. As above, a recursive toggle may borrow an
+unfinished answer.
+
+With one table this takes one move. At $n$ tables split in half,
+applying the smaller half first if the size is odd. Thus
+$C(n)=4+2C(\lfloor n/2\rfloor)+2C(\lceil n/2\rceil)$ for $n>1$,
+and $3C(2^j)=7\cdot4^j-4$. Read the column selected by the starting
+input before and after adding the square, adding the binary names of
+all its marked rows to a separate target each time. This readout is
+linear even on the borrowed contents. Undo the addition of the square.
+The price is $2C(n)+2$ moves in $3k^2+\lceil\log_2 k\rceil$ bits.
+
+For binary tables a pair $(a,b)$ suffices. The product to use is
+$(b_o a_i,b_o b_i)$. Also add the outside constant to the first
+coordinate at the first and second readings, so its change survives.
+To avoid a separate target, treat the starting input as an extra
+constant function at the final join. This adds the pair
+$(\hbox{answer},0)$ in six bits and takes $2C(n)+6$ moves.
+A square-register move can involve many bit operations. To price
+the input alone, reading a whole table costs up to
+$k\lceil\log_2 k\rceil$ individual bits and the starting value
+$\lceil\log_2 k\rceil$. On that convention the direct two-reading
+program can fetch all its inputs with
+$\lceil\log_2 k\rceil(2^n+k(2^{n+1}-2))$ bit reads. For $n=2^j$ the wide
+square program reads $2n^2$ whole tables and the starting input
+twice. Each doubling quadruples the number of leaf calls.
+
+\paragraph{Counting the first square fairly.}
+In the penny game the starting value sits on square zero. One move
+can use it and the first table together. A register gate that reads
+only one input item cannot do that in general. Here is a translation
+that keeps the same slots when we have at least two. Borrow one bit
+$r$ from a different slot, occupied or empty. Write $a_i=f_1(i)$.
+For each $i>0$, add $r(a_i+a_0)$ to the target, toggle $r$ by
+$[x_0=i]$, add the product again and undo the toggle. Include $a_0$
+once, in the first addition. The two products yield exactly
+$[x_0=i](a_i+a_0)$. We have used $4(k-1)$ moves and restored the loan.
+
+For instance, one shortest clean eight-link walk on four pennies
+with no wipes takes 25 moves. It uses the first square six times.
+With $k=2,3,4$ the very same walk compiles to 43, 67 and 91 gates.
+The 25 is a minimum for the game. Those three gate counts are upper
+bounds for a translation. The penny slots start blank. For a common
+test start the register programs blank too and ask for just the
+answer with the rest blank. Their guarantee on all other starting
+patterns is extra.
