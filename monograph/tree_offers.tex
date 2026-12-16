@@ -49,3 +49,54 @@ my new ticket by the one you found in the drawer. Two discounts
 in a row are still a discount. That takes us all the way to
 the offer. We can give too good a price this way. Before I sell
 you the trip I still have to show you the moves.
+
+\paragraph{When can we stop filling the drawer?}
+Cover the last few lines of a play. I can still put a lower
+bound on the time up to the line you can see. Give an empty
+leaf zero and an occupied leaf one. At a fork with its top
+empty, add the two children's scores. With its top occupied,
+count the places in the whole branch twice and subtract the
+pennies down there.
+
+The empty tree scores zero. One move changes the score by at
+most one. Below an occupied top we're just counting pennies
+backwards. Below an empty one use the same argument on the
+child. To change the top itself both child tops have to be
+occupied. Their scores already count all the places below us
+twice, less the pennies there. Putting down the new penny adds
+two for its place and subtracts one for the penny. Lifting it
+undoes that change.
+
+Try eleven pennies at height six. Just before the first move
+on the root each branch has its top down. Each has 63 places.
+Leave one penny for the opposite top and one for the root.
+Even with all nine others down, the branch scores
+$126-9=117$. So if you show me a visit in at most 369 moves,
+neither branch took more than $369-1-117=251$. With twelve
+pennies and a visit in at most 344 the corresponding limit is
+$344-1-(126-10)=227$.
+
+\paragraph{Checking the prices in the drawer.}
+Give the empty start price zero. Along each allowed arrow
+the new price must be at most the old price plus one. Where
+we let the supply change without a move, the new price must
+be at most the old price. Follow a real walk. Its price can
+never get ahead of its clock.
+
+Suppose a card lumps two boards together and makes one look
+too cheap. Raise the price on that board. Which arrows have
+to be checked again? Every arrow \emph{into} the board.
+A higher price at the departure end only helps. Do the same
+with changes of supply. That lets us keep a small list of
+exceptions and check them all against the final prices, even
+if we found them in quite another order.
+
+In the eleven-penny calculation there are 606 offers. With
+twelve there are 1,910. For each pair we still have to try
+every possible pair of actual finishing counts, leaving room
+for the root. Where two highs conflict, try both choices of
+which side has to come down. The checked comparison of these
+lists gives 369 and 344 respectively \emph{provided} the
+offers cover the walks and the prices are lower bounds.
+Checking the lists against each other cannot catch a missing
+walk in the original drawer. That's a separate check.

@@ -9,6 +9,7 @@
 #include <stdexcept>
 #include <string>
 #include <unordered_map>
+#include <unordered_set>
 #include <utility>
 #include <vector>
 
@@ -68,6 +69,64 @@ void read_cards() {
         if (c.load > stock || c.root > 1 || c.edges.empty()) throw runtime_error("bad card");
         for (int j : c.edges)
             if (!j || abs(cards.at(j).load - c.load) != 1) throw runtime_error("bad edge");
+    }
+}
+
+// Reconstruct loads, root bits and all required outgoing edges at
+// every height, starting from the two leaves. No distance labels
+// or choices of colours by the generator enter this test.
+void check_grids() {
+    vector<Card> prev{{}, {0,0,{2}}, {1,1,{1}}};
+    for (int h=1; h<=top; ++h) {
+        if (grid[h][0].get(1,1)!=1) throw runtime_error("missing empty board");
+        vector<Card> here(1);
+        vector<unordered_set<int>> arcs(1);
+        for (int b=0; b<=1; ++b) {
+            const auto &g=grid[h][b];
+            for (int i=1; i<int(g.rows.size()); ++i) {
+                int last=0;
+                for (auto [j,label]:g.rows[i]) {
+                    if (j<=last || g.get(j,i)!=label)
+                        throw runtime_error("duplicate or asymmetric child pair");
+                    last=j;
+                    auto &left=prev.at(i);
+                    auto &right=prev.at(j);
+                    int count=b+left.load+right.load;
+                    if (!label || count>stock) throw runtime_error("invalid child pair");
+                    if (label>=int(here.size())) {
+                        here.resize(label+1,Card{-1,0,{}});
+                        arcs.resize(label+1);
+                    }
+                    auto &row=here[label];
+                    if (row.load<0) row=Card{count,b,{}};
+                    if (row.load!=count || row.root!=b)
+                        throw runtime_error("inconsistent load or root");
+                    auto require=[&](int dest) {
+                        if (!dest) throw runtime_error("missing grid successor");
+                        arcs[label].insert(dest);
+                    };
+                    if (left.root && right.root && count+1-2*b<=stock)
+                        require(grid[h][1-b].get(i,j));
+                    for (int x:left.edges)
+                        if (count-left.load+prev.at(x).load<=stock) require(g.get(x,j));
+                    for (int y:right.edges)
+                        if (count-right.load+prev.at(y).load<=stock) require(g.get(i,y));
+                }
+            }
+        }
+        for (size_t i=1; i<here.size(); ++i) {
+            auto &c=here[i];
+            if (c.load<0) throw runtime_error("unused card label");
+            c.edges.assign(arcs[i].begin(),arcs[i].end());
+            sort(c.edges.begin(),c.edges.end());
+        }
+        prev=move(here);
+    }
+    if (cards.size()!=prev.size()) throw runtime_error("wrong card count");
+    for (size_t i=1; i<cards.size(); ++i) {
+        auto &c=cards[i];
+        if (c.load!=prev[i].load || c.root!=prev[i].root || c.edges!=prev[i].edges)
+            throw runtime_error("final card graph mismatch");
     }
 }
 
@@ -223,6 +282,46 @@ Word expand(Word code, int h = top, int v = 0) {
     return b;
 }
 
+// Count unordered pairs independently by their generating polynomial.
+// For f(x) counting child shapes, the diagonal pairs need the extra f(x²)
+// term before dividing by two. At the top the root must be occupied.
+Word shape_count(int n) {
+    vector<Word> f(n+1);
+    f[0]=f[1]=1;
+    for (int h=1; h<=top; ++h) {
+        vector<Word> next(n+1);
+        for (int t=0; t<=n; ++t) {
+            Word twice=t%2 ? 0 : f[t/2];
+            for (int i=0; i<=t; ++i) twice+=f[i]*f[t-i];
+            if (h!=top) next[t]+=twice/2;
+            if (t<n) next[t+1]+=twice/2;
+        }
+        f.swap(next);
+    }
+    return f[n];
+}
+Word canonical(Word key,int h) {
+    if (!h || !key) return key;
+    int shift=1<<h;
+    Word left=canonical(key>>shift,h-1);
+    Word right=canonical((key>>1)&((Word(1)<<(shift-1))-1),h-1);
+    return (min(left,right)<<shift) | (max(left,right)<<1) | (key&1);
+}
+void check_finishes() {
+    for (int n=1; n<=stock-2; ++n) {
+        vector<Word> keys;
+        for (Word sh:generate(top,n)) {
+            if (!(sh&1) || (sh>>places) || __builtin_popcountll(sh)!=n)
+                throw runtime_error("invalid finishing board");
+            keys.push_back(canonical(sh,top));
+        }
+        sort(keys.begin(),keys.end());
+        if (keys.size()!=shape_count(n) || adjacent_find(keys.begin(),keys.end())!=keys.end())
+            throw runtime_error("incomplete finishing classes");
+    }
+}
+uint64_t proofs=0, raised=0, predecessors=0;
+
 struct Reverse {
     vector<int> caps, level;
     vector<vector<int>> distance;
@@ -257,6 +356,28 @@ struct Reverse {
                     distance[a][j]=d+1;
                     q.emplace_back(a,j);
                 }
+        }
+        check_distances();
+    }
+
+    // A lower bound does not require proving optimality of the deque
+    // traversal. Check every arc, including changes at the same card.
+    // Stage a here has caps.size()-1-a changes left in Distances.v.
+    void check_distances() const {
+        if (caps.empty() || cards.at(1).load || distance.at(0).at(1))
+            throw runtime_error("bad distance at start");
+        for (int a=0; a<int(caps.size()); ++a) {
+            if (a && (level[a-1]>level[a] || level[a]>caps[a] || caps[a]>caps[a-1]))
+                throw runtime_error("bad supply schedule");
+            for (int i=1; i<int(cards.size()); ++i) {
+                int d=distance[a][i];
+                if (d<0 || d>inf) throw runtime_error("bad move price");
+                if (a+1<int(caps.size()) && cards[i].load<=level[a+1] && distance[a+1][i]>d)
+                    throw runtime_error("charged a free supply change");
+                for (int j:cards[i].edges)
+                    if (cards[j].load<=caps[a] && distance[a][j]>d+1)
+                        throw runtime_error("overpriced card move");
+            }
         }
     }
     void refresh(Word board,int x) {
@@ -301,6 +422,64 @@ struct Reverse {
         }
         return false;
     }
+    // Check the final sparse bound, independently of the order in which
+    // can_return filled it. At key (stage,board), visited stores a rejected
+    // budget. Its claim is one larger. Missing entries claim nothing.
+    int lower(int a) const {
+        int d=distance.at(a).at(label[0]);
+        auto it=visited[a].find(code[0]);
+        return it==visited[a].end() ? d : max(d,it->second+1);
+    }
+    void reset_board(Word board) {
+        for (int x=places-1; x>=0; --x) refresh(board,x);
+        if (!label[0] || cards.at(label[0]).load!=__builtin_popcountll(board))
+            throw runtime_error("board disagrees with card");
+    }
+    void check_sparse() {
+        reset_board(0);
+        if (lower(0)) throw runtime_error("positive price for empty board");
+        for (int a=0; a<int(caps.size()); ++a) {
+            for (auto [key,budget]:visited[a]) {
+                ++raised;
+                Word board=expand(key);
+                reset_board(board);
+                if (key!=code[0] || cards[label[0]].load>caps[a] || budget<0 || budget>=inf)
+                    throw runtime_error("invalid raised board");
+                if (a && cards[label[0]].load<=level[a] && lower(a-1)<=budget)
+                    throw runtime_error("missing incoming supply change");
+                // Both children are checked even when the search pruned one.
+                // Generate the legal reversals directly from the heap bits.
+                int count=__builtin_popcountll(board);
+                for (int x=0; x<places; ++x) {
+                    if (x<31 && ((board>>(2*x+1))&3)!=3) continue;
+                    if (count==caps[a] && !((board>>x)&1)) continue;
+                    ++predecessors;
+                    update(board^(Word(1)<<x),x);
+                    if (!label[0] || lower(a)<budget)
+                        throw runtime_error("missing incoming board move");
+                    update(board,x);
+                }
+            }
+        }
+    }
+    void certify(int n,int bound) {
+        // A successful search can leave partially explored cache entries.
+        // Ask just the strict exclusion, with no two-at-a-time parity shortcut.
+        for (auto &layer:visited) layer.clear();
+        int last=int(caps.size())-1;
+        for (Word sh:generate(top,n)) {
+            Word board=expand(sh);
+            reset_board(board);
+            if (can_return(board,last,bound-1))
+                throw runtime_error("shorter route in lower-bound replay");
+        }
+        check_sparse();
+        ++proofs;
+        for (Word sh:generate(top,n)) {
+            reset_board(expand(sh));
+            if (lower(last)<bound) throw runtime_error("uncovered finish");
+        }
+    }
     int price(int n,int ceiling) {
         int first=inf;
         for (int i=1; i<int(cards.size()); ++i)
@@ -308,8 +487,12 @@ struct Reverse {
         for (int d=first; d<ceiling; d+=2) for (auto sh:generate(top,n)) {
             Word board=expand(sh);
             for (int x=places-1; x>=0; --x) refresh(board,x);
-            if (can_return(board,int(caps.size())-1,d)) return d;
+            if (can_return(board,int(caps.size())-1,d)) {
+                if (d>first) certify(n,d);
+                return d;
+            }
         }
+        if (ceiling>first) certify(n,ceiling);
         return max(first,ceiling);
     }
 };
@@ -377,10 +560,13 @@ bool check_bound(const vector<Offer> &offers) {
 
 int main(int argc,char **argv) {
     ios::sync_with_stdio(false);
-    if (argc!=2 || (string(argv[1])!="11" && string(argv[1])!="12")) return 2;
+    bool tables=argc==3 && string(argv[2])=="--tables";
+    if ((!tables && argc!=2) || (string(argv[1])!="11" && string(argv[1])!="12")) return 2;
     stock=stoi(argv[1]);
     const int visit=stock==11 ? 369 : 344;
     read_cards();
+    check_grids();
+    check_finishes();
     target=visit+1;  // include the known walk in the second comparison
     // All 63 nodes are placed. At most stock-2 remain on the other
     // side, so that side already needs 126-(stock-2) moves.
@@ -395,6 +581,12 @@ int main(int argc,char **argv) {
     target=visit;
     if (!check_bound(offers)) return 1;
     cout<<"Search excluded visits under "<<target<<" with "<<stock<<" pennies."<<endl;
+    cout<<proofs<<" sparse tables, "<<raised<<" raised boards, "
+        <<predecessors<<" incoming moves checked."<<endl;
+    if (tables) {
+        for (auto [t,p]:offers) cout<<"offer "<<t<<" "<<hex<<p<<dec<<"\n";
+        for (auto [p,b]:prices) cout<<"price "<<b.price<<" "<<hex<<p<<dec<<"\n";
+    }
     ++target;
     if (check_bound(offers)) throw runtime_error("search excluded a checked visit");
     cout<<"As required, raising the proposed floor by one failed."<<endl;

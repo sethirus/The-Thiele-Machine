@@ -921,9 +921,9 @@ claim.
 ### Can either first visit be cheaper?
 
 The [search](visit_search.cpp) works on these two supplies only.
-It is an independent calculation. The formal review of the floors
-in T35-DIST remains open. The two Coq lists establish the other
-inequality. Rebuild the graphs and run the search with
+The two Coq plays show the times are attainable. Coq also checks
+the final comparisons for the lower bounds. Three premises about
+the branches remain open in T35-DIST. Rebuild the graphs and run the search with
 
 ```sh
 python3 visit_search.py 11
@@ -1026,12 +1026,51 @@ Include one move for the top. That second split differs from the
 159 and 184 on the actual twelve-place slip. The distinction matters.
 A failed exclusion alone would give us no construction.
 
-To certify the remaining argument we still need to check the complete
-offer lists against the graphs, the lower distances at each supply
-change, the backward search including its child-swap cache, and the
-coverage of the final comparisons. A bad graph or a missing class
-of finishes could otherwise make the exclusion too cheap. A successful
-C++ run cannot by itself close T35-DIST.
+### What the final comparisons prove
+
+Run `python3 checked/check_supply.py` to rebuild the proofs and
+recheck them with coqchk. [VisitCut.v](checked/VisitCut.v) splits a
+numbered play just before the first move on the root. An occupied
+63-node branch holding n pennies already took at least 126 − n moves.
+That leaves at most 251 moves on either branch of a putative play
+under 369 with eleven pennies, or 227 under 344 with twelve.
+
+[VisitPairs.v](checked/VisitPairs.v) checks every pair of offers
+including equal partners, every possible pair of actual final counts,
+and both ways of resolving a conflict. A limit on the search for a
+split cannot certify a price. At the limit the price still has to
+suffice. [The input reader](checked/visit_tables.py) expands the
+lowest hex digit first. The two files contain 606 and 1,910 offers
+and 84 and 72 prices respectively. The C++ drivers must reproduce
+those rows exactly. The Coq proofs compute the comparisons again
+from the rows.
+
+[VisitBranch.first11 and first12](checked/VisitBranch.v) require
+three facts for each stock size.
+
+1. The graph represents every legal step starting with the empty branch.
+2. The drawers pass the local check, quoting every possible finish
+   with room for the other branch root and the last move.
+3. Each listed price is a lower bound on every branch walk meeting
+   its limits, finishing load and time cutoff.
+
+The C++ replay reconstructs the child grids, checks the local drawers,
+and counts distinct sorted finishes against an independent shape count.
+For prices it checks every projected edge and supply change, then
+checks the incoming moves at every board where the backward search
+needs a stronger bound. It includes moves skipped by symmetry in the
+search. The two runs gave the following counts.
+
+| Stock | Strengthened tables | Raised boards | Incoming moves |
+| ---: | ---: | ---: | ---: |
+| 11 | 66 | 313,667 | 5,576,953 |
+| 12 | 40 | 184 | 4,076 |
+
+[Distances.v](checked/Distances.v) proves why checking the stronger
+bound only at raised destinations suffices. [BoardSwap.v](checked/BoardSwap.v)
+handles child order. Applying the proofs to the large inputs still
+requires kernel certificates for all three premises. The C++ run
+alone cannot close T35-DIST.
 
 ### Which tickets does the visit search need?
 
@@ -1089,8 +1128,8 @@ formal checker.
 | 11 | 6,259,902 | 44,220,645 | 1,882,258 | 606 |
 | 12 | 19,999,659 | 155,755,664 | 7,330,984 | 1,910 |
 
-For this comparison I reused the two saved graph streams. To make
-them afresh, use the two `visit_search.py` commands above. The graph
+Both graph streams were rebuilt and matched the saved digests. To
+repeat the calculation, use the two `visit_search.py` commands above. The graph
 format uses native byte order. These are the SHA-256 sums of the
 little-endian inputs to the replay, in order of increasing stock.
 

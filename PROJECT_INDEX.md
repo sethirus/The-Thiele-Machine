@@ -443,6 +443,8 @@ Read the first column as a permanent identifier. Links point to the strongest cu
 
 - TOUR, [from addresses to the answer](research/uncomputation/algebraic/chains/logspace.md#which-wires-does-the-program-actually-use). The [Coq program](research/frame/TourProgram.v) uses the same addresses, split, path, guards and repair as the one-bit program. The general argument composes the checked components with the ordered tour. [The tests](tests/test_bit_tour.py) compare 24,140 emitted gates across the three loop bodies and repairs and exercise all 46,080 whole-table starts at those sizes. The replay checks both time bounds under their respective instruction sets. The Python interpreter is outside the formal proof.
 
+- T35-DIST, first visits with eleven and twelve pennies. [The comparison replay](research/uncomputation/tree_clock_tools/README.md#what-the-final-comparisons-prove) checks both sets of offers and prices in Coq. The split at the first root move now gives the two conditional bounds on numbered plays. The regenerated graphs match both saved digests. The separate C++ check includes the sparse backward improvements and refuses either proposed floor raised by one. Graph validity, drawer coverage and price bounds for these data remain premises of the kernel proof.
+
 ### Evidence already available
 
 The following describes the earlier edition's proof scopes. The new completion register above controls sign-off.

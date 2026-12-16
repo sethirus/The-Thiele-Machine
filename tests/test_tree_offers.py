@@ -74,6 +74,52 @@ int main() {
     rows[5].clear();
     verify_drawer(rows,{},4);
     if (!rejected(rows,quotes)) return 5;
+    // Start with three slots. Change to two at load zero or one.
+    // The root alone can be reached in five before the free change.
+    Reverse costs(0x23);
+    if (costs.distance[1][5]!=5 || costs.distance[1][8]!=inf) return 7;
+    auto bad_price = [](const Reverse &r) {
+        try { r.check_distances(); }
+        catch (const runtime_error &) { return true; }
+        return false;
+    };
+    auto faulty = costs;
+    faulty.distance[0][2]=2;
+    if (!bad_price(faulty)) return 8;
+    faulty = costs;
+    faulty.distance[1][1]=1;  // No ordinary move inequality sees this error.
+    if (!bad_price(faulty)) return 9;
+    faulty = costs;
+    faulty.distance[0][1]=1;
+    if (!bad_price(faulty)) return 10;
+    for (auto &stage:costs.distance) fill(stage.begin(),stage.end(),0);
+    costs.check_distances(); // A valid, uninformative floor.
+    // At stock one only leaves can be placed. All single leaves have
+    // the same card, whichever way the five pairs are turned.
+    stock = 1;
+    for (int h=1; h<=top; ++h) {
+        auto &g=grid[h][0];
+        g.rows.resize(3);
+        g.rows[1]={{1,1},{2,2}};
+        g.rows[2]={{1,2}};
+    }
+    cards={{},{0,0,{2}},{1,0,{1}}};
+    check_grids();
+    Reverse sparse(1);
+    sparse.reset_board(Word(1)<<31);
+    Word single=sparse.code[0];
+    sparse.reset_board(Word(1)<<62);
+    if (single!=sparse.code[0]) return 11;
+    sparse.visited[0][single]=0;
+    sparse.check_sparse();
+    sparse.visited[0][single]=1; // The empty predecessor has price zero.
+    try { sparse.check_sparse(); return 12; } catch (const runtime_error &) {}
+    grid[3][0].rows[2].clear();
+    try { check_grids(); return 13; } catch (const runtime_error &) {}
+    stock=6;
+    check_finishes();
+    shapes.at({top,4}).pop_back();
+    try { check_finishes(); return 14; } catch (const runtime_error &) {}
     int n;
     while (cin >> n) {
         Word p = 0;
@@ -106,3 +152,19 @@ int main() {
     assert list(map(int, result[3:])) == [
         sum(h * 16**i for i, h in enumerate(highs(w))) for w in walks
     ]
+
+
+def test_comparison_replay():
+    import pytest
+    from research.uncomputation.tree_clock_tools.checked.visit_tables import check_output, source
+
+    for stock, goal in [(11, 369), (12, 344)]:
+        rows = (TOOLS / 'checked' / f'visit{stock}.txt').read_text()
+        check_output(stock, 'graph checked\n' + rows)
+        assert f'table {stock} prices {goal} offers=true' in source(stock)
+        for kind in ['offer', 'price']:
+            record = next(r for r in rows.splitlines() if r.startswith(kind + ' '))
+            _, time, packed = record.split()
+            for replacement in ['', f'{kind} {int(time)+1} {packed}', f'{kind} {time} {packed}1']:
+                with pytest.raises(ValueError, match="visit search disagrees"):
+                    check_output(stock, rows.replace(record, replacement, 1))

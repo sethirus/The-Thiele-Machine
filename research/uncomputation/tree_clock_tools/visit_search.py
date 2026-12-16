@@ -2,13 +2,15 @@
 import argparse
 from pathlib import Path
 from struct import Struct
-from subprocess import run
+from subprocess import PIPE, run
 from tempfile import TemporaryDirectory
 
 if __package__:
+    from .checked.visit_tables import check_output
     from .checked.make_bounds import combine, leaf_cards
     from .checked.twelve_slots import extra_columns
 else:
+    from checked.visit_tables import check_output
     from checked.make_bounds import combine, leaf_cards
     from checked.twelve_slots import extra_columns
 
@@ -47,7 +49,12 @@ def main():
         with (Path(folder) / "cards").open("w+b") as out:
             write_cards(out, args.stock)
             out.seek(0)
-            run([binary, str(args.stock)], stdin=out, check=True)
+            result = run([binary, str(args.stock), "--tables"], stdin=out,
+                         stdout=PIPE, check=True, text=True)
+            check_output(args.stock, result.stdout)
+            for line in result.stdout.splitlines():
+                if not line.startswith(("offer ", "price ")):
+                    print(line)
 
 
 if __name__ == "__main__":

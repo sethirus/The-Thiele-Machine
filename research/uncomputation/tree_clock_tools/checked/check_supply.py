@@ -6,27 +6,36 @@ from tempfile import TemporaryDirectory
 
 if __package__:
     from .certification import build_meter
+    from .visit_tables import CASES, source
 else:
     from certification import build_meter
+    from visit_tables import CASES, source
 
 
 def main():
     sources = {"ch22_tree_floors": 8, "TreeView": 2, "Fold": 2,
-               "Weave": 3, "Supply": 3, "Offers": 6, "Drawer": 4, "VisitCards": 4}
+               "Weave": 3, "Supply": 3, "Offers": 6, "Drawer": 4, "VisitCards": 4,
+               "Distances": 7, "BoardSwap": 4, "VisitPairs": 4,
+               **{f"Replay{stock}": 1 for stock in CASES}, "VisitCut": 4,
+               "VisitBranch": 4}
     here = Path(__file__).resolve().parent
     with TemporaryDirectory(prefix="tree-supply-") as work:
         build_meter(work)
         for name, count in sources.items():
             root = here.parents[3] / "monograph/checks" if name == "ch22_tree_floors" else here
             src = root / (name + ".v")
-            copyfile(src, Path(work) / src.name)
+            target = Path(work) / src.name
+            if name.startswith("Replay"):
+                target.write_text(source(int(name[6:])))
+            else:
+                copyfile(src, target)
             result = run(["coqc", "-q", "-noglob", src.name], cwd=work,
                          check=True, text=True, stdout=PIPE)
             if result.stdout.splitlines() != ["Closed under the global context"] * count:
                 raise RuntimeError(f"Unexpected assumptions in {src.name}\n{result.stdout}")
         run(["coqchk", "-silent", "-bytecode-compiler", "yes", *sources],
             cwd=work, check=True)
-    print("Checked changes of supply, both choices and offer coverage for projected plays. No height-six numerical floors.")
+    print("Checked supply changes, projection, price rules both pair tables and conditional first-visit bounds.\nThe graph and price inputs still require numerical certification.")
 
 
 if __name__ == "__main__":
