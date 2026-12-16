@@ -56,7 +56,7 @@ SIGNS = {
 # Audit the new comparison without issuing a completion receipt for either draft.
 COLLECTIVE = {
     "CollectiveRate": ("above", "meet", "unrollFinite", "unroll", "next", "tangent", "exponent"),
-    "CollectiveDepth": ("ceiling", "exactRate"),
+    "CollectiveDepth": ("ceiling", "exactRate", "fixedPort", "ofEstimate"),
     "CollectiveSign": ("sign",),
     "CollectiveWash": ("unit", "moment"),
     "CollectivePort": ("back", "permutation"),

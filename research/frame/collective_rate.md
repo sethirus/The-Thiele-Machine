@@ -76,14 +76,48 @@ and requires the shared theorem and these intervening steps.
 2. In [CollectiveRate](CollectiveRate.lean), `meet` takes the lower estimate
    and convergence of its coefficient as premises. [CollectiveDepth](CollectiveDepth.lean)
    connects it to the upper bound using a witness for each positive depth.
-   Neither hypothesis about the external construction is proved by Lean.
-   Check the supplier's proof on pp. S12–S14, including the order of limits.
+   The two checks below narrow the premises. Equation (5) itself remains
+   an external lower bound.
 3. For the separate finite calculation, try the end of a tied group in
    the rank table. Only the strictly stronger layer is guaranteed to
    precede the chosen string. Above the margin cutoff the test must use
    the capped tilt. Otherwise the third-order error need not be small.
    Check all m washes before increasing m. For the finite proof below,
    read the hypotheses of `CollectiveHistory.exactRate` first.
+
+## Fixed port and order of limits in 91s
+
+On pp. S11–S12 the control, data and flip bits leave exactly k−3 fresh
+compression bits. The old rank is recovered from the quotient and the
+remainder. The flip flag then recovers the original majority. Extend
+this injection once on the unused basis states, so both letters and the
+blank use the same permutation. Each input replaces that same port,
+including the flag and remainder. Noise follows on every wire.
+
+[CollectiveDepth.fixedPort](CollectiveDepth.lean) checks the inclusion
+in 91q. One coordinate bijection and one unitary are shared by both
+infinite pasts and the common suffix. The fresh state can vary, including
+mixed preparations. The proof starts with trace-one histories obeying
+the physical update. It derives the normalized history equations and
+the delivery inequalities for each common input. It still requires a
+distinguishable pair at the tested length. The theorem does not supply
+a pair or assert that every history attains the optimum.
+
+For the lower bound, Corollary S11 counts L+1 chances of a crossing,
+starting on the write. Fix q and k first. Lemma S13 retains a factor
+strictly below one in (S31), so a finite comparison length M suffices.
+Only then does VI.D send the odd width to infinity for those M+1
+steps. The limiting signed polarization has a continuous final noise
+term for 0 < q < 1. Thus testing a crossing at zero introduces no atom.
+This yields a sufficiently large finite width for each k. It gives no
+uniform bound on that width as k grows.
+
+[CollectiveDepth.ofEstimate](CollectiveDepth.lean) takes equation (5),
+an eventual bound |κₖ − k ln 2| ≤ C ln k and witnesses at positive
+optimal depth minus one. It derives convergence of κₖ/k by squeezing
+between ln 2 ± C ln k/k, then uses the upper and lower rate proofs.
+Closing the external construction and independently checking the
+comparison remain separate from these implications.
 
 ## From an ordered list to a lifetime
 

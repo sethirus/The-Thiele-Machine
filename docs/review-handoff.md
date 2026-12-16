@@ -36,7 +36,7 @@ proof may already have partial constructions or supporting calculations.
 | DESK-GROWTH | The lossless classification does not discharge the rounded heterogeneous case. Prove matching degree bounds under changing row choices at the critical rate. Check the reachable restriction and prior work. |
 | DESK-RESERVE | Claim 92i already checks the family and both optima. Compare prior bounds on integer stationary vectors and the fractional maximum with the start constraints imposed. |
 | RESERVOIR-READ | Complete both ceilings, including the cancellation correction, zero exponent, mixed inputs and age sum. Match the 64-wire example and the independent comparison. |
-| L-91s | Check the hypotheses of the December construction against 91q, including the common port, unitary and supply model. The matching series alone does not establish the construction. |
+| L-91s | [Fixed port and rate correction](../research/frame/collective_rate.md#fixed-port-and-order-of-limits-in-91s) now checked in Lean. Still connect positive optimal depth to realized pairs at depth minus one and check the external lower bound, including the stationary comparison and the order of limits in VI.B–D. |
 | L-91t | Connect the history and permutation proofs to all actual wires at the stated odd width and both depth conditions. |
 | BREAKTHROUGH | Demonstrate the required use of SYNTHESIS and a strict matched advance with independent support under ADVANCE. |
 | T35-DIST | Complete the lower certificates for height-six first visits with 11 and 12 slots. The clean times 783 and 723 and visit witnesses 369 and 344 answer different questions. Check graph projection, reverse distances and all reduced layers. |
