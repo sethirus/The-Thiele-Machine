@@ -14,3 +14,65 @@ So the lone penny is on an answer. It can't be the answer on the right. From the
 Count just your left-hand moves up to the picture where we stopped. You've left the left answer alone. That costs at least 1,001. Count all your right-hand moves up to the big top. You got the right answer with nine and finished with at most eight down. That costs at least 532. One more move for the big top. You can change hands as often as you like. You still owe 1,534.
 
 There's a little trap here. How many pennies do I lend you to do the first job? All the pennies I have. Try the same recipe one storey lower. The left branch can leave its answer alone with eight, but it takes 429 moves. Even a visit on the right takes 190 with the eight left over. We'd spend at least $429+190+1=620$ on a job we did in 531. Lend the left branch the ninth penny and its 429 drops to 339. You still have eight to lend to the right.
+
+\paragraph{How far does the argument go?}
+Suppose I can visit a tree in eight pennies. Look at the last
+moment before placing the top penny when either branch was empty.
+The other branch must already have started. Otherwise I could
+reach the top from two empty branches without ever passing through
+a picture with just one branch empty. I put down one penny at a time.
+So I must be able to visit the shorter tree in seven pennies.
+
+Now count upwards. Height five can't be visited in seven. That
+rules out height six in eight, height seven in nine, and so on.
+Give me height $h$ from seven on, and $h+3$ pennies. Each of the
+two branches needs at least $h+2$ pennies for a visit. Each of
+the four smaller trees under them needs at least $h+1$.
+
+Play the film backwards to the last time either branch held
+$h+2$ pennies. As before, the lone penny opposite must be on
+its answer. Otherwise one of its two smaller trees is empty.
+To get both answers later, one would have to use $h+1$ pennies
+with the other already started. That makes another $h+2$.
+
+Could the second branch we started have earned the lone answer?
+It only ever had $h+2$ pennies. Wind its work backwards from that
+lone answer until you are about to lift it. With that penny still
+down you must have both smaller answers in $h+1$ places.
+The same last empty picture rules that out. So it's the first
+branch we started that earned the lone answer. We can freeze it
+there and give the rest of the job to the second branch.
+
+There's a catch in those numbers. Through height 132 we have
+exactly the stock in the argument. At height 133 we have 137
+pennies. All we can insist on for the second branch is 135.
+That leaves \emph{two} on the first. Which one do I point to?
+I don't know whether a fastest play can still be split that way.
+
+\paragraph{What the spare tells us.}
+Try a smaller job. Visit a height-132 branch with 135 pennies
+and leave just one free. If you can, I can visit the whole tree
+with 136. First leave the opposite branch's root alone in 136.
+Then do your job with the 135 left over. Your spare gives me
+the top. That's one below the minimum. So if you visit that
+branch in 135 places, every one must be full at the finish.
+
+Even starting with one penny somewhere below its root won't
+give you that spare. I could have put the penny there myself.
+The tree under it has height at most 131, so I can leave that
+one answer alone in 135 places.
+
+Stop now at the last picture with 136 on one side. There has to
+be one. Otherwise both branches finish with at least 135 each.
+Look opposite. There is at most one penny. If it covers the
+answer we can freeze it. Otherwise, even if that side is empty,
+it must finish with at least 135, leaving just one for the first side.
+Either way some branch earns its answer alone.
+
+If it's the branch we started first, the count works as before.
+Otherwise the other branch has made a clean finish with 136.
+At some point it needed all 136. The branch we started first
+had one penny then. Could I rebuild that penny with 136 instead
+of 137, without spending more extra time than the clean finish
+cost by working with 136 instead of 137? If so, I get the same
+lower bound. That's the comparison I still need.

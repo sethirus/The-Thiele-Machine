@@ -2298,3 +2298,15 @@ def test_tree_calls_rejects_missing_edition_and_incomplete_assumptions(tmp_path,
     monkeypatch.setattr(gate.subprocess, "run", incomplete)
     with pytest.raises(ValueError, match="Unexpected call proof reports"):
         proof.replay(tmp_path)
+
+
+@pytest.mark.parametrize("key", ["L-T35", "X:thiele_machine_math_spec:spec:tree-floors"])
+def test_more_room_at_133_remains_a_required_check(key):
+    items = gate.inventory(gate.ROOT)
+    assert "split through 133" in items["T35-ROOM"].scope
+    assert "TREE-ACROSS" in gate.RESEARCH_DEPENDENCIES["T35-ROOM"]
+    assert "L-T21" in gate.REVIEWS["TREE-ACROSS"].requires
+    attempt = replace(gate.REVIEWS["TREE-ACROSS"],
+                      scope_digest=gate.digest(items[key].scope), requires=())
+    with pytest.raises(ValueError, match="original split through 133"):
+        gate.validate(gate.ROOT, items, {key: attempt})

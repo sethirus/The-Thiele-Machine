@@ -72,7 +72,7 @@ def row(data):
     return f'(Row {n} {"true" if b else "false"} [{";".join(map(pos,edges))}])'
 
 
-def generate(directory, height, cap, history):
+def generate(directory, height, cap, history, *, exclude=False):
     g = leaf_cards()
     name = f'Lower{height}_{cap}'
     with (directory / (name + '.v')).open('w', encoding='utf-8') as stream:
@@ -94,6 +94,12 @@ def generate(directory, height, cap, history):
                 put(f'Definition t{k}_{bit} : grid := {lower}.')
             put(f'Lemma l{k} : valid {k} {cap} g{k}.')
             put(f'Proof. apply (together _ _ _ _ t{k}_0 t{k}_1 l{k-1}). vm_compute. reflexivity. Qed.')
+        if exclude:
+            put(f'Example no_hit : every (fun _ r => negb (marked r)) g{height}=true.')
+            put('Proof. vm_compute. reflexivity. Qed.')
+            put(f'Print Assumptions l{height}.')
+            put('Print Assumptions no_hit.')
+            return
         r = min(labels[i] for i, (_, b, _) in g.items() if b)
         c = min((labels[i] for i, (n, b, _) in g.items() if b and n == 1), default=None)
         print(f"Proposed lower bounds at height {height} in {cap} slots: {r}, {c}", flush=True)

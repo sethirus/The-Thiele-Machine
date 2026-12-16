@@ -34,7 +34,7 @@ The release review still requires the missing proofs indicated below.
 | §6, thm:thresholds | App. I, tree-floors and tree_branches.tex | TREE-MERGE, TREE-BRANCHES, TREE-FILL and L-T27. TREE-PLAN checks both directions from the executable table to numbered plays at every height. Totals and Least cover both minima through seven. Check the last two numerical rows in the kernel separately. |
 | §6, three meetings and six ten-slot prices | tree_routes.tex, tree_ten.tex | TREE-ROUTES and TREE-TEN. Match both outgoing and reverse trips on the same board. |
 | §6, reserve, seven and truncated peaks | tree_spare.tex, tree_seven.tex and tree_ranks.tex | TREE-SPARE, TREE-SEVEN, TREE-RANKS. Endpoint room, shortage, involution and the 1,534-step bound have separate checks. |
-| §6, eleven and twelve | tree_eleven.tex and tree_twelve.tex | TREE-ELEVEN and TREE-TWELVE check clean minima. A shorter visit is a separate question. The extension by blocks through 133 belongs to T35-ROOM. |
+| §6, eleven and twelve | tree_eleven.tex and tree_twelve.tex | TREE-ELEVEN and TREE-TWELVE check clean minima. A shorter visit is a separate question. TREE-ACROSS proves the split at stock h + 3 for h ≥ 7. T35-ROOM still requires the split at height 133 with 137 places. |
 | §7, one pass | App. I, or-stream | L-T31. Count integer fibres, including k=1. |
 | §7, permutation table, repeated bound, width two, directory recurrence | repeated_passes.tex and or-stream-reading | L-T31b and SCAN. Use the same row on every pass. The test evaluates the table on all eight inputs. |
 
