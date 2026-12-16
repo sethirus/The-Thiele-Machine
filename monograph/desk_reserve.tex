@@ -1,0 +1,112 @@
+\paragraph{I already bought the wheel.}
+I told you I could make the fractions go away. I took every
+number on your sheet and multiplied it by the same big number.
+Worked like a charm.
+
+You should have seen what I did to the price of your wheel.
+
+You had a perfectly sensible question. Would the wheel you
+\emph{already bought} last forever? Here's a stopping rule. With
+$n$ inside places, $d$ allowed starts and $W$ settings, test the
+counting rule through
+\[
+                         nW-d+1
+\]
+presses. If it fits, buy nothing. In fact, take any wiring that
+passes that test. You can keep it.
+
+Count the whole states we've reached in \emph{at most} that many
+presses. We started with $d$. Each time the set gets bigger it
+adds at least one. We can't get to $nW+1$. So on some press
+the set stayed the same. Every button from every member has
+already been tried, and all of them landed back in the set.
+The wires stay put. We can go home.
+
+\paragraph{How badly can the fractions fool me?}
+Here's a desk with five places. There are four open places,
+numbered $0,1,2,3$, and one shut place. Start anywhere. Button
+$0$ shuts place $0$ and puts $3$ where $0$ used to be. Button
+$1$ shuts $1$ and puts $0,2,3$ there. Button $2$ shuts $2$
+and puts $0,1$ there. Button $3$ shuts $3$ and puts $1,2$
+there. Anything I haven't mentioned stays put. In particular,
+shut stays shut. Each button costs one and has two ticket
+numbers. The reading says whether we're shut. We have a
+Thiele machine.
+
+Here are the counts for the four open places followed by shut.
+\[
+                       3,\quad7,\quad5,\quad6,\quad7.
+\]
+Try button $1$. It sends $3+5+6=14$ settings to a place with
+seven settings and two ticket numbers. Just fits. The seven
+settings it sends to shut join the seven already there. Just
+fits again. Divide the whole sheet by three. Every place still
+gets at least one and every comparison still works. The biggest
+entry is now $7/3$. Three settings ought to be plenty.
+
+You need all seven.
+
+\paragraph{Keep adding places.}
+Take $m\ge2$. Number the open places $0$ through $m+1$.
+Keep the shut place, starts, reading, prices and tickets as before.
+Each button shuts its own place and sends the following places
+to fill the vacancy. Leave everything else alone.
+\[
+\begin{array}{c|l}
+\text{button}&\text{places coming in}\\ \hline
+0&m+1\\
+1&0,\ m,\ m+1\\
+i\quad(2\le i\le m+1)&i-2,\ i-1
+\end{array}
+\]
+Call the open counts $u_i$. The count at shut must be at least
+the largest $u_i$, since it has to take its own count again
+and $u_i$ more on button $i$. That much will do. At each open
+place $i$ the sum on its list can be at most $2u_i$.
+Any other button brings that place at most its own count.
+
+Run a finger down the right column. Every open place appears
+twice. Add all those inequalities and the two sides are equal.
+So \emph{every one} has to be tight. We can't round up just the
+entry that troubles us.
+
+Write $a=u_0$, $D=u_1-u_0$. Button $0$ tells us $u_{m+1}=2a$.
+From place $2$ on, each number is the average of the two before
+it. We must have $D>0$ or we'd never get above $a$. The jumps
+from one number to the next are
+\[
+             D,\quad -D/2,\quad D/4,\quad\ldots,\quad
+             (-1)^m D/2^m .
+\]
+The last jump is a whole number. The \emph{first} jump must
+therefore be a positive multiple of $2^m$.
+
+To find the exact size, notice that $u_i+2u_{i+1}$ doesn't
+change as we walk along the list. Indeed $2u_{i+2}=u_i+u_{i+1}$.
+Comparing the first pair with the last gives
+\[
+                 3a+2D=6a-(-1)^mD/2^m .
+\]
+That fixes $a$ in proportion to $D$. The biggest open count is
+$u_1=a+D$, since all the later ones are averages. Taking the
+smallest possible jump, $D=2^m$, gives
+\[
+           a=\frac{2^{m+1}+(-1)^m}{3},\qquad
+           W_{\min}=\frac{5\cdot2^m+(-1)^m}{3}.
+\]
+
+\paragraph{Does it fit?}
+Yes. The first fraction is whole since $2$ leaves the same
+remainder as $-1$ on division by three. Start with $a,a+2^m$
+and take the averages. All the jumps are whole. The constant
+pair sum and the last jump give $3u_{m+1}=6a$, so button $0$
+fits. Button $1$ fits by adding the lists again. Give shut
+$W_{\min}$ settings. This is an integer reserve, so the same
+wiring works forever. Conversely the settings actually reached
+under any such wiring give a reserve within the wheel we bought.
+
+Divide by $a$. The smallest entry is one and the largest is
+$1+2^m/a\le3$, since $2a\ge2^m$ for $m\ge2$. With 23 places
+in all, $m=20$. The fractions fit in three. The wheel needs
+$1{,}747{,}627$ settings, or 21 bits. It's the number of settings
+that grows exponentially. The number of bits grows linearly.

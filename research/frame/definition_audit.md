@@ -3,7 +3,7 @@
 A quantum wheel can have infinitely many pure states even when it has
 only two independent directions. To decide how many directions suffice,
 we need to know exactly what the customer gets to read and what the
-builder gets to discard. The same issue comes up in each of rows 92e–h.
+builder gets to discard. The same issue comes up in each of rows 92e–i.
 
 ## 92e. Can a mixture slip through?
 
@@ -82,9 +82,9 @@ budget, [FixedWheel.test](FixedWheel.lean) gives an exact finite
 cutoff. The [arrival lists](growth/reserve.md) show that even a fractional
 budget of three can hide an exponential integer requirement.
 [ReserveGap](ReserveGap.lean) proves attainment and minimality for
-the displayed integer inequalities. The reduction from the buttons to
-those inequalities and the division giving fractional feasibility are
-written out in the note.
+the displayed integer inequalities. [ReserveDesk.gap](ReserveDesk.lean) proves the reduction and the
+fractional bound directly. It quantifies over one fixed wiring for all
+deadlines, including every allowed start and button word.
 
 ## 92h. How much does doubling buy?
 

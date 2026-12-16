@@ -6,6 +6,11 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
+if __package__:
+    from .check_button_room import DEPS, KERNEL
+else:
+    from check_button_room import DEPS, KERNEL
+
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -20,6 +25,7 @@ REPORTS = {
     "KrausDesk": ("envelope", "trials", "exact"),
     "Degree": ("sandwich", "bounds", "quadratic"),
     "ReserveGap": ("formula", "small", "attain", "minimum"),
+    "ReserveDesk": ("reading", "machine", "lower", "construct", "fractions", "gap"),
 }
 
 
@@ -28,7 +34,19 @@ def replay(tmp):
     report = subprocess.check_output(["coqc", "-q", "DeskCounts.v"], cwd=tmp, text=True)
     if report.splitlines() != ["Closed under the global context"] * 5:
         raise RuntimeError(report)
-    subprocess.run(["coqchk", "-silent", "DeskCounts"], cwd=tmp, check=True)
+    kernel = tmp / "kernel"
+    kernel.mkdir()
+    flags = ["-R", "kernel", "Kernel"]
+    for module in DEPS:
+        src = KERNEL / (module + ".v")
+        shutil.copy(src, kernel)
+        subprocess.run(["coqc", "-q", *flags, f"kernel/{src.name}"], cwd=tmp,
+                       check=True, stdout=subprocess.DEVNULL)
+    shutil.copy(HERE / "ReserveButtons.v", tmp)
+    report = subprocess.check_output(["coqc", "-q", *flags, "ReserveButtons.v"], cwd=tmp, text=True)
+    if report.splitlines() != ["Closed under the global context"]:
+        raise RuntimeError(report)
+    subprocess.run(["coqchk", "-silent", *flags, "DeskCounts", "ReserveButtons"], cwd=tmp, check=True)
     # CI gets a mathlib cache. A selective local build may lack Fekete's lemma.
     subprocess.run(["lake", "build", "Mathlib.Analysis.Subadditive"], cwd=LEAN, check=True)
     env = dict(os.environ, LEAN_PATH=str(tmp))
@@ -42,13 +60,16 @@ def replay(tmp):
             f"'{module}.{name}' depends on axioms: [propext, Classical.choice, Quot.sound]"
             for name in names
         ]
+        if module == "ReserveDesk":
+            expected[0] = "'ReserveDesk.reading' depends on axioms: [propext, Quot.sound]"
         if result.returncode or result.stdout.splitlines() != expected:
             raise RuntimeError(f"Unexpected proof report for {module}\n" + result.stdout)
         print(result.stdout, end="", flush=True)
     subprocess.run([sys.executable, "-m", "pytest", "-q", "--strict-backends", "--require-passes",
                     "tests/test_book_ledger.py", "tests/test_desk_limits.py",
                     "tests/test_desk_certificates.py"], check=True, cwd=ROOT)
-    for row, slug in zip("efgh", ("quantum-desk", "desk-loss", "desk-forever", "desk-rate")):
+    for row, slug in zip("efghi", (
+            "quantum-desk", "desk-loss", "desk-forever", "desk-rate", "desk-reserve")):
         print(f"X:thiele_machine_math_spec:spec:{slug}")
         print(f"L-92{row}")
 

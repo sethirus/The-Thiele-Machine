@@ -1,6 +1,6 @@
 # How much can one press forget?
 
-Chapter 21, sections 7–11 and the math specification, theorems 24.10–14,
+Chapter 21, sections 7–12 and the math specification, theorems 24.10–15,
 use [one table of instructions](button_room.md). Each instruction has
 fixed wiring. It must give the right inside label after every prefix
 through the deadline, from every allowed start. The wheel starts blank.
@@ -20,6 +20,7 @@ per button suffice, so no choice of preparations does worse.
 | 92f | Positive deadline, at least one known button, deterministic wiring. Let K be the least uniform allowance that fits. Worst conditional Shannon loss minimized over faithful wirings is log₂ K bits. | [DeskLoss.minimax](DeskLoss.lean) |
 | 92g | A single finite wheel works indefinitely exactly when a nonnegative reserve covers every start and every incoming pile. Real feasibility suffices for an integer reserve. | [DeskForever.real_test](DeskForever.lean) |
 | 92h | The long-run rate c in bits per press exists. Multiplying all allowances, even unequal ones, by one positive integer K gives max(0, c − log₂ K). A strict surplus guarantees a finite wheel forever. Equality requires the reserve test. | [DeskRate.scaling](DeskRate.lean) |
+| 92i | A fixed wheel passes forever iff it fits through nW−d+1 presses. For m ≥ 2 the two-ticket family has fractional reserves within three and minimum integer width (5·2ᵐ + (−1)ᵐ)/3. | [FixedWheel.test](FixedWheel.lean), [ReserveDesk.gap](ReserveDesk.lean) |
 
 The quantum proof uses nested spans of the reachable auxiliary vectors.
 The [printed proof](../../monograph/quantum_desk.tex) explains why keeping
@@ -46,8 +47,10 @@ See the [definition audit](definition_audit.md) for the path formulation of
 92e and the difference between buying a wheel and testing one you own.
 The supplemental proofs check [fixed budgets](FixedWheel.lean),
 [Kraus trials](KrausDesk.lean), [degree certificates](Degree.lean)
-and [integer reserve arithmetic](ReserveGap.lean). The last two do
-not close the full growth or reserve reviews.
+and [integer reserve arithmetic](ReserveGap.lean). The growth classification and the reserve priority comparison remain open.
+[The machine proof](ReserveDesk.lean) gives both directions from the actual
+button table. [Coq](ReserveButtons.v) checks membership against the
+foundation definition. [Try the wiring](growth/reserve.md#try-the-wiring).
 
 ## Replay from the repository root
 
@@ -65,7 +68,7 @@ python research/frame/growth/check.py .
 
 The middle two commands need the repository test dependencies, Coq and
 the [pinned Lean environment](../../monograph/checks/lean/README.md).
-The new checker recompiles [five discrete bounds](DeskCounts.v), runs
+The new checker recompiles [five discrete bounds](DeskCounts.v), checks the button family against AxThiele, runs
 coqchk, rebuilds the Lean results, checks their axiom reports and runs
 the ledger and example tests. The last command uses SymPy for independent
 finite examples of the growth draft. It cannot certify an asymptotic law.

@@ -3824,6 +3824,18 @@ wheel works forever.
 \input{desk_rate.tex}
 \argued{sec:desk-rate}
 
+\begin{theorem}[A fixed wheel and the integer reserve gap]\label{spec:desk-reserve} \kind{shown}
+Under the hypotheses of the outside-room rule, fix $W\ge1$. A single
+wiring works forever on this wheel exactly when the count fits through
+$|S|W-|D|+1$ presses. For every integer $m\ge2$ the family specified
+below has $m+3$ places, all starts permitted and $k_a=2$ for every
+button. The reserve inequalities have rational weights in $[1,3]$.
+The least wheel for indefinite operation has exactly
+$(5\cdot2^m+(-1)^m)/3$ settings.
+\end{theorem}
+\input{desk_reserve.tex}
+\argued{sec:desk-reserve}
+
 \begin{theorem}[Least allowance for all finite continuations]\label{spec:room-budget} \kind{shown}
 Take any states, permitted edges $s\xrightarrow{c}t$ with real net charge $c$ (use less supply), and a real reserve $r(s)$ due on stopping. Include in the state any restrictions on future moves. A finite walk demands the sum of charges plus the reserve at its end. Include the empty walk. These demands are bounded above separately at every start if and only if there is a real function $P$ with
 \[

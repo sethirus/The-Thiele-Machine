@@ -80,3 +80,61 @@ The extra cost in bits is linear in $m$.
 
 This compares a fractional relaxation to a worst-case exact implementation.
 It makes no claim about physical heat or publication priority.
+
+## Try the wiring
+
+The [book and specification](../../../monograph/desk_reserve.tex)
+share the proof. [Lean](../ReserveDesk.lean) connects the button map
+to the actual wiring predicate and the real reserve inequalities.
+It uses reals for fractions and supplies the ratio of two whole
+numbers as a witness. [Coq](../ReserveButtons.v) checks the reading,
+price and rise on the corresponding state table. The following
+Python implementation illustrates a choice of wiring.
+
+From the root of the repository, try the following in Python.
+
+```python
+from research.frame.growth.reserve import Wheel
+wheel = Wheel(20)
+state = (21, 0)
+history = []
+for button in (1, 2, 3, 4, 4):
+    state, ticket = wheel.press(button, state)
+    history.append((button, ticket))
+    print(button, state, ticket)
+for button, ticket in reversed(history):
+    state = wheel.undo(button, state, ticket)
+assert state == (21, 0)
+```
+
+The last press ends at shut with setting 1,267,029. Ticket one
+says we came from place 4. Ticket zero could have given the same
+finish from shut. The history here belongs to the person undoing
+the run. The next press only sees the label and setting.
+
+The numbered inputs on each arrival list are laid end to end.
+Divide the position by two. The quotient is the new setting and
+the remainder is the ticket. Every position is used since the
+arrival sum is tight. At shut, ticket zero keeps an existing
+setting and ticket one brings one in from the vacated place.
+Each inactive setting outside the reserve passes through unchanged
+with ticket zero. These inputs can never occur from the blank.
+The tests exhaust all whole states and both ticket values on each
+button for m from 2 through 7, including unused outputs. They also
+exercise interval boundaries and the example above for m = 20.
+
+## Priority still to check
+
+The open-place equalities have another reading. From each open
+place, give probability one half to each of the two lists that
+contain it. After normalizing the open counts by their sum, the
+equalities are precisely stationarity for this walk. Conversely
+scaling any strictly positive stationary vector to minimum entry
+one gives feasible real weights with shut set to the maximum.
+This suggests checking bounds on the smallest integer stationary
+vector of a directed graph with two edges leaving each vertex,
+including the Markov chain tree theorem and period vectors in
+rotor routing. Distinguish a large denominator after normalizing
+the sum to one from a large ratio between the least integer and
+fractional maxima under the start constraints. No priority claim
+is made here.

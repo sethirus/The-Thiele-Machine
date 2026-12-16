@@ -432,6 +432,8 @@ Read the first column as a permanent identifier. Links point to the strongest cu
 
 - [Heat transfer](research/frame/HeatTransfer.v). For 73b–d and the two printed heat bounds, use [two measurement bases](monograph/heat_coordinates.tex) and [continuity even at zero](monograph/heat_limit.tex). The output memory basis diagonalizes the actual marginal. The bath stays in its energy basis. A returned driver has no off-label transitions. This reduces the finite quantum case to the checked stochastic table, including the rank count. The counterexamples check the unused driver inputs too. The [numeric checks](research/frame/heat_examples.py) compare the table with direct matrix evolution and test the sign at negative temperature. The floor applies to the entropy actually lost. The bench conditions and the cited papers are separate evidence reviews. HEAT stays open for its remaining dependencies.
 
+- [Fixed wheel and fractional gap](research/frame/growth/reserve.md). Chapter 21.12, Theorem 24.15 and row 92i now have [formal replay](research/frame/check_desk_limits.py). For the 23-place example the actual minimum is 1,747,627 settings. DESK-RESERVE remains open for priority, including the link to integer stationary vectors of walks with two outgoing edges per vertex.
+
 ### Evidence already available
 
 The following describes the earlier edition's proof scopes. The new completion register above controls sign-off.

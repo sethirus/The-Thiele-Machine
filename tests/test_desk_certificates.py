@@ -90,3 +90,47 @@ def test_exponential_reserve(m):
                 break
             prev = new
         assert prev == row == new
+
+
+@pytest.mark.parametrize("m", range(2, 8))
+def test_all_whole_states_and_unused_sockets(m):
+    from research.frame.growth.reserve import Wheel, family
+    wheel, desk = Wheel(m), family(m)
+    for a, button in enumerate(desk.buttons):
+        image = {}
+        for old in product(range(desk.n), range(wheel.width)):
+            state, ticket = wheel.press(a, old)
+            if old[1] < wheel.counts[old[0]]:
+                assert state[0] == button[old[0]]
+                assert 0 <= state[1] < wheel.counts[state[0]]
+            assert (state, ticket) not in image
+            image[state, ticket] = old
+        for x, j, c in product(range(desk.n), range(wheel.width), range(2)):
+            assert wheel.undo(a, (x, j), c) == image.get(((x, j), c))
+
+
+def test_large_wheel_boundaries_and_recovery():
+    from research.frame.growth.reserve import Wheel
+    wheel = Wheel(20)
+    assert wheel.width == 1747627
+    for a, sources in enumerate(wheel.piles):
+        for x in (*sources, a, wheel.shut):
+            for j in {0, wheel.counts[x]-1, wheel.width-1}:
+                out, ticket = wheel.press(a, (x, j))
+                assert wheel.undo(a, out, ticket) == (x, j)
+    state = (21, 0)
+    buttons = (1, 2, 3, 4, 4)
+    tickets = []
+    for a in buttons:
+        state, ticket = wheel.press(a, state)
+        tickets.append(ticket)
+    assert state == (22, 1267029)
+    assert tickets == [0, 1, 0, 1, 1]
+    for a, ticket in zip(reversed(buttons), reversed(tickets)):
+        state = wheel.undo(a, state, ticket)
+    assert state == (21, 0)
+    for bad in [(-1, 0), (23, 0), (1, wheel.width)]:
+        with pytest.raises(ValueError):
+            wheel.press(0, bad)
+    with pytest.raises(ValueError):
+        wheel.undo(0, state, 2)
