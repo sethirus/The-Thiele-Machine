@@ -1,8 +1,8 @@
 # Review after the 78-item checkpoint
 
 The starting revision was f60d3aa. Of the 78 reviews then outstanding,
-23 now have registered checks. The strict rate test, spectral formula, polynomial factor and pole rule add four statements with their own replays. The whole-call proof, the split at stock h + 3 and the binary chain add three reviews. The register contains 758 obligations.
-Of these, 703 have checks and 55 remain open. These are review counts.
+23 now have registered checks. The strict rate test, spectral formula, polynomial factor and pole rule add four statements with their own replays. The whole-call proof, the split at stock h + 3, the binary chain and the marked clocks add four reviews. The register contains 759 obligations.
+Of these, 704 have checks and 55 remain open. These are review counts.
 Several reviews can depend on the same result. The current list always
 comes from `make closure-status`. The hard gate remains
 `make closure` and requires every replay.
@@ -25,6 +25,7 @@ comes from `make closure-status`. The hard gate remains
 | L-91s, L-91t | [Both echo rates](../research/frame/collective_rate.md#from-the-physical-wash-to-both-limits) from the full fixed-port update, including the joint history and the trace distance test. Independent comparison remains under ADVANCE. |
 | TREE-ACROSS | [Deadline equivalence](../research/uncomputation/tree_clock_tools/checked/Across.v) at stock h + 3 for every h ≥ 7. T21 identifies this as the least stock through 132. TREE-SEVEN already proves 1,534 moves in ten places. |
 | last-penny-reading | [The complete search](../research/uncomputation/tree_marks/census.md) gives no visit at height seven with nine places and one mark. At height six the check separates eight places for the visit from nine for the clean finish. It depends on the formal price theorem and the printed play checks. |
+| MARK-CLOCK | [All 225 budgets and 232 return files](../research/uncomputation/tree_marks/clocks.md) replay in order of time. Coq checks the pruning theorem and the numbered 753-move play. The lower exclusion is exhaustive C++ search. |
 | BINARY-CHAIN | [Two borrowed bits](../research/uncomputation/algebraic/chains/README.md#two-borrowed-bits-and-subexponential-time) suffice for every binary chain in subexponential time, even with single-entry reads. The program and proof both count the target among the two bits. |
 | TREE-CALLS | Exact minimum with whole child calls, a separate lower bound with interleaving, and restoration on arbitrary starting triples. [Proof and scope](../research/uncomputation/algebraic/README.md#how-much-can-a-different-schedule-save). |
 | TOUR | [Wire translation](../research/uncomputation/algebraic/chains/logspace.md#which-wires-does-the-program-actually-use), whole-table reads, address guards, signed carries and restoration. The Python and Coq lists match on three sizes. |
@@ -49,7 +50,7 @@ proof may already have partial constructions or supporting calculations.
 | TREE-SLOT | Resolve the remaining CM and CV inequalities including the disputed stock at height six. Account for the shorter 667-step witness in 13 slots. |
 | TREE-REACH | Prove or refute the all-height split at the jumps starting with 133 and g(5). |
 | TREE-CLEAN | Establish the optimum in minimum space, the two-switch alternatives on exceptional boards and the resulting exponent. |
-| MARK-DATA | Certify all small marked frontiers and both inequalities for the 753-tick clean result. |
+| MARK-DATA | MARK-CLOCK checks the finite searches. Finish the general re-placement, gap and one-mark proofs. The unmarked comparison with 2S − 1 slots needs two extra ticks at S = 2^h. |
 | MARK-BLOCK | Prove the clean decomposition or find a violating interleaving. Derive conditions covering the height-five failures on visits. |
 | MARK-SPEED | Establish the fast clean formulas, general growth and marginal saving per mark for both goals. |
 | MIX | The bounded reach and distance replays leave the zero-erasure asymptotic clean clock unresolved. |
@@ -108,6 +109,13 @@ proof may already have partial constructions or supporting calculations.
   665, 607, 553, 511, 509, 509, 509. A pair of offers that meet on
   the same card can still disagree about the actual board. Check the
   joint endpoints before claiming a saving.
+  At `860fa69` the nine-peak trial also split the refined cards on
+  six further distances. Increase the key length to max_stock + 15.
+  In the refined branch use columns max_stock + 9 through + 14 with
+  triples (15,12,2), (15,10,5), (16,12,4), (15,9,6), (16,11,5) and
+  (15,10,3). Arguments `6 16 9 --audit-refined` verified 1,216,047
+  cards and 197,045,977 offers. The lower bound stayed at 509.
+  Load six rose to 511, leaving only loads five and seven at 509.
 * **L-116b and SOURCES.** At `3b7df37` the primary texts were absent
   locally. The public PDF requests and the retry outside the sandbox
   returned HTTP 403 at the proxy for Wolf (1810.05276), Coiteux-Roy and

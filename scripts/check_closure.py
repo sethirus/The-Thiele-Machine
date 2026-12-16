@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "497b41132106ef1987f8141e51d5411466c753032f08b003b79c6b402844b949"
+INVENTORY_DIGEST = "4618fbbe12a18eb3a5d6581c67da5ac4690b225fda8613ef05cc65345178cab1"
 
 
 @dataclass(frozen=True)
@@ -851,6 +851,43 @@ def replay_census(root: Path) -> str:
             raise ValueError("Incomplete or changed one-mark census")
     room_cases(root, "tests/test_mark_census.py")
     return CENSUS
+
+
+MARKS = "research/uncomputation/tree_marks/"
+
+
+def marked_tables():
+    # The manifest is itself pinned. Include all raw outputs individually
+    # so the gate detects changes even after the replay has finished.
+    entries = {}
+    for line in (ROOT / MARKS / "raw.sha256").read_text().splitlines():
+        checksum, name = line.split()
+        if not re.fullmatch(r"out[4M]/[M_Sh0-9]+\.txt", name):
+            raise ValueError("Invalid tree clock filename")
+        entries[MARKS + name] = checksum
+    if len(entries) != 278:
+        raise ValueError("Incomplete tree clock evidence")
+    return entries
+
+
+def replay_mark_clocks(root: Path) -> str:
+    folder = root / MARKS
+    with tempfile.TemporaryDirectory() as tmp:
+        names = []
+        for source, count in ((root / CERTIFICATION_SOURCE, 1),
+                              (root / "monograph/checks/ch22_toll.v", None),
+                              (folder / "Frontier.v", 5), (folder / "ShortFoot.v", 1)):
+            target = Path(tmp) / source.name
+            target.write_bytes(source.read_bytes())
+            names.append(source.stem)
+            run = subprocess.run(["coqc", "-q", "-noglob", source.name],
+                                 cwd=tmp, check=True, text=True, stdout=subprocess.PIPE)
+            if count is not None and run.stdout.splitlines() != ["Closed under the global context"] * count:
+                raise ValueError("Unexpected assumptions in " + source.name)
+        subprocess.run(["coqchk", "-silent", "-bytecode-compiler", "yes", *names], cwd=tmp, check=True)
+    subprocess.run([sys.executable, "-B", "check_clocks.py"], cwd=folder, check=True)
+    room_cases(root, "tests/test_mark_clocks.py")
+    return "MARK-CLOCK"
 
 
 def replay_tree_returns(root: Path) -> str:
@@ -4544,13 +4581,45 @@ REVIEWS = {
         {
             **TREE_EVIDENCE,
             "research/uncomputation/tree_marks/Census.v": "f275f30a5ff4b0b742b04f83dfe9c61c614b94118f3166e7170cab1b8ffc847b",
-            "research/uncomputation/tree_marks/census.cpp": "ff7eadd8f2501fad9c56aaea9ca9a49007617397e4c27b98bb547faaca80ef3a",
+            "research/uncomputation/tree_marks/orbits.hpp": "272893f919da1cc177c9f8a1839fb8f7c3a93e0b418113368e3dabee6b4cdf60",
+            "research/uncomputation/tree_marks/census.cpp": "c35f68052fa8eb0390d0aa0fb969a6ef6b265a54b370c479aebbcfd9e4dcb708",
             "research/uncomputation/tree_marks/census.md": "07dca778f2fe2e7fbc06d3f09706f63aa1285cea22bc5ff7ef140c22ca84c722",
             "research/uncomputation/tree_marks/census.txt": "2c0e6d9838415d97af24d66ef40c5071c1cf9d50bd70bff33cb74d1af2ea064b",
             "tests/test_mark_census.py": "f6613bf331fdc808f5837500954157a5f6c9a7210721ce0a1df7d4fa4621a4c0",
         },
         replay_census,
         requires=("T26-FULL", "L-T26", "X:thiele_machine_math_spec:spec:last-penny"),
+    ),
+    "MARK-CLOCK": Review(
+        "1882df8aa02fbf42fbfbedc13b40f11ba47f94b9597a7863f6eef8fab0e4ba1e",
+        {
+            **TREE_EVIDENCE,
+            **marked_tables(),
+            "research/uncomputation/tree_marks/orbits.hpp": "272893f919da1cc177c9f8a1839fb8f7c3a93e0b418113368e3dabee6b4cdf60",
+            "research/uncomputation/tree_marks/README.md": "a01fa7801c32dfcfb9671b41bdee1de5d2d0d5377c27335480893e8b6eff92bd",
+            "research/uncomputation/tree_marks/clocks.cpp": "0235f0607b2aa4e690146cb7654d5c1cd6f35f20be3dce1d90a7aaf3229b6ea5",
+            "research/uncomputation/tree_marks/clocks.md": "161956efc9ff56b4755fee49288f1b5ad401a160dd2a9587fe0f0e0de64e08e5",
+            "research/uncomputation/tree_marks/ShortFoot.v": "7caaa98f2fff2866ff655ce31effe191c7dbff3b41f6184b17d5567f7354a019",
+            "research/uncomputation/tree_marks/Frontier.v": "6cb89edc03e9948922cd642120d565871aadeae54c460ebe9fb4556daf4e4728",
+            "research/uncomputation/tree_marks/check_clocks.py": "102fc669bc5010c270b5842b1423df5d218ab14db4dbaecd3a07e5aa28c8c09a",
+            "research/uncomputation/tree_marks/blocks.py": "ff0786739e74726c51c305c450d71cb325d60fb0d41fe66bdfb011f6d3cea2ce",
+            "research/uncomputation/tree_marks/testcrossed.py": "19c3f8c12fd981eb223474250298de1d64742c3a4cb1bdd09996ff7ec349590f",
+            "research/uncomputation/tree_marks/testreach.py": "51570c28445e93041776e1c61df1ac9d66776efe8109c43d60008ae71204fd44",
+            "research/uncomputation/tree_marks/test1.py": "64c42aa4420a7f9e5df9a9076073cdb7cd90142e2ab3032b620075e281263de4",
+            "research/uncomputation/tree_marks/h5large.py": "c6d962320693535bbb66b0f576c4498250ab536feeca5bb78b383d5c81fbbb65",
+            "research/uncomputation/tree_marks/psi.py": "4bc3fc958dc42c309a4157c2cfe1d5e98d1b270b79baa0805814d9de346e3889",
+            "research/uncomputation/tree_marks/psi_vs_exact.txt": "f653cc3fc7beea0d45db175c19622ebdd4dd4a2f34f9f27ac38d0bba41466c7c",
+            "research/uncomputation/tree_marks/h5_large_S_certified.txt": "195cc77949f12f70ac72f9a2158b31e7e22cbe48c67d5b5566270d7f7d388399",
+            "research/uncomputation/tree_marks/raw.sha256": "960174966f87d566b442899eaa8c37913d76a9339620da60304aa21c6c2202b7",
+            "research/uncomputation/tree_marks/frontier.py": "e51283b6229ffeb34753999b88606f99f6e81118cb7d9f0b0c999e6e1ec1cfde",
+            "research/uncomputation/tree_marks/frontiers.txt": "4353fdde2e2316ac5df5fdc2a1bdcd938bd1238ed1405ace6874512c81c139ff",
+            "research/uncomputation/tree_marks/load.py": "ae19f6853000d8a815697d8b160e24d4bb287910095fcd7037a57b1b58ba21d1",
+            "research/uncomputation/tree_marks/pm4.cpp": "d51cdaf41e29ee2749db5a2d0c0f476386f13d8128398055075ab4d919e389c8",
+            "research/uncomputation/tree_marks/pmM.cpp": "42099f33a1bacd9286d8f36af4fc674f72d6e8b78d69bebca39c99cbd708578d",
+            "tests/test_mark_clocks.py": "49ddff9feb86f1168c47a78b8fcc0096adb01b32202a06bd1840e40a2ffb4546",
+        },
+        replay_mark_clocks,
+        requires=(CENSUS,),
     ),
     "RETURN-BASE": Review(
         "04cabb162738df3503022a75fdacc59b4d312813f4c9e4a6abe5b9534f2e0b90",
@@ -5262,6 +5331,9 @@ REVIEWS = {
 RESEARCH_DEPENDENCIES = {
     "TREE-ACROSS": {"L-T21"},
     "ALG-CHAIN": {"BINARY-CHAIN"},
+    "MARK-CLOCK": {CENSUS},
+    "MARK-DATA": {"MARK-CLOCK"},
+    "MARK-BLOCK": {"MARK-CLOCK"},
     CENSUS: {"T26-FULL", "L-T26", "X:thiele_machine_math_spec:spec:last-penny"},
     "T35-ROOM": {"TREE-SEVEN", "TREE-ACROSS", "X:room_time_erasure:thm:thresholds"},
     "TREE-GENERAL": {"SET-A", "SET-B"},
@@ -5400,7 +5472,7 @@ def review_counts(items, reviews):
 # These large kernel checks each get a fresh runner. Every other current
 # or future review defaults to the book job. Only progress CI can partition.
 TREE_JOBS = {"tree-9": "TREE-NINE", "tree-10": "TREE-TEN",
-             "tree-11": "TREE-ELEVEN", "tree-12": "TREE-TWELVE"}
+             "tree-11": "TREE-ELEVEN", "tree-12": "TREE-TWELVE", "tree-marks": "MARK-CLOCK"}
 PARTITIONS = ("five", "book", *TREE_JOBS)
 
 

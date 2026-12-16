@@ -23,7 +23,14 @@ def get(D,h,S,e,key,k=None):
     if not rows: return None
     emax=max(rows)
     r=rows[min(e,emax)]
-    # completeness: if file finished (floors) ok; else if e>emax unknown
+    # Only extend a measured minimum if it already meets the counting
+    # floor for this particular endpoint (including a smaller load cap).
+    if e > emax:
+        size = (2 << h) - 1
+        room = 1 if key == 'clean' else k if key == 'rk' else S
+        value = r['rk'][k] if key == 'rk' else r[key]
+        if value != 2*size-room:
+            return None
     if key=='rk': return r['rk'][k] if 'rk' in r else None
     return r[key]
 def C(D,h,S,e=0):

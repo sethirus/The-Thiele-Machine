@@ -2369,3 +2369,16 @@ def test_more_room_at_133_remains_a_required_check(key):
                       scope_digest=gate.digest(items[key].scope), requires=())
     with pytest.raises(ValueError, match="original split through 133"):
         gate.validate(gate.ROOT, items, {key: attempt})
+
+
+def test_every_mark_budget_and_both_objectives_are_required():
+    review = gate.REVIEWS["MARK-CLOCK"]
+    assert gate.replay_partition("MARK-CLOCK") == "tree-marks"
+    assert gate.CENSUS in review.requires
+    assert sum(key.startswith(gate.MARKS + "out4/") for key in review.files) == 46
+    assert sum(key.startswith(gate.MARKS + "outM/") for key in review.files) == 232
+    for path in ["ShortFoot.v", "Frontier.v", "orbits.hpp", "raw.sha256", "check_clocks.py"]:
+        assert gate.MARKS + path in review.files
+    assert gate.MARKS + "orbits.hpp" in gate.REVIEWS[gate.CENSUS].files
+    for task in ["MARK-DATA", "MARK-BLOCK"]:
+        assert "MARK-CLOCK" in gate.RESEARCH_DEPENDENCIES[task]

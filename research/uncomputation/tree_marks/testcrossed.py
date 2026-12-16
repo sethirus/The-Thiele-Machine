@@ -1,15 +1,20 @@
-import sys
-exec(open('testclean.py').read().split("H=[int(x)")[0])
-def crossed(h,S,e):
-    k=h-1; best=INF
-    for e1 in range(e):
-        a=Cv(k,S,e1); b=Mv(k,S-1,S-1,S-2,e-1-e1)
-        if b is None: return None
-        best=min(best,a+b+2)
-    return best
-for (h,S) in sorted(D):
-    if h<3: continue
-    for e in sorted(D[(h,S)]):
-        if e==0: continue
-        act=D[(h,S)][e]['clean']; c=crossed(h,S,e)
-        print(h,S,e,act,c,'OK' if c==act else 'DIFF') if (c!=act or h==6) else None
+"""Compare block concatenation to the unrestricted clock, including impossibility."""
+from blocks import D, crossed
+
+
+def compare():
+    cases = 0
+    for (h, s), rows in sorted(D.items()):
+        if h < 3:
+            continue
+        for e, row in sorted(rows.items()):
+            if e:
+                prediction = crossed(h, s, e)
+                if prediction != row['clean']:
+                    raise ValueError((h, s, e, prediction, row['clean']))
+                cases += 1
+    return cases
+
+
+if __name__ == '__main__':
+    print(compare(), 'positive budgets agree')

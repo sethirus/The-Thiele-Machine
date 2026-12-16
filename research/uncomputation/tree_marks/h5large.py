@@ -1,5 +1,5 @@
 from psi import psi_table
-exec(open('testclean.py').read().split("H=[int(x)")[0])
+from blocks import D, crossed
 h=5;N=63
 for S in range(8,34):
     E=10
@@ -9,12 +9,7 @@ for S in range(8,34):
         if e==0:
             cr=None
         else:
-            cr=INF; miss=False
-            for e1 in range(e):
-                a=Cv(4,S,e1); b=Mv(4,S-1,S-1,S-2,e-1-e1)
-                if a is None or b is None: miss=True; break
-                cr=min(cr,a+b+2)
-            if miss: cr=None
+            cr=crossed(h,S,e)
         lo=2*N-1+2*ps[e]
         act=None
         if (h,S) in D and e in D[(h,S)]: act=D[(h,S)][e]['clean']
