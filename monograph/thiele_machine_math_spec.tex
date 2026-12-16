@@ -3760,6 +3760,27 @@ At $T=1$ the one ticket appears once. These cycles are disjoint since the pair $
 \end{proof}
 \argued{sec:same-bill}
 
+\begin{theorem}[Exact outside room through a deadline]\label{spec:button-room} \kind{shown}
+Let $S$ and $I$ be finite, $\varnothing\ne D\subseteq S$,
+$f_a:S\to S$ and $k_a\ge1$ an integer for each $a\in I$.
+Use a common blank in $W$ outside settings. Each button has one fixed
+map on the whole product, with at most $k_a$ inputs per whole output.
+The inside must follow $f_a$ at every prefix of every word of length
+at most $T$ from $D$. No extra clock, commutation or final blank
+is required. Starting at the indicator of $D$, replace each count
+simultaneously by the maximum of its old value and, for each button,
+the sum over its predecessors divided by $k_a$ and rounded up.
+The largest count after $T$ rounds is the least $W$.
+For a Thiele machine and all $k_a=1$, necessarily
+$|D|+T\le |S|W$.
+\end{theorem}
+A bound of $k_a$ on the size of a pile is equivalent to assigning
+distinct ticket numbers within each pile to make the tagged map
+injective. Conversely dropping those numbers allows at most $k_a$
+inputs per output. Here is the proof, including the sharp examples.
+\input{button_room.tex}
+\argued{sec:button-room}
+
 \begin{theorem}[Least allowance for all finite continuations]\label{spec:room-budget} \kind{shown}
 Take any states, permitted edges $s\xrightarrow{c}t$ with real net charge $c$ (use less supply), and a real reserve $r(s)$ due on stopping. Include in the state any restrictions on future moves. A finite walk demands the sum of charges plus the reserve at its end. Include the empty walk. These demands are bounded above separately at every start if and only if there is a real function $P$ with
 \[

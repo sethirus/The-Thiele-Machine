@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "873a6411ec16aba31f1a15a568cc7e4e98dcc3ebf3187f47455980c48dde6194"
+INVENTORY_DIGEST = "6b78eb62c62068987b144647c896c96080b26fce8cb4d83dce2a9e36ca8fc68c"
 
 
 @dataclass(frozen=True)
@@ -279,6 +279,20 @@ def replay_reset_row(key: str, root: Path) -> str:
 
 
 BUTTON_STATEMENT = "X:thiele_machine_math_spec:spec:same-bill"
+
+
+OUTSIDE_ROOM = "X:thiele_machine_math_spec:spec:button-room"
+
+
+def replay_outside_room(root: Path) -> str:
+    subprocess.run([sys.executable, "research/frame/check_button_room.py"], cwd=root, check=True)
+    return OUTSIDE_ROOM
+
+
+def replay_outside_claim(root: Path) -> str:
+    subprocess.run([sys.executable, "-m", "pytest", "-q", "--strict-backends", "--require-passes",
+                    "tests/test_book_ledger.py", "tests/test_button_room.py"], cwd=root, check=True)
+    return "L-92d"
 
 
 def replay_button(root: Path) -> str:
@@ -1114,9 +1128,9 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "83495b857731ab221fa432864463624dae2c41cb1134b8a2b7b64d8003613406",
-    SPEC: "c3e5f00271687574c3a3cd2829333f4c69dc7976425df37a44e71bf9e3f461d3",
-    MAP: "26f18eace2d47ce1db04f87b6198752393400ecde4974df6a097125b169b348d",
+    BOOK: "14060b3cc35cb22f4d919184e38503307af26d4c990c23b0f6970ead7e34c89f",
+    SPEC: "bbfaec8ad2b62df6c4eb2c18f816320d4ec68037a5b2e14c47a10415a1298bb6",
+    MAP: "3304d4b27c8853226a420e0d457c17dd1f449fefb3390d9a2a93da259b98de2d",
 }
 
 TREE_BRANCHES = {
@@ -1193,6 +1207,19 @@ BUTTON_EVIDENCE = {
     "coq/kernel/foundation/AxCore.v": "206d8c50ac28f87f0fb37bd24f81dd197ff8db554052c204d48c96d4c6dfa382",
     "coq/kernel/foundation/AxMerge.v": "79a880bbef2206800465b0082a69109fcc57e69aa2eeff03a7a6d23c04266e56",
     "coq/kernel/foundation/AxThiele.v": "53b8d9c155b7eb0753cddff87413c74ee5936605868be09090acaaff24d33eab",
+}
+
+
+OUTSIDE_EVIDENCE = {
+    **BUTTON_EVIDENCE,
+    "monograph/button_room.tex": "4dd6b6ceee6abf8cfd2e446061963f18fc1159af2920131a8ac4c81a0ed53515",
+    "research/frame/button_room.md": "8b72bf66d1ae20dd76a46f16bcb94f7648018beb6e6fa04b8b273ff22b7dd064",
+    "research/frame/OutsideRoom.lean": "c2763c32755862374d04ffefd1b9eb8e914966919352276b1aa91d2118f62b62",
+    "research/frame/ButtonLaw.v": "740f81024785ca90331d167de8f87fa8926d470949d297742b83884b17d8f997",
+    "research/frame/check_button_room.py": "f3bb04afc1740e796fe74af5112a9bb9acd433a58f3129fbb7a09ca739448124",
+    "monograph/checks/lean/lakefile.toml": "a4bf8da17d2a68aded91c526f864899f95afe8174a6fb213aa6548ec60142d41",
+    "monograph/checks/lean/lake-manifest.json": "aaa8b340faf0af37e64120294bf217d7b83751b213ecf5fd92af4821ede788c6",
+    "monograph/checks/lean/lean-toolchain": "26df5f74b79af0cd9e298b6583993699a54938d047ba1919428da80d3ae80c6e",
 }
 
 
@@ -3361,6 +3388,23 @@ REVIEWS = {
             "monograph/checks/ch22_toll.v": "1cc6f52480bac27bd7d6f16cf398731f2333a18b2dc06b3027ea23a3ebc94e2f",
         },
         replay_settlement,
+    ),
+    OUTSIDE_ROOM: Review(
+        "2257ce6d9cf65ee81d2c907bcb4cd499ce0c6cadd13aea51853afcfcf1347a50",
+        OUTSIDE_EVIDENCE,
+        replay_outside_room,
+    ),
+    "L-92d": Review(
+        "c0b0a70456a68be85925520b4cfadbe89b641d3c564383f08484cd8e4a373e7e",
+        {
+            **OUTSIDE_EVIDENCE,
+            "research/frame/button_room.py": "aaa685fe215fe03e2f1ced1830552626009fe407d6f033b201eedf952926208f",
+            "tests/test_button_room.py": "fd3a44af9762d8d45b5be33c00aa6653f24fa1391bbb9699c08ba6590371a2cd",
+            "tests/test_book_ledger.py": "491d1d6dc8f10901976ea32e8388111cd4caf35bc604fe46048d2e194b8bf79c",
+            "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
+        },
+        replay_outside_claim,
+        requires=(OUTSIDE_ROOM,),
     ),
     BUTTON_STATEMENT: Review(
         "bba7deaca9eca9b03b270292bcae6651ce3cf604f637fbc658cc1700ffbf5d60",

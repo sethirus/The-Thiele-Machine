@@ -460,6 +460,8 @@ Scatter dots across Norton's dome diagram, one for each possible starting positi
 
 A stored zero can survive this particular noise indefinitely. How long can the same closed memory keep a quantum bit that still passes the reader’s test? Row 91b counts how much phase information each tick consumes, how much the final reading requires, and what changes when someone hands in a fresh blank. [Proof in both editions](monograph/dephasing_resolvent.tex) · [Matrix and tick bounds](monograph/checks/quantum/entropy_from_matrices.v) · [Decoder and measurement](monograph/checks/lean/ThieleBook/QuantumMemory.lean) · [Blank-supply proof](monograph/checks/ch21_blank_supply.v)
 
+How long can the same machine run before it has to lose a distinction? [Row 92d](research/frame/button_room.md) gives the exact answer from the instruction table for any finite desk. Two desks with the same reading, price and first arrivals need 21 and 2,047 outside settings for ten lossless presses. [Proof in both editions](monograph/button_room.tex) · [Try another desk](research/frame/button_room.py)
+
 ## Tier 2 · Settled limits and open mathematical problems
 
 | Result | Scope |

@@ -1,0 +1,211 @@
+\paragraph{How many different ways can a drawer be full?}
+I'll give you the bill. I'll even tell you how many arrows land
+in each drawer when you press each button. See if you can tell me
+how much room to put behind the desk.
+
+There are four places. Two have the lid up, U and V. Two have it
+down, A and B. Start at any one of them. There are two buttons,
+A and B. Either one costs a penny and shuts the lid. Once down it
+stays down. All the window shows is the lid. We have two perfectly
+good Thiele machines. Here are the places you go.
+\begin{center}
+\begin{tabular}{ll|cccc}
+desk & press & from U & from V & from A & from B\\\hline
+first & A & A & A & A & B\\
+first & B & B & B & A & B\\[2pt]
+second & A & A & B & A & A\\
+second & B & B & A & B & B
+\end{tabular}
+\end{center}
+Press A. Three arrows to A and one to B on either desk. Press B
+and the figures trade places. After ten presses, if I insist on
+being able to undo each press given the button, the first desk needs
+21 different settings behind it. The second needs 2,047.
+
+That ought to bother you. There were only four places to start with.
+Where did I get two thousand and forty-seven of anything?
+
+\paragraph{What's in the desk?}
+Picture a little wheel out of sight. It starts at zero. Each button
+moves the pointer and the wheel together. Give me the same pointer,
+wheel and button again and the same thing must happen. No clock on
+the wall to tell me which press this is. If I need a clock it has to
+fit in the desk. You may pick the next button as we go. Every pointer
+position has to come out right, even though the window shows you
+only the lid. I'll promise this through a number of presses we agree
+on beforehand, including every shorter trial.
+
+To see how forgetting changes the job, let a button have $k$ little
+paper tickets to choose from, numbered 1 through $k$. It chooses
+one number on each press. Given the button, the new pointer, the new
+wheel setting and that number, you must be able to recover the old
+pointer and wheel. Then the number goes away. Nobody can use it on
+the next press. With $k=1$ it tells you nothing, so the desk itself
+has to be reversible. With $k=2$ we can lose one bit per press.
+We're allowing a loss. A particular press might need none of it.
+
+\paragraph{Count the settings under each place.}
+Under U and V we only ever need the blank. No arrows go there.
+Suppose A and B have each needed $w$ settings so far. Press A at
+the first desk. All $w$ ways of being at A can arrive at A again,
+along with the two blanks from U and V. At the second desk all $w$
+ways of being at B can come too, but V has gone elsewhere.
+\begin{center}
+\begin{tabular}{l|ccc|c}
+& from U or V & from A & from B & arriving at A\\\hline
+first & U, V & $w$ & 0 & $w+2$\\
+second & U & $w$ & $w$ & $2w+1$
+\end{tabular}
+\end{center}
+Button B gives the matching count at B. Start with one setting
+under each place and try it without losing anything.
+\begin{center}
+\begin{tabular}{l|rrrrrrr}
+presses allowed & 0 & 1 & 2 & 3 & 4 & 5 & 10\\\hline
+first & 1 & 3 & 5 & 7 & 9 & 11 & 21\\
+second & 1 & 3 & 7 & 15 & 31 & 63 & 2,047
+\end{tabular}
+\end{center}
+The second desk keeps bringing together two drawers that have
+\emph{both} been filling up. We have to deal with all the states
+a customer might bring to the button, including ones reached by
+different strings of earlier presses. We don't have to save the
+strings.
+
+\paragraph{The rule for any finite desk.}
+Give each place one setting if we may start there and zero otherwise.
+Take a fresh sheet for the next round. For each destination in turn,
+\begin{enumerate}
+\item Pick a button. Add the old counts at \emph{all} places that
+button sends to this destination.
+\item Divide by the number of ticket choices allowed on that button
+and round up. Three arrivals with two ticket choices need two settings.
+\item Do this for every button. Write down the largest of the results
+and the destination's own old count.
+\end{enumerate}
+Use the old sheet for the whole round. After $T$ rounds the biggest
+entry is exactly the number of settings the wheel needs.
+
+Here's the calculation in symbols. Let $s$ range over the finite
+places, $a$ over the finite buttons, $f_a$ be the inside move, $k_a$
+its positive ticket allowance and $D$ the nonempty set of starts.
+Write $r_0(s)=1$ on $D$ and zero elsewhere. Then
+\[
+ r_{t+1}(y)=\max\left\{r_t(y),\
+ \max_a\left\lceil
+ \frac{\sum_{s:\,f_a(s)=y}r_t(s)}{k_a}
+ \right\rceil\right\},\qquad
+ W_T=\max_y r_T(y).
+\]
+An empty sum or an empty list of button counts in this rule gives
+zero. In particular with no buttons we keep the starting sheet.
+
+\paragraph{Why we can't use less.}
+At each place collect the distinct wheel settings that can get there
+in \emph{at most} $t$ presses. At zero we have exactly the starting
+sheet. If we have at least the counts on one sheet, a fixed button
+brings at least the indicated sum of different whole starts to its
+destination. Each wheel setting there can take at most $k_a$ of
+them, since the ticket must tell them apart. Earlier arrivals still
+count. This proves the next sheet is a lower bound too. Different
+buttons can use the same settings. We are told which button to undo.
+
+\paragraph{Why the number will do.}
+I can't change yesterday's wiring to make today's arithmetic work.
+Here's how to wire the desk just once. Number the wheel settings
+from zero. Under each place reserve the first $r_t$ settings on
+sheet $t$. These rows only grow. For each button separately wire
+the first sheet to the second, the second to the third and so on.
+At a destination allow one socket for each pair of a reserved
+setting and a ticket number.
+
+Leave every wire already attached alone. Its socket is still
+there. Every old wire occupies exactly one socket and takes care
+of exactly one incoming start. The rule gives at least as many
+sockets as incoming starts in total. Cross off the old wires on
+both lists. There are still enough sockets for the new wires.
+Plug them in any way you please, one to a socket. That's the
+step that lets us use one fixed button at every age.
+
+At the end wire any unused starts on the whole desk to distinct
+unused sockets anywhere. This is possible since each whole place
+has at least one socket. Those wires have no pointer promise to
+keep. Starting on the blank, a press from one reserved row always
+lands in the next. This proves the construction works through $T$,
+even for $T=0$. With one ticket number every button is a permutation
+of the whole desk.
+
+\paragraph{What did one bit buy?}
+On the first desk adding two each round gives $1+2T$.
+On the second add one to both sides of the rule $w'=2w+1$.
+Now $w+1$ doubles, starting at two. So $w=2^{T+1}-1$.
+Allow two ticket numbers instead. The first desk goes from one
+to two and stays at two. The second needs
+$\lceil(2w+1)/2\rceil=w+1$, hence $T+1$ settings. Three ticket
+numbers let both stay at one. For ten presses we get
+\begin{center}
+\begin{tabular}{l|rrr}
+ticket choices per button & 1 & 2 & 3\\\hline
+first desk & 21 & 2 & 1\\
+second desk & 2,047 & 11 & 1
+\end{tabular}
+\end{center}
+These are settings. A wheel with 2,047 settings fits in eleven
+binary places. The nine hundred and ninety-ninth setting doesn't
+need a little wheel of its own.
+
+For a wheel of $W$ settings and an allowance of $b$ lost bits per
+press, put $k_a=2^b$ everywhere. The test is exactly $W_T\le W$.
+If I want the machine to last indefinitely, keep going until an
+entry exceeds $W$ or two successive sheets agree. One must happen.
+Each change that fits increases the sum by at least one and there
+are only $W$ settings per place. On an unchanged sheet the same
+construction takes the reserved rows into themselves forever.
+
+The window and the penny bill agree on every trial of the two desks.
+Even the first sheet of arrivals agrees. So those records alone
+cannot give an exact rule for how much room buys how much time.
+The missing information here is \emph{which places feed which}.
+If you only hired me to show you a shut lid, I could leave the
+pointer out altogether. That's a different job. And those little
+ticket numbers measure how many starts we allow to meet. The
+Thiele price on a rising instruction doesn't say how many that is.
+
+\paragraph{Where does the Thiele machine come in?}
+The counting rule even works on a desk where nothing settles.
+Now use the two facts about a Thiele reading. It never goes
+backwards, and there is a trial from an allowed start on which
+it really goes up. Give every button just one ticket number.
+
+Each round must add at least one whole place somewhere.
+Suppose a round adds none. The construction on that unchanged
+sheet would give us a finite lossless desk that works forever.
+Take the particular string of buttons that raises the reading.
+Call its start home. Paint a stripe on every reserved place
+whose reading is no longer at or below the reading at home.
+Home has no stripe. Starting at home and pressing that string
+gets you a stripe. Starting with a stripe and pressing the same
+string leaves you with a stripe, by permanence and transitivity.
+So we have to fit all the striped places and home separately
+into just the striped places. There's the contradiction.
+
+If there are $d$ allowed starts and $n$ inside places, a lossless
+implementation with $W$ wheel settings therefore has to satisfy
+\[
+                    d+T\le nW.
+\]
+You can even do the count on the desk itself. Collect everything
+reachable in at most one press, two presses, and so on, always
+including the starts. If the collection ever stops growing
+before the promise runs out, all the buttons work correctly on
+that collection and stay inside it. Repeat the stripe argument.
+It doesn't matter if the particular trial that raises the reading
+would have taken longer than we agreed to try.
+
+For the earlier CLOSE button the sheet adds $k$ under the busiest
+shut place each time. That's our $1+kT$ again. In the two new
+desks the same price buys very different lifetimes. If I can
+afford just 21 wheel settings and no loss, the first desk can
+promise ten presses. The second can promise three. Press number
+four would need 31 settings. There's an answer you can use
+before you build either desk.
