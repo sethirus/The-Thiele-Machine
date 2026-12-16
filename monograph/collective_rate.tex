@@ -81,7 +81,8 @@ Use the complemented list for one. Supply two wires for the letter
 we complemented the vote and $k-3$ blanks for the following trick.
 
 If asked to write, complement all votes if necessary to get the
-requested majority. In its list, divide the string's number by
+requested majority. On a blank keep the old majority. In either
+case divide the string's number in its list by
 $2^{k-3}$. Replace the string by the one at the quotient and put
 the remainder on the blanks. This preserves the majority and sends
 the string nearer the unanimous end or leaves it equally far away.
@@ -195,10 +196,27 @@ to the echo limit since the estimate is uniform. No independence
 between successive votes was used.
 
 \paragraph{Read the letter.}
-Write opposite bits and follow them by $L$ identical blanks.
-Count the wash on writing too. Each vote is wrong at the end with
-probability at most $(L+1)p_k$ by adding the chances of a crossing.
+Keep writing zero in one past, one in the other. End both with
+$L$ blanks. One more write fixes the repeated-write limit. On a diagonal state each wire
+keeps its bit with probability $(1+q)/2$ and flips it with
+probability $(1-q)/2$. Multiply those probabilities for all wires.
+Now sum over the outgoing letter, flip record and remainder. Their
+noise factors sum to one for each fixed input. We can leave those
+bits out of tomorrow's vote.
+
+Read each string relative to the side chosen before its wash.
+Complementing a string preserves its list number. Complementing
+both ends of a wash preserves its probability. The relative string
+therefore follows the same rule on a write and on a blank. Its
+distribution stays fixed even as the winning side changes.
+
+Count the wash on the last write too. An odd number of crossings
+gives the wrong answer. Two crossings undo one another. Adding
+the chances of any crossing bounds the error by $(L+1)p_k$.
 The two yes probabilities differ by at least $1-2(L+1)p_k$.
+That difference cannot exceed the trace distance. On a diagonal
+it's half the sum of the absolute probability differences, and
+the positive differences already add up to that half.
 For any $0<c<2\sum_{j=1}^m A_j$, take $L=\lfloor 2^{ck}\rfloor$.
 The error tends to zero, so eventually the distance exceeds our
 fixed tolerance and $W_k>L$. Now take $m$ as large as we please.

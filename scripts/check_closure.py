@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "0810597095cd05123d4f69bd03378bac1de8c6dff8e985530ea04821d8c7e38a"
+INVENTORY_DIGEST = "dc2fe2498ca9f22cde16185b596f885a7d39b8fb01114a02d020251f0ce5fb0a"
 
 
 @dataclass(frozen=True)
@@ -1128,9 +1128,9 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "853da078ec6b9e17f28b1f21d1e7b49162a09fa4873aec21ea49ffae67369555",
-    SPEC: "836852f70562bae6e7f15aa4e35e51ae411edcfa300e0853cf9e0017b4e9e903",
-    MAP: "3a8d88cea3170101a06321fde70a469ea8965f52355f6e1e0f9544b18eec3ff1",
+    BOOK: "3ac50f393a1a48a562ccca956f0e0350149befba7b9e8e1e5732e876fb3289d6",
+    SPEC: "c6c6656c22ebeda6b769fbaed4bf28b55a7a5da7b308a67c002e446237b686f3",
+    MAP: "1fea3068a9f825994b51f1e66a5d3a4daecd7c9e4ecd16050cd0e757aefd25e7",
 }
 
 TREE_BRANCHES = {
@@ -1224,6 +1224,13 @@ OUTSIDE_EVIDENCE = {
 
 
 DESK_LIMIT_EVIDENCE = {
+    "monograph/desk_spectrum.tex": "7e2732309071de94880c2bddd79af20b940aaada4201dd784aafe9b95d6a8a55",
+    "research/frame/DeskSpectrum.lean": "7ccd49c86a452af7f0c4ed87c016856a00552875e8f9167747debb01f4185622",
+    "research/frame/DeskPolicy.lean": "a47d234780ce6ddcd838f64a5dc24ae1d20a8c9a8a74292fd1c2c54567360562",
+    "monograph/desk_threshold.tex": "4a2995937cf7cdf990b0c9e40895b2a84fe8ee47b8b9ded9270175ad3c853bea",
+    "tests/test_desk_threshold.py": "2614ed71396581db0577d0e05d17adc7ac1f6c7ec3ff8a3a60256658a81df12a",
+    "research/frame/growth/threshold.py": "0720d2b42dc6ed5cdb8c3891fcf9fe9ae709ab267db4cf9e1f2d02d8d9c2fa3c",
+    "research/frame/DeskThreshold.lean": "fa46139b08def1783919f38ccaa716f06b3f89eaecf4222a449cd7c1f3d10b55",
     **OUTSIDE_EVIDENCE,
     "monograph/desk_paths.tex": "f7e4331b027281b76d2bf664906a7ba5c9585b3e670a94b3b0e5c61d66d20021",
     "research/frame/growth/paths.py": "599b280c827c564f786f74be7668862e27b814cdbff80e541b23a3a0870de660",
@@ -1245,7 +1252,7 @@ DESK_LIMIT_EVIDENCE = {
     "monograph/desk_loss.tex": "cf86fdea649dbec0304acfca73482af7c7cdc58979436a006829f761eaf8cf93",
     "monograph/desk_forever.tex": "f1b4af2fd896595fc309e4dd681793f18de3b2a4ec244f23cf230aae97ce640d",
     "monograph/desk_rate.tex": "4453d67e63e7d58e89b5b74a8a1a0fc1c547bbb8213985bfcea0720f551eeb26",
-    "research/frame/check_desk_limits.py": "810fa55007a993a02ca7a874c91f914e35b0145cd0d8e4d47dea33df315482e3",
+    "research/frame/check_desk_limits.py": "260cb62d3df3039ea4422c07138c09bb62596e16441e412a3cda7d03996834e2",
     "research/frame/DeskCounts.v": "21db9b142952ac54f39473473811956d0ee9c56a0c8dd5d4f08918ef45e35c06",
     "research/frame/QuantumDesk.lean": "2635023cb325c6d7c901e0a0999c02a1d2787c34e3c0a59466f95e1a326f5dcc",
     "research/frame/DeskLoss.lean": "935047a151bc0e0de80786903773ff29a2a9f53f426f6781894b4f7720629aa2",
@@ -1287,6 +1294,14 @@ DESK_LIMIT_SCOPES = {
     "X:thiele_machine_math_spec:spec:desk-rate": (
         "2dd185c425d038a755ff0533aad55fe6df7c4af4e0e5c859e6eea7581b35c357",
         (OUTSIDE_ROOM, "X:thiele_machine_math_spec:spec:desk-forever"),
+    ),
+    "X:thiele_machine_math_spec:spec:desk-threshold": (
+        "5fd9ebe002824580e867334964402f5f169b445539781143e14b8ca792358370",
+        ("X:thiele_machine_math_spec:spec:desk-rate",),
+    ),
+    "X:thiele_machine_math_spec:spec:desk-spectrum": (
+        "55205171588c65515baaca2bb72ebd6e5d6e451ba5b190123a17d0280a9ef52b",
+        ("X:thiele_machine_math_spec:spec:desk-threshold",),
     ),
     "L-92h": (
         "a58a9b111771ce78cf76f14f4b5918da6d0eee82a6ef29dd7f330411619633c9",
@@ -2763,6 +2778,11 @@ KEEPING_SCOPES = {
 
 
 NOISE_EVIDENCE = {
+    "research/frame/CollectiveTrial.lean": "915f8bb0eef7e7aac69bbb4871e4455e9053818af07fcede056f25b2f767c927",
+    "research/frame/CollectivePaths.lean": "8d9dfe428f6d96f76823305bb15ff23325d4e14751a97c8bd5c04c8310c2bd8d",
+    "research/frame/CollectiveStation.lean": "06bdd02decbb1232eb0f84adbfd55ff4aa6cdb30c1f84f6070e2965ce2c40669",
+    "research/frame/CollectiveDiagonal.lean": "23809362b2cd36231fa20ef984b299cae7682fd621170c8cbaccdcf1b31fb262",
+    "research/frame/AgeHistory.lean": "8c78fde235ae60e0fb0300c0e8cac6130f9e4f90554681b2ba508ffae9403b51",
     "research/frame/CollectiveFinite.lean": "6d7474890a952f241c52aafc6f239e63ed3c6ecb8f398e4d77d76efa2dee7202",
     "research/frame/CollectiveGain.lean": "69e01922d7470c3d87c16ed11f2879250a363aa9cb7584c12b703aa68630bca5",
     "research/frame/CollectiveHistory.lean": "732da3d1babfcc3c6de248166ecb93f2c9331450305b9b048b2b28a936c090d5",
@@ -2782,10 +2802,10 @@ NOISE_EVIDENCE = {
     "research/frame/CollectiveDepth.lean": "5c11a0ad1ff69b862c052420012b1ffcac81aeb4df468411630f6814f3a9dd53",
     "research/frame/CollectiveRate.lean": "5a7941428e4aaa7587fda09561d9d2022086a5eea167e5536c6feee9bc431dfc",
     "research/frame/collective_rate.py": "51d3a592ff5b8c0231e1a407afbd453494228d97320c78d247894deb2104a7ca",
-    "research/frame/collective_rate.md": "0fa15339f8d5adad3d152499eb9c9f5c7cd916f3b23801692573ff6536e0d954",
-    "monograph/collective_rate.tex": "1530daf9a16a0bbc48e57776b904ab759a792e1ef29af17e3bbb24f9dce48c1b",
+    "research/frame/collective_rate.md": "7ec9b2671a99cf559782684e5607a7a76465be3e2394c95e0cedcf0fc1b7a8d1",
+    "monograph/collective_rate.tex": "c7cc93301b4da8a8585eab62ec2b81170bb7fb624957808015f105f34abf39af",
     "tests/test_collective_rate.py": "8dd1f8b7415c44bd7b00bdbadf189bfa1fd58b4f250bbcc4e58d94d28dd8bfdf",
-    "research/frame/check_read.py": "ce84bd4bdae17d167e03d77d18d65ef063c6c2e33be23e9cf383f836496d79c7",
+    "research/frame/check_read.py": "684b1f59f48b09f4d13cd860e82bf724acef84e70d4cb4161d3ef0fa562a933b",
     **WRITTEN,
     "research/frame/check_signal.py": "75a15a6e21ed97ce771ae88454de428179606d6d4fca4a21a4989021eb6b0607",
     "monograph/noisy_dial.tex": "0b240fac65b1b341388f865310ee83fce5e9d8e992a021e781a2f25a6cec97be",
@@ -3549,6 +3569,18 @@ REVIEWS = {
         "aee6aede12686c34ee4e0a746acc0386811b7967450b26af79475bddb707aee6",
         SIGN_EVIDENCE,
         BatchReplay("research/frame/check_read.py", "L-91r"),
+        requires=("L-91q",),
+    ),
+    "L-91s": Review(
+        "09427867a2f0737737e68fb8b6029752e599f134a52dccd014e105058324ae85",
+        SIGN_EVIDENCE,
+        BatchReplay("research/frame/check_read.py", "L-91s"),
+        requires=("L-91q",),
+    ),
+    "L-91t": Review(
+        "5ed00d528e52fbe4f834f30f6e223c576b08189fa1b538dfa994f398787bab01",
+        SIGN_EVIDENCE,
+        BatchReplay("research/frame/check_read.py", "L-91t"),
         requires=("L-91q",),
     ),
     "L-91m": Review(
@@ -5038,7 +5070,7 @@ RESEARCH_DEPENDENCIES = {
     "L-91r": {"L-91q"},
     "L-91s": {"L-91q"},
     "L-91t": {"L-91q"},
-    "RESERVOIR-READ": {"L-91m", "L-91n", "L-91o", "L-91q", "L-91r", "ADVANCE"},
+    "RESERVOIR-READ": {"L-91m", "L-91n", "L-91o", "L-91q", "L-91r", "L-91s", "L-91t", "ADVANCE"},
     "ADVANCE": {"SYNTHESIS"},
     "BREAKTHROUGH": {"SYNTHESIS", "ADVANCE"},
 }

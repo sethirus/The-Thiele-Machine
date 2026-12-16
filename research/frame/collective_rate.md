@@ -1,6 +1,6 @@
 # What changes with the December construction?
 
-The [new calculation](../../monograph/collective_rate.tex) is under review as 91s and 91t.
+The [new calculation](../../monograph/collective_rate.tex) has a [formal proof](CollectiveTrial.lean) for both 91s and 91t.
 The [earlier ceiling](backwards_read.md) and a December construction by
 Baumann, Stein and Linnhoff-Popien give the same leading coefficient.
 The two-age vote remains a different, weaker construction. All rates here
@@ -161,7 +161,8 @@ whole class of consistent pasts.
 ### Audit of the December lower estimate
 
 The following is a mathematical check of the cited proof on S12–S14.
-The formal rate comparison still takes the lower estimate as input.
+The comparison that uses equation (5) takes the lower estimate as input.
+The separate finite construction below proves both rates without that input.
 
 **Folded noise (S9).** Put N=2H+1, p=(1−q)/2. At distance a from
 one pole the number disagreeing with it after noise is the sum of
@@ -300,16 +301,39 @@ proves the required rank relation on every basis input. The source's
 k ≥ 4 supplies at least one compression bit. The wiring also makes
 sense for k = 3, with a single remainder value and no compression.
 
-### What still has to be supplied
+### From the physical wash to both limits
 
-The remaining formal step is to prove `CollectiveOptimum.supplies`
-for this device. On the diagonal, identify the physical wash with
-the independent flip law, including the discarded port. Build the
-two full echo histories and joint path distributions for each date,
-then bound the difference of the two majority probabilities by
-the physical trace distance. The upper witnesses and closing
-tolerance test follow from the optimization proof. A finite path test
-cannot discharge the remaining existence obligations.
+[CollectiveDiagonal.tick](CollectiveDiagonal.lean) evaluates the full
+matrix update on diagonal states. Splitting off one wire gives two
+smaller diagonal blocks. The old wires act within each block and the
+new wire mixes them with probabilities (1+q)/2 and (1−q)/2. Induction
+gives the product law on all k+N bits, including the outgoing port.
+
+[CollectiveStation](CollectiveStation.lean) repeats the same write bit
+in the remote past. The limit under that constant command is a fixed
+probability distribution. Append d blanks to obtain an actual echo.
+Only after checking the full wash do we sum out the outgoing port.
+The sum is one. Complementing both arguments preserves the flip law,
+and complementing a word leaves its compression rank unchanged.
+Hence the work distribution relative to the written pole is stationary
+for compression followed by noise.
+
+[CollectivePaths](CollectivePaths.lean) starts at the write and multiplies
+the conditional probabilities of each new word. It proves the marginal
+at every date, then reconstructs the physical readout. Each negative
+majority flips the orientation for the next step. Two flips cancel.
+This proves the odd-parity formula even when successive votes depend
+on one another.
+
+[CollectiveTrial.rates](CollectiveTrial.lean) uses the same device for
+both writes and all d. Their last d letters agree. The event that a
+majority of the work bits are false has probabilities 1−miss₁ and
+miss₀. Their difference is at most half the sum of the absolute
+differences of the full distributions, exactly the trace distance
+in these diagonal states. This proves `supplies` for every k ≥ 3.
+Taking d at each optimum now proves both limits for 0 < q, ε < 1.
+The dependency check traces the final proof through the fixed past,
+permutation, physical update, joint path law and observation bound.
 
 From the repository root run
 

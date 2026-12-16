@@ -4059,6 +4059,8 @@ So the first box needs three outside settings for our two presses. It can use th
 \subsection{One more bit}
 \label{sec:desk-rate}
 \input{desk_rate.tex}
+\input{desk_threshold.tex}
+\input{desk_spectrum.tex}
 
 \subsection{Three settings ought to be plenty}
 \label{sec:desk-reserve}
@@ -6946,6 +6948,8 @@ With no marks the sum requires $S(S+1)/2\ge N$, or room on the scale of $\sqrt{2
 Is there a price list for the whole tree, as there was for the strip? I looked. Every rule I tried on the small trees broke at height six. Among the fastest plays the search turned up, some leave a penny in a branch I'd have called finished and use it again while working on the other branch.
 
 There's a separate difficulty if somebody gets to hand you \emph{any} dependency graph. Give each place at most two inputs, give the graph one final answer, and ask whether $S$ pennies and no marks can leave just that answer on the board. In 2015 Chan, Lauria, Nordstr\"om and Vinyals showed how to translate any yes-or-no problem solvable with polynomial memory into this question with only polynomial work. Here \emph{polynomial} means bounded by a fixed power of the input length, up to a constant factor. The decision problem itself fits in polynomial memory. Together those facts are what the name \emph{PSPACE-complete} means. A quick general formula for the minimum stock at any mark budget would work at budget zero too. If the formula could be evaluated in polynomial time, all those memory-bounded problems would have polynomial-time solutions. Whether they do is open. On one given finite graph you can always keep a list of reachable boards and marks spent, one tick at a time, and decide whether your particular deadline can be met.
+
+\input{visit_decision}
 
 \paragraph{How long to clear a tree?}
 Balagopal Komarath, Jayalal Sarma and Saurabh Sawlani asked a more pointed question. Use a complete binary tree, allow no paid lifts, give yourself the least room in which you can leave the root alone. How long might you be there? Their paper, posted in 2016 and printed in 2018, gave an upper bound that grows faster than any fixed power of the number of places. They asked whether some fixed power would do. Here's a play in minimum room that finishes in at most the square of that number. We'll use Chan and his coauthors' walk down the right edge. The work here is counting how long that walk takes.

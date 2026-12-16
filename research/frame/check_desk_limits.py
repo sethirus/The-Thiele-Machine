@@ -21,6 +21,10 @@ REPORTS = {
     "DeskLoss": ("bound", "cap", "minimax"),
     "DeskForever": ("criterion", "integerize", "real_test"),
     "DeskRate": ("exists_rate", "upper", "scaling"),
+    "DeskThreshold": ("balance", "cover", "below", "construct", "budget", "threshold",
+                      "stable", "accessible", "finite"),
+    "DeskPolicy": ("limitRow", "scale", "mono", "stay", "fixed", "unit", "boundary", "eigen"),
+    "DeskSpectrum": ("attained", "upper", "maximum"),
     "MarkedWalk": ("doubles", "upper", "polynomial", "classification"),
     "FixedWheel": ("lasting", "test"),
     "KrausDesk": ("envelope", "trials", "exact"),
@@ -68,7 +72,9 @@ def replay(tmp):
         print(result.stdout, end="", flush=True)
     subprocess.run([sys.executable, "-m", "pytest", "-q", "--strict-backends", "--require-passes",
                     "tests/test_book_ledger.py", "tests/test_desk_limits.py",
-                    "tests/test_desk_certificates.py"], check=True, cwd=ROOT)
+                    "tests/test_desk_certificates.py", "tests/test_desk_threshold.py"], check=True, cwd=ROOT)
+    print("X:thiele_machine_math_spec:spec:desk-threshold")
+    print("X:thiele_machine_math_spec:spec:desk-spectrum")
     for row, slug in zip("efghij", (
             "quantum-desk", "desk-loss", "desk-forever", "desk-rate", "desk-reserve", "desk-paths")):
         print(f"X:thiele_machine_math_spec:spec:{slug}")

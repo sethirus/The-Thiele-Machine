@@ -1,0 +1,55 @@
+\paragraph{Can I test a rate without waiting?}
+Suppose you want to know whether the number of settings grows
+more slowly in the exponent than $(3/2)^t$. You can check a
+single sheet of inequalities. You don't have to guess which
+button will give the largest entry at a place tomorrow.
+
+Call the sheet after $t$ presses $r_t$. If there are $n$ places,
+put $u=r_n$. Every place that will ever get a positive entry
+already has one there. A positive entry sends at least one along
+each arrow and stays put too. Until the occupied set stops
+growing, it gains at least one place a day.
+
+Pick any real $b>1$. Try to find real numbers $v_y\ge u_y$ with
+\[
+       \sum_{x:f_a(x)=y}v_x\ \le\ k_a(bv_y-u_y)
+                 \qquad\hbox{for every button $a$ and place $y$.}
+\]
+You can do it exactly when $c<\log_2 b$. The subtraction matters.
+With two places and two buttons, one sending both to the first
+and the other sending both to the second, give each button one
+ticket and allow both starts. Both entries double at every press.
+At $b=2$ equal weights would pass without the subtraction.
+Adding the two displayed inequalities with the subtraction gives
+a contradiction, as it should.
+
+First suppose the rate is strictly smaller. Choose $m$ large
+enough that $2W_{n+m}<b^m$. This is possible since adding $n$
+to the deadline and doubling the width don't change the limiting
+rate. Start with $v_0=0$ and put
+$v_{j+1}=b v_j+r_{n+j}$. Use $v=v_m$. For any button and place,
+sum the incoming counts with these same weights. Each incoming
+sum for one day is at most $k_a$ times the next day's entry.
+So
+\[
+ \sum_{x:f_a(x)=y}v_x
+ \le k_a\bigl(bv_y+r_{n+m}(y)-b^m u_y\bigr).
+\]
+The intermediate terms match one for one. At an occupied place
+$u_y\ge1$, and $r_{n+m}(y)$ is both at least $u_y$ and less than
+$b^m/2$. Elsewhere both entries vanish. This proves the test.
+
+Conversely suppose a sheet passes. Choose $1<a<b$ close enough
+to $b$ that $2(b-a)v_y\le1$ everywhere. I claim
+$r_t(y)\le2v_y a^t$. The start fits. Keeping an entry fits too.
+At an occupied place, sum the proposed bounds and divide by the
+ticket allowance. For any button the result is at most
+\[
+      2a^t(bv_y-u_y)\le a^t(2av_y-1)\le 2v_y a^{t+1}-1.
+\]
+We've left a whole unit for rounding up, whoever wins the row.
+Places never occupied cost nothing. This proves the claim by
+induction and gives $c\le\log_2 a<\log_2 b$.
+
+A passing sheet at every $b>1$ gives rate zero. It still takes
+the separate fixed-wheel test to tell whether one drawer lasts.

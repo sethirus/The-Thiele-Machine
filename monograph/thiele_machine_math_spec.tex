@@ -3824,6 +3824,25 @@ wheel works forever.
 \input{desk_rate.tex}
 \argued{sec:desk-rate}
 
+\begin{theorem}[Testing a strict rate threshold]\label{spec:desk-threshold} \kind{shown}
+For the same finite machine with $n$ places put $u=r_n$.
+For real $b>1$ the rate in bits satisfies $c<\log_2 b$ exactly when
+some real $v\ge u$ satisfies
+$\sum_{x:f_a(x)=y}v_x\le k_a(bv_y-u_y)$ for every button and place.
+\end{theorem}
+\input{desk_threshold.tex}
+\argued{sec:desk-rate}
+
+\begin{theorem}[The largest eigenvalue magnitude over independent rows]\label{spec:desk-spectrum} \kind{shown}
+Restrict to reachable places. Independently for each destination $y$ use
+the identity row there or the row
+$x\mapsto\mathbf{1}_{f_a(x)=y}/k_a$ for one instruction $a$.
+Over all resulting matrices the maximum spectral radius equals $2^c$,
+where $c$ is the rate in bits for the rounded outside-room counts.
+\end{theorem}
+\input{desk_spectrum.tex}
+\argued{sec:desk-rate}
+
 \begin{theorem}[A fixed wheel and the integer reserve gap]\label{spec:desk-reserve} \kind{shown}
 Under the hypotheses of the outside-room rule, fix $W\ge1$. A single
 wiring works forever on this wheel exactly when the count fits through
@@ -6045,6 +6064,8 @@ marks spent so far, decides in finite time whether a play exists. The game with 
 game with a budget of them, so a rule that worked out the fewest pennies for every graph and every budget in
 time polynomial in the size of the graph would put all of PSPACE in polynomial time.
 \end{proposition}
+
+\input{visit_decision}
 
 \begin{remark}[What the search adds]\label{spec:wide-numbers}
 The numbers in the chapter for trees and tables between the floor of room and the floor of time come from a

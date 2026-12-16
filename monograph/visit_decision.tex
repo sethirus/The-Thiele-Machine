@@ -1,0 +1,32 @@
+\paragraph{Just visit, or leave it alone?}
+These are two different questions. With two pennies I can walk
+three places down a line and leave pennies on places two and
+three. To lift the second I'd need the first back.
+In fact, consider the last placement on three in any clean play.
+Two must be there, and with three staying put there's no way to
+get one back before lifting two.
+
+Here's why the clean problem gives the difficulty of a visit on
+\emph{arbitrary} graphs. Say the stock is $S\ge2$. Add $S-2$
+new starting places with no inputs. Give a new final place all
+of them and the old answer as inputs. If I can leave the old
+answer alone, I can fill those starting places and put down the
+last penny. Conversely, look just before the first visit to the
+new answer. Its $S-1$ inputs must be present and there's room for
+nothing else. Ignore every move on the new places. What's left
+is a legal old play ending with the old answer alone.
+
+The new answer can have more than two inputs. The reduction uses
+that freedom. It adds at most a linear number of places since a
+stock larger than the whole original board can be cut to its size.
+Zero pennies never suffice. One suffices exactly when the old
+answer has no inputs. In the ordinary game, free lifts clear
+everything else after a visit.
+
+Why does polynomial memory suffice? On $n$ places a shortest play
+never repeats a board, so $2^n$ moves suffice whenever any play
+works. To test a trip of at most $2^j$ moves, try each legal middle
+board in turn and test the two trips of at most $2^{j-1}$ moves.
+At $j=0$ test equality or one move. Allowing equality lets a short
+trip wait. Each of the $n+1$ levels stores just a few boards and
+a counter. For a visit, try the possible finishes one at a time.

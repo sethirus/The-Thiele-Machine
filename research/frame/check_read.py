@@ -13,7 +13,7 @@ else:
     import check_signal
 
 BASE = ("BackwardsRead", "AgeRead", "AgeRate", "AgeFlips", "AgeShift", "AgeVotes",
-        "AgeDepth", "AgeSeries", "BlockRate", "SignedReserve")
+        "AgeDepth", "AgeSeries", "BlockRate", "SignedReserve", "AgeHistory")
 AGE = {
     "ReadPower": ("table", "spectral", "nonneg", "rotate", "weather"),
     "ReadDiagonal": ("concave", "diag", "spread"),
@@ -76,6 +76,13 @@ COLLECTIVE = {
                           "bounded", "atOptimum", "attained", "realized", "sandwich",
                           "width", "fromTrials", "both"),
     "CollectiveWires": ("zeros", "legal", "wiring", "build", "normalize", "output", "physical"),
+    "CollectiveDiagonal": ("base", "old", "add", "head", "diagonal", "valid", "bitProb",
+                            "transport", "wash", "delivery", "tick"),
+    "CollectiveStation": ("fixed", "mirror", "turn", "same", "factor", "marginal", "advance",
+                           "test", "prob", "stationary"),
+    "CollectivePaths": ("first", "more", "slice", "nonnegative", "sign", "parity", "pole",
+                         "nextWord", "joint"),
+    "CollectiveTrial": ("variation", "observe", "wins", "trial", "rates"),
 }
 READ = {**AGE, **SIGNS, **COLLECTIVE}
 DEPENDENCIES = (*check_noise.REPORTS, *check_signal.BASE, *check_signal.SIGNAL)
@@ -123,7 +130,7 @@ def main():
                     "tests/test_read_blocks.py", "tests/test_mixed_delivery.py",
                     "tests/test_collective_rate.py"],
                    cwd=check_noise.HERE.parents[1], check=True)
-    for key in ("L-91o", "RESERVOIR-LIMIT", "L-91p", "L-91q", "L-91r"):
+    for key in ("L-91o", "RESERVOIR-LIMIT", "L-91p", "L-91q", "L-91r", "L-91s", "L-91t"):
         print(key)
 
 

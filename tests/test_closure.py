@@ -1481,7 +1481,8 @@ def test_age_bound_requires_preparation_certificate_and_full_depth(monkeypatch):
     proof = gate.REVIEWS["L-91q"]
     assert proof.requires == ("L-91p",)
     assert "L-91q" in gate.RESEARCH_DEPENDENCIES["RESERVOIR-READ"]
-    assert len(check_read.AGE_MODULES) == 119
+    assert len(check_read.AGE_MODULES) == 120
+    assert "AgeHistory" in check_read.AGE_MODULES
     assert {f"research/frame/{m}.lean" for m in check_read.AGE_MODULES} <= proof.files.keys()
     assert {"monograph/delivery_ages.tex", "research/frame/check_read.py",
             "tests/test_read_blocks.py", "tests/test_mixed_delivery.py"} <= proof.files.keys()
@@ -1889,7 +1890,7 @@ def test_orbit_patch_notice_cannot_supply_or_change_a_proof_report(capsys):
 
 def test_reservoir_comparison_cannot_be_skipped():
     key = "RESERVOIR-READ"
-    previous = ("L-91m", "L-91n", "L-91o", "L-91q", "L-91r")
+    previous = ("L-91m", "L-91n", "L-91o", "L-91q", "L-91r", "L-91s", "L-91t")
     assert set(previous) | {"ADVANCE"} <= gate.RESEARCH_DEPENDENCIES[key]
     incomplete = replace(gate.REVIEWS["L-91r"], requires=previous)
     with pytest.raises(ValueError, match="missing research dependency"):
@@ -2196,3 +2197,41 @@ def test_mixed_wall_review_needs_the_proof_and_all_five_layers():
         batch.check_boards("failures: 0\n")
     with pytest.raises(ValueError, match="layer at 0"):
         batch.check_boards("S=3 n=18: 279482 boards in 6444 classes\n" + "absent\n" * 8)
+
+
+@pytest.mark.parametrize("key", ["L-91s", "L-91t"])
+def test_echo_rates_require_the_actual_physical_trial(key):
+    from research.frame import check_read
+
+    proof = gate.REVIEWS[key]
+    assert proof.requires == ("L-91q",)
+    assert key in gate.RESEARCH_DEPENDENCIES["RESERVOIR-READ"]
+    assert {"AgeHistory", "CollectiveDiagonal", "CollectiveStation", "CollectivePaths",
+            "CollectiveTrial"} <= set(check_read.MODULES)
+    assert "rates" in check_read.COLLECTIVE["CollectiveTrial"]
+    assert {f"research/frame/{m}.lean" for m in check_read.MODULES} <= proof.files.keys()
+    assert {"monograph/collective_rate.tex", "research/frame/collective_rate.md",
+            "tests/test_collective_rate.py"} <= proof.files.keys()
+    with pytest.raises(ValueError, match=f"{key}: missing"):
+        proof.replay(gate.ROOT, {"research/frame/check_read.py": {"L-91q", "L-91r"}})
+
+
+def test_strict_threshold_requires_its_own_replay():
+    key = "X:thiele_machine_math_spec:spec:desk-threshold"
+    proof = gate.REVIEWS[key]
+    assert proof.requires == ("X:thiele_machine_math_spec:spec:desk-rate",)
+    assert {"monograph/desk_threshold.tex", "research/frame/DeskThreshold.lean",
+            "research/frame/growth/threshold.py", "tests/test_desk_threshold.py"} <= proof.files.keys()
+    with pytest.raises(ValueError, match="desk-threshold: missing"):
+        proof.replay(gate.ROOT, {"research/frame/check_desk_limits.py": {"L-92h"}})
+
+
+def test_spectral_base_is_distinct_from_the_degree_review():
+    key = "X:thiele_machine_math_spec:spec:desk-spectrum"
+    proof = gate.REVIEWS[key]
+    previous = "X:thiele_machine_math_spec:spec:desk-threshold"
+    assert proof.requires == (previous,)
+    assert {"monograph/desk_spectrum.tex", "research/frame/DeskPolicy.lean",
+            "research/frame/DeskSpectrum.lean"} <= proof.files.keys()
+    with pytest.raises(ValueError, match="desk-spectrum: missing"):
+        proof.replay(gate.ROOT, {"research/frame/check_desk_limits.py": {previous}})

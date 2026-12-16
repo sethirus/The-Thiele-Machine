@@ -1,0 +1,60 @@
+\paragraph{Whose button wins?}
+Look at tomorrow's entry at one place. Its biggest offer can
+come from a different button every day. And the place next door
+can get its biggest offer from another button altogether.
+
+Make a table by choosing once at each place $y$. Either keep
+its own entry or take the incoming sum for one button divided
+by that button's ticket count. Leave off the rounding in this
+table. Write $P$ for the resulting linear map on the reachable
+places. What I am choosing here is a row of an estimate. There's
+no instruction on the machine to press half a dozen buttons at once.
+
+Put $\lambda=2^c$. Among all these tables, the largest absolute
+value of any eigenvalue is exactly $\lambda$. An eigenvalue $d$
+means that for some nonzero column $x$, possibly complex,
+$Px=dx$. The whole column comes back multiplied by the same number.
+
+First suppose $|d|>\lambda$. Take the passing sheet for $b=|d|$.
+At each reachable place $v_y\ge u_y\ge1$. Pick $y$ where
+$|x_y|/v_y$ is largest and call the ratio $M$. It's positive.
+A row that keeps its entry can't multiply it by $d$. For a button
+row, add absolute values before dividing. That gives
+\[
+ b|x_y|\le M(bv_y-u_y)<Mbv_y=b|x_y|.
+\]
+That's impossible. If $\lambda=1$ we're done, since keeping
+every entry gives eigenvalue one.
+
+\paragraph{Find a table that reaches the limit.}
+Suppose $\lambda>1$. Let $H_y(v)$ be the largest of zero and the
+divided incoming sums at $y$. For each $b>\lambda$ take the
+least passing sheet. It exists. The test says
+\[
+ v\ge F(v),\qquad F_y(v)=\max\{u_y,(H_y(v)+u_y)/b\}.
+\]
+Take the infimum of the passing sheets separately at each place.
+Call this column $v$. Since $F$ preserves order, $F(v)$ lies
+below every passing sheet, hence below $v$. Apply $F$ again and
+we see $F(v)$ itself passes. Thus $F(v)=v$. We can keep zeros
+outside the reachable set since no arrow leads there from it.
+
+Put $z=1/(1+\sum_y v_y)$ and $w=zv$. All the entries lie between
+zero and one, so as $b$ comes down to $\lambda$ we can take a
+subsequence on which they all converge. The equations
+\[
+ z+\sum_y w_y=1,\qquad
+ bw_y=\max\{bu_yz,H_y(w)+u_yz\}
+\]
+hold at the limit too, with $b=\lambda$, because the maximum of
+finitely many continuous functions is continuous. If the limiting
+$z$ were positive, division by it would give a passing sheet at
+equality. The strict test rules that out.
+
+So $z$ goes to zero on this subsequence. The limiting $w$ sums to
+one and $H_y(w)=\lambda w_y$. At every positive entry pick a button
+giving this maximum. At zero keep the entry. That single table
+has the promised eigenvalue. This gives the exponential factor
+even when the true counts round upwards and tomorrow's winning
+buttons keep changing. It doesn't count the powers of time that
+may multiply that factor.
