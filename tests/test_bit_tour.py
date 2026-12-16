@@ -112,8 +112,17 @@ def test_coq_tour_algebra(tmp_path):
     result = subprocess.run(["coqc", "-q", *flags, spokes.name], cwd=tmp_path, check=True,
                             text=True, stdout=subprocess.PIPE)
     assert result.stdout.splitlines() == ["Closed under the global context"] * 6
-    subprocess.run(["coqchk", "-silent", *flags, source.stem, turns.stem, spokes.stem],
+    # Reconstruct every component from source, including the address layout.
+    modules = {"Wires": 1, "RegisterBits": 2, "WordPath": 2, "TourLayout": 8, "TourProgram": 2}
+    for name, reports in modules.items():
+        unit = source.with_name(name + ".v")
+        (tmp_path / unit.name).write_bytes(unit.read_bytes())
+        result = subprocess.run(["coqc", "-q", *flags, unit.name], cwd=tmp_path,
+                                check=True, text=True, stdout=subprocess.PIPE)
+        assert result.stdout.splitlines() == ["Closed under the global context"] * reports
+    subprocess.run(["coqchk", "-silent", *flags, source.stem, turns.stem, spokes.stem, *modules],
                    cwd=tmp_path, check=True)
+    compare_gate_lists(tmp_path, flags)
     # The two orders disagree. A subtree can also have no children.
     (tmp_path / "Examples.v").write_text("""
 From Coq Require Import List ZArith.
@@ -136,6 +145,34 @@ Example reversed : readback true 3 7 (rev (around 2 1 [flip;zero] 2)) = (5,8)%Z.
 Proof. reflexivity. Qed.
 """)
     subprocess.run(["coqc", "-q", *flags, "Examples.v"], cwd=tmp_path, check=True)
+
+
+def compare_gate_lists(directory, flags):
+    """Compare every target, control polarity and address in the emitted loop and repair."""
+    cases = ((1, 2), (1, 3), (2, 2))
+    source = """From Coq Require Import List Bool.
+Require Import Wires TourProgram.
+Import ListNotations.
+Set Printing Width 200.
+Set Printing Depth 100000.
+"""
+    for n, k in cases:
+        d, r = (k - 1).bit_length(), n.bit_length()
+        source += f"Eval vm_compute in tick {n} {k} {d} {r}.\nEval vm_compute in finish {d} {r}.\n"
+    (directory / "GateLists.v").write_text(source)
+    result = subprocess.run(["coqc", "-q", *flags, "GateLists.v"], cwd=directory,
+                            check=True, text=True, stdout=subprocess.PIPE)
+    blocks = result.stdout.split(": list gate")
+    assert len(blocks) == 2*len(cases)+1 and not blocks[-1].strip()
+    for (n, k), step, repair in zip(cases, blocks[::2], blocks[1::2]):
+        tour = Tour(n, k)
+        for block, gates in [(step, [*tour.readings(), *tour.walk()]), (repair, list(tour.finish()))]:
+            def render(gate):
+                t, *literals = gate
+                controls = ";".join(f"({i},{str(bool(p)).lower()})" for i, p in literals)
+                return f"({t},[{controls}])"
+            expected = "=[" + ";".join(map(render, gates)) + "]"
+            assert "".join(block.split()) == expected, (n, k)
 
 
 def test_balanced_guard_count():
@@ -208,3 +245,26 @@ def test_signed_suffixes(k):
         expected[output_bits.start:output_bits.stop] = pack(
             (output - delta if subtract else output + delta) % modulus, tour.b)
         assert [x & ((1 << len(rows)) - 1) for x in state] == expected
+
+
+@pytest.mark.parametrize("n,k", [(1, 2), (2, 2), (1, 3)])
+def test_whole_table_program(n, k):
+    """Check the fixed reads and all loan contents, independently of the bit compiler."""
+    p = logspace.gen(n, k)
+    t = Tour(n, k)
+    K, L = 1 << t.b, 1 << (t.w - 1)
+    assert p.widths == {"D": t.w, "C": t.b, "O": t.b}
+    step = [("add", "O", ("D", "C"), "x0"), ("add", "C", ("D",), None)]
+    step.extend(("perm", "D", (), ("f", j)) for j in range(1, n+1))
+    assert [op[:4] for op in p.ops] == step*L + [("add", "O", ("D",), None)]
+    assert len(p.ops) == L*(n+2)+1 < 8*k*(n+1)*(n+2)+1
+    rows = np.array(list(product(range(k), repeat=1+n*k)))
+    tables = np.tile(np.arange(K), (len(rows), n, 1))
+    tables[:, :, :k] = rows[:, 1:].reshape(-1, n, k)
+    start = rows[:, 0]
+    items = logspace.items_of(start, tables)
+    assert logspace.check_single_cycle(start, tables, n, k)
+    assert logspace.check_perm_ops(p, items)
+    loan = np.indices([2*L, K, K]).reshape(3, -1)
+    before = {name: np.tile(values, (len(rows), 1)) for name, values in zip(p.widths, loan)}
+    assert logspace.verify(p, items, before, start, tables)

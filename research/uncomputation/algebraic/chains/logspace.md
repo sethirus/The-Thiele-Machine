@@ -203,14 +203,83 @@ to the two shorter words. An overflow there is multiplied by two,
 hence is a multiple of the original word's modulus. This proves
 weighted for both signs and arbitrary starting words.
 
-The decoded proof assumes the physical bit addresses and guards implement
-these operations. To check that interface separately, the tests build the
-cycles directly from all tables at (n,k) equal to (2,2), (1,3) and (2,3).
-They compare one actual turn on every card, side and pair of loan bits
-(192,128 cases). A second test checks all counter and output words,
-enable and loan bits and both signs through width four (5,440 cases).
-The general correspondence of the emitted addresses and guards with
-the decoded operations remains open.
+### Which wires does the program actually use?
+
+Number from zero, starting at the low end of each word. Put
+w = b + ℓ + 2. The dial starts at 0, the counter at w and the
+output at w+b. The loans are A = w+2b and B = A+1. The first input
+bit is at B+1. The input starts with the initial value. Entry y
+in table j, now numbering the tables from zero, starts b(1+jk+y)
+bits later. The last bit of the last entry is therefore the last
+bit of the input. No entry is allocated for padding.
+
+Here is the correspondence between [the compiler](bit_tour.py) and
+[the Coq instruction list](../../../frame/TourProgram.v). In the Coq
+files d means b and r means ℓ. Use d equal to the bit length of k−1
+and r equal to the bit length of n. In particular k ≤ K and n < 2ʳ.
+
+1. [Wires](../../../frame/Wires.v) runs each instruction on a bank
+   of bits. A lane of the Python bitwise operations has precisely this
+   semantics, including negation. The base cases of emit use zero or
+   one control. Every two-control product reads two of the three
+   distinct working wires. Splitting a list preserves its exclusion
+   of those three wires. The four products thus see unchanged tests.
+   The result at **every** address is the old bit except for the
+   requested flip. The fuel parameter bounds recursion only. Each
+   half of a list of length at least two is shorter, so starting it
+   at the length never cuts off a split.
+2. [WordPath](../../../frame/WordPath.v) tests the other dial bits
+   and the extra guard at each edge. It proves that the only matches
+   are the two endpoint words. The ordered list of differing bits
+   is unchanged if we omit bit zero, since both endpoints have side
+   one. Toggling the first difference removes exactly that index
+   from the list. Conjugating the shorter exchange by this first
+   exchange gives the two endpoints. This emits precisely the path
+   followed by the reversed path without the last edge. An empty
+   path does nothing. No extra guard bit can change along the path.
+3. [TourLayout](../../../frame/TourLayout.v) decodes the actual
+   binary tests. With side one the two endpoint words are 2h+1
+   and 2e+1 for h = 2((j+1)K+z)+1 and e = 2(jK+y).
+   The hook instead exchanges departures 2nK and 2u for
+   nK < u < K·2ʳ. All fit w bits. The parent guard reads only the
+   specified input entry. For padded y the instruction list omits
+   all z except y and uses no guard. The enabled lemma proves that
+   filtering this list gives exactly the ordered children of the
+   padded function. The input survives each exchange, so induction
+   on the list applies this same filter even in reverse order.
+   Reversing the exchanges therefore gives the inverse. Bit one
+   reverses direction, bit zero changes side. ChainTour.directions
+   now gives the two walks proved above.
+4. A reading tests 4u+2+p, where u is the place number and p the
+   side. For the star, u is y in row zero and the initial value
+   must equal y. For the first bell u is nK with no input test.
+   These tests are disjoint since n ≥ 1. Exactly when the bell
+   flag equals the side, add. Otherwise subtract. The counter
+   increment tests bit one and the r bits starting at 2+d, precisely
+   the upward direction and row n. The last repair tests bit zero.
+   [RegisterBits](../../../frame/RegisterBits.v) proves that the
+   decreasing order of targets in increment implements shift_word
+   and the increasing order of suffixes implements accumulate.
+   Both proofs preserve every other address. The separation lemmas
+   in TourLayout give their hypotheses at these offsets.
+5. The counter and output may be reduced modulo K after every
+   reading. Replacing either by a congruent value changes each
+   signed sum or increment by a multiple of K. Thus induction on
+   the visits applies the integer calculation in Spokes.decoded_tour
+   to the two b-bit words. After L visits we have the same departure
+   and side, K more on the counter and, including the final repair,
+   exactly the chain answer added to the output modulo K. Both
+   loans and the entire input were already restored after each flip.
+
+The arbitrary-size argument uses these component theorems and the
+composition above. It assumes the ordinary semantics of Python and
+the list translation. The [regression tests](../../../../tests/test_bit_tour.py)
+also compare the two emitted lists instruction by instruction for
+(n,k) = (1,2), (1,3), (2,2), including the final repair. Separately
+they build the cycles directly for all tables at (2,2), (1,3) and
+(2,3), exercise every side and loan pair, and test signed sums
+through width four. The whole-table check covers all input and
+register combinations at the three list comparison sizes.
 
 ### Counting the bit instructions without listing them
 
@@ -263,8 +332,12 @@ with both sums over the same b indices. All the tests have length at
 most 3w. Each of at most nK² + L exchanges costs at most 2w flips,
 so this gives the printed O(L(nK² + L)w³) bound. The scratch consists
 of the dial, two b-bit words and the same two borrowed bits throughout.
-This counts the fixed program. It leaves open the full correspondence
-between the emitted wire addresses and the abstract turns for all sizes.
+For the reading term in this bound use b ≤ K and b ≤ w, so
+Kb²w² ≤ K²w³. The emitted_cost theorem identifies the length of
+the actual list with the balanced count for every positive test
+length. The empty test uses one gate directly. For the whole-table
+version K < 2k and 2^ℓ < 2(n+1), so L(n+2)+1 is less than
+8k(n+1)(n+2)+1. Neither count assumes a blank loan.
 
 ## Verification
 

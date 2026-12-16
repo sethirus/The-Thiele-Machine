@@ -2260,3 +2260,22 @@ def test_pole_rule_uses_the_same_degree_as_the_rounded_bound():
             "research/frame/DeskPole.lean"} <= proof.files.keys()
     with pytest.raises(ValueError, match="desk-pole: missing"):
         proof.replay(gate.ROOT, {"research/frame/check_desk_limits.py": {previous}})
+
+
+def test_tour_requires_both_printed_proofs_and_the_wire_replay(tmp_path, monkeypatch):
+    proof = gate.REVIEWS["TOUR"]
+    assert {"research/frame/TourProgram.v", "research/frame/TourLayout.v",
+            "research/uncomputation/algebraic/chains/bit_tour.py",
+            "monograph/chain_tour.tex", "tests/test_bit_tour.py"} <= proof.files.keys()
+    (tmp_path / gate.BOOK).parent.mkdir()
+    for name in (gate.BOOK, gate.SPEC):
+        (tmp_path / name).write_text(r"\input{chain_tour.tex}")
+    calls = []
+    monkeypatch.setattr(gate, "room_cases", lambda *args: calls.append(args))
+    assert gate.replay_tour(tmp_path) == "TOUR"
+    assert calls == [(tmp_path, "tests/test_bit_tour.py")]
+    for name in (gate.BOOK, gate.SPEC):
+        (tmp_path / name).write_text("")
+        with pytest.raises(ValueError, match="missing tour proof"):
+            gate.replay_tour(tmp_path)
+        (tmp_path / name).write_text(r"\input{chain_tour.tex}")

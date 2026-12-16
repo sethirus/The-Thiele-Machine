@@ -1,8 +1,8 @@
 # Review after the 78-item checkpoint
 
 The starting revision was f60d3aa. Of the 78 reviews then outstanding,
-21 now have registered checks. The strict rate test, spectral formula, polynomial factor and pole rule add four statements with their own replays. The register contains 755 obligations.
-Of these, 698 have checks and 57 remain open. These are review counts.
+22 now have registered checks. The strict rate test, spectral formula, polynomial factor and pole rule add four statements with their own replays. The register contains 755 obligations.
+Of these, 699 have checks and 56 remain open. These are review counts.
 Several reviews can depend on the same result. The current list always
 comes from `make closure-status`. The hard gate remains
 `make closure` and requires every replay.
@@ -23,6 +23,7 @@ comes from `make closure-status`. The hard gate remains
 | tree-pace-reading | Independent calculation of the complete published price rows through height eight. |
 | turing | Configuration versus observation, stuck states and the scope of the physical hypothesis. |
 | L-91s, L-91t | [Both echo rates](../research/frame/collective_rate.md#from-the-physical-wash-to-both-limits) from the full fixed-port update, including the joint history and the trace distance test. Independent comparison remains under ADVANCE. |
+| TOUR | [Wire translation](../research/uncomputation/algebraic/chains/logspace.md#which-wires-does-the-program-actually-use), whole-table reads, address guards, signed carries and restoration. The Python and Coq lists match on three sizes. |
 | BRANCH | All small branching searches, two printed schedules, larger witnessed savings, child swaps and the pinned adder comparison. |
 
 The printed IDs below abbreviate labels in the mathematical edition.
@@ -30,7 +31,7 @@ The thresholds label belongs to the room and erasure paper. The named
 register still specifies the complete burden for each item. An open
 proof may already have partial constructions or supporting calculations.
 
-## Open proof checks (29)
+## Open proof checks (28)
 
 | IDs | What prevents acceptance |
 |---|---|
@@ -50,7 +51,6 @@ proof may already have partial constructions or supporting calculations.
 | MIX | The bounded reach and distance replays leave the zero-erasure asymptotic clean clock unresolved. |
 | ALG-TREE | Prove optimality or tighten the advertised three-bit schedules under the identical algebraic instruction set, including borrowed contents. |
 | ALG-CHAIN | Supply general program and exclusion proofs. Charge bit and word reads consistently before comparing exponents. |
-| TOUR | Connect emitted wire addresses and guards to the proven exchanges, counters and inverse for arbitrary sizes. The gate tests cover bounded widths. |
 | HEAT | The conditional results and dome replay do not verify each experimental premise. Reconcile L-73g at original precision, including work versus heat and feedback. |
 | wide-room | Validate the unrestricted persistent-space citation for both the tree and triangle and the conversion to visit space beyond the new T21 range. |
 | tree-poly, tree-poly-reading | Check that least-space identification and the source's exact question, then bind the prefix with a spare at the specified non-jump heights to the timed recursion. |

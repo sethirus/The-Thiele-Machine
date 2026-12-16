@@ -409,6 +409,14 @@ def replay_borrow_counter(root: Path) -> str:
     return "DIRTY"
 
 
+def replay_tour(root: Path) -> str:
+    for edition in (BOOK, SPEC):
+        if (root / edition).read_text().splitlines().count(r"\input{chain_tour.tex}") != 1:
+            raise ValueError("missing tour proof in " + edition)
+    room_cases(root, "tests/test_bit_tour.py")
+    return "TOUR"
+
+
 def replay_service(root: Path) -> str:
     room_cases(root, "tests/test_service_delivery.py")
     return "SERVICE"
@@ -3661,13 +3669,35 @@ REVIEWS = {
         replay_refill,
         requires=("PHASE-GENERAL",),
     ),
+    "TOUR": Review(
+        "a8ff78e8c61bd2bafaf7ccf89ddf540621f2b7e1cd79698f296546bf4af0643b",
+        {
+            **WRITTEN,
+            "research/uncomputation/algebraic/chains/logspace.md": "f09ecc298740a28b6ea9f77bbd273d50b764db1806e21e1818f1a2ac73c134cf",
+            "research/uncomputation/algebraic/chains/logspace.py": "ae75cc1acb328329701789484499ac953ecf9279604ebc09299fa8ad045ee277",
+            "research/uncomputation/algebraic/chains/bit_tour.py": "8b91de2ed8d0ef4482b80885824f10cd16512622b9562cbd544c58f9cb7bf70e",
+            "monograph/chain_tour.tex": "49f57e750c3003464a642c2f08634a5119696182559c36b25a9bfd44bf0ded4d",
+            "tests/test_bit_tour.py": "b792a4707eb4fbf3454088c93f60359c74f305c06695dd23af63b0e1c9c501ba",
+            "research/frame/ChainTour.v": "311e43a95ca4f006f2b3a472cdf76599cdc43210166d9092060c02d132370813",
+            "research/frame/LocalTurns.v": "49644f496e00e206d784e8ca851c5adbfea00510e3330609052f7b586e93f112",
+            "research/frame/Spokes.v": "e74e6d437b5832389febe4fa82ac380c4e5b3e531a548673f531c1916a90caf1",
+            "research/frame/Wires.v": "504059cdad1c50bffa6acda7e593d18935f4a7a58e25c1619f580f6a7100c80c",
+            "research/frame/RegisterBits.v": "6f6de3836a989698e1408841cbef1bd02b34115b55db713b847a6cc5271c900f",
+            "research/frame/WordPath.v": "f07d04836992255e1d972efd793a42d0bf338e5fc5353749e37cd4636f6777c5",
+            "research/frame/TourLayout.v": "4efaa1b8e155149ac19b0e8968dbc07087db63d4ab33a2c378626315782d4928",
+            "research/frame/TourProgram.v": "348d2e3e1da483be2ca941010b9a75a494c3ab3f2bf51705670123583ce4baa5",
+            "coq/kernel/nfi/UniversalCertificationCost.v": "77e044962562770fe1c5dbc417aacd21d810962c05c468d859d7148a014889cf",
+            "coq/kernel/foundation/AxCore.v": "206d8c50ac28f87f0fb37bd24f81dd197ff8db554052c204d48c96d4c6dfa382",
+        },
+        replay_tour,
+    ),
     "DIRTY": Review(
         "2ecbfb429e81a9076d0ec0ff058da8a161afab48b06e65e039e008a5dccd9277",
         {
             **WRITTEN,
             "monograph/borrow_counter.tex": "b40cfb704a0ddee3d080eafa871e7c258d54c7df17656b147fc5a525ee55f12f",
             "research/frame/BorrowCounter.v": "77268aa00d7315253fe6e2e3220146ce25b440a335e5d45a5cf5a70e67bceb59",
-            "research/uncomputation/algebraic/chains/logspace.md": "06b12303849f085b15c26ea8bdcc1b51443dd3cac77443d31d86edce6fab777e",
+            "research/uncomputation/algebraic/chains/logspace.md": "f09ecc298740a28b6ea9f77bbd273d50b764db1806e21e1818f1a2ac73c134cf",
             "research/uncomputation/algebraic/chains/logspace.py": "ae75cc1acb328329701789484499ac953ecf9279604ebc09299fa8ad045ee277",
             "tests/test_borrow_counter.py": "02a06713ee4b01ef6ccc24c66c2f3d6af26971098ad7cc9e86db0364a2db2f1d",
         },
