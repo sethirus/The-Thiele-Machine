@@ -1,5 +1,7 @@
 # Proof map
 
+[BINARY-CHAIN](../binary_chain.tex) uses [BinaryChain](../../research/uncomputation/algebraic/chains/BinaryChain.lean). Theorems one_impossible, computes, uniform, bits and subexp cover the obstruction, each starting pair, whole tables and individual entries. [The gate tests](../../tests/test_chain_blocks.py) check the clock and both orientations.
+
 [TREE-CALLS](../tree_calls.tex) has a separate [Lean proof](../../research/uncomputation/algebraic/Calls.lean). Theorems lower and fork apply to permutation programs on the conjunction restriction. Theorems weighted, whole and attain count complete child calls. Theorem restore handles every table and starting triple. The tests in [test_tree_calls.py](../../tests/test_tree_calls.py) compare the generator with that construction. The unrestricted whole-tree optimum remains open.
 
 Each row identifies the printed claim, its kind, any executable check and the theorems that verify it.

@@ -1,8 +1,8 @@
 # Review after the 78-item checkpoint
 
 The starting revision was f60d3aa. Of the 78 reviews then outstanding,
-22 now have registered checks. The strict rate test, spectral formula, polynomial factor and pole rule add four statements with their own replays. The whole-call proof and the split at stock h + 3 add two reviews. The register contains 757 obligations.
-Of these, 701 have checks and 56 remain open. These are review counts.
+22 now have registered checks. The strict rate test, spectral formula, polynomial factor and pole rule add four statements with their own replays. The whole-call proof, the split at stock h + 3 and the binary chain add three reviews. The register contains 758 obligations.
+Of these, 702 have checks and 56 remain open. These are review counts.
 Several reviews can depend on the same result. The current list always
 comes from `make closure-status`. The hard gate remains
 `make closure` and requires every replay.
@@ -24,6 +24,7 @@ comes from `make closure-status`. The hard gate remains
 | turing | Configuration versus observation, stuck states and the scope of the physical hypothesis. |
 | L-91s, L-91t | [Both echo rates](../research/frame/collective_rate.md#from-the-physical-wash-to-both-limits) from the full fixed-port update, including the joint history and the trace distance test. Independent comparison remains under ADVANCE. |
 | TREE-ACROSS | [Deadline equivalence](../research/uncomputation/tree_clock_tools/checked/Across.v) at stock h + 3 for every h ≥ 7. T21 identifies this as the least stock through 132. TREE-SEVEN already proves 1,534 moves in ten places. |
+| BINARY-CHAIN | [Two borrowed bits](../research/uncomputation/algebraic/chains/README.md#two-borrowed-bits-and-subexponential-time) suffice for every binary chain in subexponential time, even with single-entry reads. The program and proof both count the target among the two bits. |
 | TREE-CALLS | Exact minimum with whole child calls, a separate lower bound with interleaving, and restoration on arbitrary starting triples. [Proof and scope](../research/uncomputation/algebraic/README.md#how-much-can-a-different-schedule-save). |
 | TOUR | [Wire translation](../research/uncomputation/algebraic/chains/logspace.md#which-wires-does-the-program-actually-use), whole-table reads, address guards, signed carries and restoration. The Python and Coq lists match on three sizes. |
 | BRANCH | All small branching searches, two printed schedules, larger witnessed savings, child swaps and the pinned adder comparison. |
@@ -52,7 +53,7 @@ proof may already have partial constructions or supporting calculations.
 | MARK-SPEED | Establish the fast clean formulas, general growth and marginal saving per mark for both goals. |
 | MIX | The bounded reach and distance replays leave the zero-erasure asymptotic clean clock unresolved. |
 | ALG-TREE | Prove optimality or tighten the advertised three-bit schedules under the identical algebraic instruction set, including borrowed contents. Whole calls are settled. At height two, unrestricted interleavings still leave 21 through 36 moves. |
-| ALG-CHAIN | Supply general program and exclusion proofs. Charge bit and word reads consistently before comparing exponents. |
+| ALG-CHAIN | BINARY-CHAIN covers binary chains in one and two bits. Prove the wider constructions, exclusions and comparisons. Charge bit and word reads consistently before comparing exponents. |
 | HEAT | The conditional results and dome replay do not verify each experimental premise. Reconcile L-73g at original precision, including work versus heat and feedback. |
 | wide-room | Validate the unrestricted persistent-space citation for both the tree and triangle and the conversion to visit space beyond the new T21 range. |
 | tree-poly, tree-poly-reading | Check that least-space identification and the source's exact question, then bind the prefix with a spare at the specified non-jump heights to the timed recursion. |

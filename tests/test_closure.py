@@ -2281,6 +2281,26 @@ def test_tour_requires_both_printed_proofs_and_the_wire_replay(tmp_path, monkeyp
         (tmp_path / name).write_text(r"\input{chain_tour.tex}")
 
 
+def test_binary_chain_rejects_missing_edition_and_incomplete_assumptions(tmp_path, monkeypatch):
+    proof = gate.REVIEWS["BINARY-CHAIN"]
+    assert {"monograph/binary_chain.tex", "research/uncomputation/algebraic/chains/BinaryChain.lean",
+            "research/uncomputation/algebraic/chains/blocks.py", "tests/test_chain_blocks.py"} <= proof.files.keys()
+    assert "BINARY-CHAIN" in gate.RESEARCH_DEPENDENCIES["ALG-CHAIN"]
+    (tmp_path / gate.BOOK).parent.mkdir()
+    for name in (gate.BOOK, gate.SPEC):
+        (tmp_path / name).write_text("")
+    for name in (gate.BOOK, gate.SPEC):
+        with pytest.raises(ValueError, match="missing binary chain"):
+            proof.replay(tmp_path)
+        (tmp_path / name).write_text(r"\input{binary_chain.tex}")
+
+    def incomplete(*args, **kwargs):
+        return gate.subprocess.CompletedProcess(args, 0, "'BinaryChain.subexp' depends on axioms: [sorryAx]\n")
+    monkeypatch.setattr(gate.subprocess, "run", incomplete)
+    with pytest.raises(ValueError, match="Unexpected binary chain proof reports"):
+        proof.replay(tmp_path)
+
+
 def test_tree_calls_rejects_missing_edition_and_incomplete_assumptions(tmp_path, monkeypatch):
     proof = gate.REVIEWS["TREE-CALLS"]
     assert {"monograph/tree_calls.tex", "research/uncomputation/algebraic/Calls.lean",

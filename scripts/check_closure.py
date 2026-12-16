@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "1ef91c983b4dd5304c980671d84f234d590dd84200e222654e71c27073a32f7b"
+INVENTORY_DIGEST = "497b41132106ef1987f8141e51d5411466c753032f08b003b79c6b402844b949"
 
 
 @dataclass(frozen=True)
@@ -407,6 +407,24 @@ def replay_borrow_counter(root: Path) -> str:
         subprocess.run(["coqchk", "-silent", proof.stem], cwd=tmp, check=True)
     room_cases(root, "tests/test_borrow_counter.py")
     return "DIRTY"
+
+
+def replay_binary_chain(root: Path) -> str:
+    for edition in (BOOK, SPEC):
+        if (root / edition).read_text().splitlines().count(r"\input{binary_chain.tex}") != 1:
+            raise ValueError("missing binary chain in " + edition)
+    source = root / "research/uncomputation/algebraic/chains/BinaryChain.lean"
+    result = subprocess.run(["lake", "env", "lean", "--root", str(source.parent), str(source)],
+                            cwd=root / LEAN, stdout=subprocess.PIPE, text=True, check=True)
+    expected = ["'BinaryChain.reversible' does not depend on any axioms"]
+    for name in ("turns", "constTerm", "computes", "sizes", "cost", "triangle",
+                 "uniform", "bits", "subexp"):
+        expected.append(f"'BinaryChain.{name}' depends on axioms: [propext, Quot.sound]")
+    expected.append("'BinaryChain.one_impossible' depends on axioms: [propext]")
+    if result.stdout.splitlines() != expected:
+        raise ValueError("Unexpected binary chain proof reports:\n" + result.stdout)
+    room_cases(root, "tests/test_chain_blocks.py")
+    return "BINARY-CHAIN"
 
 
 def replay_calls(root: Path) -> str:
@@ -1165,9 +1183,9 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "0b08586a60685fd8f89f3253860ee7d06cb1d3ee4b857fd9d205ee7b1b9f7c6d",
-    SPEC: "7e3700b52fb174cdb98da3a7647c73d9ade31e02ec9449f44ef0a5c12df6a5a5",
-    MAP: "466bfb784328fa0596822d1e4ab8ce62267181197bb57777475d7f6dc8e3cccd",
+    BOOK: "f141faa829df9aebe9a610a3d84dff5be917ab322c42bb148037b040e8f68849",
+    SPEC: "a78a310c2149e886765ff0210a744b791d19bc8a4fe4a60a98b93407c66eef8e",
+    MAP: "5039fc96d9e28c1e9a95290d92207d51df8cef84193f33da77226d732bb35bdf",
 }
 
 TREE_BRANCHES = {
@@ -3698,6 +3716,20 @@ REVIEWS = {
         replay_refill,
         requires=("PHASE-GENERAL",),
     ),
+    "BINARY-CHAIN": Review(
+        "994c0bf3817150570c6559378d18250d8492e2e79f0fbfbaac49ce76644d9439",
+        {
+            **WRITTEN,
+            **{name: pin for name, pin in ROOM_EVIDENCE.items() if name.startswith(LEAN + "/")},
+            "tests/conftest.py": ROOM_EVIDENCE["tests/conftest.py"],
+            "monograph/binary_chain.tex": "32cf892a5dd1a4b096399ff1213b4b698dc2ca5e4b594914aa307e8f59b8aa8f",
+            "research/uncomputation/algebraic/chains/BinaryChain.lean": "676eaa61f0e721c60bbeb30e02a13c075eadae5dd6b8cee70181a454817b8e27",
+            "research/uncomputation/algebraic/chains/blocks.py": "b5f22e33275d71af2dae0cf55e846544068ae48accb54312fc947cc4ebc7c125",
+            "research/uncomputation/algebraic/chains/README.md": "3ed421fe029df16804a9884da9762e1bf2708370810367d14dbe9c8f70748f30",
+            "tests/test_chain_blocks.py": "a4655b57fe8bb9b87dee380d8aa33f09f56a98d1f11b6177cb644cb22b221220",
+        },
+        replay_binary_chain,
+    ),
     "TREE-CALLS": Review(
         "e62bc6947d90701f2218cdc80147ec53467ee9bb996e010a89084a60049ed8b4",
         {
@@ -5186,6 +5218,7 @@ REVIEWS = {
 # These obligations require distinct evidence in addition to the common reserve.
 RESEARCH_DEPENDENCIES = {
     "TREE-ACROSS": {"L-T21"},
+    "ALG-CHAIN": {"BINARY-CHAIN"},
     "T35-ROOM": {"TREE-SEVEN", "TREE-ACROSS", "X:room_time_erasure:thm:thresholds"},
     "TREE-GENERAL": {"SET-A", "SET-B"},
     "BORROW": {"L-32"},

@@ -38,8 +38,32 @@ Cleaning up instead of reaching costs pennies one or two more marks in these row
 ## Smallest rooms, exactly
 
 - **One register is impossible** for any n ≥ 1. A lone register only accumulates functions of single input items, and x_1 already contains the cross term (f_1(0) + f_1(1))·x_0.
-- **Two one-bit registers** run programs over the affine maps of a 2-bit space, a group isomorphic to S4, since any function of one bit is affine. Exact searches give the shortest programs: 4 operations for one step of the k = 2 chain, and 1, 4 and 8 for the AND of 1, 2 and 3 bits, with more than 10 for 4 bits (at most 18). The AND of n bits is a special case of the chain, so these are lower bounds for it. Whether two bits force exponential time is open; no lower bound of that kind is known for this group.
+- **Two one-bit registers** run programs over the affine maps of a 2-bit space, a group isomorphic to S4, since any function of one bit is affine. Exact searches give the shortest programs: 4 operations for one step of the k = 2 chain, and 1, 4 and 8 for the AND of 1, 2 and 3 bits, with more than 10 for 4 bits (at most 18). The AND of n bits is a special case of the chain, so these are lower bounds for it. Two bits do **not** force exponential time. The block construction below settles that question. A polynomial bound at two bits remains open here.
 - **Answered in [logspace.md](logspace.md):** a program with fixed reads can use O(log k + log n) bits, time polynomial in n and k, and no erasures, all at once, by walking the chain's configuration tree as Lange, McKenzie and Tapp's simulation does. The time is exponential in the width b = log k of a value, so this says nothing about the regime where Bennett's schedule is conjectured optimal.
+
+## Two borrowed bits and subexponential time
+
+A chain on binary values has four possible tables at each link. The whole stretch acts by A XOR (B AND x). Its B is the product of the individual slopes, where each slope is the XOR of the two entries. Knowing whether a difference survives through the stretch is cheaper than carrying an arbitrary table in a third bit.
+
+[Both editions](../../../../monograph/binary_chain.tex) give the construction. [BinaryChain.lean](BinaryChain.lean) proves the following for the **actual gate list**. Instructions are fixed before the data arrive. The two bits include the target, and the read-only tables and instruction list are separate. The Python compiler's stack is outside this register count.
+
+* `one_impossible` excludes one bit even if a toggle can consult the whole list of tables or the input bit separately. It is enough to test a pass-through chain and an all-zero chain.
+* `turns` implements a rotation of the three nonzero pairs exactly when B is one. Conjugation by a reflection reverses that rotation. The construction uses the permutation group of the four bit pairs, with translations and linear maps acting separately. It makes no priority claim for this group-program technique.
+* `computes` returns the other bit and toggles the chosen target by the true final answer, for arbitrary starts. `uniform` bounds the number of gates by (6h+1)·2^h when h(h+1) ≥ 2n. Use the least such h. The direct method takes 3·2^n−2.
+* `bits` replaces the slope gate by two gates, each controlled by one table entry. `subexp` proves that for every positive integer k, once 2n > 10k(10k+1) this needs at most 2^⌊n/k⌋ single-entry instructions. Neither result bounds the time for general tables with more than two possible **values**.
+
+| Links | Direct, table reads | Blocks, table reads | Blocks, single entries |
+|---:|---:|---:|---:|
+| 3 | 22 | 31 | 53 |
+| 6 | 190 | 103 | 181 |
+| 10 | 3,070 | 295 | 525 |
+| 32 | 12,884,901,886 | 9,031 | 15,693 |
+| 64 | 55,340,232,221,128,654,846 | 115,719 | 206,861 |
+
+These columns count all instructions, including any without an input read. For a nonempty block of length m each turn takes 2^(m+1)−2 slope gates. The constant term takes 2^(m+1)−3 gates, of which 2^m−2 consult a slope. Empty stretches use two unconditional additions per turn. [The generator](blocks.py) emits both variants. [Tests](../../../../tests/test_chain_blocks.py) compose the raw tables independently, check all assignments up through nine links, then run longer examples on batches of 256 assignments, including backwards execution. The bound comes from the proof. The table compares these programs without claiming optimality.
+
+From the repository root run
+`python3 -c 'from scripts.check_closure import ROOT, replay_binary_chain; print(replay_binary_chain(ROOT))'`.
 
 ## Reproduce
 

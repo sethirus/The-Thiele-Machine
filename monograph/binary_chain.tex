@@ -1,0 +1,96 @@
+\subsection{Can I manage with the two bits in my hand?}
+\label{sec:binary-chain}
+
+Hand me two bits. You can put anything you like on them and keep it
+to yourself. Give me a starting bit $x$ to read and a row of $n$
+tables, each with one answer for zero and one for one. Feed $x$ to the
+first table, its answer to the second, and so on. If the last answer
+is one, I'm to turn over the first bit in my hand. If it's zero, I'm
+to leave that bit alone. Either way you want your second bit back.
+
+I'll write out the moves before you show me any of the entries. A
+move adds, modulo two, to either bit in my hand. It may consult the
+other bit and one input, either $x$ or one table. You can undo the
+move by repeating it. The written instructions are counted in the time,
+and the two bits are the entire changing store.
+
+Why two? With just one I can add something from $x$ or something from
+the tables. Try the program twice, once with $x=0$ and once with
+$x=1$. Add the two results. Everything I added from the tables
+cancels. But if all the tables pass their input straight through I need
+a difference, and if the last one always answers zero I need none.
+That rules out one bit as soon as there's a table.
+
+With two bits there's a simple way to go broke on time. Write the last
+table as $a+bu$, where $a$ is its first entry and $b$ is the sum of
+both entries. Let $u$ be the answer coming up the line, and $y$ what
+you put on my second bit. Add $a+by$ to the first. Add $u$ to the
+second, then add $b(y+u)$ to the first. Take $u$ back out of the
+second. The two copies of $by$ cancel. I've had to run the shorter
+calculation twice. One move for $x$ and then doubling and adding two
+at every link gives $3\cdot2^n-2$ moves.
+
+\paragraph{Try six tables.}
+That would cost me 190 moves. Cut the row after table one and again
+after table three. I can do the job in 103. The trick is that I only
+have to find out two things about a whole stretch. What would come
+out if I put in zero? And can changing the input make any difference
+at the far end?
+
+Call the answers $A$ and $B$. The stretch acts as $A+Bu$. Substituting
+one table into the next shows that $B$ is the product of their
+$b$'s. One constant table anywhere kills the difference. For $A$
+start the stretch at zero. The first table takes just one addition.
+For each later table use the calculation above, doing the two additions
+of $a$ and $by$ separately. This gives $D_1=1$ and
+$D_{m+1}=2D_m+3$ for a stretch of $m+1$ tables.
+
+\paragraph{Make the difference turn a wheel.}
+Lay out the three pairs $01,11,10$ in a circle. Add the first bit
+to the second, then the second to the first. Try it. The three pairs
+move one place around the circle in the order printed, and $00$
+stays put. Call this turn $R$. Interchanging the two instructions
+turns the wheel back. Either single instruction $H$ exchanges two
+of the three pairs, so $HRH=R^{-1}$.
+
+I want the turn only if $B=1$. For one table, make each addition
+conditional on $b$. Now suppose I have the turn $P$ for a shorter
+stretch. To include the next table do these four things in order.
+Do $H$ if its $b$ is one. Do $P$. Do the same conditional $H$ again.
+Do $P^{-1}$. With $b=0$ the turns cancel. With $b=1$ I get two
+backward turns, which make one forward turn, or nothing if $P$ was
+idle. The price in either direction is $J_1=2$ and
+$J_{m+1}=2J_m+2$.
+
+Here's how I use the wheel. Write $P$ for the conditional turn of
+the entire stretch. Turn back by $P^{-1}$, add the earlier answer $u$
+to the second bit, do $P$, and add $u$ to the second bit again.
+If the wheel was idle, the additions cancel. If it turned, the first
+addition of $01$ has become an addition of $11$, since the turn
+preserves sums. Add $01$ again and only $10$ remains. Thus I have
+added $Bu$ to the first bit. Add $A$ there and I'm done. For the
+opposite target exchange the names of the bits.
+
+\paragraph{How long a row?}
+Take the least $h$ with $h(h+1)/2\ge n$. Work back from the far end
+taking $h$ tables, then $h-1$, down to one, taking what's left if
+it's less. For an empty stretch use $A=0$ and an unconditional
+two-move turn. Each stretch of size $m>0$ costs two runs of the
+earlier answer plus
+\[
+   2J_m+D_m=6\cdot 2^m-7 .
+\]
+For six links, start with one move for $x$. The three successive
+bills are $7$, $31$ and $103$. In general a stretch allowed $i$
+tables costs at most $6\cdot 2^i$ besides the two earlier runs,
+even when empty. Doubling from the starting move therefore gives
+at most $(6h+1)2^h$ moves.
+
+Even if I may read only one table entry per move, twice that bill
+suffices. Each time $b$ controls an addition, use the first entry
+as control and then the second, keeping the source bit still.
+Since $h<1+\sqrt{2n}$ for $n>0$, this beats $2^{cn}$ eventually for
+every fixed $c>0$. With 64 links the program takes 115,719 moves
+reading tables and 206,861 reading single entries. I'd still take
+the third bit if you offered it. Whether two can do it in a fixed
+power of $n$ is a question this construction leaves open.
