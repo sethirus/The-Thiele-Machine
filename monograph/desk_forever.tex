@@ -1,0 +1,63 @@
+\paragraph{How long is a drawer good for?}
+Suppose I haven't bought the drawer yet. Before we spend the
+afternoon trying sizes I'd like to know if \emph{any} finite
+drawer will last forever.
+
+Write a number $x_s\ge0$ beside each place. Fractions are allowed.
+Give every allowed start at least one. For every button $a$ and
+place $y$ ask for
+\[
+                   \sum_{s:f_a(s)=y} x_s\le k_a x_y.
+\]
+A finite drawer lasts forever exactly when we can fill in that
+sheet with rational numbers. A place we can never reach can have
+zero. The number on any reachable place must be positive, since a
+positive entry forces a positive entry at its destination.
+
+If a finite drawer works, the counting sheets are bounded. A
+change raises their integer total by at least one. They must
+eventually stand still, giving the numbers we asked for.
+Going back the other way, multiply the fractions by a common
+positive denominator. No comparison changes direction. We now
+have whole numbers covering the starts. One round of counting
+stays under them, even after rounding up, because the ceiling of
+a number below an integer can't pass that integer. Induction keeps
+every sheet under them. Once the sheets agree, the wiring takes
+the reserved settings into themselves. We can keep pressing forever.
+
+The test can even be done by eliminating one unknown at a time.
+Turn all the inequalities containing it into lower and upper
+bounds by dividing through, reversing the sign if the divisor is
+negative. Keep all the other inequalities and ask that each lower
+bound be at most each upper bound. Those comparisons are necessary
+and sufficient. Once the remaining numbers are chosen, take the
+largest lower bound, or the smallest upper bound if there are only
+upper bounds, or zero if there are neither. All coefficients stay
+rational. At the end we have only comparisons of numbers. Working
+back up gives rational answers whenever real answers were possible.
+
+\paragraph{What happens when we just break even?}
+Keep the second desk's two shut places. Button A sends them both
+to A and button B sends them both to B. Change just the two open
+places. Send both to B on button A and both to A on button B.
+
+With no loss this new desk doubles the count $w$ under each shut
+place at every press. The biggest arrival is the larger of $2w$
+and two, and $w$ starts at one. The old second desk doubles and
+adds one. So the two counts after $T$ presses are $2^T$ and
+$2^{T+1}-1$. Both need one extra bit per press in the long run.
+
+Give them each two ticket numbers. On the changed desk every
+place can have one setting forever. On the original desk the
+count still rises by one per press. You can see the trouble
+without waiting. Add the two comparisons for arrivals at A on
+button A and B on button B. They say
+\[
+          2x_U+2x_A+2x_B\le2x_A+2x_B .
+\]
+Where shall I put U? We had to start it with at least one.
+
+After a million presses the changed desk still needs no extra
+bits. The original needs twenty. Divide twenty by a million and
+you can see why asking how many bits we add per press in the
+long run can miss the day the drawer fills up.

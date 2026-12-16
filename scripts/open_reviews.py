@@ -79,7 +79,7 @@ WORK = {
     },
     "Open mathematics": {
         "TREE-SLOT", "TREE-REACH", "TREE-CLEAN", "MARK-BLOCK",
-        "MARK-SPEED", "TREE-GENERAL", "MIX", "ALG-TREE",
+        "MARK-SPEED", "DESK-GROWTH", "TREE-GENERAL", "MIX", "ALG-TREE",
     },
     "Computer experiment": {"POLICIES"},
     "Outside records": {"MONITOR", "PRICE"},

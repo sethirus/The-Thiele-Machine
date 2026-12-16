@@ -1,0 +1,83 @@
+\paragraph{If I won't buy the bigger wheel, what must I forget?}
+Keep ten presses on the second desk. I can afford 21 settings.
+No loss would take 2,047. Two ticket numbers per press need eleven,
+so they fit. Does that mean every press costs me one bit of
+information? Suppose I know exactly where the desk is when I
+push the button. What uncertainty about its old position have
+I to lose?
+
+Here's a game we can play instead. You wire the desk. I choose a
+button and put a collection of possible afternoons in a hat. Each
+one leaves the desk ready for that button, with at least one press
+left in the promise. I can give some afternoons more chances than
+others. You know how I filled the hat. I draw one in secret, run
+it and press the agreed button. I give you the \emph{whole} new
+state, wheel included. How much uncertainty can I leave you about
+the whole state just before that press?
+
+I keep the draw, the earlier instructions, the ticket and the
+time on my watch to myself. I can mix different ages. Try a single
+CLOSE button with only open allowed as a start. No wheel is
+needed if two inputs may meet. On the first press open goes to
+shut. On the second, shut goes to shut. Tell me which press it
+was and I know the old state exactly. Hide the time and I can
+make the old state a fair coin toss, with the same shut finish
+either way.
+We'll allow any distribution on the old whole states reachable
+before the deadline. Each can be prepared by picking one afternoon
+that reaches it.
+
+\paragraph{Count only the wires I can actually use.}
+Fix the wiring and button. Sort those old states into piles by
+the new whole state they produce. Let $m$ be the size of the largest
+pile. If a particular finish has positive probability, let $p_i$
+be your remaining chances for the possible old states in its pile,
+leaving out zeros. Their uncertainty in bits is
+$\sum_i p_i\log_2(1/p_i)$. It's at most $\log_2 m$. Here's the
+arithmetic. The natural logarithm satisfies $\ln u\le u-1$ for
+$u>0$ because $u-1-\ln u$ decreases to zero at one and increases
+afterwards. So for $j$ positive chances,
+\[
+ \sum_i p_i\ln\frac1{m p_i}
+ \le \sum_i p_i\left(\frac1{m p_i}-1\right)
+ =\frac jm-1\le0.
+\]
+Expand the logarithm and divide by $\ln 2$. Averaging over the new
+states keeps that upper bound. This average is the conditional
+Shannon entropy $H(X\mid Y)$ of the old whole state $X$ given
+the new one $Y$. And I can reach the bound. I put just the $m$
+members of a largest pile in the hat, equally likely. You always
+see the same finish.
+
+\paragraph{Now you get to choose the wiring first.}
+For a positive deadline, at least one button and a wheel of $W\ge1$
+settings, let $K$ be the first positive integer for which the
+counting sheets fit, giving \emph{every} button $K$ ticket numbers.
+We will find one. Even the number of inside places suffices by
+acting on the inside and leaving the wheel alone.
+
+The construction supplies a wiring whose piles have size at most
+$K$. Could another wiring have smaller piles on all the presses I
+can actually arrange, hiding the big collisions among the unused
+wires? No. If its largest usable pile over all buttons has size $m$,
+the lower-bound count on each sheet still applies with $m$ tickets.
+Every source on a sheet before the last is eligible for my hat when
+we count actual reachable settings. The first fitting number $K$
+therefore satisfies $K\le m$.
+
+So, for deterministic desks, the smallest worst uncertainty is
+exactly
+\[
+ \min_{\text{faithful wirings}}\ \max_{a,\ \text{hat}} H(X\mid Y)
+       =\log_2 K.
+\]
+For our 21 settings my worst hat leaves you one bit, even with
+your best wiring. On the first desk the same money buys you an
+undo for every press. With no press to play we count zero loss
+by convention.
+
+The order matters. I see your wiring before I fill the hat.
+The number describes one press I can arrange. You can't multiply
+it by ten to learn how much a particular afternoon forgot, or by
+a temperature to learn how warm the desk got. A heat calculation
+still needs the actual preparation and physical process.

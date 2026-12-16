@@ -1,0 +1,349 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.86in,top=.92in,bottom=.9in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,booktabs,xcolor,fancyhdr,tikz}
+\usepackage[hidelinks,pdftitle={What a bit of forgetting buys},pdfauthor={Devon Thiele}]{hyperref}
+\definecolor{sea}{HTML}{006760}\definecolor{ink}{HTML}{162B3D}
+\definecolor{warm}{HTML}{AB4B13}
+\color{ink}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\small\color{sea}THE THIELE MACHINE \quad / \quad CLAIM 92d}
+\rhead{\sffamily\small RESEARCH NOTE}
+\lfoot{\small\sffamily Fixed instructions \enspace$\cdot$\enspace Draft proof for review}
+\rfoot{\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\raggedbottom
+\newcommand{\head}[1]{{\LARGE\sffamily\bfseries #1\par}}
+\newcommand{\sub}[1]{\par\smallskip{\large\sffamily\bfseries\color{sea}#1\par}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\HS}{\mathcal H}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\begin{document}
+\head{What a bit of forgetting buys}
+I can give you one more bit of memory. Or I can let you forget one bit
+every time you press a button. Which would you take?
+
+On the second desk in Chapter 21 the difference is enormous. Give it a
+million presses. Keeping every distinction takes 1,000,001 extra bits.
+Let two old whole states meet on each press, and twenty bits suffice.
+Allow three old states to meet and the desk needs no extra bits at all.
+
+\sub{The same rule applies to other desks}
+Take any finite table of instructions. Keep its wiring fixed. If a
+lossless implementation needs an average of $c$ extra bits per press
+in the long run, allowing up to $b$ bits of loss on \emph{each} press
+changes that growth rate to
+\[
+ \boxed{\quad \max(0,c-b)\quad\text{bits of extra storage per press.}\quad}
+\]
+Here $b$ is a nonnegative integer. At most $2^b$ old whole states may
+meet at one new whole state for the same button. We measure the
+capacity required in the worst case, with the button known. No
+probability distribution or heat measurement enters the result.
+
+\begin{center}
+\begin{tikzpicture}[x=.38cm,y=.193cm,font=\sffamily\footnotesize]
+\foreach \y in {0,4,8,12,16,20}{\draw[black!13] (0,\y)--(20,\y);\node[left] at (0,\y){\y};}
+\foreach \x in {0,5,10,15,20}{\node[below] at (\x,0){\x};}
+\draw[ink] (0,21)--(0,0)--(20,0);
+\node[above right] at (0,21){Extra bits on the second desk};
+\node[below] at (10,-1.1){Presses promised};
+\draw[warm,thick] (0,0)--(1,2)--(20,21);
+\foreach \x in {1,...,20}{\fill[warm] (\x,\x+1) circle (1.3pt);}
+\draw[sea,thick] (0,0)--(1,1)--(2,2)--(3,2)--(4,3)--(7,3)--(8,4)--(15,4)--(16,5)--(20,5);
+\foreach \x/\y in {0/0,1/1,2/2,3/2,4/3,5/3,6/3,7/3,8/4,9/4,10/4,11/4,12/4,13/4,14/4,15/4,16/5,17/5,18/5,19/5,20/5}{\fill[sea] (\x,\y) circle (1.4pt);}
+\node[right,warm] at (20,21){Keep everything};
+\node[right,sea] at (20,5){May lose one bit};
+\end{tikzpicture}
+\end{center}
+\sub{Zero growth rate can still run you out of room}
+The green line keeps climbing. A fixed drawer eventually fills up.
+The next pages give a test for whether \emph{any} finite drawer will
+last forever, and a way to calculate the remaining growth even when
+the rate above is zero.
+
+On this desk, buttons A and B send the four places $(U,V,A,B)$ to
+$(A,B,A,A)$ and $(B,A,B,B)$ respectively. All four are possible starts.
+For $T$ presses, the settings needed with one, two and three ticket
+choices are $2^{T+1}-1$, $T+1$ and $1$, respectively. To convert each
+count to bits take its base-two logarithm and round up.
+
+\smallskip\hrule\smallskip
+{\small\textbf{Status.} Claims 92d, 92g and 92h give checked proofs of the finite
+count, the forever test and the rate law. The spectral formula and
+polynomial degree below have example checks only. Priority remains open.}
+\newpage
+\head{What to calculate from the instruction table}
+Keep only the $n$ states reachable from permitted starts $D$,
+including the starts themselves. The wheel starts at the same blank
+every time. At every prefix through $T$ presses of any word, the full
+inside state must be correct. No outside clock is available.
+
+Button $a$ sends $s$ to $f_a(s)$ and allows at most $k_a\ge1$ whole
+inputs per whole output. For each destination $y$ make a list of rows.
+Include the identity row $e_y^\top$ and one row for each button, with
+entry $\one[f_a(s)=y]/k_a$ at column $s$. Pick one row independently at
+each $y$ to make a matrix $P$. Call the finite family of choices $\pp$.
+These are counting devices. A user still presses a single button.
+\[
+ H(x)_y=\max_{P\in\pp}(Px)_y,\qquad
+ r_0=\one_D,\qquad r_{t+1}=\ceil{H(r_t)},\qquad W_t=\max_y r_t(y).
+\]
+Rounding is by coordinate. Claim 92d proves $W_t$ is exactly the minimum
+number of wheel settings. Ordinary products of the original unscaled
+button matrices preserve the total count. They answer a different
+question about one specified word.
+
+\sub{Growth theorem}
+Write $\rho(P)$ for the largest absolute value of the eigenvalues of
+$P$. Put $\lambda=\max_{P\in\pp}\rho(P)$, which is at least one.
+For every $P$ form the vector of rational functions
+$V_P(z)=(I-zP)^{-1}\one$, where $\one$ is the column of ones.
+Let $m$ be the largest pole order among all entries of all these
+vectors at $z=1/\lambda$. A pole of order $j$ means the denominator
+retains $j$ factors vanishing there after cancellation. Then
+\[
+ \boxed{W_T=\Theta\big((T+1)^{m-1}\lambda^T\big)},\qquad
+ B_T=\ceil{\log_2 W_T}=T\log_2\lambda+(m-1)\log_2(T+1)+O(1).
+\]
+The first statement means upper and lower bounds by fixed positive
+multiples. Here $1\le m\le n$ by the proof and the determinant formula.
+This is a finite procedure. Enumerating all row choices can be expensive.
+
+\sub{When every button has the same allowance}
+Assume at least one button. Let $L$ be the maximum radius using only
+unscaled button rows, excluding the optional identity rows.
+For a common $k$, $\lambda=\max(1,L/k)$. Indeed a matrix retaining
+some identity rows has, after reordering, a block triangular form with
+an identity block and a principal block of a button-only matrix divided
+by $k$. Its latter radius is at most $L/k$ since taking a principal
+block of a nonnegative matrix cannot increase the radius (see page 3).
+Both extremes can be chosen. Taking $k=2^b$ proves the rate formula on
+page 1. With no buttons $W_T=1$ throughout.
+
+\sub{How to read the answer}
+If $\lambda>1$, extra storage in bits grows linearly, possibly with
+a logarithmic correction. If $\lambda=1$ and $m>1$, the number of bits
+grows like $(m-1)\log_2(T+1)$ up to a bounded error. If both equal one,
+some fixed amount of memory lasts forever. The largest radius alone
+cannot separate the last two cases.
+\newpage
+\head{Proof \enspace / \enspace Pick the rows once}
+\sub{1. Find one maximizing matrix near the boundary}
+Here is an elementary way to locate the boundary without assuming
+a common eigenvector. Start with $R$ equal to the smallest positive
+real zero of any $\det(I-zP)$. It exists and is at most one since
+$I\in\pp$. For $0<z<R$ all inverses $(I-zP)^{-1}$ are nonnegative
+with diagonal at least one. Indeed near zero expand in powers of $zP$.
+This property is closed by continuity on the interval, and extends
+to the right at every point $z$ since, for $A=(I-zP)^{-1}$,
+\[
+ (I-(z+h)P)^{-1}=(I-hAP)^{-1}A
+\]
+and for small positive $h$ the first factor is $I+hAP+(hAP)^2+\cdots$.
+Convergence follows by bounding the maximum row sum of $hAP$ below one.
+
+Choose $P$ maximizing the sum of entries in $V=V_P(z)$. If any row
+can improve $PV$, choose $Q$ attaining $H(V)$ in all rows. Then
+\[
+ V_Q-V=z(I-zQ)^{-1}(QV-PV)
+\]
+is nonnegative and strictly positive somewhere, a contradiction.
+Thus $V=\one+zH(V)$. The same identity gives $V\ge V_Q$ for every $Q$.
+One $P$ works on a whole interval just below $R$. There are only
+finitely many row comparisons and each rational difference has constant
+sign there, or vanishes identically.
+
+For every $Q$, $zQV\le V-\one<V$. For a complex eigenvector $u$ pick
+$i$ maximizing $|u_i|/V_i$. Comparing $|(Qu)_i|$ to
+$(QV)_i|u_i|/V_i$ gives $|\mu|<1/z$ for its eigenvalue $\mu$.
+This comparison works also for a principal block, using the
+corresponding entries of $V$. Let $z$ increase to $R$. Some matrix has
+eigenvalue $1/R$ by definition, so $\lambda=1/R$. Applying this
+argument to a single matrix proves the principal-block fact as well
+(if there is no positive zero take arbitrarily large $z$).
+
+\sub{2. Extract the part that grows}
+For a matrix singular at the boundary in the sense that $I-RQ$ is
+singular, its inverse must become unbounded on approach. Otherwise
+a bounded subsequence gives an inverse at $R$ by taking a limit.
+Since the inverse is nonnegative, a row sum diverges. Thus $V$ has
+a pole, and dominance gives the maximum order $m$.
+
+Write the singular part of each coordinate of $V$ at $R$ as
+$\sum_{j=1}^m c_{ij}(1-\lambda z)^{-j}$. Subtracting these terms
+leaves a function regular at $R$. They can be found by ordinary
+polynomial division about $R$. Their coefficients at zero are
+\[
+ h_i(t)=\lambda^t\sum_{j=1}^m c_{ij}\binom{t+j-1}{j-1}
+\]
+by repeated differentiation of the geometric series. At a pole the
+highest coefficient is positive because $V_i$ is positive on the left.
+\newpage
+\head{Proof \enspace / \enspace Control the rounding}
+\sub{3. A lower bound valid at every sufficiently late time}
+For every $Q$, $V-zQV\ge\one$, with equality for our chosen $P$.
+In each coordinate the singular part of this difference either
+vanishes or has positive leading coefficient. Replacing $V$ by its
+singular part inside the difference changes that singular part by
+nothing. Multiplication by $z$ can introduce only a constant besides
+the singular terms, since $\lambda z=1-(1-\lambda z)$.
+Comparing coefficients at zero as on page 3 therefore gives, for all
+sufficiently large $t$,
+\[
+                 h(t+1)=Ph(t)=H(h(t)).
+\]
+Indeed, a positive leading coefficient gives an eventually positive
+polynomial times $\lambda^t$, and a constant contributes nothing
+at positive indices. Finitely many comparisons give one common starting
+time $s$ with $h(t)\ge0$ thereafter.
+
+Every reachable coordinate becomes positive after at most $n-1$ steps,
+since a single positive predecessor survives division and rounding.
+Retention keeps it positive. Thus $r_n\ge c_0 h(s)$ for some $c_0>0$.
+Monotonicity and homogeneity of $H$ give
+$r_{n+t}\ge c_0 h(s+t)$ for every $t\ge0$. This proves the lower bound.
+
+\sub{4. Upper bound when $\lambda>1$}
+Let $A$ be the coordinates with poles and $B$ the remaining ones.
+Rows at $B$ have no positive input from $A$, since $V\ge zQV$ for
+every choice. If $B$ is nonempty, put $v=V_B(R)\ge\one$. The
+restricted operator satisfies $H_B(v)=\lambda(v-\one)$ by continuity.
+Choose $1<\gamma<\lambda$ strictly larger than every ratio
+$H_B(v)_i/v_i$. Then $r_B(t)\le C\gamma^t v$ by induction. Choose $C$
+large enough to cover the start and absorb one unit of rounding
+per coordinate with the margin $\gamma v-H_B(v)>0$.
+
+On $A$ each $h_i(t)\ge c_1\lambda^t$ for large $t$ with $c_1>0$.
+If $r_A(t)\le a_t h_A(t)$, rowwise addition and the bound on $B$ give
+\[
+ r_A(t+1)\le a_t h_A(t+1)+C'\gamma^t\one .
+\]
+The extra term covers all inputs from $B$ and rounding, since there
+are finitely many rows. If $B$ is empty use just the rounding bound.
+We can therefore take $a_{t+1}=a_t+C''(\gamma/\lambda)^t$. Starting
+late enough with a finite $a_t$, these multipliers stay bounded by a
+convergent geometric sum. This proves the upper bound in this case.
+
+\sub{Why the polynomial factor matters}
+Take four states $A,B,C,D$ and four lossless buttons with inside
+destinations $AACD$, $BBCD$, $CCCC$, $DDDD$ in that order of states.
+All four starts are permitted. The first two counts, each $x$, double
+on each round. The last two, each $y$, become $2x+2y$. Starting at
+$x=y=1$, we have $x=2^t$ and $y=(t+1)2^t$. Indeed, dividing the new
+$y$ by $2^{t+1}$ adds one to the old $y/2^t$. A designer who reserves
+just $t$ extra bits will fall short by $\ceil{\log_2(t+1)}$ bits.
+\newpage
+\head{Proof \enspace / \enspace When the rate is zero}
+\sub{5. Upper bound when $\lambda=1$}
+Now $V_i\ge1/(1-z)$ everywhere by the identity option. Let $B$ be
+the coordinates with simple poles. They receive no input from the
+higher-order coordinates $A$, again by $V\ge zQV$.
+On $B$ the leading vector
+$u=\lim_{z\uparrow1}(1-z)V_B(z)$ is positive and rational since
+the matrices have rational entries. Taking limits in the discounted
+equation gives $H_B(u)=u$. Scale $u$ by a positive integer so it has
+integer entries and dominates the starts. It then bounds $r_B(t)$
+forever, even with ceilings. This finishes the proof if $A$ is empty.
+
+For a large target $T$ fix $z=1-1/T$ and $L=(1-z)V(z)$.
+Then $L\ge\one$ and $zH(L)=L-(1-z)\one$. At every $i\in A$ we
+have $L_i\ge c T$ for some fixed $c>0$ since its pole order before
+multiplication was at least two. Choose $C\ge1$ independently of $T$
+so $C$ bounds the $B$ coordinates and $Cc\ge1$. For $0\le t\le T$ set
+\[
+                   b(t)=C(1+t/T)z^{-t}L.
+\]
+This covers the initial row and bounds the $B$ coordinates throughout.
+At every $i\in A$,
+\[
+ b_i(t+1)-H_i(b(t))\ \ge\ C z^{-t-1}L_i/T\ \ge\ 1.
+\]
+That pays for the full possible rounding error at each step.
+Induction gives $r_T\le b(T)$. Since $z^{-T}$ stays bounded and
+$\max_i L_i=O(T^{m-1})$, the required upper bound follows.
+Together with step 3 this proves the theorem. \hfill$\square$
+
+\sub{A shorter test when all you want is a yes or no}
+There is a finite wheel that lasts forever exactly when the following
+linear inequalities have a rational solution on the reachable states.
+\[
+        x_y\ge1,\qquad \sum_{s:f_a(s)=y}x_s\le k_a x_y
+        \quad\text{for every }y,a.
+\]
+A bounded integer sequence of retained counts eventually stabilizes and
+gives such a solution. Conversely clear denominators. The resulting
+integer vector dominates the start and its own next row. The sequence
+must stabilize below it. Wiring the stabilized rows into themselves
+works forever by the socket construction of 92d.
+
+If the test fails, each round increases the total by at least one.
+Thus $|D|+T\le nW_T$. For a common $k$, the test always succeeds
+above $L$ of page 2 and fails below it. Above $L$, apply the
+discounted construction on page 3 to button rows only at $z=1/k$,
+giving $x=\one+H_{\rm buttons}(x)/k$ for unscaled rows. Below $L$ the
+rate is positive. At equality use the inequalities directly.
+\newpage
+\head{Checks and limits of the review}
+\sub{Three growth rates from three places}
+Let every place be a permitted start. In the table, $AAC$ means that
+$A,B,C$ go to $A,A,C$, respectively. Both buttons are lossless on the
+whole machine in the first two rows. The third row allows two inputs
+per output on the first button and one on the second.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Buttons & Ticket counts & $W_T$ & $(\lambda,m-1)$\\
+\midrule
+$AAC,\ BCC$ & $1,1$ & $F_{T+2}$ & $((1+\sqrt5)/2,0)$\\
+$BBC,\ ACC$ & $1,1$ & $1+T(T+1)/2$ & $(1,2)$\\
+$AAA,\ BBC$ & $2,1$ & $\Theta((3/2)^T)$ & $(3/2,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the first row, the counts are $(F_{t+2},F_{t+1},F_{t+2})$, with
+$F_1=F_2=1$, by adding the first two entries and the last two entries.
+In the second, $A$ stays at one, $B$ gains one per round and $C$ gains
+the previous $B$. In the third, $C$ stays at one. The sum $s=A+B$
+starts at two and follows $s'=s+\ceil{(s+1)/2}$. Indeed the first
+coordinate never exceeds the second. Thus $3s/2\le s'\le3s/2+1$,
+which gives the claimed order by summing a geometric series.
+
+\sub{Which assumptions change the answer?}
+\textbf{Free clock.} With separate wiring at each tick, use only
+button rows at each round, with ceilings. Keep the largest count
+\emph{across all rounds}, including round zero. Exact-time input sets
+give the lower bound, and independent socket assignments from one
+round to the next give sufficiency. For the two lossless desks in
+92d the first step gives $(0,0,3,3)$. The first desk, with inside buttons $AAAB$ and $BBAB$ in order $U,V,A,B$, keeps these
+counts. On the second they double on the two occupied places after
+each step. A clock removes only the first desk's growth.
+
+\textbf{Unequal space per place.} With an arbitrary projection of
+whole states onto the places used through the deadline, the exact
+total is $\sum_y r_T(y)$. Reserve exactly those slots and use the same
+wiring. After $u$ assignments among $N$ total states there remain
+$k_a N-u\ge N-u$ sockets. If projection must cover \emph{every} place,
+even unused ones, the answer becomes $\sum_y\max(1,r_T(y))$ over
+the original state set. The extra slots carry no fidelity promise.
+
+\textbf{Rounding.} On desk two with two tickets, dropping the ceiling
+still gives $w'=w+1/2$. Rounding gives $w'=w+1$. The continuing
+inflow causes growth even in the relaxed calculation. The theorem
+counts memory capacity, with no inference about physical heat.
+
+\textbf{After the deadline.} A total lossless button on a finite product
+is a permutation. It cannot project everywhere to a nonsurjective
+inside button, since all whole outputs over an omitted place would be
+missing. Only the promised prefixes require fidelity. Taking a rise from
+an allowed start, with a reflexive and transitive reading order,
+is essential to the special Thiele argument in 92d.
+
+\textbf{Reproduction.} The accompanying script checks 11 tables by
+exact row enumeration and compares through press 80. Its clock checks
+use the two stated positive-time formulas. It can also run against the
+calculator in revision \texttt{8098bfa}.
+\end{document}

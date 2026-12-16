@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "6b78eb62c62068987b144647c896c96080b26fce8cb4d83dce2a9e36ca8fc68c"
+INVENTORY_DIGEST = "36bc5896868cdec5828ed8df2624a28595e9a71aaf0230038400aba9651dd123"
 
 
 @dataclass(frozen=True)
@@ -1128,9 +1128,9 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "14060b3cc35cb22f4d919184e38503307af26d4c990c23b0f6970ead7e34c89f",
-    SPEC: "bbfaec8ad2b62df6c4eb2c18f816320d4ec68037a5b2e14c47a10415a1298bb6",
-    MAP: "3304d4b27c8853226a420e0d457c17dd1f449fefb3390d9a2a93da259b98de2d",
+    BOOK: "cb4e4dfe7f81b8237f6f421ed584e9503bc7634de44947440f6058f5f7ba9318",
+    SPEC: "ac7f1bbbda13efeacb735372be58d8269366b3d652dfe4767589a4dd6e9b5dac",
+    MAP: "51b940949dded45f05e6fab3d02ae73e63cb047c5483f3eaeef303545a0e0830",
 }
 
 TREE_BRANCHES = {
@@ -1212,7 +1212,7 @@ BUTTON_EVIDENCE = {
 
 OUTSIDE_EVIDENCE = {
     **BUTTON_EVIDENCE,
-    "monograph/button_room.tex": "4dd6b6ceee6abf8cfd2e446061963f18fc1159af2920131a8ac4c81a0ed53515",
+    "monograph/button_room.tex": "14a4c6f86aceb8146ecf466e50fcb094d337bd67b23a4f1333f414fbd1bdcacb",
     "research/frame/button_room.md": "8b72bf66d1ae20dd76a46f16bcb94f7648018beb6e6fa04b8b273ff22b7dd064",
     "research/frame/OutsideRoom.lean": "c2763c32755862374d04ffefd1b9eb8e914966919352276b1aa91d2118f62b62",
     "research/frame/ButtonLaw.v": "740f81024785ca90331d167de8f87fa8926d470949d297742b83884b17d8f997",
@@ -1220,6 +1220,62 @@ OUTSIDE_EVIDENCE = {
     "monograph/checks/lean/lakefile.toml": "a4bf8da17d2a68aded91c526f864899f95afe8174a6fb213aa6548ec60142d41",
     "monograph/checks/lean/lake-manifest.json": "aaa8b340faf0af37e64120294bf217d7b83751b213ecf5fd92af4821ede788c6",
     "monograph/checks/lean/lean-toolchain": "26df5f74b79af0cd9e298b6583993699a54938d047ba1919428da80d3ae80c6e",
+}
+
+
+DESK_LIMIT_EVIDENCE = {
+    **OUTSIDE_EVIDENCE,
+    "monograph/quantum_desk.tex": "2b296ed58ffa9e47bed8cf61741ae0a29d5b639f818e4ffb010efb6deb4c8df0",
+    "monograph/desk_loss.tex": "cf86fdea649dbec0304acfca73482af7c7cdc58979436a006829f761eaf8cf93",
+    "monograph/desk_forever.tex": "f1b4af2fd896595fc309e4dd681793f18de3b2a4ec244f23cf230aae97ce640d",
+    "monograph/desk_rate.tex": "4453d67e63e7d58e89b5b74a8a1a0fc1c547bbb8213985bfcea0720f551eeb26",
+    "research/frame/check_desk_limits.py": "ab620704e0c58b6178ac99fba0d4f9450be6061357bce08439db9759fdca4a8f",
+    "research/frame/DeskCounts.v": "58694a7e30a999c1e1dc2f9d834edbfab6db22d168b6ecaf73c0283dca5eb491",
+    "research/frame/QuantumDesk.lean": "2635023cb325c6d7c901e0a0999c02a1d2787c34e3c0a59466f95e1a326f5dcc",
+    "research/frame/DeskLoss.lean": "935047a151bc0e0de80786903773ff29a2a9f53f426f6781894b4f7720629aa2",
+    "research/frame/DeskForever.lean": "13725734c9ad90cf74e77977ffce3a701b23b8b06560093c2058c6fdd3b8c3db",
+    "research/frame/DeskRate.lean": "e80add0c6f1ab83964d9417a8bbb45d02985c7ea7014c29e4176450c698a299f",
+    "research/frame/desk_limits.py": "1c99196416de6f3ad4987d178c77ca95f5822cb7b4f8ad81e3d9855d518a88cf",
+    "research/frame/desk_limits.md": "ac849871bc1dd0cf7fb7fbce547d0d2562c3b76c44b4f8dea4339d1c02afd880",
+    "research/frame/button_room.py": "aaa685fe215fe03e2f1ced1830552626009fe407d6f033b201eedf952926208f",
+    "tests/test_book_ledger.py": "491d1d6dc8f10901976ea32e8388111cd4caf35bc604fe46048d2e194b8bf79c",
+    "tests/test_desk_limits.py": "734fee4cf4f851c76d96055c3480bd786625616d2bb335583282daa71e78d75e",
+    "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
+}
+
+DESK_LIMIT_SCOPES = {
+    "X:thiele_machine_math_spec:spec:quantum-desk": (
+        "71e9846e511761ea486e5cd2d33cdd03d3095c1c6b57fac06e8ab9b7c332eae9",
+        (OUTSIDE_ROOM,),
+    ),
+    "L-92e": (
+        "fd47e7d08aa59286efb4933542b3d94e41c69ab4ec400f4fb341ee5b8bb7bfaa",
+        ("X:thiele_machine_math_spec:spec:quantum-desk",),
+    ),
+    "X:thiele_machine_math_spec:spec:desk-loss": (
+        "7e41f4478eff0584f4a119ae93de590555bb0a7fe019ead1d73f938ed42e988d",
+        (OUTSIDE_ROOM,),
+    ),
+    "L-92f": (
+        "41efc5602814255f19e8d3fd7a6417c6c29eee9537f9352927ec9948026b4724",
+        ("X:thiele_machine_math_spec:spec:desk-loss",),
+    ),
+    "X:thiele_machine_math_spec:spec:desk-forever": (
+        "62c72be93af4d197659f7b1a4f30974a2a2c043d74cb471a0f6d1583c363e5f1",
+        (OUTSIDE_ROOM,),
+    ),
+    "L-92g": (
+        "272953f75d8948c7ae1e304cda7e7891a7c72d32415ff67034fa0bc580bd690f",
+        ("X:thiele_machine_math_spec:spec:desk-forever",),
+    ),
+    "X:thiele_machine_math_spec:spec:desk-rate": (
+        "2dd185c425d038a755ff0533aad55fe6df7c4af4e0e5c859e6eea7581b35c357",
+        (OUTSIDE_ROOM, "X:thiele_machine_math_spec:spec:desk-forever"),
+    ),
+    "L-92h": (
+        "a58a9b111771ce78cf76f14f4b5918da6d0eee82a6ef29dd7f330411619633c9",
+        ("X:thiele_machine_math_spec:spec:desk-rate",),
+    ),
 }
 
 
@@ -3390,7 +3446,7 @@ REVIEWS = {
         replay_settlement,
     ),
     OUTSIDE_ROOM: Review(
-        "2257ce6d9cf65ee81d2c907bcb4cd499ce0c6cadd13aea51853afcfcf1347a50",
+        "751b7af151f205b757a9a964bf18d52747c0852271187e26e02cd19cf29a9f27",
         OUTSIDE_EVIDENCE,
         replay_outside_room,
     ),
@@ -3406,6 +3462,9 @@ REVIEWS = {
         replay_outside_claim,
         requires=(OUTSIDE_ROOM,),
     ),
+    **{key: Review(scope, DESK_LIMIT_EVIDENCE,
+                   BatchReplay("research/frame/check_desk_limits.py", key), requires=deps)
+       for key, (scope, deps) in DESK_LIMIT_SCOPES.items()},
     BUTTON_STATEMENT: Review(
         "bba7deaca9eca9b03b270292bcae6651ce3cf604f637fbc658cc1700ffbf5d60",
         BUTTON_EVIDENCE,

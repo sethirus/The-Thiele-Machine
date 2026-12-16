@@ -1,0 +1,79 @@
+\paragraph{One more bit, or one bit every press?}
+I can give you one extra bit in the desk. Or I can let you throw
+away one extra bit every time you press a button. There's a fair
+chance you're going to want the second offer.
+
+Here's how to price it. Keep only places reachable from allowed
+starts. Let $W_t$ be the least number of wheel settings for $t$
+presses and let $c$ be the long-run limit of $(\log_2 W_t)/t$.
+The last fraction of a bit, rounded up to a whole bit in a real
+drawer, changes that ratio by at most $1/t$. I'll show that the
+limit exists.
+
+Multiply every button's ticket allowance by the same positive
+integer $K$. The allowances you start with can all be different.
+The new rate is exactly
+\[
+                         \max(0,c-\log_2 K).
+\]
+If $\log_2 K>c$, a fixed finite wheel lasts forever. At equality
+we have just seen how to get either answer. Giving an extra bit
+per press means $K=2$. Buying one extra bit of storage just doubles
+the size of the wheel once.
+
+\paragraph{Why there is a rate.}
+First allow every reachable place as a start. Call the resulting
+counting sheets $p_t$ and their biggest entries $P_t$. The original
+sheets catch up to the all-ones start in some fixed number $h$
+of presses. Each positive entry sends at least one to each of its
+destinations, and there are only finitely many places to reach.
+The rule preserves comparisons between sheets. Thus
+$W_t\le P_t\le W_{t+h}$. Shifting the press count by a fixed
+amount doesn't change the limit, since $(t+h)/t$ tends to one.
+
+After $m$ rounds the sheet is at most $P_m$ times the starting
+sheet. Running another $n$ rounds therefore gives
+$P_{m+n}\le P_mP_n$. Indeed, multiplying the inputs by a whole
+number before rounding up never gives more than multiplying
+afterwards. Put $u_n=\ln P_n$. Then $u_{m+n}\le u_m+u_n$.
+For any positive block length $m$ write $t=jm+r$ with
+$0\le r<m$. Now $u_t\le ju_m+u_r$. Divide by $t$. The finitely
+many remainders contribute a term tending to zero. The limiting
+upper rate is at most $u_m/m$ for every $m$, while every ratio is
+at least the greatest lower bound of those same ratios. That
+proves convergence. Divide by $\ln 2$ to count bits.
+
+\paragraph{Keep the rounding in the calculation.}
+Let $q_t,Q_t$ be the all-start sheets and maxima after the change.
+For each place, entry by entry,
+\[
+                 K^{-t}p_t\ \le\ q_t\ \le\
+                 \sum_{j=0}^t K^{-j}p_j .
+\]
+At zero it's equality. For the left inequality suppose
+$p_t\le K^t q_t$. On a button with old allowance $k$, the sum
+of its incoming $q_t$ entries is at most $Kk$ times the new
+destination entry in $q_{t+1}$. The old incoming sum is therefore
+at most $k K^{t+1}$ times that entry. The proposed bound is a whole
+number, so it survives rounding. Retained entries fit too.
+
+For the right inequality sum the proposed upper sheet over the
+incoming places and divide by $Kk$. Each $p_j$ incoming sum divided
+by $k$ is at most the destination entry of $p_{j+1}$. This gives
+the terms numbered one through $t+1$. Rounding can add at most
+one. There it is in term zero. The retained entry fits because
+the sum only grows. This proves both inequalities by induction.
+
+The left side gives a rate of at least $c-\log_2 K$, and the rate
+can't be negative. Pick any number $b$ strictly above both zero
+and $c-\log_2 K$. Pick $a$ strictly between $c$ and $b+\log_2 K$.
+Since the old rate is $c$, some finite $C$ gives $P_j\le C2^{aj}$
+for every $j$. Just enlarge $C$ to cover the early presses.
+The right side is at most $C\sum_{j=0}^t (2^a/K)^j$.
+Divide by $2^{bt}$. Since $b>0$ the result is bounded by the
+geometric sum with ratio $2^a/(K2^b)<1$, times $C$.
+Indeed multiplying the partial sum by one minus that ratio leaves
+one minus a positive power of the ratio. So the new rate is at
+most $b$. Bring $b$ down to the claimed rate. When $\log_2 K>c$
+choose $a$ between those two numbers instead. The undivided sum
+already has ratio below one. Then the wheel stops growing.

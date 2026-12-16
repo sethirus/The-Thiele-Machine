@@ -3771,7 +3771,9 @@ is required. Starting at the indicator of $D$, replace each count
 simultaneously by the maximum of its old value and, for each button,
 the sum over its predecessors divided by $k_a$ and rounded up.
 The largest count after $T$ rounds is the least $W$.
-For a Thiele machine and all $k_a=1$, necessarily
+For a Thiele machine with a reflexive, transitive reading order,
+a nondecreasing reading and a strict rise from some start in $D$,
+with all $k_a=1$, necessarily
 $|D|+T\le |S|W$.
 \end{theorem}
 A bound of $k_a$ on the size of a pile is equivalent to assigning
@@ -3780,6 +3782,47 @@ injective. Conversely dropping those numbers allows at most $k_a$
 inputs per output. Here is the proof, including the sharp examples.
 \input{button_room.tex}
 \argued{sec:button-room}
+
+\begin{theorem}[Exact quantum dimension through a deadline]\label{spec:quantum-desk} \kind{shown}
+Keep the starts, instructions, ticket counts and deadline of the
+preceding counting rule. Use orthogonal inside labels, a common
+pure wheel blank and one fixed isometry per button with fresh
+discard dimension $k_a$. Require each inside answer with certainty
+on all classical trials. The minimum persistent wheel dimension is $W_T$.
+\end{theorem}
+\input{quantum_desk.tex}
+\argued{sec:quantum-desk}
+
+\begin{theorem}[Worst conditional loss at fixed room]\label{spec:desk-loss} \kind{shown}
+For a positive deadline and at least one button, fix $W\ge1$.
+Let $K$ be the least uniform ticket count with $W_T\le W$.
+Among deterministic implementations on that wheel faithful through
+$T$, the least worst conditional entropy of the old whole state
+given the new one is $\log_2 K$ bits. Maximize over a known button
+and all distributions on whole states reachable before $T$,
+including mixtures of ages. No earlier word, age or ticket is given.
+\end{theorem}
+\input{desk_loss.tex}
+\argued{sec:desk-loss}
+
+\begin{theorem}[Finite service space for unbounded time]\label{spec:desk-forever} \kind{shown}
+A single finite wheel works for every deadline exactly when
+nonnegative rational weights, at least one on the starts, satisfy
+$\sum_{s:f_a(s)=y}x_s\le k_a x_y$ for every $a,y$.
+Real feasibility gives the same test.
+\end{theorem}
+\input{desk_forever.tex}
+\argued{sec:desk-forever}
+
+\begin{theorem}[Common scaling of the ticket allowances]\label{spec:desk-rate} \kind{shown}
+For the finite fixed buttons of the outside-room theorem the rate
+$c=\lim_{t\to\infty}(\log_2 W_t)/t$ exists.
+For every positive integer $K$, replacing each $k_a$ by $Kk_a$
+gives rate $\max(0,c-\log_2 K)$. If $\log_2 K>c$ a single finite
+wheel works forever.
+\end{theorem}
+\input{desk_rate.tex}
+\argued{sec:desk-rate}
 
 \begin{theorem}[Least allowance for all finite continuations]\label{spec:room-budget} \kind{shown}
 Take any states, permitted edges $s\xrightarrow{c}t$ with real net charge $c$ (use less supply), and a real reserve $r(s)$ due on stopping. Include in the state any restrictions on future moves. A finite walk demands the sum of charges plus the reserve at its end. Include the empty walk. These demands are bounded above separately at every start if and only if there is a real function $P$ with

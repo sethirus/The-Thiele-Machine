@@ -1,0 +1,98 @@
+\paragraph{Could I get away with a quantum wheel?}
+Take the second desk. Give it ten presses. I need 2,047 settings on
+a wheel that loses nothing. Suppose a salesman offers me ten quantum
+bits. He can prepare them in infinitely many different ways. I only
+want 2,047. Sounds like a bargain.
+
+I'd like to see him undo a press.
+
+There are infinitely many directions you can point a pencil on a
+sheet of paper. Pick two at right angles. Now try to find a third
+direction on the sheet at right angles to both. You've run out of
+room in a place with infinitely many directions.
+
+In a quantum memory the number of independent directions is called
+its \emph{dimension}. A quantum bit gives you two. Put ten together
+and you have $2^{10}=1,024$. The right angle matters because states
+at right angles can be told apart with certainty. A lossless quantum
+move preserves inner products, the numbers that say how long the
+arrows are and how they lie with respect to one another. In
+particular it preserves right angles.
+
+\paragraph{Which job did we agree on?}
+Each inside place has its own direction, perpendicular to all the
+others. Start the wheel in the same pure blank each time. Give a
+button one fixed linear move preserving inner products, an
+\emph{isometry}. It produces the inside, the wheel and a ticket.
+The ticket can have $k_a$ independent directions on button $a$.
+Throw it away after that press. The next press has a fresh ticket.
+Only the inside and the wheel go on to the next press. All the
+earlier promises stand. In particular, after any permitted start
+and any string through the deadline, reading the inside must give
+the right place with certainty.
+
+The wheel may now be in a mixture. It may even have been entangled
+with tickets we've thrown away. What would it mean to count the
+directions it uses?
+
+\paragraph{Open the wastebasket.}
+For the calculation alone, keep the old tickets out of reach.
+Imagine sorting their possibilities into perpendicular directions
+and writing a wheel arrow beside each. An arrow can be zero.
+For instance, if a two-way ticket has arrows $u$ and $v$, discarding
+the ticket leaves the mixture described by $uu^*+vv^*$. Here $u^*$
+turns a test arrow $x$ into the inner product of $u$ with $x$.
+The weight seen in direction $x$ is
+$|\langle u,x\rangle|^2+|\langle v,x\rangle|^2$.
+It vanishes exactly when $x$ is perpendicular to both arrows.
+The same sum of squares works for any number of tickets. So no
+choice of how to list the tickets changes the space spanned by
+the arrows. And a wrong inside place with zero probability has
+zero arrow beside \emph{every} ticket history.
+
+For each place $s$, take all those wheel arrows from all trials
+ending there in at most $t$ presses. Include all their linear
+combinations. Call this space $V_t(s)$ and its dimension $d_t(s)$.
+Ten copies of the same direction still count as one. At time zero
+we get one at each allowed start and zero elsewhere.
+
+Fix a button and a destination $y$. At each place it sends to $y$,
+pick a perpendicular basis of $V_t(s)$. Put the place back beside
+each arrow. Different places are perpendicular too. Now press the
+button. Every one of those arrows must go to $y$, with its wheel
+components in $V_{t+1}(y)$. We know this on each actual arrow by
+opening the wastebasket just as above. It follows for all their
+combinations because the same linear move acts on each one.
+The button preserves the whole perpendicular collection. It must
+fit in $k_a$ copies of the new wheel space, one per ticket direction.
+Thus
+\[
+ \sum_{s:f_a(s)=y}d_t(s)\le k_a d_{t+1}(y),
+ \qquad d_t(y)\le d_{t+1}(y).
+\]
+These are precisely the two requirements on the counting sheets.
+Each $d_t$ dominates $r_t$ by induction. No wheel space can have
+more independent directions than the whole wheel.
+
+Can we meet that bound? Use the earlier wiring, giving each whole
+place a perpendicular unit arrow. Send it to the arrow labelled
+by its destination and ticket. Different starts have different
+labels. Therefore these images are perpendicular unit arrows too.
+Extending by linearity preserves inner products, since the inner
+product of two combinations just pairs their matching coefficients.
+If a unitary on a larger desk is wanted, start the ticket blank and
+complete the wiring by pairing the remaining basis arrows on both
+sides. Discarding the ticket leaves the prescribed whole place.
+So the least quantum dimension is exactly $W_T$.
+
+Our salesman is short by 1,023 directions. Eleven quantum bits will
+do. Give him a fresh two-way ticket per press and he needs just
+eleven \emph{directions}, which fit in four quantum bits.
+
+This job asks for a classical place with certainty on every trial.
+It makes no demand to preserve interference between different
+trials. A ticket thrown away may carry just the distinction that
+would have allowed interference. The sealed noisy memory earlier
+in this chapter has another job. There we wanted to keep a quantum
+state and its relation to a reference, with no such supply of
+fresh tickets.
