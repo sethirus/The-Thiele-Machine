@@ -434,6 +434,8 @@ Read the first column as a permanent identifier. Links point to the strongest cu
 
 - [Fixed wheel and fractional gap](research/frame/growth/reserve.md). Chapter 21.12, Theorem 24.15 and row 92i now have [formal replay](research/frame/check_desk_limits.py). For the 23-place example the actual minimum is 1,747,627 settings. DESK-RESERVE remains open for priority, including the link to integer stationary vectors of walks with two outgoing edges per vertex.
 
+- DESK-GROWTH, [degree from marked walks](monograph/desk_paths.tex). Chapter 21.13, Theorem 24.16 and row 92j settle the polynomial degree and the exponential alternative when every button has one ticket. [Lean](research/frame/MarkedWalk.lean) starts at the table and proves matching polynomial bounds or repeated doubling. [Coq](research/frame/DeskCounts.v) checks the one-lap inequality. [Run the classifier](research/frame/desk_limits.md#reading-the-degree-directly). On an open/shut latch the same mark gives linear growth with one ticket and bounded room with two. Next check the spectral base, polynomial factors on exponential growth and critical rounding with general ticket counts. Compare the marked-cycle criterion with growth of branching derivations and independent row choices before making any priority claim.
+
 ### Evidence already available
 
 The following describes the earlier edition's proof scopes. The new completion register above controls sign-off.

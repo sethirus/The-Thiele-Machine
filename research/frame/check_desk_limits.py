@@ -1,4 +1,4 @@
-"""Fresh replay of the two interfaces and the two long-run laws in Chapter 21."""
+"""Fresh replay of the outside-room results in Chapter 21."""
 import os
 from pathlib import Path
 import shutil
@@ -21,6 +21,7 @@ REPORTS = {
     "DeskLoss": ("bound", "cap", "minimax"),
     "DeskForever": ("criterion", "integerize", "real_test"),
     "DeskRate": ("exists_rate", "upper", "scaling"),
+    "MarkedWalk": ("doubles", "upper", "polynomial", "classification"),
     "FixedWheel": ("lasting", "test"),
     "KrausDesk": ("envelope", "trials", "exact"),
     "Degree": ("sandwich", "bounds", "quadratic"),
@@ -32,7 +33,7 @@ REPORTS = {
 def replay(tmp):
     shutil.copy(HERE / "DeskCounts.v", tmp)
     report = subprocess.check_output(["coqc", "-q", "DeskCounts.v"], cwd=tmp, text=True)
-    if report.splitlines() != ["Closed under the global context"] * 5:
+    if report.splitlines() != ["Closed under the global context"] * 6:
         raise RuntimeError(report)
     kernel = tmp / "kernel"
     kernel.mkdir()
@@ -68,8 +69,8 @@ def replay(tmp):
     subprocess.run([sys.executable, "-m", "pytest", "-q", "--strict-backends", "--require-passes",
                     "tests/test_book_ledger.py", "tests/test_desk_limits.py",
                     "tests/test_desk_certificates.py"], check=True, cwd=ROOT)
-    for row, slug in zip("efghi", (
-            "quantum-desk", "desk-loss", "desk-forever", "desk-rate", "desk-reserve")):
+    for row, slug in zip("efghij", (
+            "quantum-desk", "desk-loss", "desk-forever", "desk-rate", "desk-reserve", "desk-paths")):
         print(f"X:thiele_machine_math_spec:spec:{slug}")
         print(f"L-92{row}")
 

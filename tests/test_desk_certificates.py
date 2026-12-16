@@ -6,6 +6,7 @@ import pytest
 
 from research.frame.button_room import Desk, example
 from research.frame.growth.certificate import cutoff, verify
+from research.frame.growth.paths import classify
 
 
 def test_unlimited_budget_is_a_different_question():
@@ -134,3 +135,47 @@ def test_large_wheel_boundaries_and_recovery():
             wheel.press(0, bad)
     with pytest.raises(ValueError):
         wheel.undo(0, state, 2)
+
+
+def test_walk_degree_and_its_limits():
+    assert classify(Desk(1, frozenset({0}), (), ())).degree == 0
+    for d in (0, 1, 2, 5, 12):
+        steps = tuple(tuple(x + (x == i) for x in range(d+1)) for i in range(d))
+        desk = Desk(d+1, frozenset(range(d+1)), steps, (1,)*d)
+        assert classify(desk).degree == d
+        for t, row in enumerate(desk.rows(20)):
+            assert max(row) == sum(comb(t, i) for i in range(d+1))
+    # Both incoming edges exist, but on different buttons. Both are permutations.
+    assert classify(Desk(2, frozenset({0}), ((1, 0), (0, 1)), (1, 1))).marks == ()
+    # The spare cycle cannot be reached from 2.
+    buttons = ((1, 1, 2), (0, 0, 2))
+    assert classify(Desk(3, frozenset({2}), buttons, (1, 1))).degree == 0
+    assert classify(Desk(3, frozenset({0}), buttons, (1, 1))).degree is None
+    # The second source returns in one step, rather than being the target.
+    desk = Desk(3, frozenset({0}), ((1, 2, 1),), (1,))
+    assert classify(desk).marks == ((0, 0, 1, 2),)
+    assert classify(desk).degree == 1
+    with pytest.raises(ValueError, match="one ticket"):
+        classify(Desk(2, frozenset({0}), ((1, 1),), (2,)))
+
+
+def test_all_three_place_two_button_tables_against_counts():
+    # Check concrete consequences with short uniform delays. No fitting to data.
+    # A shortest path has length at most two, and a lap at most three.
+    # A simple walk earns the most marks in the polynomial case, so H <= 1+2*3.
+    for buttons in product(product(range(3), repeat=3), repeat=2):
+        for mask in range(1, 8):
+            starts = frozenset(i for i in range(3) if mask & (1 << i))
+            desk = Desk(3, starts, buttons, (1, 1))
+            growth = classify(desk)
+            widths = [max(row) for row in desk.rows(42)]
+            if growth.cycle is not None:
+                assert growth.degree is None
+                a, x, y, z = growth.cycle
+                assert x != z and buttons[a][x] == buttons[a][z] == y
+                assert all(widths[2+3*i] >= 2**i for i in range(14))
+            else:
+                d = growth.degree
+                assert 0 <= d <= 2
+                assert all(widths[7*m] >= m**d for m in range(1, 7))
+                assert all(w <= 3**2 * (t+1)**d for t, w in enumerate(widths))

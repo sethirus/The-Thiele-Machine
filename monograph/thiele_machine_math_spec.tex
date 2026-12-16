@@ -3836,6 +3836,17 @@ $(5\cdot2^m+(-1)^m)/3$ settings.
 \input{desk_reserve.tex}
 \argued{sec:desk-reserve}
 
+\begin{theorem}[Degree from marked walks]\label{spec:desk-paths} \kind{shown}
+Under the outside-room hypotheses with every $k_a=1$, restrict
+to places reachable from $D$. Mark $x\xrightarrow{a}y$ when
+$f_a(z)=y$ for some $z\ne x$ reachable from $y$.
+If a marked edge lies on a directed cycle, $W_t$ grows at least
+geometrically. Otherwise $W_t=\Theta((t+1)^d)$, where $d$ is
+the maximum number of marked traversals on a walk from $D$.
+\end{theorem}
+\input{desk_paths.tex}
+\argued{sec:desk-paths}
+
 \begin{theorem}[Least allowance for all finite continuations]\label{spec:room-budget} \kind{shown}
 Take any states, permitted edges $s\xrightarrow{c}t$ with real net charge $c$ (use less supply), and a real reserve $r(s)$ due on stopping. Include in the state any restrictions on future moves. A finite walk demands the sum of charges plus the reserve at its end. Include the empty walk. These demands are bounded above separately at every start if and only if there is a real function $P$ with
 \[

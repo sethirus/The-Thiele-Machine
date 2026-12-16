@@ -1,0 +1,99 @@
+\paragraph{Where does the extra power come from?}
+Draw three places in a row. Start anywhere. Give me one button
+that moves the first place to the second, and another that moves
+the second to the third. Each leaves everything else alone. Give
+each button just one ticket number. On the whole desk I can't
+lose a single distinction.
+
+The first place keeps its one setting. The second needs one more
+every press. The third keeps what it had and takes the whole
+previous count of the second on top of it. After $t$ presses
+the three entries are
+\[
+                  1,\qquad 1+t,\qquad 1+t(t+1)/2 .
+\]
+How could I have spotted the square in that last answer before
+doing any addition?
+
+\paragraph{Put a mark on an arrow.}
+Cross out the places you can't reach from any allowed start.
+Draw an arrow for each move and write its button on it. Mark
+$x\to y$ if the \emph{same button} takes some other place $z$
+to $y$ too, and you can get from $y$ back to $z$. Use any
+buttons you like for the trip back. Staying put counts if
+$y=z$. In our little row both forward arrows get a mark.
+
+Here's the rule for any finite desk with one ticket per button.
+If a marked arrow lies on a round trip, the wheel grows at
+least exponentially. Otherwise count the most marks on any
+walk from an allowed start. Call that number $d$. The least
+wheel grows like $(t+1)^d$, within constant factors. Zero
+marks means a single finite wheel will do forever.
+
+\paragraph{Why a mark counts.}
+Write $r_t(x)$ for the entry at $x$ after $t$ rounds of the
+outside-room count. Entries never fall. A path of length $l$
+from $x$ to $y$ gives $r_{t+l}(y)\ge r_t(x)$ by following
+one contribution at a time.
+
+For a marked arrow let $L$ be the trip from $y$ to $z$ and
+one more press to come back. In those $L$ rounds we get
+\[
+                    r_{t+L}(y)\ge r_t(y)+r_t(x).
+\]
+The old count comes back through $z$. The other contribution
+comes through $x$. Both have to fit on that last button.
+If $y$ can also get back to $x$, allow enough rounds for
+the longer of the two trips and the last press. We can double
+the entry at $y$ again and again, starting as soon as it has
+one setting. Even the fastest growth is at most exponential,
+since one round multiplies the largest entry by at most the
+number of places.
+
+Now follow a walk with $j$ marks to a place $x$. For some
+positive integer $H$ depending on that walk, $Hm$ rounds
+give $x$ at least $m^j$ settings for every positive integer $m$.
+Start with $H=1$ at an allowed start. For an ordinary arrow
+increase $H$ by one. For a mark, take the $Hm$ rounds first,
+then take the trip of length $L$ another $m$ times. Each trip
+adds at least $m^j$. Replace $H$ by $H+L$ and we've earned
+one more power. Taking $m=\lfloor t/H\rfloor$ gives the lower
+bound for all $t\ge H$, since $t+1\le 2Hm$.
+
+\paragraph{Could changing buttons beat that count?}
+Suppose no marked arrow lies on a round trip. Give a place
+one point for every place on the drawing it \emph{can't} get
+to. Call its score $p$. Scores never fall along an arrow.
+They rise strictly if you can't get back, since you lose at
+least the place you came from. Every mark therefore raises
+the score. So there is a largest number $g(y)$ of marks on
+a walk to each remaining place $y$. It never exceeds the
+number of places less one.
+
+Let $B$ be the original number of places. I claim
+\[
+                  r_t(y)\le B^{p(y)}(t+1)^{g(y)} .
+\]
+It fits at the start. Look at all the places a single
+button sends to $y$. If you can't get back to any of them,
+each has smaller score and at most $g(y)$ marks. Even
+adding $B$ such entries fits the old bound.
+
+If you can get back to one, you can't get back to two.
+That would put a mark on a round trip. The one you can
+get back to fits the old bound by itself. Every other
+arrival has smaller score \emph{and} earns a mark coming
+in. If there are any such arrivals, $g=g(y)\ge1$. Together
+they cost at most $B^{p(y)}(t+1)^{g-1}$. They fit in the
+increase because
+\[
+                (t+1)^g+(t+1)^{g-1}\le(t+2)^g .
+\]
+This works for every button at every place on every round.
+Taking the biggest entry proves the upper bound.
+
+A second ticket changes the arithmetic. Take a button
+that shuts an open latch and leaves a shut one shut.
+The arrow still has its mark. With two tickets, one setting
+lasts forever. You can't use the drawing alone and ignore
+the division.

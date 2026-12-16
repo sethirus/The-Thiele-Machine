@@ -1,6 +1,6 @@
 # How much can one press forget?
 
-Chapter 21, sections 7–12 and the math specification, theorems 24.10–15,
+Chapter 21, sections 7–13 and the math specification, theorems 24.10–16,
 use [one table of instructions](button_room.md). Each instruction has
 fixed wiring. It must give the right inside label after every prefix
 through the deadline, from every allowed start. The wheel starts blank.
@@ -21,6 +21,7 @@ per button suffice, so no choice of preparations does worse.
 | 92g | A single finite wheel works indefinitely exactly when a nonnegative reserve covers every start and every incoming pile. Real feasibility suffices for an integer reserve. | [DeskForever.real_test](DeskForever.lean) |
 | 92h | The long-run rate c in bits per press exists. Multiplying all allowances, even unequal ones, by one positive integer K gives max(0, c − log₂ K). A strict surplus guarantees a finite wheel forever. Equality requires the reserve test. | [DeskRate.scaling](DeskRate.lean) |
 | 92i | A fixed wheel passes forever iff it fits through nW−d+1 presses. For m ≥ 2 the two-ticket family has fractional reserves within three and minimum integer width (5·2ᵐ + (−1)ᵐ)/3. | [FixedWheel.test](FixedWheel.lean), [ReserveDesk.gap](ReserveDesk.lean) |
+| 92j | With one ticket on every button, a reachable marked cycle forces exponential growth. Otherwise the maximum number of marks on a walk from a start is the exact polynomial degree. | [MarkedWalk.classification](MarkedWalk.lean) |
 
 The quantum proof uses nested spans of the reachable auxiliary vectors.
 The [printed proof](../../monograph/quantum_desk.tex) explains why keeping
@@ -52,6 +53,24 @@ and [integer reserve arithmetic](ReserveGap.lean). The growth classification and
 button table. [Coq](ReserveButtons.v) checks membership against the
 foundation definition. [Try the wiring](growth/reserve.md#try-the-wiring).
 
+## Reading the degree directly
+
+In [92j](../../monograph/desk_paths.tex), follow the arrows from permitted
+starts. Mark an arrow x → y when the same button sends another place z
+to y and y can reach z. Count traversals, allowing a zero-length return.
+The [classifier](growth/paths.py) records that second source for each
+mark. If no mark lies on a cycle, deleting loops keeps all the marks.
+At most n−1 edges therefore suffice to find the maximum. Lean's Earn
+counts any subset of the marked traversals, which has the same maximum.
+Its score counts unreachable destinations on the original table.
+Keeping crossed-out places adds a constant to every live score.
+
+Coq proves the single-lap inequality from the incoming lists. Lean
+proves both global bounds directly on the minimum from 92d. The
+exponential case gives repeated doubling, without identifying its exact
+base. Neither this result nor the example program treats rounding with
+more than one ticket. Those questions remain under DESK-GROWTH.
+
 ## Replay from the repository root
 
 Run the first command with standard Python. It prints reserves, the least
@@ -63,12 +82,13 @@ python research/frame/desk_limits.py
 python research/frame/check_button_room.py
 python research/frame/check_desk_limits.py
 python -m research.frame.growth.reserve
+python -m research.frame.growth.paths
 python research/frame/growth/check.py .
 ```
 
 The middle two commands need the repository test dependencies, Coq and
 the [pinned Lean environment](../../monograph/checks/lean/README.md).
-The new checker recompiles [five discrete bounds](DeskCounts.v), checks the button family against AxThiele, runs
+The new checker recompiles [six discrete bounds](DeskCounts.v), checks the button family against AxThiele, runs
 coqchk, rebuilds the Lean results, checks their axiom reports and runs
 the ledger and example tests. The last command uses SymPy for independent
 finite examples of the growth draft. It cannot certify an asymptotic law.

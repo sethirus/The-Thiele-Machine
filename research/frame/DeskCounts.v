@@ -94,9 +94,62 @@ Proof.
      eapply Nat.le_trans;[exact H|]. eapply Nat.le_trans;[apply Nat.mul_le_mono_l;exact edge|]. rewrite Nat.pow_succ_r'. apply Nat.eq_le_incl;ring.
  - lia.
 Qed.
+(* A marked edge x -> y on button a, with a second predecessor z
+   reachable from y, adds the whole count at x once per return trip. *)
+Section Walk.
+Variable p : nat -> S -> nat.
+Hypothesis one : sheets (fun _ => 1) p.
+
+Lemma one_term (t : nat) xs x : In x xs -> p t x <= total (p t) xs.
+Proof.
+ induction xs as [|u xs ih]; simpl; [tauto|].
+ intros [-> | h]; [lia | specialize (ih h); lia].
+Qed.
+
+Lemma two_terms (t : nat) xs x z :
+ x <> z -> In x xs -> In z xs -> p t x + p t z <= total (p t) xs.
+Proof.
+ induction xs as [|u xs ih]; simpl; [tauto|].
+ intros ne [ex | hx] [ez | hz].
+ - congruence.
+ - subst u. pose proof (one_term t xs z hz). lia.
+ - subst u. pose proof (one_term t xs x hx). lia.
+ - specialize (ih ne hx hz). lia.
+Qed.
+
+Inductive route : S -> S -> nat -> Prop :=
+ | here : forall x, route x x 0
+ | press : forall x y z n a, route x y n -> In y (incoming a z) ->
+                               route x z (Datatypes.S n).
+
+Lemma carry x z n : route x z n -> forall t, p t x <= p (t+n) z.
+Proof.
+ induction 1 as [x|x y z n a path ih edge]; intro t.
+ - rewrite Nat.add_0_r. lia.
+ - rewrite Nat.add_succ_r.
+   pose proof (one_term (t+n) _ y edge).
+   pose proof (proj2 (proj1 (proj2 one) (t+n)) a z).
+   specialize (ih t). cbn beta in H0. lia.
+Qed.
+
+Theorem marked_lap x y z a n (ne : x <> z)
+ (hx : In x (incoming a y)) (hz : In z (incoming a y)) (back : route y z n) :
+ forall t, p t y + p t x <= p (t + Datatypes.S n) y.
+Proof.
+ intro t. rewrite Nat.add_succ_r.
+ pose proof (two_terms (t+n) _ _ _ ne hx hz).
+ pose proof (carry _ _ _ back t).
+ pose proof (proj2 (proj1 (proj2 one) (t+n)) a y). cbn beta in H1.
+ assert (h : forall j, p t x <= p (t+j) x).
+ { induction j; [rewrite Nat.add_0_r;lia|].
+   rewrite Nat.add_succ_r. pose proof (proj1 (proj1 (proj2 one) (t+j)) x). lia. }
+ specialize (h n). lia.
+Qed.
+End Walk.
 End Sheets.
 Print Assumptions sheet_floor.
 Print Assumptions hat_floor.
 Print Assumptions bounded_sheet.
 Print Assumptions stable_row.
 Print Assumptions scale_floor.
+Print Assumptions marked_lap.
