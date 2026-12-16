@@ -8,15 +8,24 @@ R_o += [item predicate] (1 input item).  No wipes.
  * 'aff'  : k=2.  f(x) = a + b x; A_seg = A_outer + B_outer*A_inner, B_seg = B_outer*B_inner; x_n = A + B*x0. 3 bits.
 """
 import numpy as np, functools
-import chainprog as cp
+if __package__:
+    from . import chainprog as cp
+else:
+    import chainprog as cp
 
 def regs_for(b):
     return b + 1 if b >= 2 else 3
 
+def validate(k, n, mode):
+    if k < 2 or n < 1 or mode not in ('aff', 'mat') or (mode == 'aff' and k != 2):
+        raise ValueError("expected k >= 2, n >= 1, and mat or binary aff")
+
+
 class Gen:
     def __init__(self, k, n, mode, emit=True):
+        validate(k, n, mode)
         self.k, self.n, self.mode = k, n, mode
-        self.b = max(1, int(np.ceil(np.log2(k))))
+        self.b = (k - 1).bit_length()
         self.nregs = regs_for(self.b)
         self.P = cp.Prog([1] * self.nregs, f'1-bit BOC {mode} k={k}') if emit else None
         self.count = 0
@@ -98,25 +107,28 @@ class Gen:
 
 # ---- closed-form op counts (mirror the generator) ----
 def count_ops(k, n, mode):
-    b = max(1, int(np.ceil(np.log2(k))))
+    validate(k, n, mode)
+    b = (k - 1).bit_length()
+    # mid = (lo + hi)//2 gives the inner (first applied) child
+    # the extra table. Only a single inner table enables AND_leaf.
     @functools.lru_cache(None)
     def CE(L):
         if L == 1: return 1
-        h = L // 2
-        if h == 1: return k * (2 + 2 * CE(L - h))
-        return k * (4 + 2 * CE(L - h) + 2 * CE(h))
+        if L == 2: return 4 * k
+        outer = L // 2
+        return k * (4 + 2 * CE(outer) + 2 * CE(L - outer))
     @functools.lru_cache(None)
     def CB(L):
         if L == 1: return 1
-        h = L // 2
-        if h == 1: return 2 + 2 * CB(L - h)
-        return 4 + 2 * CB(L - h) + 2 * CB(h)
+        if L == 2: return 4
+        outer = L // 2
+        return 4 + 2 * CB(outer) + 2 * CB(L - outer)
     @functools.lru_cache(None)
     def CA(L):
         if L == 1: return 1
-        h = L // 2
-        if h == 1: return CA(L - h) + 2 + 2 * CB(L - h)
-        return CA(L - h) + 4 + 2 * CB(L - h) + 2 * CA(h)
+        if L == 2: return 5
+        outer = L // 2
+        return CA(outer) + 4 + 2 * CB(outer) + 2 * CA(L - outer)
     if mode == 'aff':
         return CA(n) + 2 + 2 * CB(n)
     tot = 0

@@ -1,0 +1,73 @@
+\subsection{Who gets the odd table?}
+\label{sec:odd-chain-prices}
+
+Give me three borrowed bits and $n$ tables with one output bit for
+each input bit. I want to add the last answer to the first borrowed
+bit and give the other two back unchanged. A move can read one whole
+input table or the starting bit, along with at most two other registers.
+I count a read of both entries in a table as one table read.
+
+Write a table as $x\mapsto a+bx$, adding modulo two. Read $a$ at zero.
+To get $b$, add the two entries. Cut the list in half. The first half
+acts first and gets the extra table when $n$ is odd. Call it the inside.
+With subscripts $i$ for inside and $o$ for outside the new pair is
+\[
+ (a_o+b_oa_i,\ b_ob_i).
+\]
+Let $A(n)$ and $B(n)$ count the moves to add the respective entries
+into any one of our three bits.
+
+Here's the product trick. To add $uv$, add the product of the
+two other bits to the target. Add $u$ to one of them. Add their product again.
+Add $v$ to the other, add the product, undo $u$, put down the
+product a fourth time and undo $v$. Both borrowed bits are back.
+Expand the four products and only $uv$ remains. Each of the four
+calls can borrow the output because it returns every bit except its
+own target unchanged. If $v$ is read straight from one table, add
+the product of $v$ and a borrowed bit before and after adding $u$
+to that bit. Then undo $u$. That takes just two product moves.
+
+Thus $(A(1),B(1))=(1,1)$ and $(A(2),B(2))=(5,4)$. For $n\ge3$,
+write $o=\lfloor n/2\rfloor$ and $i=n-o$. The inside has at least
+two tables, so the four products are back.
+\[
+\begin{aligned}
+ A(n)&=A(o)+4+2B(o)+2A(i),\\
+ B(n)&=4+2B(o)+2B(i),\\
+ T(n)&=A(n)+2+2B(n).
+\end{aligned}
+\]
+The last line uses the starting bit for the short product.
+At three links that makes $17+2+28=47$ moves. Giving the outside
+the extra table instead would change the program.
+
+Double the length repeatedly. Substitution in these equations gives
+\[
+\begin{aligned}
+ 3T(2^j)&=16\cdot4^j-5\cdot3^j-4 &&(j\ge1),\\
+ 3T(3\cdot2^j)&=184\cdot4^j-39\cdot3^j-4 &&(j\ge0).
+\end{aligned}
+\]
+Indeed $3B(n)+4$ quadruples each time, starting at 16 and 46
+respectively. The two ratios $T(n)/n^2$ tend to $16/3$ and $184/27$.
+The clock is quadratic throughout. Both entry counts increase with
+length by induction, so the adjacent powers of two bound the cost
+between them. There is no single leading constant for this program.
+
+\paragraph{More than two possible values.}
+For $k$ values use $b=\lceil\log_2 k\rceil$ output bits. Let $E(n)$
+count the moves to add the answer to one yes-or-no question, whether
+the segment maps $x$ to $z$. Try each middle value $y$ and multiply
+the answers for $x$ to $y$ and $y$ to $z$. Add the products. Exactly
+one $y$ passes the first test. Thus $E(1)=1$, $E(2)=4k$ and
+$E(n)=k(4+2E(o)+2E(i))$ for $n\ge3$. On powers of two,
+$(4k-1)E(2^j)=(4k)^{j+1}-4k$ for $j\ge1$.
+For each output bit and each $z$ with that bit set, try each
+starting value, multiplying the corresponding segment test by
+the test on the starting input. If the codes from zero to $k-1$
+have $P$ ones altogether, that takes $kP(2+2E(n))$ moves.
+For fixed $k$ this grows as $\Theta(n^{2+\log_2 k})$ by the
+same comparison with powers of two. With $b\ge2$ the other output
+bits can help, so one extra bit suffices. A test on one table
+entry may inspect $b$ bits. A count of moves alone doesn't tell
+us how many individual input bits we had to read.

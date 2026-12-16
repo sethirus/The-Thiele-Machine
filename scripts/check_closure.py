@@ -424,7 +424,21 @@ def replay_binary_chain(root: Path) -> str:
     expected.append("'BinaryChain.one_impossible' depends on axioms: [propext]")
     if result.stdout.splitlines() != expected:
         raise ValueError("Unexpected binary chain proof reports:\n" + result.stdout)
-    room_cases(root, "tests/test_chain_blocks.py")
+    for edition in (BOOK, SPEC):
+        if (root / edition).read_text().splitlines().count(r"\input{chain_prices.tex}") != 1:
+            raise ValueError("missing chain prices in " + edition)
+    prices = source.with_name("ChainPrices.lean")
+    result = subprocess.run(["lake", "env", "lean", "--root", str(prices.parent), str(prices)],
+                            cwd=root / LEAN, stdout=subprocess.PIPE, text=True, check=True)
+    expected = [
+        "'ChainPrices.binary_output' depends on axioms: [propext]",
+        "'ChainPrices.prices' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ChainPrices.output_bit' depends on axioms: [propext, Quot.sound]",
+        "'ChainPrices.output_cost' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    ]
+    if result.stdout.splitlines() != expected:
+        raise ValueError("Unexpected chain price reports:\n" + result.stdout)
+    room_cases(root, "tests/test_chain_blocks.py", "tests/test_chain_prices.py")
     return "BINARY-CHAIN"
 
 
@@ -1294,8 +1308,8 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "f141faa829df9aebe9a610a3d84dff5be917ab322c42bb148037b040e8f68849",
-    SPEC: "a78a310c2149e886765ff0210a744b791d19bc8a4fe4a60a98b93407c66eef8e",
+    BOOK: "23f6ad924f9c17b87c6a0e999e5132b81f081ce48e8629b9b75f9cc1a3814304",
+    SPEC: "8196f7be7d5386340176d5c7c4488e0659455566b8912a6d4aeacfedc44c5108",
     MAP: "5c0e07fd6a7c8e206e534338e55e765e9ad7e6b510d760efd255ccd396137fb0",
 }
 
@@ -3870,10 +3884,16 @@ REVIEWS = {
             **WRITTEN,
             **{name: pin for name, pin in ROOM_EVIDENCE.items() if name.startswith(LEAN + "/")},
             "tests/conftest.py": ROOM_EVIDENCE["tests/conftest.py"],
+            "monograph/chain_prices.tex": "25c546abdd00e7bbd43901646703c9caafc638958285bd8dedc7c010dcd32f9e",
+            "research/uncomputation/algebraic/chains/ChainPrices.lean": "5017b425f5834aedfc7a6bace9a2ddd19d741cfea81a223bee7be84586d19cca",
+            "research/uncomputation/algebraic/chains/chainprog.py": "eb0137dec4f8d8bc1ce2f9a111b0f92f8cd0df724158f8f30e1d3d8562037051",
+            "research/uncomputation/algebraic/chains/onebit.py": "0dbf2d505ac8793347783da810caf701f8d6b0556e783639fb5ec561aeb23eb4",
+            "tests/test_chain_prices.py": "15f96955d997a7a54179576f11ca5d6ffdebff6aa37e85f3be06d0af834b4283",
+            "research/uncomputation/algebraic/chains/symmetry.cpp": "0f9087547422182e47e0d14229ff0f52f62d77d838d5d337e3a6ef07a0505441",
             "monograph/binary_chain.tex": "32cf892a5dd1a4b096399ff1213b4b698dc2ca5e4b594914aa307e8f59b8aa8f",
             "research/uncomputation/algebraic/chains/BinaryChain.lean": "676eaa61f0e721c60bbeb30e02a13c075eadae5dd6b8cee70181a454817b8e27",
             "research/uncomputation/algebraic/chains/blocks.py": "b5f22e33275d71af2dae0cf55e846544068ae48accb54312fc947cc4ebc7c125",
-            "research/uncomputation/algebraic/chains/README.md": "3ed421fe029df16804a9884da9762e1bf2708370810367d14dbe9c8f70748f30",
+            "research/uncomputation/algebraic/chains/README.md": "5f4d56528fb07ac06a36e485cc25daf2b795accae1cb7d284f424fc57239cd43",
             "tests/test_chain_blocks.py": "a4655b57fe8bb9b87dee380d8aa33f09f56a98d1f11b6177cb644cb22b221220",
         },
         replay_binary_chain,

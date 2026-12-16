@@ -10,11 +10,17 @@ A chain of length n starts from an input value x_0 among k values, b = ⌈log₂
 
 For a fixed k, running the whole chain is composing n functions from k values to k values. Those functions form a finite set closed under composition, so the composition can be done along a balanced tree of depth log₂ n (Barrington; this is why fixed-width iterated products are shallow). Ben-Or and Cleve's identity then evaluates that tree with a constant number of registers and no erasures.
 
-- **Whole-function registers.** For k = 2 write f(x) = a + bx. Composing gives (a_g + b_g·a_f, b_g·b_f), which is bilinear plus linear over GF(2), so three 2-bit registers do it: 6 bits in (14·4^j + 10)/3 operations for n = 2^j. That's about 4.67·n². For general k use the k×k 0/1 matrix of the function, whose product is exactly bilinear: 3k² + b bits, same operation counts.
-- **One-bit registers.** Each bit of the answer is a formula in the tables' entries, and Ben-Or and Cleve works bit by bit. For k = 2, three one-bit registers suffice, in operation counts tending to (16/3)·n²: 15, 69, 295, 1,229, 5,055, 20,629, 83,735 and 338,589 for n = 2 to 256. For general k the program uses b + 1 bits when b ≥ 2 (the output bits act as each other's catalysts), and about c_k·n^(2 + log₂ k) operations, with c = 32/7, 144/11 and 512/15 for k = 2, 3, 4.
+- **Whole-function registers.** For k = 2 write f(x) = a + bx. Composing gives (a_g + b_g·a_f, b_g·b_f), which is bilinear plus linear over GF(2), so three 2-bit registers do it: 6 bits in (14·4^j + 10)/3 operations for n = 2^j. That's about 4.67·n². For general k use the k×k 0/1 matrix of the function, whose product is exactly bilinear: 3k² + b bits with separate output. Two linear readouts and two evaluations take (14·4^j − 2)/3 operations on n = 2^j tables. The six-bit program above folds a constant input table into its last product instead.
+- **One-bit registers.** Each bit of the answer is a formula in the tables' entries, so the Ben-Or and Cleve construction can work bit by bit. For k = 2, three one-bit registers suffice, with T(n)/n² tending to 16/3 on powers of two. The counts are 15, 69, 295, 1,229, 5,055, 20,629, 83,735 and 338,589 for n = 2 to 256. For general k the program uses b + 1 bits when b ≥ 2 (the output bits act as each other's catalysts), and, on powers of two, about c_k·n^(2 + log₂ k) operations, with c = 32/7, 144/11 and 512/15 for k = 2, 3, 4.
 - **Running along the chain directly** takes time exponential in n: two one-bit registers in 3·2^n − 2 operations for k = 2.
 
 Every program here makes no erasures. Each is checked by running it: exhaustively over all tables, all inputs and all starting register contents for short chains (up to 16.8 million cases), at random for longer ones, and deliberately broken programs are rejected. The constructions are Ben-Or and Cleve's (SIAM J. Comput. 21, 1992) and Cook and Mertz's applied to the chain's composition formula. What is new here is the exact counts set beside the chain law, the b + 1-bit construction with its cost, and the comparison below.
+
+### Odd lengths
+
+[Both editions](../../../../monograph/chain_prices.tex) give the split used in [onebit.py](onebit.py). For three binary tables the inside gets two and the outside gets one. This takes 47 moves. Along n = 3·2^j the ratio T(n)/n² tends to 184/27. Quoting 16/3 for all n would therefore be wrong.
+
+[ChainPrices.lean](ChainPrices.lean) proves the three-bit program for arbitrary composition trees, its two doubling formulas, and the output and price of each matrix bit for a complete list of distinct labels. Each bit can borrow any two other bits, including finished outputs, since the proof returns both helpers unchanged on every starting pattern. The Lean code describes the gates mathematically. [The implementation tests](../../../../tests/test_chain_prices.py) separately compare the Python counts with emitted instructions and run all tables up to the stated small limits.
 
 ## Against pennies at the same register bits
 
@@ -32,7 +38,7 @@ Cleaning up instead of reaching costs pennies one or two more marks in these row
 ## What it comes to
 
 1. **Yes, algebra escapes the chain law.** For any fixed number of values, a chain of any length is computed with no erasures in a room that doesn't grow with the chain: 3 bits for one-bit values, b + 1 bits for wider ones. Pennies in that room need marks growing in step with n.
-2. **The price is time, and the exponent grows with the width of a value.** The one-bit method takes about n^(2 + b) operations against roughly 2n moves for pennies with free marks. Whole-function registers bring the time down to about n² but need 3k² + b bits, which beats the least penny room only once log₂ n is more than about 3k²/b: from n = 64 for k = 2, n = 2^14 for k = 3, n = 2^25 for k = 4.
+2. **The price is time, and the exponent grows with the width of a value.** The matrix-entry method takes Θ(n^(2 + log₂ k)) operations for fixed k against roughly 2n moves for pennies with free marks. Whole-function registers bring the time down to about n² but need 3k² + b bits, which beats the least penny room only once log₂ n is more than about 3k²/b: from n = 64 for k = 2, n = 2^14 for k = 3, n = 2^25 for k = 4.
 3. **So the trade is not room against erasures but time exponent against value width.** For narrow values forgetting is free at polynomial cost. When values are as wide as log n bits, which is what a general computation's working state looks like, the one-bit method's time becomes n^(log n) and stops being polynomial. That is exactly where Buhrman, Tromp and Vitányi's question lives: whether any computation can forget nothing with nearly linear time and room at once.
 
 ## Smallest rooms, exactly
@@ -40,6 +46,14 @@ Cleaning up instead of reaching costs pennies one or two more marks in these row
 - **One register is impossible** for any n ≥ 1. A lone register only accumulates functions of single input items, and x_1 already contains the cross term (f_1(0) + f_1(1))·x_0.
 - **Two one-bit registers** run programs over the affine maps of a 2-bit space, a group isomorphic to S4, since any function of one bit is affine. Exact searches give the shortest programs: 4 operations for one step of the k = 2 chain, and 1, 4 and 8 for the AND of 1, 2 and 3 bits, with more than 10 for 4 bits (at most 18). The AND of n bits is a special case of the chain, so these are lower bounds for it. Two bits do **not** force exponential time. The block construction below settles that question. A polynomial bound at two bits remains open here.
 - **Answered in [logspace.md](logspace.md):** a program with fixed reads can use O(log k + log n) bits, time polynomial in n and k, and no erasures, all at once, by walking the chain's configuration tree as Lange, McKenzie and Tapp's simulation does. The time is exponential in the width b = log k of a value, so this says nothing about the regime where Bennett's schedule is conjectured optimal.
+
+### Checking the small-room exclusions
+
+[The symmetry search](symmetry.cpp) tracks a permutation of all four starting register contents for **each** assignment of the read-only inputs. A move chooses one target bit and an input item. It can add any Boolean function of that item and the other bit. Ignoring an argument is allowed. This includes every gate in the two-bit model. Each gate undoes itself. The 24 possible permutations per row fit in five bits each. The search stores the full tuple, including all 80 bits at four inputs.
+
+For AND, relabeling inputs leaves the answer unchanged. The checker tests that every renaming fixes the target and maps every generator back into the generator set. Thus every step from a renamed tuple has a step from the representative leading to the same next class. Shortest distance from identity is constant on each class. The checker also runs without this reduction through three inputs. The one-link task uses no symmetry and permits an arbitrary function of the whole table and the other register.
+
+For radius r, grow the ball around identity to r. Applying those same words from the target gives its ball. Because the target is fixed by every renaming, multiplying a representative by the target on the starting side and then canonicalizing gives exactly the corresponding class of the second ball. Minimize the two distances over intersecting classes. Any path of length at most 2r splits between the two balls, and any intersecting class supplies a path because the two halves can be relabeled to meet. At four inputs the radius-five ball has 2,349,892 classes and the balls miss. The conclusion is strictly more than ten. For the upper bound, multiply a computed AND by a new input with two masked additions and two calls to the old program. This takes 18 moves starting from the eight-move AND of three bits.
 
 ## Two borrowed bits and subexponential time
 
@@ -75,7 +89,7 @@ python3 verify_onebit.py      # one-bit programs for k = 2, 3, 4
 python3 verify_onebit_b3.py   # one-bit programs for k = 5, 6, 8
 python3 pebble_regcheck.py    # penny plays run as register programs
 python3 analysis.py           # writes tables.md
-g++ -O2 -o s4mitm s4mitm.cpp  # exact two-register searches (s4_results.txt)
+g++ -std=c++17 -O3 -o /tmp/chain-symmetry symmetry.cpp && /tmp/chain-symmetry
 ```
 
 `strip.py` implements the price-list theorem, an independent search and Appendix A's recipe; `cm_params.py` gives Cook and Mertz's parameters for wider values. `results_*.json` and `log_*.txt` hold the recorded runs.
