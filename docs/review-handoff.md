@@ -1,8 +1,8 @@
 # Review after the 78-item checkpoint
 
 The starting revision was f60d3aa. Of the 78 reviews then outstanding,
-24 now have registered checks. The strict rate test, spectral formula, polynomial factor and pole rule add four statements with their own replays. The whole-call proof, the split at stock h + 3, the binary chain and the marked clocks add four reviews. The fastest clean bound adds one more. The register contains 760 obligations.
-Of these, 706 have checks and 54 remain open. These are review counts.
+25 now have registered checks. The strict rate test, spectral formula, polynomial factor and pole rule add four statements with their own replays. The whole-call proof, the split at stock h + 3, the binary chain and the marked clocks add four reviews. The fastest clean bound adds one more. The register contains 760 obligations.
+Of these, 707 have checks and 53 remain open. These are review counts.
 Several reviews can depend on the same result. The current list always
 comes from `make closure-status`. The hard gate remains
 `make closure` and requires every replay.
@@ -23,6 +23,7 @@ comes from `make closure-status`. The hard gate remains
 | tree-pace-reading | Independent calculation of the complete published price rows through height eight. |
 | turing | Configuration versus observation, stuck states and the scope of the physical hypothesis. |
 | L-91s, L-91t | [Both echo rates](../research/frame/collective_rate.md#from-the-physical-wash-to-both-limits) from the full fixed-port update, including the joint history and the trace distance test. Independent comparison remains under ADVANCE. |
+| Paper, thm:thresholds | [All 18 minimum stocks](../research/uncomputation/tree_clock_tools/checked/Printed.v) on numbered trees through height nine, with both endpoints and lower exclusions. |
 | TREE-ACROSS | [Deadline equivalence](../research/uncomputation/tree_clock_tools/checked/Across.v) at stock h + 3 for every h ≥ 7. T21 identifies this as the least stock through 132. TREE-SEVEN already proves 1,534 moves in ten places. |
 | last-penny-reading | [The complete search](../research/uncomputation/tree_marks/census.md) gives no visit at height seven with nine places and one mark. At height six the check separates eight places for the visit from nine for the clean finish. It depends on the formal price theorem and the printed play checks. |
 | MARK-GROWTH | [Two stock counterexamples and uniform bounds](../research/uncomputation/tree_marks/speed.md) for the fastest clean price, including the smallest feasible stock. |
@@ -38,7 +39,7 @@ The thresholds label belongs to the room and erasure paper. The named
 register still specifies the complete burden for each item. An open
 proof may already have partial constructions or supporting calculations.
 
-## Open proof checks (26)
+## Open proof checks (25)
 
 | IDs | What prevents acceptance |
 |---|---|
@@ -47,8 +48,8 @@ proof may already have partial constructions or supporting calculations.
 | RESERVOIR-READ | Complete both ceilings, including the cancellation correction, zero exponent, mixed inputs and age sum. Match the 64-wire example and the independent comparison. |
 | BREAKTHROUGH | Demonstrate the required use of SYNTHESIS and a strict matched advance with independent support under ADVANCE. |
 | T35-DIST | Complete the lower certificates for height-six first visits with 11 and 12 slots. The clean times 783 and 723 and visit witnesses 369 and 344 answer different questions. Coq checks the split and both final comparisons. [VisitBranch](../research/uncomputation/tree_clock_tools/checked/VisitBranch.v) isolates the remaining three premises. Certify graph validity, local drawer coverage and the price bounds on branch walks including the sparse improvements. The C++ replay covers these inputs separately. |
-| T35-ROOM, thresholds | [Converse.decides_both](../research/uncomputation/tree_clock_tools/checked/Converse.v) checks the recursion for both endpoints at every positive height. Finish registering the two largest numerical checks, the split through 133 and the clean formula through seven. At 133 the other branch can hold two pennies. [Exchange.jump](../research/uncomputation/tree-clock.md#a-visit-that-cannot-leave-a-spare) reduces this to comparing the savings from 136 to 137 at every smaller height with that at 132. The comparison at 133 concerns 134. |
-| L-T35, tree-floors | Finish the thresholds and the full split as stated in each source, retaining both goal conditions and the time at height seven. |
+| T35-ROOM | [Converse.decides_both](../research/uncomputation/tree_clock_tools/checked/Converse.v) checks the recursion for both endpoints at every positive height. The two largest threshold rows now have kernel checks. Finish the split through 133 and the clean formula through seven. At 133 the other branch can hold two pennies. [Exchange.jump](../research/uncomputation/tree-clock.md#a-visit-that-cannot-leave-a-spare) reduces this to comparing the savings from 136 to 137 at every smaller height with that at 132. The comparison at 133 concerns 134. |
+| L-T35, tree-floors | Use the checked thresholds and the height-seven time together with the outstanding split and clean comparisons in each source. |
 | TREE-SLOT | Resolve the remaining CM and CV inequalities including the disputed stock at height six. Account for the shorter 667-step witness in 13 slots. |
 | TREE-REACH | Prove or refute the all-height split at the jumps starting with 133 and g(5). |
 | TREE-CLEAN | Establish the optimum in minimum space, the two-switch alternatives on exceptional boards and the resulting exponent. |

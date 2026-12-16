@@ -407,7 +407,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        partition: [tree-9, tree-10, tree-11, tree-12, tree-marks]
+        partition: [tree-9, tree-10, tree-11, tree-12, tree-thresholds, tree-marks]
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/apt-install
@@ -571,7 +571,7 @@ jobs:
           | Proof reproducibility gate (clean rebuild + coqchk) | ${{ needs.proof-repro-gate.result }} |
           | Python Tests | ${{ needs.python-tests.result }} |
           | Five-register replay (Coq kernel) | ${{ needs.five-register-replay.result }} |
-          | Tree kernels (9–12 places and marked clocks) | ${{ needs.tree-replay.result }} |
+          | Tree kernels (9–12 places, thresholds and marked clocks) | ${{ needs.tree-replay.result }} |
           | Book proofs (Lean) | ${{ needs.book-lean.result }} |
           | Book build | ${{ needs.book-build.result }} |
           | Dependency Scan | ${{ needs.dependencies.result }} |

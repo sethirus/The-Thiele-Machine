@@ -12,7 +12,7 @@ else:
 HERE = Path(__file__).resolve().parent
 
 
-def main():
+def main(*, printed=False):
     counts = {
         "ch22_tree_floors": 8, "TreeView": 2, "Fold": 2, "Crossing": 1,
         "Recover": 1, "Early": 2, "Fill": 4, "CleanFill": 2,
@@ -21,6 +21,8 @@ def main():
         "Pending": 7, "Extract": 1, "Converse": 4,
         "Least": 1, "Speed": 1,
     }
+    if printed:
+        counts.update({"Fast8": 1, "Fast9": 1, "Printed": 1})
     with TemporaryDirectory(prefix="tree-corners-") as tmp:
         build_meter(tmp)
         for name, expected in counts.items():
@@ -34,8 +36,14 @@ def main():
                 raise RuntimeError(f"Unexpected assumptions in {src.name}\n{result.stdout}")
         run(["coqchk", "-silent", "-bytecode-compiler", "yes", *counts],
             cwd=tmp, check=True)
-    print("Checked both directions for numbered plays at every positive height and minima through height seven.")
+    last = "nine" if printed else "seven"
+    print("Checked both directions for numbered plays at every positive height "
+          f"and minima through height {last}.")
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--printed", action="store_true",
+                        help="also prove all 18 minima in the published table, including heights 8 and 9")
+    main(printed=parser.parse_args().printed)

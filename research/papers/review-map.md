@@ -31,13 +31,13 @@ The release review still requires the missing proofs indicated below.
 | §5, clean construction and exponent | App. I, wide-room and tree-poly | L-T25 and L-T25b. Timing the construction does not minimize the clock. The minimum-space citation is outstanding under wide-room. |
 | §6, small clock table | App. I, tree-floors | L-T34, TREE-CARDS, TREE-PHOTO, TREE-NINE and TREE-TEN. Rebuild check_layers.py --nine for the small cases. The wider height-five proofs use Finish10, Finish11, Finish12 and Five. T35-DIST still needs the larger visit certificates. |
 | §6, thm:floors and equality conditions | App. I, tree-floors, tree_fill.tex | X:room_time_erasure:thm:floors, TREE-FILL. Omit the last lift only when another slot can be occupied. |
-| §6, thm:thresholds | App. I, tree-floors and tree_branches.tex | TREE-MERGE, TREE-BRANCHES, TREE-FILL and L-T27. TREE-PLAN checks both directions from the executable table to numbered plays at every height. Totals and Least cover both minima through seven. Check the last two numerical rows in the kernel separately. |
+| §6, thm:thresholds | App. I, tree-floors and tree_branches.tex | TREE-MERGE, TREE-BRANCHES, TREE-FILL and L-T27. TREE-PLAN checks both directions from the executable table to numbered plays at every height. [Printed.paper](../uncomputation/tree_clock_tools/checked/Printed.v) applies Least to both minima at every height through nine, including the two large computations in Fast8 and Fast9. |
 | §6, three meetings and six ten-slot prices | tree_routes.tex, tree_ten.tex | TREE-ROUTES and TREE-TEN. Match both outgoing and reverse trips on the same board. |
 | §6, reserve, seven and truncated peaks | tree_spare.tex, tree_seven.tex and tree_ranks.tex | TREE-SPARE, TREE-SEVEN, TREE-RANKS. Endpoint room, shortage, involution and the 1,534-step bound have separate checks. |
 | §6, eleven and twelve | tree_eleven.tex and tree_twelve.tex | TREE-ELEVEN and TREE-TWELVE check clean minima. A shorter visit is a separate question. TREE-ACROSS proves the split at stock h + 3 for h ≥ 7. T35-ROOM still requires the split at height 133 with 137 places. |
 | §7, one pass | App. I, or-stream | L-T31. Count integer fibres, including k=1. |
 | §7, permutation table, repeated bound, width two, directory recurrence | repeated_passes.tex and or-stream-reading | L-T31b and SCAN. Use the same row on every pass. The test evaluates the table on all eight inputs. |
 
-The paper-only threshold label remains open. The last-layer refinement
+The paper-only threshold label has its own kernel replay. The last-layer refinement
 has its own row in both editions. Keep PAPERS open until every cited
 dependency above has a reproducible disposition.

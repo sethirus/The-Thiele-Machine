@@ -2371,6 +2371,36 @@ def test_more_room_at_133_remains_a_required_check(key):
         gate.validate(gate.ROOT, items, {key: attempt})
 
 
+def test_paper_thresholds_need_both_large_rows_and_numbered_plays(monkeypatch):
+    key = gate.PAPER_THRESHOLDS
+    review = gate.REVIEWS[key]
+    assert gate.replay_partition(key) == "tree-thresholds"
+    assert "TREE-PLAN" in review.requires
+    assert gate.REVIEWS["TREE-PLAN"].files.items() <= review.files.items()
+    folder = "research/uncomputation/tree_clock_tools/checked/"
+    assert {folder + name for name in ("Fast8.v", "Fast9.v", "Printed.v",
+                                       "Least.v", "Converse.v")} <= review.files.keys()
+    proof = (gate.ROOT / folder / "Printed.v").read_text().split("Proof.")[0]
+    rows = re.findall(r"threshold (\d+) (\d+) (\d+)", proof)
+    paper = (gate.ROOT / "research/papers/room_time_erasure.tex").read_text()
+    table = paper.split(r"\label{thm:thresholds}")[1].split(r"\end{array}")[0]
+    cols = [list(map(int, re.findall(r"&(\d+)", line)))
+            for line in table.splitlines() if "&" in line]
+    assert len(rows) == 9
+    assert [(int(i) + 1, int(v), int(c)) for i, v, c in rows] == list(zip(*cols, strict=True))
+    calls = []
+
+    def capture(cmd, *, check, cwd):
+        assert check and cwd == gate.ROOT
+        calls.append(cmd)
+    monkeypatch.setattr(gate.subprocess, "run", capture)
+    assert review.replay(gate.ROOT) == key
+    build, examples = calls
+    assert build[1:] == [str(gate.ROOT / folder / "check_corners.py"), "--printed"]
+    assert "tests/test_threshold_reports.py" in examples
+    assert "tests/test_paper_tables.py::test_tree_and_mark_tables" in examples
+
+
 def test_every_mark_budget_and_both_objectives_are_required():
     review = gate.REVIEWS["MARK-CLOCK"]
     assert gate.replay_partition("MARK-CLOCK") == "tree-marks"

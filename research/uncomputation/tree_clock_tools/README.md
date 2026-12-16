@@ -1208,3 +1208,13 @@ stops comparisons as soon as the answer is known. The proof checks
 equality with the original table and both boundary tests, including
 the immediately smaller stocks. [Least](checked/Least.v) gives the
 transfer to legal plays. Neither proof assumes any C++ output.
+
+[Printed](checked/Printed.v) puts both tests together at heights one
+through nine. At eight, 36 places suffice to visit and 37 to finish
+clean at their respective floors. At nine, the numbers are 52 and 53.
+In each case the smaller stocks are ruled out as well. Run
+`python3 checked/check_corners.py --printed` from this directory for
+the full kernel calculation, including [Fast8](checked/Fast8.v) and
+[Fast9](checked/Fast9.v). This answers a question about the first stock
+to attain a time bound. It does not determine the least time at every
+smaller stock.

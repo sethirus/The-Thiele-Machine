@@ -466,6 +466,8 @@ Read the first column as a permanent identifier. Links point to the strongest cu
 
 - HEAT and L-73g. [Testing the last printed digit](research/frame/printed-precision.md) rules out a rounding-only explanation of the magnetic comparison and shows why the control with no tilt needs the original errors. The source checks still require the reports.
 
+- Room paper, thm:thresholds. [Printed.paper](research/uncomputation/tree_clock_tools/checked/Printed.v) proves all nine visit minima and nine clean minima including the 36/37 and 52/53 rows. Its replay checks the actual table in the paper. T35-ROOM retains the split and clean obligations. [Seven.v](research/uncomputation/tree_clock_tools/checked/Seven.v) treats the 1,534-move visit separately.
+
 ### Evidence already available
 
 The following describes the earlier edition's proof scopes. The new completion register above controls sign-off.
