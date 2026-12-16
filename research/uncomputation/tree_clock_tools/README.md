@@ -436,9 +436,9 @@ thresholds 7 and 8 at height three where 6 and 7 suffice. The
 [regression test](../../../tests/test_threshold_reports.py) repeats this
 mistake in a temporary copy. The [move proof](checked/Branches.v) and
 [pruning argument below](#replacement-in-the-report-table) deal with
-the abstract rules. Verifying the whole calculation still requires a
-proof that the recursion describes the needed plays and a check of the
-finite implementation.
+the abstract rules. [From counts to plays and back](#from-counts-to-plays-and-back)
+connects the executable Coq test to legal moves. The C++ search supplies
+a separate comparison.
 
 ### Can the program put the pennies where it says?
 
@@ -586,10 +586,9 @@ minimum. The symbolic minima in [Totals.v](checked/Totals.v) are
 | 6 | 18 | 19 |
 | 7 | 26 | 27 |
 
-The statement concerns the full symbolic recurrence in Prune.v.
-The separate proof that this recurrence accounts for every relevant
-legal play in both directions remains open under T35-ROOM. This replay
-also leaves the C++ implementation outside the proof.
+Totals proves these minima for the full symbolic recurrence in Prune.v.
+Least transfers any such pair within the tree size to the numbered game.
+The C++ implementation remains outside the Coq proof.
 
 ## Bringing a lift forward
 
@@ -1176,5 +1175,36 @@ The clean test also reserves a place throughout the scan.
   Thus the peak test is equivalent to a bound on every frame, with
   the stated reservation. Plan.room_test and Plan.run_test prove the
   equivalence for the full and executable tables. Run check_corners.py
-  above to replay these results. The assignment of moves to numbered
-  sites requires a separate proof.
+  above to replay these results.
+
+## From counts to plays and back
+
+[Assign](checked/Assign.v) makes a move list for every schedule. It carries
+one extra promise at the end of a branch. All outstanding lifts can be
+performed without another placement. A retained root lets us carry out
+the two promises immediately. A root still due back must itself come off
+first. Each interleaving of frames translates to an interleaving of moves
+on disjoint branches. Moves plus occupancy counts placements twice.
+Since reaching both child roots requires every site below the root, the
+count excludes a second placement on any site.
+
+In the reverse direction, [Extract](checked/Extract.v) reads a normalized
+play in blocks. After a placement, the first lift outside that branch
+could have crossed the placement, contradicting normalization. Thus one
+branch can extend its schedule while the other waits. The count at the
+next cut comes from Pending. Each intervening lift costs one frame and
+removes one penny.
+
+[Converse.decides_both](checked/Converse.v) applies this argument from
+the empty board to the last cut before the root. For height `h+1`, stock
+`1 ≤ s ≤ N` and cap at least `s`, the two Boolean answers are equivalent
+to actual numbered plays attaining the visit and clean floors. The visit
+must hold the root after exactly `2N-s` moves. The clean play must have
+the root alone after `4N-1-2s`. In particular a negative answer excludes
+all such plays, including interleavings absent from any displayed witness.
+
+[Speed](checked/Speed.v) fuses candidate generation with pruning and
+stops comparisons as soon as the answer is known. The proof checks
+equality with the original table and both boundary tests, including
+the immediately smaller stocks. [Least](checked/Least.v) gives the
+transfer to legal plays. Neither proof assumes any C++ output.

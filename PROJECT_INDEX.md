@@ -448,6 +448,8 @@ Read the first column as a permanent identifier. Links point to the strongest cu
 
 - TREE-CALLS. [The two readings of the clock](research/uncomputation/algebraic/README.md#how-much-can-a-different-schedule-save) separate calling each child to completion from interleaving reads of the raw input. The whole-call optimum follows from the eight-move test, and restoring every start is proved recursively. ALG-TREE retains the unrestricted question.
 
+- T35-ROOM, both directions. [Put a number on every penny](monograph/tree_plan.tex) and §6 of the room paper give the argument from [count schedules to actual moves and back](research/uncomputation/tree_clock_tools/README.md#from-counts-to-plays-and-back). The clean TREE-PLAN replay includes Assign, Extract and Converse. The equivalence covers every positive height, either endpoint and every stock from one through the number of sites. Totals checks minima through seven. The last two arithmetic checks and the separate split and clock obligations still need review.
+
 ### Evidence already available
 
 The following describes the earlier edition's proof scopes. The new completion register above controls sign-off.
