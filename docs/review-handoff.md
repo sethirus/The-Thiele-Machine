@@ -1,8 +1,8 @@
 # Review after the 78-item checkpoint
 
 The starting revision was f60d3aa. Of the 78 reviews then outstanding,
-21 now have registered checks. The strict rate test and spectral formula add two statements with their own replays. The register contains 753 obligations.
-Of these, 696 have checks and 57 remain open. These are review counts.
+21 now have registered checks. The strict rate test, spectral formula and polynomial factor add three statements with their own replays. The register contains 754 obligations.
+Of these, 697 have checks and 57 remain open. These are review counts.
 Several reviews can depend on the same result. The current list always
 comes from `make closure-status`. The hard gate remains
 `make closure` and requires every replay.
@@ -34,7 +34,7 @@ proof may already have partial constructions or supporting calculations.
 
 | IDs | What prevents acceptance |
 |---|---|
-| DESK-GROWTH | [The strict threshold](../research/frame/DeskThreshold.lean) now handles all integer allowances, arbitrary starts and rounding. [The spectral proof](../research/frame/growth/rate.md) now checks the exponential factor on reachable places. Prove matching polynomial degree bounds with changing rows and rounding, including the critical rate. Check prior work. |
+| DESK-GROWTH | [The strict threshold](../research/frame/DeskThreshold.lean) now handles all integer allowances, arbitrary starts and rounding. [The spectral proof](../research/frame/growth/rate.md) now checks the exponential factor on reachable places. [Both bounds](../research/frame/DeskGrowth.lean) include changing rows and critical rounding. Check the separate pole algorithm and compare with prior matrix and automata work. |
 | DESK-RESERVE | Claim 92i already checks the family and both optima. Compare prior bounds on integer stationary vectors and the fractional maximum with the start constraints imposed. |
 | RESERVOIR-READ | Complete both ceilings, including the cancellation correction, zero exponent, mixed inputs and age sum. Match the 64-wire example and the independent comparison. |
 | BREAKTHROUGH | Demonstrate the required use of SYNTHESIS and a strict matched advance with independent support under ADVANCE. |

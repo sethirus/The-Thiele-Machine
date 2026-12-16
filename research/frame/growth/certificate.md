@@ -57,26 +57,21 @@ and $d!\binom{t+d}{d}\ge(t+1)^d$. A fixed shift changes the comparison
 by at most a constant factor. This certifies the order
 $\Theta(b^t(t+1)^d)$, including the case $b=1$.
 
-## Why a certificate should exist at the critical rate
+## Why a certificate exists at the critical rate
 
-This part uses the unformalized [growth proof](review.tex), pages 3–5.
-When the spectral base is one, all reachable coordinates have poles because
-retention is allowed. The extracted vector $h(t)$ consists of rational
-polynomials positive for large $t$, of maximum degree $m-1$. For one
-fixed selection of rows $P$, $h(t+1)=Ph(t)=H(h(t))$ for all large $t$.
+[DeskCritical.certificate](../DeskCritical.lean) proves existence for
+every finite desk of rate zero, including heterogeneous ticket counts.
+The extracted real columns obey the same row inequalities and ties.
+The retention row and the extra column force coverage of every
+reachable place. [DeskRound.whole](../DeskRound.lean) approximates a
+single multiple of the array closely enough that no cleared integer
+inequality can fail by one. Reversing and trimming gives a degree
+strictly below the total number of places. [The full argument](rate.md)
+also handles positive rates with a different upper comparison.
 
-Shift by an integer $s$ and expand in the binomial basis. The coefficients
-are forward differences at $s$. Every nonzero polynomial among the
-coordinates and all the row slacks has positive leading coefficient.
-The same holds for every nonzero forward difference, so one sufficiently
-large shift makes all their coefficients nonnegative. The maximizing
-rows still have zero slack. Clear denominators by one common multiplier,
-extend by zero on unreachable states and use a delay long enough to reach
-all accessible places. These are precisely checks 1–3 above. Consequently
-the draft predicts certificates of degree at most the number of reachable
-places minus one at base one. The formal soundness proof needs none
-of that existence argument. Failure to find a certificate proves nothing
-about the degree.
+This proof puts no limit of 64 shifts on the construction. Failure to
+find a certificate with the bounded search below proves nothing about
+the degree.
 
 ## Reproduce a search
 

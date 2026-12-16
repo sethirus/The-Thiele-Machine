@@ -179,3 +179,29 @@ def test_all_three_place_two_button_tables_against_counts():
                 assert 0 <= d <= 2
                 assert all(widths[7*m] >= m**d for m in range(1, 7))
                 assert all(w <= 3**2 * (t+1)**d for t, w in enumerate(widths))
+
+
+@pytest.mark.parametrize("degree", (0, 1, 2, 5))
+@pytest.mark.parametrize("size,tickets", ((2, 1), (2, 2), (3, 2)))
+def test_chained_groups_with_critical_and_fractional_base(degree, size, tickets):
+    # Each target has its own button, pooling its group and the previous one.
+    # Every competing row either keeps a single input or is empty.
+    n = size * (degree + 1)
+    places = range(n)
+    buttons = tuple(tuple(y if y // size - x // size in (0, 1) else x
+                          for x in places) for y in places)
+    desk = Desk(n, frozenset(places), buttons, (tickets,) * n)
+    if size % tickets == 0:
+        columns = tuple(tuple(int(x // size >= j) for x in places)
+                        for j in range(degree + 1))
+        assert verify(desk, columns, base=size // tickets)[0] == degree
+    for t, row in enumerate(desk.rows(60)):
+        # With base 3/2 the unit rounding errors contribute a geometric
+        # tail bounded by twice the unrounded solution, for every group.
+        for x, count in enumerate(row):
+            exact = size**t * sum(comb(t, j) for j in range(x // size + 1))
+            scaled = tickets**t * count
+            if size % tickets:
+                assert exact <= scaled <= 3 * exact
+            else:
+                assert scaled == exact

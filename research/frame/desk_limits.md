@@ -42,13 +42,13 @@ violation would have to be smaller than one. For 92h Lean uses natural
 logs throughout. Divide both rates by ln 2 to obtain bits. The argument
 uses subadditivity and an upper bound on rounded sheets. It does not
 depend on the [draft spectral classification](growth/review.tex).
-Its polynomial degree and priority questions remain open for review.
+[DeskGrowth](DeskGrowth.lean) now proves both growth bounds in a separate argument.
 
 See the [definition audit](definition_audit.md) for the path formulation of
 92e and the difference between buying a wheel and testing one you own.
 The supplemental proofs check [fixed budgets](FixedWheel.lean),
 [Kraus trials](KrausDesk.lean), [degree certificates](Degree.lean)
-and [integer reserve arithmetic](ReserveGap.lean). The growth classification and the reserve priority comparison remain open.
+and [integer reserve arithmetic](ReserveGap.lean). The pole calculation and both priority comparisons remain under review.
 [The machine proof](ReserveDesk.lean) gives both directions from the actual
 button table. [Coq](ReserveButtons.v) checks membership against the
 foundation definition. [Try the wiring](growth/reserve.md#try-the-wiring).
@@ -69,7 +69,9 @@ Coq proves the single-lap inequality from the incoming lists. Lean
 proves both global bounds directly on the minimum from 92d. The
 exponential case gives repeated doubling, without identifying its exact
 base. Neither this result nor the example program treats rounding with
-more than one ticket. Those questions remain under DESK-GROWTH.
+more than one ticket. [The general proof](growth/rate.md) handles
+arbitrary positive ticket counts. A [small-table calculator](growth/poles.md)
+compares an independent calculation with the note's examples.
 
 ## Replay from the repository root
 

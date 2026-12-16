@@ -29,6 +29,15 @@ REPORTS = {
     "FixedWheel": ("lasting", "test"),
     "KrausDesk": ("envelope", "trials", "exact"),
     "Degree": ("sandwich", "bounds", "quadratic"),
+    "DeskDiscount": ("solve", "recurring"),
+    "DeskRational": ("sign", "localLaw", "readRow", "cramer", "readPoly", "multiply", "vanish", "convertSheet", "stationary"),
+    "DeskClip": ("first", "zero", "plus", "minus", "times", "drop", "shift", "large", "preserve", "offset", "order"),
+    "DeskColumns": ("addRows", "extractRow", "extract", "columns", "critical"),
+    "DeskRound": ("add", "times", "total", "compare", "equal", "exactNat", "approximate", "whole"),
+    "DeskCritical": ("trim", "certificate", "classification"),
+    "DeskProfile": ("extra", "nonzero", "profile"),
+    "DeskWave": ("collect", "shift", "lead", "upperRow", "orderRow", "combine", "size", "cover", "rounded", "upper", "follows", "lower"),
+    "DeskGrowth": ("ceiling", "floorBound", "classification"),
     "ReserveGap": ("formula", "small", "attain", "minimum"),
     "ReserveDesk": ("reading", "machine", "lower", "construct", "fractions", "gap"),
 }
@@ -53,7 +62,9 @@ def replay(tmp):
         raise RuntimeError(report)
     subprocess.run(["coqchk", "-silent", *flags, "DeskCounts", "ReserveButtons"], cwd=tmp, check=True)
     # CI gets a mathlib cache. A selective local build may lack Fekete's lemma.
-    subprocess.run(["lake", "build", "Mathlib.Analysis.Subadditive"], cwd=LEAN, check=True)
+    subprocess.run(["lake", "build", "Mathlib.Analysis.Subadditive",
+                    "Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff",
+                    "Mathlib.Topology.Algebra.Polynomial"], cwd=LEAN, check=True)
     env = dict(os.environ, LEAN_PATH=str(tmp))
     for module, names in REPORTS.items():
         result = subprocess.run(
@@ -75,6 +86,7 @@ def replay(tmp):
                     "tests/test_desk_certificates.py", "tests/test_desk_threshold.py"], check=True, cwd=ROOT)
     print("X:thiele_machine_math_spec:spec:desk-threshold")
     print("X:thiele_machine_math_spec:spec:desk-spectrum")
+    print("X:thiele_machine_math_spec:spec:desk-degree")
     for row, slug in zip("efghij", (
             "quantum-desk", "desk-loss", "desk-forever", "desk-rate", "desk-reserve", "desk-paths")):
         print(f"X:thiele_machine_math_spec:spec:{slug}")

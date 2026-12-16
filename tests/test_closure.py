@@ -2235,3 +2235,16 @@ def test_spectral_base_is_distinct_from_the_degree_review():
             "research/frame/DeskSpectrum.lean"} <= proof.files.keys()
     with pytest.raises(ValueError, match="desk-spectrum: missing"):
         proof.replay(gate.ROOT, {"research/frame/check_desk_limits.py": {previous}})
+
+
+def test_rounded_degree_requires_critical_and_positive_rate_proofs():
+    key = "X:thiele_machine_math_spec:spec:desk-degree"
+    proof = gate.REVIEWS[key]
+    previous = "X:thiele_machine_math_spec:spec:desk-spectrum"
+    assert proof.requires == (previous,)
+    modules = ("DeskDiscount", "DeskRational", "DeskClip", "DeskColumns", "DeskRound",
+               "DeskCritical", "Degree", "DeskProfile", "DeskWave", "DeskGrowth")
+    assert {f"research/frame/{name}.lean" for name in modules} <= proof.files.keys()
+    assert "monograph/desk_degree.tex" in proof.files
+    with pytest.raises(ValueError, match="desk-degree: missing"):
+        proof.replay(gate.ROOT, {"research/frame/check_desk_limits.py": {previous}})

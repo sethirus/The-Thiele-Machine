@@ -56,15 +56,58 @@ also check unequal tickets, unreachable high-growth rows and either side
 of the Fibonacci boundary. These are implementation tests. The Lean proof
 covers the criterion itself for every finite desk under its assumptions.
 
-## Remaining degree question
+## The power of time
 
 A positive eigenvector on just part of the reachable set can miss
 a power of time. In the four-state example on page four of the draft
 one pair grows as 2 to the t and the other as (t+1) times that.
-The maximum modulus is two in both pieces. The spectral result alone
-does not prove the degree. The [finite certificate](certificate.md)
-proves matching bounds when its checks succeed. A complete formal
-argument must still derive the pole orders, show that the highest
-orders survive all possible row choices, and pay for integer rounding
-without adding a spurious power of time. The literature comparison
-also remains separate. No priority conclusion follows from these checks.
+The maximum modulus is two in both pieces.
+
+[The proof in both editions](../../../monograph/desk_degree.tex) gives
+an independent derivation of the growth order. The formal result
+[DeskGrowth.classification](../DeskGrowth.lean) quantifies over every
+finite table, nonempty start set and positive integer allowances. It
+uses the exact width in DeskRate, with its cumulative counts, upward
+rounding and fixed buttons. For n places, it supplies a maximum
+eigenvalue magnitude a, a natural d below n, and positive constants
+A and B. For all t at least n+d the width is between
+$(t+1)^d a^t/B$ and $A(t+1)^d a^t$.
+
+1. [DeskDiscount](../DeskDiscount.lean) includes retention in the
+   maximum. A single policy solves the discounted equation arbitrarily
+   close to the boundary. [DeskRational](../DeskRational.lean) clears
+   the characteristic determinant with its sign chosen on the right.
+   Polynomial identities and the signs of row differences extend the
+   solution to an interval.
+2. [DeskClip](../DeskClip.lean) and [DeskColumns](../DeskColumns.lean)
+   read shifted coefficients through the denominator's first nonzero
+   term. All competing rows are tested. The resulting chain includes
+   one extra column with a strict margin at every reachable place.
+3. At a=1, [DeskRound](../DeskRound.lean) scales the whole array
+   together and checks both directions of every tie. [DeskCritical](../DeskCritical.lean)
+   trims it and proves the existence of the [integer certificate](certificate.md).
+4. At a>1, [DeskProfile](../DeskProfile.lean) uses the extra column
+   to absorb the rounding cost with a second base strictly between
+   one and a. If the main column vanished, the strict test would
+   pass below a. [DeskWave](../DeskWave.lean) bounds every rounded
+   step from above and below, even when different rows win.
+   DeskGrowth compares the resulting binomial sums with powers of t+1.
+
+Run `python research/frame/growth/check.py .` for a separate exact
+enumeration of the policies in the eleven examples of the note.
+The [additional regression](../../../tests/test_desk_certificates.py)
+uses groups of two or three places feeding successive groups. With
+three places and two tickets the unrounded values are
+$(3/2)^t$ times partial sums of binomial coefficients. Each rounding
+adds less than a column of ones. Its later contribution is bounded
+by the same comparison shifted by the time of the error, since a
+maximum of sums is subadditive. The partial sums increase with time
+and the geometric tail starting at 2/3 sums to two, giving the
+factor three used in the test.
+
+The Lean classification is an existence theorem. The six-page
+[note](review.tex) proposes finding d by taking the largest pole order
+over all policies and subtracting one. The Lean proof uses one
+maximizing policy, the reachable seed and a finite array instead.
+Agreement with that separate algorithm on the examples does not
+certify its general implementation. Prior work remains to be checked.

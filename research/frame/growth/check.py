@@ -11,6 +11,7 @@ import sympy as sp
 if len(sys.argv) > 1:
     sys.path.insert(0, str(Path(sys.argv[1]).resolve()))
     from research.frame.button_room import Desk
+    from research.frame.growth.poles import growth
 else:
     Desk = None
 
@@ -91,6 +92,8 @@ def case(name, buttons, tickets, rate, degree, expected=None, start=None):
     if Desk:
         m = Desk(len(buttons[0]), start, buttons, tickets)
         assert data == list(m.rows(80))
+        actual, power = growth(m)
+        assert sp.simplify(actual-rate) == 0 and power == degree
     print(f"{name:24} {count:3} policies   rate={str(rate):16} degree={degree}")
 
 
@@ -113,3 +116,24 @@ if __name__ == '__main__':
     case('Unequal tickets', ((0,0,0),(1,1,2)), (2,1), sp.Rational(3,2), 0)
     case('Unreachable growth', ((0,0,2),(1,1,2)), (1,1), 1, 0, lambda t: 1, frozenset({2}))
     print('All exact example checks passed, including the two clocked sequences.')
+    if Desk:
+        # Independent check using every row, uncancelled determinants and
+        # adjugates. The calculator sees none of these reference answers.
+        checks = 0
+        for buttons in product(product(range(2), repeat=2), repeat=2):
+            for starts in ({0}, {1}, {0, 1}):
+                for tickets in product((1, 2), repeat=2):
+                    m = Desk(2, frozenset(starts), buttons, tickets)
+                    rate, degree = growth(m)
+                    certify(buttons, tickets, starts, rate, degree)
+                    checks += 1
+        assert checks == 192
+        assert growth(Desk(3, frozenset(range(3)), (), ())) == (1, 0)
+        for d in (0, 1, 2, 4):
+            for group, limit in ((2, 1), (2, 2), (3, 2)):
+                n = group * (d+1)
+                rows = tuple(tuple(y if y//group-x//group in (0, 1) else x
+                                   for x in range(n)) for y in range(n))
+                m = Desk(n, frozenset(range(n)), rows, (limit,)*n)
+                assert growth(m) == (sp.Rational(group, limit), d)
+        print('Cyclic check passed on 192 two-place desks, retention alone and 12 group chains.')

@@ -3843,6 +3843,17 @@ where $c$ is the rate in bits for the rounded outside-room counts.
 \input{desk_spectrum.tex}
 \argued{sec:desk-rate}
 
+\begin{theorem}[Polynomial factor for the rounded count]\label{spec:desk-degree} \kind{shown}
+Let $\lambda$ be the maximum spectral radius above. For $n$ places,
+nonempty permitted starts and arbitrary positive integer ticket counts,
+there are $0\le d<n$ integral and $A,B>0$ such that for every $t\ge n+d$,
+\[
+ (t+1)^d\lambda^t/B\le W_t\le A(t+1)^d\lambda^t .
+\]
+\end{theorem}
+\input{desk_degree.tex}
+\argued{sec:desk-rate}
+
 \begin{theorem}[A fixed wheel and the integer reserve gap]\label{spec:desk-reserve} \kind{shown}
 Under the hypotheses of the outside-room rule, fix $W\ge1$. A single
 wiring works forever on this wheel exactly when the count fits through

@@ -97,8 +97,11 @@ A zero rate alone leaves the polynomial degree undetermined.
 [Degree.bounds](Degree.lean) checks a finite sufficient condition for
 both sides of a degree estimate, including rounding and arbitrary
 choices of button. [The certificate](growth/certificate.md) gives
-the proof and its limits. Existence of certificates for the full
-spectral classification remains under review.
+the proof and its limits. [DeskCritical](DeskCritical.lean) proves
+existence at zero rate. [DeskGrowth](DeskGrowth.lean) covers all
+rates, with the same width and reachable spectral base and a degree
+below the total number of places. It does not implement the separate
+pole search in the research note.
 
 ## What was compared
 

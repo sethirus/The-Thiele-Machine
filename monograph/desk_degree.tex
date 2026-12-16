@@ -1,0 +1,151 @@
+\paragraph{How much is hiding in that zero?}
+Give me a million presses. At zero bits per press, will one setting
+last, or will I have to find a million and one? We've seen both.
+The rate throws away just the part of the answer we need here.
+
+Keep the same desk. Let $n$ count its places, $u=r_n$ and
+$\lambda=2^c$ as before. There is a whole number $0\le d<n$ such that
+the least number of settings is between fixed positive multiples of
+\[
+                       (t+1)^d\lambda^t
+\]
+for every $t\ge n+d$. So if the rate is zero, count the powers of
+time. Zero of them means I can keep the same wheel forever.
+One means the required room grows linearly with the
+run length, up to constant factors. There's no
+fractional power tucked away between the two.
+
+Here's the proof. Work on reachable places, where every entry of $u$
+is at least one. Put zero elsewhere. Write $G(x)$ for the largest
+offer at each place, including the offer to keep its entry. Thus
+$r_{t+1}$ rounds $G(r_t)$ up. Adding two columns separately and
+taking the best offers separately can only help. In symbols
+$G(x+y)\le G(x)+G(y)$. Also $G(cx)=cG(x)$ for $c\ge0$.
+
+\paragraph{Get a whole interval out of one table.}
+For $b>\lambda$ solve
+\[
+                     bw=G(w)+u,\qquad w\ge0.
+\]
+Take a sheet $v$ passing the strict test. Multiply it by
+$1+1/(b-1)$. The result covers all the divided sums with $u$ to
+spare and now covers retention with $u$ to spare too. Take the
+infimum as before, this time for $x\mapsto(G(x)+u)/b$ on nonnegative
+columns. This gives the required equality.
+
+At each place pick a row giving the best offer. As $b$ comes down
+to $\lambda$, one table $P$ must occur arbitrarily close, since the
+list is finite. On those occasions $(bI-P)w=u$. Write
+$D(b)=\det(bI-P)$. It has degree at most $n$ and leading coefficient
+one. Ignore its finitely many roots. The cofactor formula gives
+$w=U(b)/D(b)$ with polynomial entries in $U$. Change both signs if
+necessary so $D$ is positive just to the right of $\lambda$.
+On a whole interval there we have
+\[
+                U\ge0,\qquad bU=PU+Du,\qquad PU=G(U).
+\]
+Indeed the equality is a polynomial identity since it holds at
+infinitely many points. For each inequality subtract the smaller
+side from the larger, one competing row at a time. A nonzero
+polynomial has a fixed sign sufficiently close on the right. There
+are only finitely many comparisons.
+
+\paragraph{Read the columns.}
+Write each polynomial in powers of $x=b-\lambda$. For one large
+positive number $L$, read a polynomial $p$ by the rule
+\[
+             [p]_0=0,\qquad [p]_{j+1}=L[p]_j+p_j,
+\]
+where $p_j$ is the coefficient of $x^j$. This is linear and
+$[bp]_{j+1}=\lambda[p]_{j+1}+[p]_j$. If $p$ is nonnegative
+just to the right, its first nonzero coefficient, if any, is
+positive. So the readings through $n+1$ are all nonnegative
+for sufficiently large $L$. After the first positive coefficient
+each reading has that coefficient as its leading term's multiplier
+in $L$. Pick one $L$ that works for every entry and every row
+comparison.
+
+Let $m$ be the first power with nonzero coefficient in $D$.
+Then $m\le n$, the readings of $D$ through $m$ vanish and
+$r=[D]_{m+1}>0$. Put $V_j=[U]_j$ and $Z=V_{m+1}$.
+Reading the equations and comparisons gives $V_0=0$ and
+\[
+\begin{split}
+ G(V_j)=PV_j&=\lambda V_j+V_{j-1}\qquad(1\le j\le m),\\
+ G(Z)+ru&=\lambda Z+V_m.
+\end{split}
+\]
+That last column pays for the rounding.
+
+\paragraph{When the rate is zero.}
+Here $\lambda=1$, so retention in the last line gives $V_m\ge ru$.
+Divide every column by $r$. We can replace these scaled columns
+through $m$ by whole numbers while keeping the initial zeros, the
+cover of $u$ at the end, the row inequalities and each equality
+with $P$. Here's why this step is safe.
+
+Clear each row's ticket denominator. Take a whole number $M$
+larger than $n+2\max_a k_a+1$ (take the maximum as zero with no
+buttons). Look at the fractional parts of successive whole multiples
+of the entire array. Divide each unit interval into $M$ equal bins.
+Two multiples land in the same bins everywhere. Subtract the earlier
+from the later. The difference of their integer parts is a nonnegative
+integer array within $1/M$ in each entry of a common positive whole
+multiple of our array. A divided-sum comparison, after clearing the
+denominator, moves by less than one since it uses at most $n$ terms
+on one side and two terms with weight $k_a$ on the other. An integer
+comparison can't be wrong by less than one. Ties stay ties. The same
+argument keeps zero entries and the cover of the integer column $u$.
+
+Read the resulting columns backwards from $m$ through zero.
+Call them $C_0,C_1,\ldots$ and discard trailing zero columns.
+The last nonzero one has index $d<m$. Set $C_{d+1}=0$. We have
+$C_0\ge u$ and $G(C_j)=PC_j=C_j+C_{j+1}$ for $0\le j\le d$.
+Put
+\[
+                  Q_t=\sum_{j=0}^d {t\choose j}C_j .
+\]
+The same row wins in every column at a place, so it wins in this
+nonnegative sum. Pascal's addition rule gives $G(Q_t)=Q_{t+1}$.
+These columns already have whole entries. Thus $r_t\le Q_t$ by
+induction. Conversely $Q_0\le K r_n$ for some constant $K>0$,
+so $Q_t\le K r_{t+n}$ by induction too. The largest entry grows
+like $(t+1)^d$ by the last nonzero column.
+
+\paragraph{When the rate is positive.}
+Put $B=2\lambda/r$, $R=BZ$ and $C_j=B V_{m-j}/\lambda^j$ for
+$0\le j\le m$. The last equation gives
+\[
+            G(R)+2\lambda u=\lambda R+C_0.
+\]
+Hence $R+C_0\ge u$. Pick $1<g<\lambda$ so close to $\lambda$
+that $\lambda-g\le1$ and $(\lambda-g)R\le u$. Then
+\[
+                   G(R)+u\le gR+C_0.
+\]
+If $C_0$ vanished, $R$ would pass the strict test at $g$, which
+is impossible. Discard trailing zeros again and form the same
+$Q_t$. This time
+$G(C_j)=PC_j=\lambda(C_j+C_{j+1})$ and
+$G(Q_t)=\lambda Q_{t+1}$. As before,
+$\lambda^t Q_t\le K r_{t+n}$ for a constant $K>0$.
+
+To pay for rounding without buying another power of time, put
+\[
+     A_t=\frac{2\lambda^t-g^t}{\lambda-g},\qquad
+     Y_t=A_t Q_t+g^t R .
+\]
+Here $A_0\ge1$, $A_{t+1}=\lambda A_t+g^t$ and $Q_{t+1}\ge C_0$.
+So $Y_0\ge u$ and
+\[
+ G(Y_t)+u\le A_t\lambda Q_{t+1}+g^t(gR+C_0)\le Y_{t+1}.
+\]
+Every upward rounding costs at most one at a reachable place.
+Thus $r_t\le Y_t$ throughout, whichever rows actually win.
+
+In both cases $d<m\le n$. To see the constants explicitly, each
+binomial weight is at most $(t+1)^d$. For the lower bound write
+$t=n+d+j$. Use the positive entry in $C_d$ and
+$d!{j+d\choose d}\ge(j+1)^d$, with
+$t+1\le(n+d+1)(j+1)$. The delay costs a fixed factor
+$\lambda^n$. This proves both bounds.
