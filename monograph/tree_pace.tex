@@ -51,3 +51,60 @@ Height & Pennies & Marks allowed & Root label & Lists\\
 \end{tabular}
 \end{center}
 At height five there are only 63 places, making its 64 equally impossible. The finite checks examine every last head and fringe permitted by the numbered tree. A smaller stock still has to pass the same two tests, so it cannot rescue either free play. Read these exclusions beside the plays that succeed. Even 26 marks miss full speed at height six in eight pennies. The 27th is enough.
+
+\paragraph{How much room if I want the root alone?}
+Give me 31 marks on the tree of height seven. Can I finish in 509 moves
+with fourteen pennies? With fifteen? The extra penny makes the difference.
+At height eight let me spend 64 marks and finish in 1,021 moves. Now
+it's the sixteenth penny that makes the difference.
+
+In each case the clock allows just one placement at every site. Start
+at the root and follow each path down until the first site whose lift
+cost a mark. Cut there. The cut sites head disjoint trees. A cut of
+height $j$ accounts for $2^j$ leaves. List the cuts in order of the
+\emph{first placement anywhere inside each tree}. Its root may come
+much later.
+
+Why that order? Once a tree starts it can't empty before its root
+goes down. Anything already placed has a chain of customers leading
+up to that root, and there's no second placement to rescue a missing
+input. The root of the cut must then stay through the placement at the
+very top. Its parent comes off free and needs it again. Follow the
+unpaid lifts up to the top to see why. So if $i$ cuts have started, the
+next one has at most $S-i$ pennies throughout its build, where $S$ is
+the stock.
+
+Below a cut, finish clearing as soon as its root goes down. At that
+instant the sites linked to it by unpaid lifts must all be present,
+including the next cuts at the edge. Lift the unpaid sites from the
+top down and release the next cuts for their marks. Any work below
+those cuts can in turn be cleared at their own roots. Starting with
+the deepest cuts does this without a single new placement. Thus the
+work up to the cut root suffices, even if the original play postponed
+some lifts.
+
+After $i$ cuts, let $m$ leaves still be uncovered. Start at $i=0$,
+$m=2^h$. There are $m+i$ leaves on the tree left above the cuts,
+counting each cut root as a leaf. Finish there if $2(m+i)-1\le S$.
+Otherwise try each $0<j<h$ with $2^j\le m$. Pay the least clean
+price for height $j$ in $S-i$ places, add one for lifting that root,
+and continue with $i+1,m-2^j$. Take the cheapest feasible choice.
+Every list so obtained fits the drawing. Lay out the cut trees largest
+first along the bottom row. Each starts at a multiple of its own
+width, so it occupies a whole subtree. Now build them in the listed
+order, leaving one penny each. Fill the tree above them and lift all
+but its root from the top down, paying at the cuts. This gives both
+directions of the count even when the play we started with mixed
+work on different branches.
+
+\begin{center}
+\begin{tabular}{rrrr}
+Height & Pennies & Least marks & Moves\\
+7 & 14 & 33 & 509\\
+7 & 15 & 31 & 509\\
+8 & 15 & 65 & 1,021\\
+8 & 16 & 60 & 1,021
+\end{tabular}
+\end{center}
+The 64-mark player needs the extra penny by just one mark. Once
+there's room for it, four marks go unused.

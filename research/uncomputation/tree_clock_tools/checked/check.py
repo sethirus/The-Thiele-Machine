@@ -18,7 +18,8 @@ def main():
     with TemporaryDirectory(prefix="sharing-") as work:
         build_meter(work)
         sources = ((FLOORS, 8), (HERE / "Thirteen.v", 5), (HERE / "Weave.v", 3),
-                   (HERE / "NextTwo.v", 3), (HERE / "Peaks18.v", 1))
+                   (HERE / "NextTwo.v", 3), (HERE / "Peaks18.v", 1),
+                   (HERE / "Loan17.v", 1))
         for source, count in sources:
             copyfile(source, Path(work) / source.name)
             print("Checking", source.name, flush=True)

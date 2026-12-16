@@ -287,8 +287,7 @@ Neither witness alone determines the optimum. Yet the clean floor
 Thus the saving from place 17 is at most 511 − 473 = 38, below 46.
 It is also at least 511 − 491 = 20. The saving from place 18 is at
 most 491 − 471 = 20. These settle (CV) at 15 and 16 given the finite
-optima at 15 and 16. At 17 the comparison with the nineteenth place
-still needs a stronger argument.
+optima at 15 and 16. At 17 we can use the visit threshold instead.
 
 ## Lending a leaf for two moves
 
@@ -308,6 +307,65 @@ the top numbered zero.
 The second copy needs just seventeen places and ends on the same board.
 Do the original 235 moves, place 0, and undo the second copy. The total
 is 235 + 1 + 241 = 477. [Peaks18](checked/Peaks18.v) checks every move.
-With the nineteenth place the floor 469 is attained. Thus a lower bound
-of 485 at seventeen places would suffice for the remaining comparison
-since 485 + 469 = 2 · 477. No assumption of optimality at 477 is needed.
+This play alone would need a lower bound of 485 at seventeen places
+for the comparison. The eight-peak search gives just 479. We can do
+better by changing the order of the placements.
+
+## One peak is enough
+
+[NoSlack.v](checked/NoSlack.v) uses the height-six row of Printed.paper.
+For any positive height, let N denote the number of sites and take
+1 ≤ S ≤ N. Suppose the visit floor 2N−S is unattainable. Then every
+visit needs at least 2N+2−S moves. Indeed, even one visit with no
+repeated placement would suffice by Fill.reach_exact. Otherwise at
+least N+1 placements are required. The Coq proof uses the equivalent
+parity count on each site's toggles.
+
+Take a clean walk and split at the **last** placement of the root.
+The first part, including this move, is a visit. Undo the second part,
+omitting the permanent root, and place the root. This too is a legal
+visit, since no site needs the root, the two children are present at
+the turn and there is a free place. The two lengths sum to the clean
+length plus one. Thus the clean floor has a gap of at least four.
+The argument also covers walks that toggled the root earlier.
+
+At seventeen places we get at least 477. At eighteen the clean floor
+471 is unattainable by the threshold 19. The length has to be odd,
+so at least 473. To attain 473, pair the retained branch schedules
+from thrplay.py at height five and cap eighteen. Among merged lists
+ending with at most seventeen sites and peak at most eighteen, minimize
+twice the length plus twice the number of visits to load eighteen.
+This is a way to find a witness, with no optimality premise about the
+pruning. The [independent replay](../../../tests/test_one_peak.py)
+reads the actual list of 235 moves from NoSlack.v. Its only peak is
+move 208. On the inside copy, lend leaf 109 across moves 208 and 209,
+which place 26 and lift 53. Both copies end on the same board. We get
+235 + 1 + 237 = 473. With the nineteenth place the floor 469 is
+attained. Hence 477 + 469 = 2 · 473 proves (CV) at 17.
+
+## The clock at seventeen
+
+[Loan17.five_loans](checked/Loan17.v) reduces 491 to 483. The list of
+236 moves would need eighteen places. At the only peak of eighteen,
+lend leaf 118. The outside walk now fits in seventeen places. For
+the second walk lend 102, 118, 117 and 126 at the intervals in
+[the replay](../../../tests/test_one_peak.py), which counts positions
+in the original list. The two middle loans overlap. The copy now fits
+in sixteen places, and both copies leave the very same sixteen sites
+occupied. So 238 + 1 + 244 moves suffice.
+
+From the repository root the command below rebuilds the two relaxations
+and checks their complete outputs, including the audit in both directions.
+
+```sh
+python research/uncomputation/tree_clock_tools/check_seventeen.py
+```
+
+Both start with 106,952,355 height-five cells. Eight peaks give
+508,343 cards, 6,674,838 exits and 191,935,069 offers. Nine peaks and
+the extra four distance columns give 1,037,421 cards, 13,981,722 exits
+and 249,093,264 offers. Both give the same row for smaller final loads
+one through eight, respectively 659, 597, 541, 491, 479, 479, 479, 479.
+This is a finite lower search outside Coq. The interval left by these
+two runs is 479 through 483 in steps of two. The comparison at stock
+17 proved above uses only the weaker 477 bound from the visit threshold.

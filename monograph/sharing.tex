@@ -860,3 +860,44 @@ Even with the freedom to trade boards on the same card,
 we need 511. We already walked it. The sixteenth penny
 saved exactly $557-511=46$ moves by this search.
 \par\newpage
+
+\paragraph{Four extra moves, two on each side.}
+Suppose you give me $S$ pennies for a complete tree of $N$ sites,
+with $1\le S\le N$. I have no marks. If I can't even visit the root
+in $2N-S$ moves, how close can I come to the clean clock $4N-2S-1$?
+
+I have to miss it by at least four moves. Take any clean play and
+stop just before the last placement of the root. Put it down.
+That's a visit. Now start afresh. Read the moves after that placement
+backwards, keeping the root penny in your hand. Put it down at the
+end. That's another visit. Withholding the penny works because no
+other site needs the root as an input. On the original return the
+root never moved, so everything else fits in $S-1$ places.
+
+Each visit must place some site twice. We proved that if a visit
+places each site just once, we can fill out its last board to $S$
+and meet the counting clock. Thus each visit needs at least $N+1$
+placements. It ends with at most $S$ down, so the clock reads at least
+$2N+2-S$. Add the two visits and subtract the one root placement we
+counted twice. The clean clock reads at least $4N-2S-1+4$.
+
+Try height six. The first stock meeting the visit clock is eighteen.
+At seventeen, the clean play therefore takes at least
+$508-34-1+4=477$ moves. What happens at eighteen? The clean clock
+says 471, but we need nineteen pennies to meet it. The answer must
+be odd since we finish with one penny. That leaves 473 as the first
+possibility.
+
+Here's how to do it. The numbered play in the proof files starts
+with 235 moves. Just once, at move 208, all eighteen pennies are down.
+Number the root 0 and the children of $i$ as $2i+1,2i+2$.
+Move 208 places 26 and move 209 lifts 53. Make a second copy
+of the list. Lift leaf 109 just before those two moves and put it
+back just after them. Neither move needs that leaf. This copy
+uses at most seventeen pennies and finishes on the same board.
+Do the original list, put down the root, and undo the second list.
+That's $235+1+237=473$ moves, exactly.
+
+The nineteenth penny brings the time to 469. It saves four moves.
+The eighteenth saved at least four since $477-473=4$. We can
+compare those two savings without knowing the exact clock at seventeen.

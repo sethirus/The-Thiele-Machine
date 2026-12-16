@@ -70,3 +70,30 @@ def test_check_small_stocks_and_budgets(monkeypatch):
             checked += 1
             assert (price <= allowed) == (len(play) == row["clean"])
     assert checked == 225
+
+
+def test_ordered_cut_lower_bounds(monkeypatch):
+    monkeypatch.syspath_prepend(str(MARK))
+    from cut_price import minimum, crossed, compare
+    from load import load
+
+    for h, s, price in [(7, 14, 33), (7, 15, 31), (8, 15, 65), (8, 16, 60)]:
+        assert minimum(h, s) == price
+    # A root with no children needs one slot. A free return at a
+    # positive height must keep both children through the turn.
+    assert minimum(0, 1) == 0
+    assert minimum(0, 0) is None
+    assert minimum(1, 3, 2) is None
+    assert minimum(2, 7, 6) == 1
+    assert minimum(2, 7) == 0 < crossed(2, 7) == 1
+    for h in range(1, 10):
+        assert minimum(h, h + 1) is None
+        assert minimum(h, h + 2) is not None
+    cases = 0
+    for (h, s), rows in load(MARK / "out4").items():
+        price = minimum(h, s)
+        for e, row in rows.items():
+            assert (price <= e) == (row["clean"] == (4 << h) - 3)
+            cases += 1
+    assert cases == 225
+    assert compare(12, 64) == 476

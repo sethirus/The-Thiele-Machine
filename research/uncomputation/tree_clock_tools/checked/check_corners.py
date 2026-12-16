@@ -22,7 +22,7 @@ def main(*, printed=False):
         "Least": 1, "Speed": 1,
     }
     if printed:
-        counts.update({"Fast8": 1, "Fast9": 1, "Printed": 1})
+        counts.update({"Fast8": 1, "Fast9": 1, "Printed": 1, "NoSlack": 4})
     with TemporaryDirectory(prefix="tree-corners-") as tmp:
         build_meter(tmp)
         for name, expected in counts.items():

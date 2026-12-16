@@ -2382,7 +2382,7 @@ def test_paper_thresholds_need_both_large_rows_and_numbered_plays(monkeypatch):
     assert "TREE-PLAN" in review.requires
     assert gate.REVIEWS["TREE-PLAN"].files.items() <= review.files.items()
     folder = "research/uncomputation/tree_clock_tools/checked/"
-    assert {folder + name for name in ("Fast8.v", "Fast9.v", "Printed.v",
+    assert {folder + name for name in ("Fast8.v", "Fast9.v", "Printed.v", "NoSlack.v",
                                        "Least.v", "Converse.v")} <= review.files.keys()
     proof = (gate.ROOT / folder / "Printed.v").read_text().split("Proof.")[0]
     rows = re.findall(r"threshold (\d+) (\d+) (\d+)", proof)
@@ -2434,6 +2434,7 @@ def test_clean_growth_leaves_both_marginal_questions_live():
     review = gate.REVIEWS["MARK-GROWTH"]
     assert review.requires == ("MARK-DATA",)
     assert "MARK-GROWTH" in gate.RESEARCH_DEPENDENCIES["MARK-SPEED"]
-    for file in ["Gap.v", "Zones.v", "Splice.v", "Speed.v", "Earlier.v", "fastest.py"]:
+    for file in ["Gap.v", "Zones.v", "Splice.v", "Speed.v", "Earlier.v", "fastest.py",
+                 "CutPrice.v", "cut_price.py", "cut_price.md"]:
         assert gate.MARKS + file in review.files
     assert "marginal saving per additional mark for reach and clean" in gate.inventory(gate.ROOT)["MARK-SPEED"].scope

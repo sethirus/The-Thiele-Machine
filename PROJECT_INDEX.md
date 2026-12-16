@@ -462,6 +462,10 @@ Read the first column as a permanent identifier. Links point to the strongest cu
 
 - MARK-DATA. [Where the extra moves come from](research/uncomputation/tree_marks/gaps.md) proves the bound on re-placements, adds shortages without charging the same site twice and checks both directions of the one-mark formula under explicit child conditions. The lower-bound certificates cover all 225 measured budgets and 139 height-five intervals. MARK-CLOCK supplies the measured optima, including 753. The split and speed questions retain their full scope.
 
+- TREE-SLOT. [The last placement gives two visits](research/uncomputation/tree_clock_tools/slot_bound.md#one-peak-is-enough). Missing the visit floor forces a deficit of at least four on the clean walk at the same stock. At height six the seventeen-place time is at least 477. With eighteen places a single temporary lift gives 473 exactly. Thus the saving on going to nineteen places cannot exceed the preceding saving. The proof uses the printed thresholds and no numerical slot relaxation.
+
+- MARK-GROWTH and MARK-BLOCK. Prove the exact least stocks for the two counterexamples by ordered cuts and check the four numerical exclusions in Coq. [Ordered cuts](research/uncomputation/tree_marks/cut_price.md) give the exact least stocks of 15 and 16 for the two full-speed counterexamples. The general reduction to lists is on paper. Coq checks the four numerical exclusions for those lists and replays the two numbered plays. The positive-budget split agrees on 476 full-speed cases. The comparison at other speeds stays open.
+
 - MARK-GROWTH. [Two counterexamples and a uniform bound](research/uncomputation/tree_marks/speed.md) replace the two failed exact stock formulas. The minimum price times the stock lies between 2^h and 24 times that amount until the whole tree fits. MARK-SPEED still requires both marginal questions.
 
 - HEAT and L-73g. [Testing the last printed digit](research/frame/printed-precision.md) rules out a rounding-only explanation of the magnetic comparison and shows why the control with no tilt needs the original errors. The source checks still require the reports.

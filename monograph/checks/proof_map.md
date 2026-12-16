@@ -4,6 +4,10 @@
 
 [TREE-CALLS](../tree_calls.tex) has a separate [Lean proof](../../research/uncomputation/algebraic/Calls.lean). Theorems lower and fork apply to permutation programs on the conjunction restriction. Theorems weighted, whole and attain count complete child calls. Theorem restore handles every table and starting triple. The tests in [test_tree_calls.py](../../tests/test_tree_calls.py) compare the generator with that construction. For Boolean target updates on three bits, [the separate permutation search](../../research/uncomputation/algebraic/three_reads.md) proves the stronger lower bound 4n − 4. The unrestricted whole-tree optimum remains open.
 
+[TREE-SLOT](../sharing.tex) uses [NoSlack.twice_short](../../research/uncomputation/tree_clock_tools/checked/NoSlack.v) for the four-move deficit. At height six, seventeen gives the lower bound 477, and upper and eighteen give both directions at 473. The [direct replay](../../tests/test_one_peak.py) also checks the one-peak play independently.
+
+[MARK-GROWTH](../tree_pace.tex) treats the clean finish separately from T27's visit. [CutPrice.four_prices](../../research/uncomputation/tree_marks/CutPrice.v) checks the lower bounds 33, 31, 65 and 60 on ordered cut lists. [The reduction from plays](../../research/uncomputation/tree_marks/cut_price.md) is a paper proof. [Earlier](../../research/uncomputation/tree_marks/Earlier.v) checks the two successful plays at 15 and 16 places.
+
 Each row identifies the printed claim, its kind, any executable check and the theorems that verify it.
 For Coq, “Closed under the global context” is the result of `Print Assumptions` when a theorem uses no global axioms.
 “Coq real-number axioms” refers to `ClassicalDedekindReals.sig_forall_dec`, `ClassicalDedekindReals.sig_not_dec` and functional extensionality. Rows using classical logic may also use `Classical_Prop.classic`.

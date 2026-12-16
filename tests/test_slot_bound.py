@@ -69,7 +69,9 @@ def test_height_five_checked_clocks(clock, stock, expected):
 
 
 @pytest.mark.parametrize("args", [("6", "15", "10", "--audit-ten"), ("6", "16", "9", "--audit-ten"),
-                                  ("6", "17", "4"), ("6", "14", "10"), ("3", "5", "4", "--audit-refined"), ("3", "4", "4"),
+                                  ("6", "17", "4"), ("6", "17", "8"), ("6", "17", "9", "--audit"),
+                                  ("5", "17", "8", "--audit"), ("6", "17", "8", "--audit-refined"),
+                                  ("6", "14", "10"), ("3", "5", "4", "--audit-refined"), ("3", "4", "4"),
                                   ("3", "5", "0"), ("6j", "10", "4")])
 def test_unsupported(clock, args):
     assert subprocess.run([clock, *args], capture_output=True).returncode != 0

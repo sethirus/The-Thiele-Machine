@@ -18,7 +18,7 @@ using Graph = vector<Card>;
 // Exhaustive lower bound for an unmarked tree. See slot_bound.md.
 // A card may identify different boards. Its union of legal exits can
 // make the clock too fast. The output is never an upper witness.
-constexpr int max_stock = 16, max_width = 10;
+constexpr int absolute_max = 17, max_width = 10;
 int cap, width;
 bool audit, refined;
 void require(bool pass, const char *reason) {
@@ -26,7 +26,7 @@ void require(bool pass, const char *reason) {
     throw logic_error(reason);
 }
 
-template<bool detail>
+template<bool detail, int max_stock = 16>
 Graph combine(const Graph &g, int first, int h) {
   if (g.size() > 22000)
     throw runtime_error("child graph too large");
@@ -277,7 +277,7 @@ constexpr int inf = numeric_limits<int>::max() / 4;
 // of six bits. Entries are below 32, so adding the high bits
 // before subtraction prevents both carries and borrows between lanes.
 void check_paths(const Graph &g, const Paths &paths) {
-  static_assert(max_width * 6 <= 64 && max_stock < 32);
+  static_assert(max_width * 6 <= 64 && absolute_max < 32);
   uint64_t high = 0;
   for (int i = 0; i < max_width; ++i)
     high = (high << 6) | 32;
@@ -589,19 +589,25 @@ int main(int argc, char **argv) try {
   audit = detail || control || (argc == 5 && string(argv[4]) == "--audit");
   if (argc != 4 && !audit)
     throw invalid_argument("expected height (2..6), slots (4..16), width "
-                           "(1..min(9,slots-1)) [--audit | --audit-refined] or 6 16 10 --audit-ten");
+                           "(1..min(9,slots-1)) [--audit | --audit-refined] or 6 16 10 --audit-ten"
+                           " or 6 17 8 --audit or 6 17 9 --audit-refined");
   int height = read_int(argv[1], 2, 6);
-  cap = read_int(argv[2], 4, max_stock);
+  cap = read_int(argv[2], 4, absolute_max);
   width = read_int(argv[3], 1, min(detail ? max_width : 9, cap - 1));
+  if (cap == 17 && !(height == 6 && ((width == 8 && argc == 5 && string(argv[4]) == "--audit") ||
+                                     (width == 9 && control))))
+    throw invalid_argument("stock 17 requires 6 17 8 --audit or 6 17 9 --audit-refined");
   if (detail && !(height == 6 && cap == 16 && width == 10))
     throw invalid_argument("--audit-ten requires 6 16 10");
   if (control && !(height == 6 && ((cap == 15 && width == 8) ||
-                                  (cap == 16 && width == 9))))
-    throw invalid_argument("--audit-refined requires 6 15 8 or 6 16 9");
+                                  ((cap == 16 || cap == 17) && width == 9))))
+    throw invalid_argument("--audit-refined requires 6 15 8, 6 16 9 or 6 17 9");
   refined = detail || control || (cap == 15 && width == 9);
   Graph g{{0, 0, {1}}, {1, 1, {0}}};
   for (int h = 1; h < height; h++)
-    if (detail && h == 5)
+    if (cap == 17)
+      g = combine<false, 17>(g, h == 5 ? 5 : 2, h);
+    else if (detail && h == 5)
       g = combine<true>(g, 5, h);
     else
       g = combine<false>(g, cap >= 13 ? (h == 5 ? 5 : 2) : (h == 5 ? 7 : 4), h);
