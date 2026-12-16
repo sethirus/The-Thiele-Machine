@@ -377,4 +377,6 @@ past for a prescribed infinite input sequence.
 
 The [two-age construction](two_ages.md)
 and this ceiling still leave a gap. In particular neither tells us
-whether quantum operations outperform all classical ones.
+whether quantum operations outperform all classical ones. The
+[later comparison](collective_rate.md) uses a different construction
+and a sharper upper estimate to address the leading coefficient.

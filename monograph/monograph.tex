@@ -5053,6 +5053,8 @@ P27.\enspace Where the questions came from. Euclid asks what part of a point you
 91p.\enspace For independent depolarization, the delivery bound counts each fresh wire once over the common stretch. The upper coefficient for $\log_2 W/k$ is $q^2(1+q^2)/(1-q^2)^2$. At $q=1/2$, $\varepsilon=1/4$ and $k=64$, $W\le 2^{59}$ & draft proof & 21 \\
 91q.\enspace Under the daily limit the upper coefficient drops to $\sum_{j\ge1}q^{2j}/(1-q^{2j})$. At $q=1/2$, $\varepsilon=1/4$ and $k=64$, $W\le 2^{45}$, or $2^{26}$ for independent nine-in-ten deliveries throughout the common stretch & draft proof & 21 \\
 91r.\enspace Cancelling common weight requires a normalization correction. The entropy bill bounds its total charge independently of the run length and gives $W\le 2^{46}$ at $q=1/2$, $\varepsilon=1/4$ and $k=64$ fresh wires a day & draft proof & 21 \\
+91s.\enspace For fixed $0<q,\varepsilon<1$, the limiting base-two logarithm of optimal echo depth per fresh wire is $\sum_{j\ge1}q^{2j}/(1-q^{2j})$. Use the same input port, one fixed unitary and independent depolarization on all wires. Combine 91q with Baumann, Stein and Linnhoff-Popien's December construction & draft proof & 21 \\
+91t.\enspace The same limiting rate holds when the number of working wires beyond the $k$ inputs is the smallest odd number at least $k^2$. The estimate covers each fixed retention and tolerance strictly between zero and one & draft proof & 21 \\
 92.\enspace Press RESET and every display shows zero. Of $N$ starting places, one already sits at zero and stays put. Require the box to keep distinct places apart when the same button is pressed through the first $T$ presses. Give each other start a separate trail with $T$ more places. Including the resting place the exact minimum is $1+(T+1)(N-1)$. With three starts and two presses that's seven places & shown & 21 \\
 92a.\enspace Every open place goes to a shut place, every shut place stays put. Read only the lid and charge one per press. With a common blank and one lossless step repeated through $T$ presses, the minimum outside room is $1+kT$ settings for the largest number $k$ of open starts going to one shut place. The readings and bills alone cannot tell us $k$ & shown & 21 \\
 92b.\enspace Count use less supply along any finite walk and include the promised reserve at its end. If those demands are bounded above at each start, their supremum gives the least allowance covering every stop and every next move. Conversely any such allowance bounds every walk & shown & 21 \\
@@ -6058,6 +6060,7 @@ Ben-Or, Gottesman and Hassidim asked about the sealed box. Their suggested time 
 \input{reservoir_limit.tex}
 \input{delivery_ages.tex}
 \input{surviving_signs.tex}
+\input{collective_rate.tex}
 
 \clearpage
 \section{Working out the strip, the tree and the registers}
@@ -8864,6 +8867,8 @@ The headings follow the chapters, including the sources for the longer arguments
 \par\medskip
 
 \noindent M. Baumann, J. Stein and C. Linnhoff-Popien (2026). The fundamental memory ceiling of noisy quantum reservoirs. \href{https://arxiv.org/abs/2610.26228}{arXiv: 2610.26228}. Read in the arXiv text, the main text and parts of the supplement. ``Fresh qubits, not size, set how long a noisy quantum system can remember'': under depolarizing noise with no feedback, keeping an input for T time steps takes on the order of the logarithm of T fresh qubits per step. Theorem 1 bounds the memory depth between two exponentials in the number of fresh qubits; the introduction states the logarithm.
+
+\noindent M. Baumann, J. Stein and C. Linnhoff-Popien (December 2026). \emph{Fresh Qubits, Not Size, Set the Memory of Noisy Quantum Systems}. Version 2, authors' working draft, dated December 11 on page one. I used page 2 for the echo definition and Theorem 1(iii), page 5 for the open rate question and supplement VI.A--D for the collective construction, the Gaussian estimate and the order of limits. The two counts in 91s and 91t use that construction. The finite vote calculation in 91t gives a specific size. \href{https://github.com/eybmits/fresh-qubits-memory/blob/13d9a4507259b29a0e23c5a598910e5831e6f4f0/paper/memory_limits_prl_2026-12-12-v2.pdf}{Authors' December draft}
 \par\medskip
 
 \noindent Jacob D. Bekenstein (1981). Universal upper bound on the entropy-to-energy ratio for bounded systems. Physical Review D 23(2), pp. 287--298. \href{https://doi.org/10.1103/PhysRevD.23.287}{DOI: 10.1103/PhysRevD.23.287}. The bound ties entropy to energy and size under its own physical assumptions; it isn't a measured count of a device's states.

@@ -2,7 +2,7 @@
 
 **Author:** Devon Thiele  
 **First public disclosure:** August 15, 2025 (repository creation; by my own account development began in January 2025, and nothing in the repository is older than August 15, 2025)
-**Revision:** December 11, 2026 · source version 5.1.0 · preceding published tag v5.0.0
+**Revision:** December 16, 2026 · source version 5.1.0 · preceding published tag v5.0.0
 **Repository:** https://github.com/sethirus/The-Thiele-Machine  
 **License:** Apache 2.0 (software), CC-BY-SA-4.0 (monograph/documentation)  
 **Purpose of this document:** Defensive publication. This document records the concepts, source dates, and public repository locations intended to establish a dated public record. Whether a particular disclosure qualifies as prior art under 35 U.S.C. § 102 or Article 54 EPC is a legal determination; this document is not a legal opinion. It is submitted for indexing to IP.com and similar prior-art databases.
@@ -461,6 +461,12 @@ Some of a run's merges come from the function it computes and no schedule remove
 
 **Evidence for reliance.** The four-case study fixes the reader, fee rule and sample before inspection. A Git workflow named an exact revision and skipped its sole job. In SQLite an existing reader kept reading the old edition after commit and a fresh reader saw the new one. On December 13 the [Certificate Transparency replay](research/pointer/results-ct.md) verified leaf zero against the signed head. The monitor published a different head, leaving independent action on the selected entry and head inconclusive. On the registered Ethereum sample the first prediction held in all sixteen finalized parent and child pairs, and the priced-record prediction failed: of 211 priced storage writes, 99 were acted on by another sender within 7,200 blocks. After that result the second claim was revised (a price buys keeping, not use) and a fresh sample was registered for it. In the [fresh sample](research/pointer/results-amendment-3.md) 2 of 16 sampled transactions made no priced records. Of the 14 eligible transactions, 13 left at least one record used by a different sender. Of 119 writes, 72 passed. Both samples use sender addresses as proxies. The general Pointer Thesis remains a thesis. [Registered protocol](research/pointer/protocol.md) · [Results and replay procedures](research/pointer/results.md)
 
+## December 16 research update
+
+The [borrowed-memory result](monograph/borrowed_word.tex) compares the chance of correctly answering a late question with the probability of returning a borrowed list wrong. Perfect return gives different optima for classical and quantum storage at matched dimension. [The tree recurrence](monograph/forest_clock.tex) gives exact visit, clean and permanent-record times at specified height, stock and lift budget. Its table can be exponential in the size of the tree.
+
+**Under review.** With independent depolarization on every wire and a fixed supply every tick, [91q](monograph/delivery_ages.tex) bounds the logarithm of optimal echo depth per fresh wire. The authors' December revision of *Fresh Qubits, Not Size, Set the Memory of Noisy Quantum Systems* gives the matching construction. [91s and 91t](research/frame/collective_rate.md) compare the bounds and propose a direct finite-width proof for their construction. The manuscript attributes the reversible rank compression to Baumann, Stein and Linnhoff-Popien. This comparison concerns distinguishable histories. Concept 29 concerns a Bell test under dephasing. Independent verification of the rate argument and its relationship to prior work remains open.
+
 ## Prior Art Timeline
 
 | Date | Event |
@@ -512,4 +518,4 @@ Coq compilation checks proof terms against their statements and assumptions. It 
 
 This disclosure records the concepts, implementations, variants, dates, and source locations described above. It is meant to make the public record clear, searchable, and dated; it does not decide legal prior-art status, patentability, scope of any claim, or what another party may obtain. The technical boundaries in this document are the boundaries I can support from this repository.
 
-*Devon Thiele, revised December 11, 2026*
+*Devon Thiele, revised December 16, 2026*

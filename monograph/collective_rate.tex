@@ -1,0 +1,194 @@
+\clearpage
+\subsection{How high can the box get?}
+
+Here's a fairly good way of finding out whether you've set the
+ceiling too low. Find somebody who's built a staircase.
+
+In a December revision Markus Baumann, Jonas Stein and Claudia
+Linnhoff-Popien give a machine that climbs all the way up to
+the sum we got by dating the mail. They got there by asking how
+a majority could go wrong. We got there by asking how long a
+reader could still tell two stories apart. I want to put the two
+calculations on the same page.
+
+Keep $0<q<1$ and $0<\varepsilon<1$ fixed. Replace the same $k$
+wires on every tick, according to the current letter. Use one
+fixed unitary, then independent depolarization with retention $q$
+on \emph{all} the wires. No feedback. Compare echo states, so
+the memory came from the letters. Write $W_k$ for the supremum
+of the memory depths over finite sizes, encodings and unitaries.
+As before, depth counts how many identical recent letters suffice
+to bring \emph{every} pair within trace distance $\varepsilon$.
+Put $a=q^2$. Then
+\[
+ \lim_{k\to\infty}\frac{\log_2 W_k}{k}
+ = \Lambda(a), \qquad
+ \Lambda(a)=\sum_{j=1}^{\infty}\frac{a^j}{1-a^j}.
+\]
+It's a rate. Doubling the time over and over is the thing we're
+counting. This doesn't tell us how many Tuesdays a particular
+seventeen-wire delivery buys.
+
+\paragraph{Where the two answers meet.}
+The December draft of \emph{Fresh Qubits, Not Size, Set the Memory
+of Noisy Quantum Systems}, Theorem 1(iii), equation (5), gives
+\[
+ W_k+1\ \ge\ (1-\varepsilon)\exp(\kappa_k\Lambda(a)),
+ \qquad \kappa_k=k\ln 2-O(\ln k).
+\]
+Take natural logs and divide by $k\ln 2$. The constant term and
+the logarithmic correction vanish. The right side before taking
+logs grows without bound, so eventually $W_k\ge1$ and using
+$W_k+1$ changes the logarithm by at most one bit. This gives the
+lower limit. For the upper limit use the delivery ages in 91q.
+The fixed machine is allowed there. If its depth is $d>0$, some
+two histories still differ by more than the tolerance after
+$d-1$ common letters. The bound on the logarithm of one plus
+that many steps is uniform in the size of the box, so it survives
+taking the supremum. This gives the other half.
+
+The authors list the optimal rate at weak noise among their open
+questions. This calculation is for every \emph{fixed} retention,
+even very close to one. Letting the noise change as $k$ grows
+would be another question. So would keeping half an entangled
+pair. Here one old yes or no will do.
+
+\paragraph{How much room for the staircase?}
+I'll use their machine and give a second calculation of the lower
+limit. We can specify the size in advance. In addition to the $k$
+incoming wires use the smallest odd $N\ge k^2$ working wires.
+Even with that restriction the limit above is unchanged.
+
+Take a vote on the $N$ wires. Write out the strings voting zero,
+starting with unanimous zero and going down in order of majority
+size. Number them from zero, breaking ties in any fixed order.
+Use the complemented list for one. Supply two wires for the letter
+(write zero, write one or leave alone), one blank to record whether
+we complemented the vote and $k-3$ blanks for the following trick.
+
+If asked to write, complement all votes if necessary to get the
+requested majority. In its list, divide the string's number by
+$2^{k-3}$. Replace the string by the one at the quotient and put
+the remainder on the blanks. This preserves the majority and sends
+the string nearer the unanimous end or leaves it equally far away.
+For example, dividing by four sends numbers 20 through 23 to
+number 5. Where did the distinction go? Look at the remainders
+0 through 3. With them and the flip record we can go backwards.
+Keep the letter too. Pair up the unused inputs and outputs in any
+order to complete a permutation. The same permutation works every
+morning. All the wires get washed. The postman takes the remainder
+and the flip record away with the letter next morning.
+
+\paragraph{How far from a tie?}
+Count the winning votes minus the losing votes and divide by
+$\sqrt N$. Call this margin $y$ before the division of the list
+number and $z$ afterwards. Writing a letter leaves the absolute
+margin unchanged. We'll need just this much about the division.
+For any fixed $B>0$, uniformly when $z\le B\sqrt k$,
+\[
+             z^2\ \ge\ y^2+2k\ln 2-O_B(\ln k).
+\]
+Here and below a subscript on the error allows the constant to
+depend on that letter. Why should dividing a number add to a
+square?
+
+Toss $N$ fair coins. Count the signed excess for the chosen side
+in the same units. The fraction with excess at least $y$ is at
+most $e^{-y^2/2}$. Indeed the mean exponential at argument $t$
+is $\cosh(t/\sqrt N)^N\le e^{t^2/2}$ by the power series. On
+the event in question at $t=y$ it is at least $e^{y^2}$.
+Thus the new list number divided by $2^N$ is at most
+$2^{3-k}e^{-y^2/2}$.
+
+All strings one vote change stronger than $z$ come strictly
+earlier on the new list. For large $k$ that margin
+$u=z+2/\sqrt N$ is available. Put $r=u/\sqrt N$ and bias the
+coins to give our side chance $(1+r)/2$. The required count is
+now the integer mean and is a most likely count, by the ratio of
+successive binomial probabilities. Its probability is at least
+$1/(N+1)$. Switching back to fair coins multiplies it by
+\[
+ e^{-N I(r)},\qquad
+ I(r)=\tfrac12((1+r)\ln(1+r)+(1-r)\ln(1-r)).
+\]
+This follows by dividing the probabilities of a single string.
+Since $I(0)=I'(0)=0$ and $I''(r)=1/(1-r^2)$, for $0\le r\le1/2$
+we have $I(r)\le r^2/2+r^4$ by integrating twice. Thus
+$NI(r)\le z^2/2+O_B(1)$ since $N\ge k^2$. Compare this lower
+count with the upper count for the new list number and take logs.
+That proves the square gain, including ties within a rank group.
+
+\paragraph{What the wash can undo.}
+Fix a positive integer $m$. We'll watch just the last $m$ washes
+before a possible change of majority. Set
+\[
+ A_j=\frac{a^j}{2(1-a^j)},\quad
+ P_j=\exp(-2k\ln 2\, A_j),\quad
+ V_j(y)=\exp(-A_j y^2)\quad(1\le j\le m).
+\]
+Measure the new signed excess $X$ towards the side that was
+winning just before the wash. A change means $X<0$. Next
+morning's margin is $|X|$. Conditional on the string, the $N$
+independent signs have means $q$ or $-q$ and variance $1-a$.
+For $t\ge0$,
+\[
+ \ln {\bf E}e^{-tX}
+ \le -tqz+(1-a)t^2/2+4t^3/(3\sqrt N).
+\]
+For one sign the first two derivatives of the log of its mean
+exponential at zero give the mean and variance. Differentiating
+once more gives the third centred moment under weights proportional
+to the exponential. Its absolute value is at most eight since the
+sign differs from its weighted mean by at most two. Taylor's
+remainder at $-t/\sqrt N$ and addition over the signs give the line.
+
+Put $Z=\min(z,B\sqrt k)$. For a crossing, bound its indicator by
+$e^{-tX}$ and take $t=qZ/(1-a)$. For the other steps use
+\[
+ e^{-A_j X^2}\le e^{-tX+t^2/(4A_j)},\qquad
+ t=\frac{2A_j q Z}{1+2A_j(1-a)}.
+\]
+The inequality is a square. Substitution gives, respectively,
+an upper bound $\exp(-A_1 Z^2+O(\sqrt k))$ on the crossing
+probability and $\exp(-A_{j+1} Z^2+O(\sqrt k))$ on the mean
+of $V_j(|X|)$ for $j<m$. Indeed $z\ge Z$,
+$A_j a/(1+2A_j(1-a))=A_{j+1}$ and $t=O(\sqrt k)$.
+All constants here may depend on $q,m,B$.
+
+Choose $H>2\ln 2\sum_{j=1}^m A_j$ and then $B$ with $A_m B^2>H$.
+For large $k$ each of those bounds, with index $i=1$ or $j+1$,
+is at most
+\[
+             e^{C\sqrt k} P_i V_i(y)+e^{-Hk}
+\]
+for a fixed $C>0$. Below the cutoff use the square gain and absorb
+its logarithmic error. Above it the last term suffices. This is
+why we never needed to count strings near unanimity accurately.
+
+Start at the final wash. Average its crossing bound over the
+previous wash, then the one before that. Each time replace the
+mean of $V_j$ by the next bound. The factors $e^{C\sqrt k}P_i$
+are at most one for large $k$. After $m$ washes the remaining
+$V_m$ is at most one even for the worst starting string. Thus
+any specified wash in an echo history changes the vote with
+probability at most
+\[
+ p_k=\exp\left(mC\sqrt k-2k\ln 2\sum_{j=1}^m A_j\right)
+                  +m e^{-Hk}.
+\]
+We may start in the distant past with ordinary strings and pass
+to the echo limit since the estimate is uniform. No independence
+between successive votes was used.
+
+\paragraph{Read the letter.}
+Write opposite bits and follow them by $L$ identical blanks.
+Count the wash on writing too. Each vote is wrong at the end with
+probability at most $(L+1)p_k$ by adding the chances of a crossing.
+The two yes probabilities differ by at least $1-2(L+1)p_k$.
+For any $0<c<2\sum_{j=1}^m A_j$, take $L=\lfloor 2^{ck}\rfloor$.
+The error tends to zero, so eventually the distance exceeds our
+fixed tolerance and $W_k>L$. Now take $m$ as large as we please.
+The partial sums increase to $\Lambda(a)$. That proves the lower
+limit with the stated finite rooms. The order matters. We fixed
+the number of washes in the estimate before letting the deliveries
+grow.

@@ -1,5 +1,13 @@
 # What would the next calculation gain?
 
+**December 16, under review.** The [collective-memory comparison](collective_rate.md)
+pairs the upper coefficient in 91q with the construction in the authors'
+December working draft. Their open question concerns the optimal rate at
+weak noise. The proposed equality holds at each fixed positive noise
+strength. The second proof specifies the size of a sufficient box. It
+requires the full comparison, independent review and verification of the
+connection to the shared theorem before it could discharge BREAKTHROUGH.
+
 I give you a photograph of the board. You hand me a slip with just a
 few numbers. I throw the photograph away. Tomorrow someone asks whether
 the calculation can be finished with six places. Did we just make a

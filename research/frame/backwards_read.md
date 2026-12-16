@@ -15,7 +15,9 @@ The base-two ceiling on the exponent of depth per fresh wire is
 It is strictly smaller than a/(1−a)² for every 0 < q < 1. Replace
 each denominator by 1−a to see this, with strict inequality from
 the second term on. At fixed retention and tolerance this still
-leaves a gap above [the construction](two_ages.md). The proof uses
+leaves a gap above [the two-age vote](two_ages.md). The December
+collective construction reaches the series. See [the matched
+comparison and its remaining checks](collective_rate.md). The proof uses
 the forward smoothing inequality (S3) of the October paper.
 [The two-way derivation](../../monograph/noisy_dial.tex) now gives
 both this estimate and (8) from the same entropy inequality. The [forward proof](#carry-the-two-signs-forward) now checks (7)

@@ -1,6 +1,7 @@
 (* Fixed random tape. A question is a readout from the surviving state.
    Two different list replies are allowed. All totals below count errors. *)
 From Coq Require Import List Bool Arith Lia.
+Require Import UniversalCertificationCost.
 Import ListNotations.
 Definition misses {X} (g:X->bool) xs := length (filter g xs).
 
@@ -145,3 +146,34 @@ Theorem endpoints (overwrite:bool) :
 Proof. destruct overwrite;reflexivity. Qed.
 Print Assumptions lost_pairs.
 Print Assumptions endpoints.
+
+(* Charge a recording run on the whole machine. Only its retained view
+   is available after the question is chosen. The charge buys no exception
+   to the two-question frontier. *)
+Section Handoff.
+Context {B S:Type} (eqb:B->B->bool) (correct:forall x y,eqb x y=true <-> x=y).
+Local Notation X:=((bool*bool)*B)%type.
+Variable machine:CertificationSystem.
+Variable initial:X->cs_state machine.
+Variable program:X->list (cs_instr machine).
+Variable view:cs_state machine->S.
+Definition finish x := cs_run machine (program x) (initial x).
+Definition retained x := view (finish x).
+Theorem paid_frontier (states:list S) (starts:list X)
+    (nd:NoDup starts) (size:length starts=2*length states)
+    (room:forall x,In x starts -> In (retained x) states)
+    (record:forall x,In x starts ->
+        cs_cert machine (initial x)=false /\ cs_cert machine (finish x)=true)
+    (first second:S->bool) (give1 give2:S->B) :
+    (forall x,In x starts -> cs_total_cost machine (program x)>=1) /\
+    length starts <= 2*(misses (wrong1 retained first) starts +
+                         misses (wrong2 retained second) starts)
+     + misses (lost eqb retained give1) starts + misses (lost eqb retained give2) starts.
+Proof.
+  split.
+  - intros x hx. destruct (record x hx) as [a b].
+    exact (universal_nfi_any_substrate machine (program x) (initial x) a b).
+  - exact (frontier eqb correct states starts retained first second nd size room give1 give2).
+Qed.
+End Handoff.
+Print Assumptions paid_frontier.

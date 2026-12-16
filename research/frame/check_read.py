@@ -53,10 +53,15 @@ SIGNS = {
     "SignUniform": ("uniform",),
     "SignExample": ("charge46", "ceiling"),
 }
-READ = {**AGE, **SIGNS}
+# Audit the new comparison without issuing a completion receipt for either draft.
+COLLECTIVE = {
+    "CollectiveRate": ("meet", "unroll", "next", "tangent", "exponent"),
+    "CollectiveDepth": ("exactRate",),
+}
+READ = {**AGE, **SIGNS, **COLLECTIVE}
 DEPENDENCIES = (*check_noise.REPORTS, *check_signal.BASE, *check_signal.SIGNAL)
 AGE_MODULES = (*DEPENDENCIES, *BASE, *AGE)
-MODULES = (*AGE_MODULES, *SIGNS)
+MODULES = (*AGE_MODULES, *SIGNS, *COLLECTIVE)
 
 
 def report(module, name):
@@ -92,7 +97,8 @@ def main():
     subprocess.run([sys.executable, "-m", "pytest", "-q", "--strict-backends",
                     "--require-passes", "tests/test_book_ledger.py",
                     "tests/test_reservoir_noise.py", "tests/test_reservoir_limit.py",
-                    "tests/test_read_blocks.py", "tests/test_mixed_delivery.py"],
+                    "tests/test_read_blocks.py", "tests/test_mixed_delivery.py",
+                    "tests/test_collective_rate.py"],
                    cwd=check_noise.HERE.parents[1], check=True)
     for key in ("L-91o", "RESERVOIR-LIMIT", "L-91p", "L-91q", "L-91r"):
         print(key)

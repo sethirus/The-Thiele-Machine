@@ -1,0 +1,116 @@
+# What changes with the December construction?
+
+The [new calculation](../../monograph/collective_rate.tex) is under review as 91s and 91t.
+The [earlier ceiling](backwards_read.md) and a December construction by
+Baumann, Stein and Linnhoff-Popien give the same leading coefficient.
+The two-age vote remains a different, weaker construction. All rates here
+are logarithms of depth to base two divided by the number of fresh wires.
+
+## Source and comparison
+
+Checked on December 16, 2026. [Version 2](https://github.com/eybmits/fresh-qubits-memory/blob/13d9a4507259b29a0e23c5a598910e5831e6f4f0/paper/memory_limits_prl_2026-12-12-v2.pdf)
+of *Fresh Qubits, Not Size, Set the Memory of Noisy Quantum Systems* has
+December 11 on page 1, December 12 in its filename and a December 14
+repository revision. The [authors' README](https://github.com/eybmits/fresh-qubits-memory/blob/13d9a4507259b29a0e23c5a598910e5831e6f4f0/README.md)
+describes a working draft in preparation. Keep the October source for
+the earlier comparisons. Do not attribute the collective construction
+to the October version. The SHA-256 of the December PDF is
+`60f15777ff284948355330def21bb0bf511059a581dfcaec75c107505cf116d4`.
+
+| Condition | December draft | Use in this book |
+|---|---|---|
+| Daily supply | Fig. 1 and p. 2 replace a fixed port with k input qubits and apply a fixed unitary. | Use precisely this subclass of 91q. Earlier days obey the same bound. There is no average budget or feedback. |
+| Noise and reading | Every qubit is depolarized independently with retention q. Depth uses half the trace norm for echo histories agreeing on the last L inputs. | The vote is one diagonal test. The upper estimate allows every test. One crossing opportunity occurs on writing, before L blank inputs. |
+| Optimization | Page 2 varies total size, unitary and encoding at fixed k. | The 91q estimate is uniform over those choices. Positive integer depths are witnessed at depth minus one. At large k the bounded set of achievable depths therefore has a maximum. |
+| Bounds | Theorem 1(i) and (iii), equations (3) and (5), give upper coefficient a/(1−a)² and lower coefficient Λ(a), for a=q². The discussion on pp. 4–5 asks about the optimum at weak noise. | The delivery-age upper coefficient is Λ(a). It is strictly smaller than a/(1−a)² for every fixed 0 < a < 1. Apply both estimates with exactly the same q and tolerance. |
+| Finite size | Supplement VI.A–D, pp. S11–S14, ranks the two majorities separately, stores a flip and the remainder, controls crossings in a stationary comparison chain, then takes the register size large at fixed k. | 91t uses the authors' permutation. A binomial layer bounds its rank gain. A finite exponential-moment estimate replaces the stationary and Gaussian limits. Use the smallest odd N at least k², plus k port wires. |
+
+The floor is attained in the exponent by operations on ordinary bit
+strings. Thus entangled codes cannot raise this particular limiting
+coefficient if 91q holds. The argument leaves finite-size improvements,
+the least width needed, simultaneous limits as q approaches one, storage
+of unknown quantum states and the cost of implementing that permutation
+as gates outside its conclusion. The loss of the remainder to the next
+delivery is essential. The machine has no clean return constraint on
+those outgoing wires.
+
+## Which shared theorem is doing the work?
+
+[TwoBudgets.logarithmic](TwoBudgets.lean) bounds the number of steps if
+the remaining margin m falls by at least A exp(−B times the amount
+spent) at every step and the total fall is at most one half. For J
+positive steps it gives J ln(2AJ) ≤ B times the total spend.
+[Alarm.clock](Alarm.lean) uses the negatives of cumulative false alarms
+and cumulative card costs. [Joined.ceiling](Joined.lean) uses the
+remaining negative mass of a partial transpose and negative entropy.
+The signs keep a decrease pointing in the same direction in both cases.
+
+For this third application a step is a block of common letters. Let dᵢ
+be the remaining trace distance, vᵢ the sum of the discounted delivery
+charges including the block's starting cost and C = ε 2^(−1/p).
+[ReadWindow.segment](ReadWindow.lean) derives
+dᵢ − dᵢ₊₁ ≥ C exp(−vᵢ) from the actual channel and surviving signal.
+Set mᵢ = dᵢ/2, uᵢ = −Σ_{j<i} vⱼ, A = C/2 and B = 1.
+The margin falls by at most one half over the run because distances
+lie in [0,1]. Now uᵢ − uᵢ₊₁ = vᵢ. The shared theorem gives
+
+    J ln(CJ) ≤ Σ vᵢ.
+
+[BackwardsRead.blocks](BackwardsRead.lean) implements that substitution.
+[BlockRate.counted](BlockRate.lean) takes care of the incomplete final
+block and the conversion to bits. [ReadDepth.trialBound](ReadDepth.lean)
+supplies the actual price list. Its geometric ages give Λ in the limit.
+Without the age estimate the same argument only bounds depth by a
+larger coefficient. Without the joint loss inequality one has no
+bound on the number of times the block can be repeated at that price.
+The formal check traverses the kernel dependencies of the rate proof
+and requires the shared theorem and these intervening steps.
+
+## How to try to break the comparison
+
+1. Check that a history pair at the last failing length uses the same
+   preparation for each of its common inputs. Inspect the trace
+   normalization in [SignalEcho](SignalEcho.lean) and the uniform bound
+   on actual states in [ReadStates](ReadStates.lean). An unrestricted
+   initial pure state would change that bound.
+2. In [CollectiveRate](CollectiveRate.lean), `meet` takes the lower estimate
+   and convergence of its coefficient as premises. [CollectiveDepth](CollectiveDepth.lean)
+   connects it to the upper bound using a witness for each positive depth.
+   Neither hypothesis about the external construction is proved by Lean.
+   Check the supplier's proof on pp. S12–S14, including the order of limits.
+3. For the separate finite calculation, try the end of a tied group in
+   the rank table. Only the strictly stronger layer is guaranteed to
+   precede the chosen string. Above the margin cutoff the test must use
+   the capped tilt. Otherwise the third-order error need not be small.
+   Check all m washes before increasing m. Lean checks the tangent,
+   coefficient update, capped exponent and accumulation of additive errors.
+   The binomial and probability arguments and their asymptotic estimates
+   still require a complete formal derivation.
+
+From the repository root run
+
+```sh
+python research/frame/collective_rate.py --online
+python -m pytest -q tests/test_collective_rate.py
+python research/frame/check_read.py
+```
+
+The first command uses the GitHub CLI and Poppler. It can also take
+`--pdf PATH` for the identical file. The digest and text matches locate
+the edition. They cannot judge the argument. The rate calculation encloses
+each of 1,024 summands on an integer grid of spacing 10⁻¹⁸ and bounds the
+tail by two geometric series. At q=0.9 the rate lies strictly between
+10.377738170 and 10.377738171. At q=0.5 it lies between 0.421097686
+and 0.421097687. These are checks of the proposed limiting value.
+
+## Outstanding review
+
+The theorem about room and time must carry the same choice of loss,
+observation and allowed continuation through both models. For the upper
+proof this means checking the use of the common reserve inequality in
+the block estimate. For the lower proof it means verifying where the
+discarded rank bits go. The [synthesis requirements](synthesis.md)
+still apply. An independent reviewer must check the derivations, the
+scope of the open problem, subsequent literature and the matched
+comparison. This report supplies no independent endorsement or priority
+claim. It leaves ADVANCE, BREAKTHROUGH and RESERVOIR-READ open.

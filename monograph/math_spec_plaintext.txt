@@ -106,31 +106,34 @@ Contents
   24.15 How many times did we pay for Tuesday? . . . . . . . . . . . . . . . . . . . . . 146
   24.16 How old is Tuesday’s paper? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 150
   24.17 What the two piles agree on . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 153
+  24.18 How high can the box get? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 156
 
-25 Time, space and the toll (book chapter 22)                                                    163
-  25.1   Which pennies tell you the whole word? . . . . . . . . . . . . . . . . . . . . . . 171
-  25.2   How soon can a register show the answer? . . . . . . . . . . . . . . . . . . . . . 183
-  25.3   What four registers can do after answer ten . . . . . . . . . . . . . . . . . . . . 185
-  25.4   Five registers reach answer 29 before five pennies . . . . . . . . . . . . . . . . . 186
-  25.5   Can I borrow a wire if I don’t know what’s on it? . . . . . . . . . . . . . . . . . 189
-  25.6   Can I borrow your counter for seven moves? . . . . . . . . . . . . . . . . . . . . 190
-  25.7   Suppose I can only read one bit . . . . . . . . . . . . . . . . . . . . . . . . . . . 191
-  25.8   Reaching the root with the last penny . . . . . . . . . . . . . . . . . . . . . . . 209
-  25.9   Turn the tree around . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 219
-  25.10 Exact times for the height-five tree . . . . . . . . . . . . . . . . . . . . . . . . . 222
-  25.11 What has to stay down to run at full speed? . . . . . . . . . . . . . . . . . . . . 225
-  25.12 What if you get to read the row again? . . . . . . . . . . . . . . . . . . . . . . . 229
-  25.13 You can have the answer. I want my pennies back. . . . . . . . . . . . . . . . . 232
-  25.14 Whose penny is it on the way home? . . . . . . . . . . . . . . . . . . . . . . . . 267
+25 Time, space and the toll (book chapter 22)                                                    166
+  25.1   Which pennies tell you the whole word? . . . . . . . . . . . . . . . . . . . . . . 174
+  25.2   How soon can a register show the answer? . . . . . . . . . . . . . . . . . . . . . 187
+  25.3   What four registers can do after answer ten . . . . . . . . . . . . . . . . . . . . 188
+  25.4   Five registers reach answer 29 before five pennies . . . . . . . . . . . . . . . . . 189
+  25.5   Can I borrow a wire if I don’t know what’s on it? . . . . . . . . . . . . . . . . . 192
+  25.6   Can I borrow your counter for seven moves? . . . . . . . . . . . . . . . . . . . . 193
+  25.7   Suppose I can only read one bit . . . . . . . . . . . . . . . . . . . . . . . . . . . 194
+  25.8   Reaching the root with the last penny . . . . . . . . . . . . . . . . . . . . . . . 212
+  25.9   Turn the tree around . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 222
+  25.10 Exact times for the height-five tree . . . . . . . . . . . . . . . . . . . . . . . . . 225
+  25.11 What has to stay down to run at full speed? . . . . . . . . . . . . . . . . . . . . 228
+  25.12 What if you get to read the row again? . . . . . . . . . . . . . . . . . . . . . . . 232
+  25.13 You can have the answer. I want my pennies back. . . . . . . . . . . . . . . . . 235
+  25.14 Whose penny is it on the way home? . . . . . . . . . . . . . . . . . . . . . . . . 270
 
-26 What’s shown, what’s chosen, what’s argued (book chapter 23)                                  268
-  26.1   What did the reader get? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 279
-  26.2   Could the tape clerk keep the whole thing? . . . . . . . . . . . . . . . . . . . . 280
+26 What’s shown, what’s chosen, what’s argued (book chapter 23)                                  271
+  26.1   What did the reader get? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 282
 
 
 
                                                 3
-1    Notation
+    26.2   Could the tape clerk keep the whole thing? . . . . . . . . . . . . . . . . . . . . 283
+
+
+1    Notation
 
 Put a coin on a sheet marked NO and YES. Those are the two places it can be. Give yourself
 one instruction, press. Press takes NO to YES. Press it at YES and the coin stays there.
@@ -139,7 +142,6 @@ one instruction, press. Press takes NO to YES. Press it at YES and the coin stay
               Where is the coin?     Where does press leave it?     What did it cost?
               NO                                 YES                         1
               YES                                YES                         1
-
 
 Read down the middle column. Both rows leave the coin at YES. If you only see where it ended,
 which row did you use? That’s a merge. Now press twice from NO. The coin went up once. The
@@ -180,14 +182,12 @@ Throughout this section W = {◦, +, −}: ◦ is the open edge, + is shut as th
 is shut as not the point. The shut-or-not reading is r : W → {no, yes} with r(◦) = no and
 r(+) = r(−) = yes.
 
-Definition 2.1 (A place, and a point told by its place and its edge). [chosen] A place in n
-dimensions is a list of n numbers, an element of Nn ; two places are the same place when their
-
                                                   4
-numbers are the same. A part needs a place of its own. A point is told by its place and its
+Definition 2.1 (A place, and a point told by its place and its edge). [chosen] A place in n
+dimensions is a list of n numbers, an element of Nn ; two places are the same place when their
+numbers are the same. A part needs a place of its own. A point is told by its place and its
 edge’s answer: a pair (p, a) ∈ N0 × {⊥, yes, no}, where ⊥ is no answer yet. The nothing is ((), ⊥).
 Write ◦ = ((), ⊥), + = ((), yes) and − = ((), no).
-
 Proposition 2.2 (One place, three ways to be). [shown; (b) and (c) once a point is told
 by its place and its edge] (a) N0 has one element, the empty list (). So any two places in
 zero dimensions are the same place, any two parts placed in a point, w : {1, 2} → N0 , have
@@ -206,7 +206,6 @@ as the point and going in as not the point, and going in is the step γ with γ(
 γ(s, ι) = s for s ∈ {+, −}. The point machine is (W, I, γ) with the reading r; write γι = γ(·, ι).
 
 Argued in Chapter 0 of the book.
-
 Proposition 2.4 (Whatever the arrows, two meet). [shown]
 
  (a) Let µ fix ◦ and exchange + with − and ι+ with ι− . Then γ(µs, µι) = µγ(s, ι), r(µs) = r(s),
@@ -230,15 +229,12 @@ shut state, so c(i) ≥ 1 by the toll, and by clause (i) σi sends all three sta
 ones.
 
 Argued in Chapter 0 of the book.
-
 Definition 2.5 (The whole of everything). [chosen] Let O be a set, the outside: whatever is
 not the point. The whole of everything is W × O, stepping every tick by one map G(s, o) =
 (g(s, o), h(s, o)), the same map every tick; g is the dot after the step and h the outside. The point
 alone is the case of one outside state. A run is xn = Gn (x0 ). G goes in by ι when g(s, o) = γ(s, ι)
 for all s, o; it keeps shut the way it shut when g(s, o) = s, and keeps shut shut when g(s, o) ̸= ◦,
 for all s ̸= ◦ and all o.
-
-
 
                                                   5
 Assumption 2.6 (Nothing is ever lost). [assumed; argued over in Chapter 20 of the book] The
@@ -6134,6 +6130,10 @@ You can have every bit of that allowance. For a fraction min(1, 2e) of trials, d
 write the second coin over my first digit. Give the list back as it stands. On those trials you
 know both answers and get the list wrong half the time. On the rest use your original plan.
 Here e is the most list trouble I’ll put up with.
+Suppose you also certify each recording. Start with an open check and finish with it shut. The
+first step shutting it costs at least one by the toll rule. Apply the count above to the part of the
+finish I can actually read. Paying for the check leaves that count unchanged. If I can read the
+receipt too, count it among the settings.
 What if I don’t trust your account of what you rubbed out? Suppose that for each fixed pair of
 coins, distinct lists still lead to distinct settings. At any setting at most one start can have both
 coin guesses right. Its coins must be the guessed pair, and that leaves at most one list. Again
@@ -6144,16 +6144,15 @@ Thus s ≤ 3/4 + c/4, also after averaging. Beating three quarters forces a lost
 this box. Some other place could still have my digit. We haven’t measured any heat.
 
 
-Give the envelope a quantum neighbour. Keep the list classical and leave it alone. Replace
+
+                                                  118
+Give the envelope a quantum neighbour. Keep the list classical and leave it alone. Replace
 your one blank digit by a qubit. There’s a familiar trick called a random access code. Imagine a
 compass with four diagonal settings. The first coin chooses east√or west and the second north
 or south. Each chosen direction gets a component of length 1/ 2. A qubit can use those two
-
-
-                                                  118
-components. Reading the requested one gives the right sign with chance
-                                                √
-                                   s∗ = (1 + 1/ 2)/2,
+components. Reading the requested one gives the right sign with chance
+                                                   √
+                                      s∗ = (1 + 1/ 2)/2,
 
 a little over√85 percent. A classical box of the stated size would have to give me the wrong list
 at least 1/ 2 − 1/2 of the time to match that score. Here my envelope has sat on the table all
@@ -7737,6 +7736,167 @@ would give
 That puts W ≤ 246 using the two piles alone.
 
 
+
+
+                                               155
+24.18    How high can the box get?
+
+Here’s a fairly good way of finding out whether you’ve set the ceiling too low. Find somebody
+who’s built a staircase.
+In a December revision Markus Baumann, Jonas Stein and Claudia Linnhoff-Popien give a
+machine that climbs all the way up to the sum we got by dating the mail. They got there by
+asking how a majority could go wrong. We got there by asking how long a reader could still tell
+two stories apart. I want to put the two calculations on the same page.
+Keep 0 < q < 1 and 0 < ε < 1 fixed. Replace the same k wires on every tick, according to the
+current letter. Use one fixed unitary, then independent depolarization with retention q on all
+the wires. No feedback. Compare echo states, so the memory came from the letters. Write Wk
+for the supremum of the memory depths over finite sizes, encodings and unitaries. As before,
+depth counts how many identical recent letters suffice to bring every pair within trace distance
+ε. Put a = q 2 . Then
+                                                             ∞
+                               log2 Wk                            aj
+                           lim          = Λ(a),     Λ(a) =
+                                                            X
+                                                                       .
+                          k→∞     k                         j=1
+                                                                1 − aj
+It’s a rate. Doubling the time over and over is the thing we’re counting. This doesn’t tell us
+how many Tuesdays a particular seventeen-wire delivery buys.
+
+
+Where the two answers meet. The December draft of Fresh Qubits, Not Size, Set the
+Memory of Noisy Quantum Systems, Theorem 1(iii), equation (5), gives
+
+                   Wk + 1 ≥ (1 − ε) exp(κk Λ(a)),       κk = k ln 2 − O(ln k).
+
+Take natural logs and divide by k ln 2. The constant term and the logarithmic correction vanish.
+The right side before taking logs grows without bound, so eventually Wk ≥ 1 and using Wk + 1
+changes the logarithm by at most one bit. This gives the lower limit. For the upper limit use
+the delivery ages in 91q. The fixed machine is allowed there. If its depth is d > 0, some two
+histories still differ by more than the tolerance after d − 1 common letters. The bound on the
+logarithm of one plus that many steps is uniform in the size of the box, so it survives taking the
+supremum. This gives the other half.
+The authors list the optimal rate at weak noise among their open questions. This calculation is
+for every fixed retention, even very close to one. Letting the noise change as k grows would be
+another question. So would keeping half an entangled pair. Here one old yes or no will do.
+
+
+How much room for the staircase? I’ll use their machine and give a second calculation of
+the lower limit. We can specify the size in advance. In addition to the k incoming wires use the
+smallest odd N ≥ k 2 working wires. Even with that restriction the limit above is unchanged.
+Take a vote on the N wires. Write out the strings voting zero, starting with unanimous zero
+and going down in order of majority size. Number them from zero, breaking ties in any fixed
+order. Use the complemented list for one. Supply two wires for the letter (write zero, write one
+or leave alone), one blank to record whether we complemented the vote and k − 3 blanks for the
+following trick.
+If asked to write, complement all votes if necessary to get the requested majority. In its list,
+divide the string’s number by 2k−3 . Replace the string by the one at the quotient and put the
+remainder on the blanks. This preserves the majority and sends the string nearer the unanimous
+end or leaves it equally far away. For example, dividing by four sends numbers 20 through 23
+to number 5. Where did the distinction go? Look at the remainders 0 through 3. With them
+
+                                               156
+and the flip record we can go backwards. Keep the letter too. Pair up the unused inputs and
+outputs in any order to complete a permutation. The same permutation works every morning.
+All the wires get washed. The postman takes the remainder and the flip record away with the
+letter next morning.
+
+                                                                                        √
+How far from a tie? Count the winning votes minus the losing votes and divide by N . Call
+this margin y before the division of the list number and z afterwards. Writing a letter leaves the
+absolute margin unchanged.
+                       √      We’ll need just this much about the division. For any fixed B > 0,
+uniformly when z ≤ B k,
+                                 z 2 ≥ y 2 + 2k ln 2 − OB (ln k).
+Here and below a subscript on the error allows the constant to depend on that letter. Why
+should dividing a number add to a square?
+Toss N fair coins. Count the signed excess for the chosen side in the same units. The
+                                              2
+fraction√with excess at least y is at most e−y /2 . Indeed the mean exponential at argument t is
+                   2                                                                           2
+cosh(t/ N )N ≤ et /2 by the power series. On the event in question at t = y it is at least ey .
+                                                               2
+Thus the new list number divided by 2N is at most 23−k e−y /2 .
+All strings one vote√change stronger than z come√strictly earlier on the new list. For large k that
+margin u = z + 2/ N is available. Put r = u/ N and bias the coins to give our side chance
+(1 + r)/2. The required count is now the integer mean and is a most likely count, by the ratio of
+successive binomial probabilities. Its probability is at least 1/(N + 1). Switching back to fair
+coins multiplies it by
+
+                    e−N I(r) ,         I(r) = 12 ((1 + r) ln(1 + r) + (1 − r) ln(1 − r)).
+
+This follows by dividing the probabilities of a single string. Since I(0) = I ′ (0) = 0 and
+I ′′ (r) = 1/(1 − r2 ), for 0 ≤ r ≤ 1/2 we have I(r) ≤ r2 /2 + r4 by integrating twice. Thus
+N I(r) ≤ z 2 /2 + OB (1) since N ≥ k 2 . Compare this lower count with the upper count for the
+new list number and take logs. That proves the square gain, including ties within a rank group.
+
+
+What the wash can undo. Fix a positive integer m. We’ll watch just the last m washes
+before a possible change of majority. Set
+
+                   aj
+        Aj =              ,      Pj = exp(−2k ln 2 Aj ),     Vj (y) = exp(−Aj y 2 )   (1 ≤ j ≤ m).
+               2(1 − aj )
+
+Measure the new signed excess X towards the side that was winning just before the wash.
+A change means X < 0. Next morning’s margin is |X|. Conditional on the string, the N
+independent signs have means q or −q and variance 1 − a. For t ≥ 0,
+                                                               √
+                       ln Ee−tX ≤ −tqz + (1 − a)t2 /2 + 4t3 /(3 N ).
+
+For one sign the first two derivatives of the log of its mean exponential at zero give the mean and
+variance. Differentiating once more gives the third centred moment under weights proportional
+to the exponential. Its absolute value is at most√eight since the sign differs from its weighted
+mean by at most two. Taylor’s remainder at −t/ N and addition over the signs give the line.
+                   √
+Put Z = min(z, B k). For a crossing, bound its indicator by e−tX and take t = qZ/(1 − a). For
+the other steps use
+                                   2            2                     2Aj qZ
+                          e−Aj X ≤ e−tX+t /(4Aj ) ,          t=                   .
+                                                                  1 + 2Aj (1 − a)
+
+                                                       157
+                                                                                            √
+The inequality is a square. Substitution gives, respectively,
+                                                        √     an upper bound exp(−A1 Z 2 +O( k))
+on the crossing probability and exp(−Aj+1 Z 2 + O( k))     √ on the mean of Vj (|X|) for j < m.
+Indeed z ≥ Z, Aj a/(1 + 2Aj (1 − a)) = Aj+1 and t = O( k). All constants here may depend on
+q, m, B.
+Choose H > 2 ln 2 m  j=1 Aj and then B with Am B > H. For large k each of those bounds, with
+                                                   2
+                   P
+
+index i = 1 or j + 1, is at most       √
+                                     eC k Pi Vi (y) + e−Hk
+for a fixed C > 0. Below the cutoff use the square gain and absorb its logarithmic error. Above
+it the last term suffices. This is why we never needed to count strings near unanimity accurately.
+Start at the final wash. Average its crossing bound over the previous wash,√ then the one before
+that. Each time replace the mean of Vj by the next bound. The factors eC k Pi are at most one
+for large k. After m washes the remaining Vm is at most one even for the worst starting string.
+Thus any specified wash in an echo history changes the vote with probability at most
+                                                              
+                                         √             m
+                          pk = exp mC k − 2k ln 2           Aj  + me−Hk .
+                                                       X
+
+                                                       j=1
+
+We may start in the distant past with ordinary strings and pass to the echo limit since the
+estimate is uniform. No independence between successive votes was used.
+
+
+Read the letter. Write opposite bits and follow them by L identical blanks. Count the wash
+on writing too. Each vote is wrong at the end with probability at most (L + 1)pk by adding
+the chances of a crossing. The two yes probabilities differ by at least 1 − 2(L + 1)pk . For any
+0<c<2 m     j=1 Aj , take L = ⌊2 ⌋. The error tends to zero, so eventually the distance exceeds
+                                ck
+          P
+
+our fixed tolerance and Wk > L. Now take m as large as we please. The partial sums increase
+to Λ(a). That proves the lower limit with the stated finite rooms. The order matters. We fixed
+the number of washes in the estimate before letting the deliveries grow.
+
+
 Which entries lose weight in a noisy tick? Take the row labelled (r, x) and the column
 labelled (u, y). Here r, u refer to the safe and x, y to the two strings of n memory bits. The
 same independent noise as in Theorem 24.6 acts on the memory. If the strings are 00 and 01,
@@ -7751,7 +7911,6 @@ safe alone doesn’t count. For d ≥ 1 the multiplier is at most (1 − 2p)2 , 
 is between zero and one. This is exact for d = 1. A fair coin kills every tie. So the weight lost is
 at least [1 − (1 − 2p)2 ] = 4p(1 − p) times the starting weight. Divide only if that weight was
 positive. This counts squares of entries. The entropy calculation still needs a proof.
-
 Theorem 24.8 (How much room keeping takes). [shown] Let F : S → S and let Z ⊆ S be the
 states holding the fixed value, with F (x) ∈ Z for every x. Let s1 , . . . , sN be distinct starts, L
 of them in Z, with F (s) = s for each start s ∈ Z. Let T ≥ 0 and suppose the promise: for all
@@ -7759,20 +7918,20 @@ starts s, s′ and 0 ≤ i, j < T , F (F i (s)) = F (F j (s′ )) ⇒ F i (s) = 
 
                                        |S| ≥ N + T (N − L).
 
-The bound is attained except when N > 0 and L = T = 0. In that case the exact minimum is
+                                                158
+The bound is attained except when N > 0 and L = T = 0. In that case the exact minimum is
 N + 1. For L = 1 the least number   of states is 1 + (T + 1)(N − 1), and a memory of B bits
 needs B ≥ log2 1 + (T + 1)(N − 1) .
                                  
 
 
 Proof. Walking back: if F i (s) = F j (s′ ) with i ≤ j ≤ T , then s = F j−i (s′ ), by applying the
-promise i times. Consider the positions (s, k) with 0 ≤ k ≤ T for each start s ∈     / Z, and (s, 0) for
+promise i times. Consider the positions (s, k) with 0 ≤ k ≤ T for each start s ∈      / Z, and (s, 0) for
 each start s ∈ Z: there are N + T (N − L) of them. Suppose F i (s) = F j (s′ ) for two positions,
-i ≤ j. If s, s′ ∈
-                / Z, then s = F j−i (s′ ), which lies in Z if j > i; so j = i and s = s′ . If s ∈ Z, then
+i ≤ j. If s, s′ ∈/ Z, then s = F j−i (s′ ), which lies in Z if j > i; so j = i and s = s′ . If s ∈ Z, then
+i = 0 and F (s) = s = F j (s′ ), so walking back j steps gives s = s′ . If s′ ∈ Z, then j = 0 = i
+               j
 
-                                                  155
-i = 0 and F j (s) = s = F j (s′ ), so walking back j steps gives s = s′ . If s′ ∈ Z, then j = 0 = i
 and s = s′ . So the positions give distinct states. For attainment, give each start in Z one state,
 fixed by F , and each other start a row of T + 1 states, the first being the start and the others
 in Z, with F walking the row and sending its last state to a start in Z (or to itself if L = 0
@@ -7805,7 +7964,7 @@ For T > 0 number the open preimages separately over each y with distinct indices
 Write i(x) for the index and b for the blank. Besides b, allow all index and time pairs with time
 in {1, . . . , T }. For each x use the cycle
 
-                (x, b) −→ (f (x), (i(x), 1)) −→ · · · −→ (f (x), (i(x), T )) −→ (x, b).
+                 (x, b) −→ (f (x), (i(x), 1)) −→ · · · −→ (f (x), (i(x), T )) −→ (x, b).
 
 At T = 1 the one ticket appears once. These cycles are disjoint since the pair (f (x), i(x))
 determines x. Fix everything else. This permutation works through T and uses exactly the
@@ -7814,21 +7973,23 @@ gives the two counts.
 
 Argued in Chapter 21.6 of the book.
 
-Theorem 24.10 (Least allowance for all finite continuations). [shown] Take any states, permitted
+
+
+                                                  159
+Theorem 24.10 (Least allowance for all finite continuations). [shown] Take any states, permitted
          c
 edges s →
         − t with real net charge c (use less supply), and a real reserve r(s) due on stopping.
 Include in the state any restrictions on future moves. A finite walk demands the sum of charges
 plus the reserve at its end. Include the empty walk. These demands are bounded above separately
 at every start if and only if there is a real function P with
-                                                                      c
-                           P (s) ≥ r(s),      P (s) ≥ c + P (t)   (s →
-                                                                     − t).
+                                                                   c
+                          P (s) ≥ r(s),     P (s) ≥ c + P (t)   (s →
+                                                                   − t).
 
 The least such function is the supremum of demands at each start.
 
-                                                 156
-Proof. Induct backwards from the reserve, adding the first edge charge to the bound on the
+Proof. Induct backwards from the reserve, adding the first edge charge to the bound on the
 remaining walk. Thus every such P bounds every demand. Conversely take the indicated
 suprema, which exist by boundedness and the empty walks. Those walks give the first inequality.
 Prepending an edge shows that P (s)−c bounds every demand at t, hence bounds their supremum.
@@ -7843,12 +8004,16 @@ contributes only one distinguishable value. With a free external clock selecting
 tations, for T ≥ 1 the first press still needs 1 + k, and the one-press construction followed by
 identities attains it. Thus the legal transformations matter even with the same observed rises
 and the same toll. The scalar inequalities by themselves do not produce a realization.
+
 Corollary 24.11 (Room after the last noise layer). [shown] For T ≥ 1 layers numbered 0
 through m = T − 1, let Sj , Nj be entropy before and after noise and Cj , Dj the corresponding
 coherences. Suppose
-            Nj − Sj = Cj − Dj ,    L ≤ Dj ≤ aCj ,     0 ≤ a ≤ 1,      Nm + Dm ≤ M.
+
+            Nj − Sj = Cj − Dj ,    L ≤ Dj ≤ aCj ,    0 ≤ a ≤ 1,        Nm + Dm ≤ M.
+
 If Nj ≤ Sj+1 + uj+1 − uj for j < m, then
-                            ((1 − a)T + a)L ≤ a(M − S0 + um − u0 ).
+
+                           ((1 − a)T + a)L ≤ a(M − S0 + um − u0 ).
 
 Proof. Every layer costs at least (1 − a)L in scaled units since a(Nj − Sj ) = aCj − aDj ≥
 (1 − a)Dj ≥ (1 − a)L. Before layer j take allowance a(M − Sj + um − uj ). It covers the charge
@@ -7865,19 +8030,22 @@ At a = 0 a positive length is impossible. The last comparison precedes decoding,
 be unital.
 
 Argued in Chapter H.1 of the book.
-Definition 24.12 (Two levers). [chosen] A two-lever box is a set S with a reading r : S → {0, 1, 2}
+
+
+                                               160
+Definition 24.12 (Two levers). [chosen] A two-lever box is a set S with a reading r : S → {0, 1, 2}
 and maps F, G : S → S with r(F (x)) = 0 if r(x) = 1 and r(F (x)) = r(x) otherwise, and
 r(G(x)) = 0 if r(x) = 2 and r(G(x)) = r(x) otherwise, with starts z, a, b reading 0, 1, 2. Rt
 is the set of states reached from a start by at most t pulls of F or G. The box keeps states
 apart through horizon T when F and G are each one-to-one on RT −1 . The levers commute when
 F (G(x)) = G(F (x)) for every x ∈ S.
+
 Lemma 24.13 (An idle lever that moves a start). [shown] Let T ≥ 1, let F be one-to-one on
 RT −1 , and suppose G(a) ̸= a. Then the 2T + 3 states a, G(a), b, F T z, F k a for 1 ≤ k ≤ T and
 F k G(a) for 1 ≤ k ≤ T − 1 are distinct and lie in RT . Likewise with the levers swapped when
 F (b) ̸= b. Commuting is not assumed.
 
-                                               157
-Proof. Put a′ = G(a); it reads 1, differs from a, and lies in R1 . If x ∈ Rt , y ∈ Ru , t + i ≤ T ,
+Proof. Put a′ = G(a); it reads 1, differs from a, and lies in R1 . If x ∈ Rt , y ∈ Ru , t + i ≤ T ,
 u + j ≤ T , i ≤ j and F i x = F j y, then cancelling F i times, each time on states of RT −1 , gives
 x = F j−i y; if x reads 1 and y reads 1 or 0, then j = i and x = y, since F j−i y reads 0 for j > i.
 This rules out every coincidence among the listed places that read 0. A repeat on one chain
@@ -7918,7 +8086,8 @@ Theorem 24.15 (A hidden exchange). [shown] Let T ≥ 1. Suppose the two levers c
 and keep states apart through T pulls. If G2 a = a ̸= Ga and F b = b, then |S| ≥ |RT | ≥ 3T + 2.
 A box of this size exists for every such T .
 
-Proof. Write Xi = F i a, Yi = F i Ga and Dj = Gj b. Count Xi , Yi for 0 ≤ i < T and Dj for
+                                                       161
+Proof. Write Xi = F i a, Yi = F i Ga and Dj = Gj b. Count Xi , Yi for 0 ≤ i < T and Dj for
 0 ≤ j ≤ T . These places lie in RT since the trip to Yi takes i + 1 pulls. Even including XT , all
 the X and Y places listed are distinct. Cancel matching final F pulls as in Lemma 24.13. Every
 predecessor used is in RT −1 . Unequal indices would leave a 1 equal to a 0, and equal indices on
@@ -7927,11 +8096,7 @@ the readings 2 and 0.
 Commutation gives GXi = Yi , GYi = Xi and F Dj = Dj . For i < T , F moves Xi , so it also
 moves Yi . Indeed, applying G to F Yi = Yi would give F Xi = Xi . Thus the first 2T places are
 disjoint from the T + 1 fixed places. If XT is outside the D row it supplies the remaining place.
-
-
-
-                                                       158
-Otherwise F XT = XT and hence F YT = YT . Now z must be extra. It differs from the three row
+Otherwise F XT = XT and hence F YT = YT . Now z must be extra. It differs from the three row
 starts by its reading. If z = Xi or z = Yi with 0 < i < T , the corresponding end at index T and
 its distinct predecessor are both in RT −1 by walking from z. Both map to that end under F , a
 contradiction. If z = Dj with 0 < j ≤ T , reach the earlier D places from b and the rest from z.
@@ -7951,7 +8116,7 @@ box be one-to-one on all of S.
  (a) If the levers commute, then |RT | ≥ 2T + 3, and some such box has |RT | = 2T + 3 at every
      horizon.
 
-  (b) Without commuting, some such box has |RT | = T + 3, the least Theorem 24.14(a) allows.
+ (b) Without commuting, some such box has |RT | = T + 3, the least Theorem 24.14(a) allows.
 
 Proof. (a) If G(a) ̸= a or F (b) ̸= b, Lemma 24.13 applies, since one-to-one on S is one-to-
 one on RT −1 . Otherwise: if F i a = F j a with i < j, canceling F i times gives a = F j−i a,
@@ -7972,7 +8137,9 @@ G(F (a)) = L1 .
 
 Argued in Chapter 21 of the book.
 
-Theorem 24.17 (The two-bit grid). [shown] Let r : S → {0, 1}2 (each bit set or cleared), F
+
+                                                   162
+Theorem 24.17 (The two-bit grid). [shown] Let r : S → {0, 1}2 (each bit set or cleared), F
 clear the first bit and keep the second (r(F x) = (0, r2 (x))), G clear the second and keep the first,
 with four starts, one for each reading. Let Rt be the states reached from the starts by at most t
 pulls, and suppose F and G are one-to-one on Rt for every t < T . Then
@@ -7983,9 +8150,7 @@ pulls, and suppose F and G are one-to-one on Rt for every t < T . Then
 The grid attains it for every t: the states blank and (i, j) ∈ N2 , with F (i, j) = (i + 1, j),
 G(i, j) = (i, j + 1), both fixing blank, the reading of (i, j) being whether i = 0 and whether
 j = 0, blank reading (0, 0), and starts blank, (0, 0), (1, 0), (0, 1). Its levers commute and are
-
-                                                   159
-one-to-one everywhere, and it reaches exactly {blank} ∪ {(i, j) : i + j ≤ t + 1} in t pulls, which
+one-to-one everywhere, and it reaches exactly {blank} ∪ {(i, j) : i + j ≤ t + 1} in t pulls, which
 has 1 + (t+2)(t+3)
             2      states.
 
@@ -8033,7 +8198,9 @@ many to survive that round. The gate requires height zero before the first upper
 criterion applies there. For the rewritable bit either next value is possible after every beginning.
 The table is unchanged in the first round and hence in every round.
 
-Proposition 24.20 (Counting the beginnings). [shown] Read only the count on d initially down
+
+                                                   163
+Proposition 24.20 (Counting the beginnings). [shown] Read only the count on d initially down
                                                                            Pmin(d,T ) T 
 cups. If at most one may turn up per tick, the unrestricted row has j=0               j beginnings
 through tick T . For d > 0, fixing the first turn at any tick t ≥ 1 leavesa copy of all histories on
@@ -8043,14 +8210,10 @@ Proof. Record the distinct turn ticks. Each subset of size at most d reconstruct
 extends by waiting. For a first turn at t, put zeros before t and add one to each count of the
 smaller row beginning at t. Subtraction inverts this construction. For simultaneous turns put
 one token per turn immediately before its tick mark, then park unused tokens after the last
-
-
-                                                   160
-tick. The d token positions among T + d places reconstruct every increase, even a repeated one.
+tick. The d token positions among T + d places reconstruct every increase, even a repeated one.
 Extra restrictions can only discard lists.
 
 Argued in Chapter 21 of the book.
-
 Proposition 24.21 (The counter and the heat can agree). [shown] Let E ⊆ I be the counted
 moves and c : I → N. There is d : I → [0, ∞) with d(i) ≥ 1 for every i ∈ E and d(i) ≤ c(i) for
 every i ∈ I if and only if c(i) ≥ 1 for every i ∈ E.
@@ -8058,7 +8221,6 @@ every i ∈ I if and only if c(i) ≥ 1 for every i ∈ E.
 Proof. If so, take d = c. Conversely 1 ≤ d(i) ≤ c(i) for i ∈ E.
 
 Argued in Chapter 21 of the book.
-
 Theorem 24.22 (Receipts cover the merges a run shows). [shown] Let f : S → S, u ∈ S,
 L ∈ N, and κ : S → N. Let D = {f t (u) : 0 ≤ t < L} be the states the run leaves from, and
 bill = t=0   κ(f t (u)). Suppose that whenever x =  ̸ y in D have f (x) = f (y), κ(x) ≥ 1 or
@@ -8075,13 +8237,11 @@ xy . So |M | ≤ x∈D κ(x) ≤ bill.
 
 
 Argued in Chapter 21 of the book.
-
 Example 24.23 (A parked box). [shown] On {no, yes} with f (no) = f (yes) = yes, κ(no) = 1,
 κ(yes) = 0, and u = no: for every L ≥ 1 the bill is 1, |M | = 0 for L = 1 and |M | = 1 for L ≥ 2,
 and the run ends in yes in both cases.
 
 Argued in Chapter 21 of the book.
-
 Proposition 24.24 (A running total in finite memory). [shown] Let S be finite and nonempty,
 c : I → N, and µ : S → N with µ(δ(s, i)) = µ(s) + c(i) for every s ∈ S and i ∈ I. Then c(i) = 0
 for every i. A total kept in the machine’s own finite state is honest only on states where adding
@@ -8091,7 +8251,6 @@ Proof. At a state s where µ is largest, µ(s) + c(i) = µ(δ(s, i)) ≤ µ(s). 
 equation has no instances, even with one instruction priced at 1.
 
 Argued in Chapter 21 of the book.
-
 Proposition 24.25 (The eight-state machine). [shown] Let S = Z/4×{0, 1} (four slots, each with
 a flag), the box being the flag, with moves stamp(k, b) = (k + 1, 1) at price 1, next(k, b) = (k + 1, b)
 at price 0, and jumpj (k, b) = (j, b) at price 2 for each j. Then S is finite, no move lowers the
@@ -8099,16 +8258,14 @@ flag, next is one-to-one, the biggest landing pile has size 2 for stamp and 4 fo
 the price of each move is log2 of its biggest pile. With starts the states with flag 0, it is a Thiele
 machine.
 
-Proof. stamp−1 (k + 1, 1) = {(k, 0), (k, 1)} and jump−1
+                                                  164
+Proof. stamp−1 (k + 1, 1) = {(k, 0), (k, 1)} and jump−1
                                                      j (j, b) = Z/4 × {b}. Only stamp raises the
 flag, and it costs 1.
 
 Argued in Chapter 21 of the book.
 
-
-
-                                                  161
-Theorem 24.26 (One move repeated). [shown] Let S be finite, f : S → S, s0 ∈ S with the
+Theorem 24.26 (One move repeated). [shown] Let S be finite, f : S → S, s0 ∈ S with the
 box down, and suppose the box is up at f n (s0 ) for every n ≥ N . Then there are m, n with
 f m (s0 ) ̸= f n (s0 ) and f m+1 (s0 ) = f n+1 (s0 ). No assumption that the box stays up elsewhere is
 used.
@@ -8159,14 +8316,13 @@ add their readings. Then s(n, a) = c log2 (n/a) with c = s(2, 1) ≥ 0. To reduc
 from a to b, 1 ≤ b < a, by a permutation of the joint state with k extra bits initially zero and
 finally unrestricted, the least k is ⌈log2 (a/b)⌉.
 
-Proof. Put G(n) = s(n, 1). Products give G(nm) = G(n) + G(m), hence G(1) = 0. For u ≤ v,
+
+                                                    165
+Proof. Put G(n) = s(n, 1). Products give G(nm) = G(n) + G(m), hence G(1) = 0. For u ≤ v,
 adjoin an unrestricted u-state part to a known v-state part. Relabel the uv states as u rows of v
 entries. All u allowed pairs fit in one row. Project onto rows. The resulting known row proves
 G(u) ≤ G(v). In particular c ≥ 0. For r ≥ 1, take j = ⌊r log2 n⌋. From 2j ≤ nr < 2j+1 we get
-
-
-                                                    162
-jc ≤ rG(n) ≤ (j + 1)c. Division by r and passage to the limit give G(n) = c log2 n, including
+jc ≤ rG(n) ≤ (j + 1)c. Division by r and passage to the limit give G(n) = c log2 n, including
 c = 0.
 Adjoining a completely unrestricted part and projecting it away gives two free steps in opposite
 directions on the counts, so s(na, a) = s(n, 1). Taking the product of (n, a) with (a, 1) gives the
@@ -8199,7 +8355,9 @@ Definition 25.1 (The strip game). [chosen] Fix S ≥ 1. Squares are the positive
 0 is permanently held and counts for nothing. A configuration is a finite set C ⊆ {1, 2, . . . }
 with |C| ≤ S; f = S − |C| is the number of free pennies. For k ≥ 1 write k − for the condition
 k = 1 or k − 1 ∈ C. The moves from C are: place k, when k ∈      / C, k − and |C| < S, giving
-C ∪ {k}; unplace k, when k ∈ C and k − , giving C \ {k}; and merge k, when k ∈ C, k ≥ 2 and
+C ∪ {k}; unplace k, when k ∈ C and k , giving C \ {k}; and merge k, when k ∈ C, k ≥ 2 and
+                                        −
+
 k−1 ∈ / C, giving C \ {k}. A play is a finite sequence of moves from ∅; its marks M are the
 number of merges in it, its ticks T its number of moves, and it reaches N when N belongs to
 some configuration along it. Nmax (S, M ) is the largest N reached by a play with at most M
@@ -8212,25 +8370,27 @@ classes, and within a class every configuration is reachable from every other wi
 Definition 25.2 (Pinned pennies, free reach, wall number). [chosen] Let C list the occupied
 squares. The total budget p ≥ |C| includes the pennies on those squares, leaving p − |C| spares.
 The set pinp (C) ⊆ C of pinned pennies and the free reach φp (C) are defined together by recursion
-on |C|. Put pinp (∅) = ∅ and φp (∅) = 2p − 1. For C =  ̸ ∅ let a = max C and C ′ = C \ {a}. If
+
+                                               166
+on |C|. Put pinp (∅) = ∅ and φp (∅) = 2p − 1. For C =
+                                                    ̸ ∅ let a = max C and C ′ = C \ {a}. If
 φp−1 (C ′ ) ≥ a − 1, the penny a is loose and
 
-                           pinp (C) = pinp (C ′ ),    φp (C) = φp (C ′ ).
+                            pinp (C) = pinp (C ′ ),        φp (C) = φp (C ′ ).
 
-                                                163
-Otherwise a is pinned and
+Otherwise a is pinned and
                                                                                     ′
-               pinp (C) = pinp−1 (C ′ ) ∪ {a},       φp (C) = a + 2 p−1−| pinp−1 (C )| − 1.
+              pinp (C) = pinp−1 (C ′ ) ∪ {a},         φp (C) = a + 2 p−1−| pinp−1 (C )| − 1.
 
 For S ≥ 2 and |C| ≤ S, with P = pinS (C), the wall number of C is
-                                
-                                2 − 1                                    if P = ∅,
-                                 S
-                                
-                     WS (C) =     c + 2S−1 − 1                            if P = {c},
-                                
-                                max 2S − 1, max P + 2S−2 − 1
-                                
+                              
+                              2 − 1                                      if P = ∅,
+                               S
+                              
+                   WS (C) =     c + 2S−1 − 1                              if P = {c},
+                              
+                              max 2S − 1, max P + 2S−2 − 1
+                              
                                                                           if |P | ≥ 2.
 
 The question asked of the top penny is whether the pennies below it, with one penny fewer in
@@ -8267,20 +8427,19 @@ loose and gives the full-board reach 23 − 1 = 7.
 
 Lemma 25.4 (One extra penny in the total allowance). [shown] For p ≥ |C|,
 
-             φp+1 (C) ≥ φp (C) + 2 p−| pinp (C)|       and       | pinp+1 (C)| ≤ | pinp (C)|.
+            φp+1 (C) ≥ φp (C) + 2 p−| pinp (C)|         and      | pinp+1 (C)| ≤ | pinp (C)|.
 
 Hence φp (C) ≥ x for every x ∈ C.
 
-Proof. Induct on |C|. For C = ∅, 2p+1 −1 = (2p −1)+2p . Otherwise let a = max C, C ′ = C \{a}
+
+
+                                                  167
+Proof. Induct on |C|. For C = ∅, 2p+1 −1 = (2p −1)+2p . Otherwise let a = max C, C ′ = C \{a}
 and t = | pinp−1 (C ′ )|. By induction φp−1 (C ′ ) < φp (C ′ ) and | pinp+1 (C ′ )| ≤ | pinp (C ′ )| ≤ t. If
 a − 1 ≤ φp−1 (C ′ ), the penny a is loose under both budgets and the claim is the induction
-
-
-
-                                                    164
-hypothesis for C ′ . If φp−1 (C ′ ) < a − 1 ≤ φp (C ′ ), it is pinned under p and loose under p + 1:
+hypothesis for C ′ . If φp−1 (C ′ ) < a − 1 ≤ φp (C ′ ), it is pinned under p and loose under p + 1:
 then | pinp+1 (C)| = | pinp+1 (C ′ )| ≤ t < t + 1 = | pinp (C)|, and
-                                                                     ′
+                                                                      ′
        φp (C) + 2 p−t−1 = (a − 1) + 2 p−t ≤ φp (C ′ ) + 2 p−| pinp (C )| ≤ φp+1 (C ′ ) = φp+1 (C).
 
 If φp (C ′ ) < a − 1, it is pinned under both: | pinp+1 (C)| = | pinp (C ′ )| + 1 ≤ t + 1 = | pinp (C)|,
@@ -8310,7 +8469,7 @@ and WS (C ′ ) ≤ max(2S − 1, WS (C) + u − 1) ≤ WS (C) + u.
 Let P ′ = {c}, so that WS (C ′ ) = c + 2u − 1; it is to be shown that WS (C) ≥ c + u − 1. By
 Lemma 25.3(iv) this holds whenever
 
-                               pinS (C) ̸= ∅   and       max pinS (C) ≥ c.                            (∗)
+                                pinS (C) ̸= ∅   and      max pinS (C) ≥ c.                              (∗)
 
 Let L′ = {y ∈ C ′ : y < c}. By Lemma 25.3(ii) and (i), c is pinned on top of L′ , pinS−1 (L′ ) = ∅
 and φS−1 (L′ ) = 2S−1 − 1 < c − 1.
@@ -8319,26 +8478,24 @@ above c on it: by Lemma 25.3(ii) the largest pinned penny of C is c or one of th
 Case x < c. Put L = L′ ∪ {x}. If φS−1 (L) < c − 1 then c is pinned on top of L, and stacking
 the rest of C gives (∗) again. Otherwise
 
-                        c − 1 ≤ φS−1 (L) and         pinS (L ∪ {c}) = pinS (L).                        (†)
+                         c − 1 ≤ φS−1 (L) and         pinS (L ∪ {c}) = pinS (L).                        (†)
 
 By Lemma 25.4 every element of L′ is at most φS−1 (L′ ) = 2S−1 − 1.
 If x ≤ 2S−1 , every element of L is at most 2S−1 . The set pinS−1 (L) is not empty, since
 otherwise φS−1 (L) = 2S−1 − 1 < c − 1 against (†). With t ≥ 1 elements, the largest at most
 2S−1 , it gives φS−1 (L) ≤ 2S−1 + 2S−1−t − 1 ≤ 2S−1 + u − 1, so c ≤ 2S−1 + u by (†), and
 WS (C ′ ) = c + 2u − 1 ≤ 2S − 1 + u ≤ WS (C) + u.
-If x > 2S−1 , then x is the top penny of L and x − 1 ≥ 2S−1 > φS−1 (L′ ), so pinS (L) =
+
+
+                                                   168
+If x > 2S−1 , then x is the top penny of L and x − 1 ≥ 2S−1 > φS−1 (L′ ), so pinS (L) =
 pinS−1 (L′ ) ∪ {x} = {x}. Since |L′ | ≤ S − 2, Lemma 25.4 gives φS−2 (L′ ) < φS−1 (L′ ) ≤ x − 1, so
 x is pinned on top of L′ under the budget S − 1 as well, φS−1 (L) = x + 2S−1−t − 1 with t ≥ 1,
-
-                                                   165
-and (†) gives c ≤ x + u. By (†) again pinS (L ∪ {c}) = {x}. Stack the pennies of C above c on
+and (†) gives c ≤ x + u. By (†) again pinS (L ∪ {c}) = {x}. Stack the pennies of C above c on
 L ∪ {c}. Either all of them are loose, pinS (C) = {x} and WS (C) = x + 2u − 1 ≥ c + u − 1; or
 the largest pinned penny of C is one of them, above c, and (∗) holds.
-
 Theorem 25.7 (The wall with marks). [shown] For S ≥ 2 and M ≥ 0,
-
                                   Nmax (S, M ) = 2S − 1 + M · 2S−2 ,
-
 and Nmax (1, M ) = 1. Hence a play with S ≥ 2 pennies that reaches N has at least ⌈(N − 2S +
 1)/2S−2 ⌉ marks. The exact minimum for the first visit to any target N ≥ 1 is max(0, ⌈(N −
 2S + 1)/2S−2 ⌉).
@@ -8376,17 +8533,18 @@ immediately before it to have already been occupied. Stopping at the first visit
 minimum.
 
 Argued in Chapter 22 of the book.
-
 Proposition 25.8 (The pinned pennies are a normal form). [shown] Call a play with zero marks
 free. Both placement and removal beside a held left neighbor are free. Fix one total allowance
 S ≥ 1 throughout, with |C| ≤ S.
 
-  (i) A free play from C to C ′ has pinS (C ′ ) = pinS (C).
+                                                    169
+  (i) A free play from C to C ′ has pinS (C ′ ) = pinS (C).
 
-                                                    166
- (ii) There is a free play from C to the configuration pinS (C).
+ (ii) There is a free play from C to the configuration pinS (C).
+
 (iii) Two configurations are joined by a free play exactly when their pinned sets are equal. In
       particular C is reached from ∅ by a free play exactly when pinS (C) = ∅.
+
  (iv) φS (C) is the largest square held along any free play from C.
 
 Proof. (i) is Lemma 25.5 at every move. It gives the upper half of (iv): along a free play φS is
@@ -8425,16 +8583,19 @@ further for every M . The check beside the chapter proves the theorem, Lemmas 25
 and 25.6 and Proposition 25.8 in Coq for every S ≥ 2 and every M , plays every game for S ≤ 5
 and the marks it can afford, and a search while writing went to S = 6 with one mark; none left
 the formula.
+
 Proposition 25.11 (A register that holds two answers mixed). [shown] Let h be any function on
 bit strings of a fixed length, ⊕ their bitwise sum, x0 a string and hk = hk (x0 ). A machine has two
 registers (r1 , r2 ), both zero at the start, and three kinds of move: ri ← ri ⊕ h(x0 ); ri ← ri ⊕ h(rj )
-for j ̸= i; and the erasure ri ← 0. Each move of the first two kinds is its own inverse. The ten
-moves
-                      r1 ⊕ h(x0 ), r2 ⊕ h(r1 ), r1 ⊕ h(x0 ), r1 ⊕ h(r2 ), r2 ⊕ h(r1 ),
-                  r1 ← 0, r1 ⊕ h(x0 ), r2 ⊕ h(r1 ), r1 ⊕ h(x0 ), r1 ⊕ h(r2 )
 
-                                                  167
-use one erasure and end in (h5 , h4 ); after the fifth the registers hold (h3 , h2 ⊕ h4 ).
+
+
+                                                  170
+for j ̸= i; and the erasure ri ← 0. Each move of the first two kinds is its own inverse. The ten
+moves
+                  r1 ⊕ h(x0 ), r2 ⊕ h(r1 ), r1 ⊕ h(x0 ), r1 ⊕ h(r2 ), r2 ⊕ h(r1 ),
+                   r1 ← 0, r1 ⊕ h(x0 ), r2 ⊕ h(r1 ), r1 ⊕ h(x0 ), r1 ⊕ h(r2 )
+use one erasure and end in (h5 , h4 ); after the fifth the registers hold (h3 , h2 ⊕ h4 ).
 
 Proof. The registers pass through (h1 , 0), (h1 , h2 ), (0, h2 ), (h3 , h2 ), (h3 , h2 ⊕ h4 ), (0, h2 ⊕ h4 ),
 (h1 , h2 ⊕ h4 ), (h1 , h4 ), (0, h4 ), (h5 , h4 ), using a ⊕ a = 0.
@@ -8482,16 +8643,16 @@ board contains ek , so u = v ′ + ek with v ′ ∈ V ′ , and u + ek = v ′ 
 correspondence, attach a formal label to each query answer in the restricted register model of
 Proposition 25.11. The input supplies e1 . For k ≥ 2 a query for ek must use a different register
 holding ek−1 alone. Represent each register by the sum of labels added to it, canceling equal
-labels in pairs. An addition of one register into another preserves their span. A query is the
+
+                                                    171
+labels in pairs. An addition of one register into another preserves their span. A query is the
 update above with W the span of the unchanged registers and u the old destination. Erasing the
 destination gives W , a hyperplane or the same board. Thus a labeled run gives a mixing play
 with at most as many marks as erasures. If a register ends with label ek alone then k is whole.
-
-
-                                                    168
-Evaluating the labels at actual strings hj preserves each of these updates. Inferring a label from
+Evaluating the labels at actual strings hj preserves each of these updates. Inferring a label from
 equality of evaluated strings additionally requires ruling out coincidences among the allowed
 sums. The strip game of Definition 25.1 is the mixing game on boards spanned by unit vectors.
+
 Theorem 25.14 (With nothing erased, mixing reaches no further). [shown] Let V be a board
 reached by a play of the mixing game with no marks. Then there is a set B ⊆ {1, . . . , n} with
 |B| = dim V such that the projection of V onto the coordinates in B is one to one and B is a
@@ -8499,6 +8660,7 @@ configuration the strip game reaches with S pennies by places and unplaces alone
 whole on V belongs to B. Hence:
 
   (i) an answer whole on V is at most 2S − 1;
+
  (ii) if V is spanned by unit vectors, then V = ⟨ek : k ∈ B⟩, a configuration of the strip game
       reached without a merge.
 
@@ -8513,7 +8675,9 @@ is a penny. Say the gate at k is open when k = 1 or k − 1 is a whole penny. Th
 moves on tables, each needing the gate at k open:
 
    • place k, when k is absent and |P | < S: k becomes a penny with rk = ek ;
+
    • remove k, when k is a whole penny: it and its register are dropped;
+
    • join (k, A), when k is absent, ∅ ̸= A ⊆ P and k − 1 ∈
                                                          / A: ek is added to rp for each p ∈ A,
      so k becomes a ghost with support A.
@@ -8533,14 +8697,15 @@ remove when k is whole, and otherwise is called a leave of k. If U is the board 
 U → V ′ is nothing when k is absent on V ′ , a place when k is whole on V ′ , and otherwise
 V ′ = {u + φ(u)ek : u ∈ U } for a nonzero linear φ : U → F2 with φ(ek−1 ) = 0, which is the join
 (k, A) with A = {p : φ(rp ) = 1}. So it is enough to prove the following.
-Taking a leave out. Let a sequence Π of places, removes and joins lead from the empty table to a
+
+
+                                                  172
+Taking a leave out. Let a sequence Π of places, removes and joins lead from the empty table to a
 table T with pennies P , registers rp and board V , and let V → V ′ be a leave of k. Then some
 sequence of places, removes and joins leads from the empty table to a table with board V ′ .
 Suppose first that k is a ghost. Strike its join out of Π. By (b) no later move was at k or k + 1;
 every other later move finds its gate open, its square absent or whole and its support among the
-
-                                                  169
-pennies as before, since the only change is that coordinate k of every register is 0. The table
+pennies as before, since the only change is that coordinate k of every register is 0. The table
 reached is T with coordinate k cleared, and its board is V ′ .
 Suppose instead that k ∈ P . Since k is mixed, rk = ̸ ek , so some ghost has k in its support. Let
 b be the one that joined first, A = Ab , and split Π = Π0 · join(b, A) · Π1 . For a table with penny
@@ -8591,14 +8756,12 @@ removes and joins. Let B be its pennies. By (c), B is reached in the strip game 
 Every whole answer is a penny, and (i) is Theorem 25.7 with M = 0. If V is spanned by unit
 vectors it is spanned by the ek whole on it, which are |B| in number and lie in B.
 
-Remark 25.15 (The book’s machine). Consider the restricted model with named registers and
+                                                 173
+Remark 25.15 (The book’s machine). Consider the restricted model with named registers and
 independent answer labels. The only updates are queries: flip e1 into any row, or flip ek into
 a row distinct from a source holding ek−1 alone. There are no wipes or row additions in this
 paragraph. Every finite run from blank has another run from blank with the same final value in
-
-
-                                                 170
-each named register, in which no query cancels a bit out of a mixture. A query taking a singleton
+each named register, in which no query cancels a bit out of a mixture. A query taking a singleton
 to zero remains permitted.
 To see this, take the first cancellation from a mixture and call the bit removed a. If a was not
 the first occupant of this row since its last blank, omit its addition and removal. Between them
@@ -8645,19 +8808,20 @@ I’ve covered in column 1?
 
 Suppose you see two ones under the pennies. Only your row could have put the one under 2.
 Only mine could have put the one under 3. So I picked both. Your 1 and my 1 canceled: you can
-tell me there’s a zero under my thumb. Try to make 1 alone. You’d need both penny columns
+
+                                              174
+tell me there’s a zero under my thumb. Try to make 1 alone. You’d need both penny columns
 off, which says I picked neither row. That makes box 1 zero too. Both rows touch 1 and neither
 selection nor addition will give us a whole 1. On this table a penny names a row even when that
 row holds a mixture.
-
-                                              171
-Here’s the general rule for the table. Write P for the set of squares where we’ve put pennies. In
+Here’s the general rule for the table. Write P for the set of squares where we’ve put pennies. In
 each penny column exactly one row has a one; at every other penny that row has zero. Call
 the row named by p the word rp . There may be any number of bits outside the penny columns.
 Choose any rows, including none, and add them bit by bit: an odd number of ones gives one, an
 even number gives zero. The list of possible sums is the span V . Take any word v on that list.
 At penny p you can read straight off whether rp was used. Its bit vp is one if the row was used
 and zero otherwise. Here’s the whole reconstruction in one line:
+
                                           v=
                                                X
                                                      vp rp .
@@ -8698,14 +8862,17 @@ the whole answer k − 1, except that box 1 has the input for a neighbor.
 
   • Put a penny on a box that occurs in no row yet, using a spare row. Give that row the
     single bit at the new penny.
-  • Remove a whole penny. Its row held only its own bit, so the box is now absent everywhere.
-  • Pick a fresh box and a nonempty selection of rows. Switch its bit on in each of those rows;
-    this is a join. Keep the row supplying the predecessor out of the selection, so it can still
-    authorize the next flip. The fresh box now occurs in the selected rows but has no penny of
-    its own. It’s a ghost, and its support is the set of row names you picked.
 
-                                               172
-Consider our two-row history. Omit the join of 1 to both rows at the end and you get two
+
+                                               175
+   • Remove a whole penny. Its row held only its own bit, so the box is now absent everywhere.
+
+   • Pick a fresh box and a nonempty selection of rows. Switch its bit on in each of those rows;
+     this is a join. Keep the row supplying the predecessor out of the selection, so it can still
+     authorize the next flip. The fresh box now occurs in the selected rows but has no penny of
+     its own. It’s a ghost, and its support is the set of row names you picked.
+
+Consider our two-row history. Omit the join of 1 to both rows at the end and you get two
 ordinary pennies sitting on 2 and 3. The same trick works with joins in the middle of a history.
 Once a ghost bit is in a row none of the three instructions can remove it. A join works only at a
 fresh box, and a row carrying a ghost can’t be removed as a whole penny. If you skip its join
@@ -8748,15 +8915,15 @@ get back the middle column. You can run the instructions from blank to get the r
 without wiping anything. These are the two jobs the proof needs to do.
 Here’s the general replay. On the original history, put a bookmark just before its first join that
 put a ghost in row k. Call the ghost b and the set of rows that took it A, including k. At the
-bookmark k is still whole. After the join, none of the rows in A can be removed; they all carry b.
+
+                                                176
+bookmark k is still whole. After the join, none of the rows in A can be removed; they all carry b.
 In particular there can be no later placement or removal at k, and no later move can use k as its
 whole predecessor.
 Start at the bookmark and do only the later placements and removals, skipping the bookmarked
 join and all later joins. You arrive at the original final penny positions with only the ghosts from
 before the bookmark. Penny k is whole now. Its gate is open: the actual query was legal on the
-
-                                                173
-final board, and omitting joins cannot spoil its whole predecessor. Remove k. Run those later
+final board, and omitting joins cannot spoil its whole predecessor. Remove k. Run those later
 placements and removals backward. Each still has its guard because none used k as a guard,
 and none touched k itself. Leaving one fewer penny on the strip can’t exhaust the room. At the
 bookmark’s positions, with k gone, place b. Its gate was open at the bookmarked join, and its
@@ -8798,17 +8965,17 @@ This finishes the construction for one query and hence for any finite play from 
 wipe. Adding one whole row into another never changes the list of obtainable words. A guarded
 bit flip is the query we just handled. We end with one legally reachable penny per independent
 row, and the pennies cover all the whole answers present at that moment together. The empty
-table covers the case of no registers; one register needs no exception either. You may have
+
+
+                                                177
+table covers the case of no registers; one register needs no exception either. You may have
 noticed we put 7 down twice in the replay. We’ve kept the room limit and paid no marks. We
 certainly haven’t kept the clock.
 
 Proposition 25.16 (A ceiling with marks). [shown] An answer whole on a board reached by a
 play of the mixing game with at most M marks is at most (M + 1) 2S − 1.
 
-
-
-                                                174
-Proof. Induct on M ; the case M = 0 is Theorem 25.14. Let the first mark of the play lead from
+Proof. Induct on M ; the case M = 0 is Theorem 25.14. Let the first mark of the play lead from
 Vτ −1 to Vτ , and put H = 2S . A coordinate is nonzero on a board only after a query at it, and
 a query at k ≥ 2 needs k − 1 whole; so by Theorem 25.14 every coordinate that is nonzero on
 some board up to Vτ is at most H. For t ≥ τ let Ut be Vt with the coordinates 1, . . . , H cleared.
@@ -8826,7 +8993,7 @@ with T = {a}, {c + 1, c + 2, . . . } and {c, c + 1, . . . }.
 Let P be a space and p ≥ dim P a budget. Put f = p − dim P , A(P ) = {j : ej ∈ P },
 
   Rp (P ) = {1, . . . , 2f } ∪             {j + 1, . . . , j + 2f },       φp (P ) = max A(P ) ∪ {0} + 2f − 1.
-                                   [                                                                  
+                                   [                                                               
 
                                  j∈A(P )
 
@@ -8835,7 +9002,7 @@ on top X. Put frp (0) = 0. Otherwise let a = top X, X ◦ = {v ∈ X : va = 0}, 
 and R′ = Rp−1 (P ′ ). If φp−1 (P ′ ) ≥ a − 1 the square a is loose in X and frp (X) = frp (πa X).
 Otherwise a is pinned in X and
 
-                              frp (X) = P ′ + ⟨πR′ (w)⟩                for any w ∈ X \ X ◦ ,
+                           frp (X) = P ′ + ⟨πR′ (w)⟩                   for any w ∈ X \ X ◦ ,
 
 and a is pure if ea ∈ frp (X). Write dp (X), fp (X), Ap (X), Rp (X) and φp (X) for dim P , p−dim P ,
 A(P ), Rp (P ) and φp (P ) with P = frp (X). The number φp (X) is the reach of X and Rp (X) is
@@ -8855,21 +9022,21 @@ p − 1 and one vector with squares among those of X is added. So dim P ′ ≤ 
 which is what Rp−1 (P ′ ) and φp−1 (P ′ ) need, and P ′ has no square at or above a. That the
 pinned case does not depend on w is part of Lemma 25.18(i). In the pinned case πR′ (w) has ath
 coordinate 1, because no element of R′ exceeds φp−1 (P ′ ) + 1 < a. So dim frp (X) = dim P ′ + 1,
-the vectors of frp (X) with ath coordinate 0 are those of P ′ , the number f = fp (X) equals
+
+                                                             178
+the vectors of frp (X) with ath coordinate 0 are those of P ′ , the number f = fp (X) equals
 fp−1 (X ◦ ), and A(P ′ ) ⊆ Ap (X) ⊆ A(P ′ ) ∪ {a}. Hence, in the pinned case,
 
-            Rp (X) = R′ ,                                     φp (X) = φp−1 (X ◦ )      if a is not pure,
-                          ′
-                                                                                                                 (‡)
+            Rp (X) = R′ ,                         φp (X) = φp−1 (X ◦ )    if a is not pure,
+                         ′
+                                                                                                   (‡)
             Rp (X) = R ∪ {a + 1, . . . , a + 2 }, φp (X) = a + 2 − 1 if a is pure.
-                                                        f                        f
+                                             f                    f
 
 
 In the loose case Rp (X) = Rp (πa X) and φp (X) = φp (πa X). From the formulas, no element of
 Rp (X) exceeds φp (X) + 1, and Rp (X) contains every square s with max(Ap (X) ∪ {0}) < s ≤
-
-                                                             175
-φp (X) + 1. On the board spanned by the ek with k in a configuration C of the strip game the
+φp (X) + 1. On the board spanned by the ek with k in a configuration C of the strip game the
 walk is Definition 25.2: every pinned square is pure, the frozen part is spanned by the pinned
 pennies and the reach is the free reach.
 For a pinned choice that really can be made two ways, take p = 2 and X = ⟨e4 , e8 ⟩. At a = 8
@@ -8913,17 +9080,15 @@ top(U + ⟨z⟩) in (ii) and (iii), and m = top U in (iv). For m = 0 every space
 all four are immediate. Let m ≥ 1 and suppose all four hold whenever the top is below m.
 (i). Let a = top X = m. By (i) for X ◦ , πR′ (X ◦ ) = P ′ ; since w is determined up to a
 vector of X ◦ , πR′ (w) is determined up to a vector of P ′ , and the definition is sound. If a
-is pinned, then by (‡) the sets R and R′ differ only above a, where X has no square, so
+
+                                                 179
+is pinned, then by (‡) the sets R and R′ differ only above a, where X has no square, so
 πR (X) = πR′ (X ◦ ) + ⟨πR′ (w)⟩ = frp (X). If a is loose, then frp (X) = frp (πa X) = πR (πa X) by (i)
 for πa X, with R = Rp (πa X) = Rp (X); so it is enough that a ∈ R. Every pure square of P ′ is
 below a and a ≤ φp−1 (P ′ ) + 1, so a ∈ R′ = Rp−1 (X ◦ ). And πa X = X ◦ + ⟨πa (w)⟩ has top below
 m, so Rp−1 (X ◦ ) ⊆ Rp (πa X) by (ii).
 (ii). Let Z = U + ⟨z⟩ and b = top Z = m, and let P ′ , R′ , φ′ belong to Z ◦ under the budget p.
-
-
-
-                                                 176
-Suppose b ∈
+Suppose b ∈
           / supp U . Then z ∈ / U and Z ◦ = U . If b is loose in Z, then Rp+1 (Z) = Rp+1 (πb Z) and
 πb Z = U +⟨πb (z)⟩ has top below m, so (ii) applies. If b is pinned in Z, then Rp+1 (Z) ⊇ R′ = Rp (U )
 by (‡).
@@ -8974,20 +9139,19 @@ and (iv) below m, d′ ≤ t and φ′ ≥ φ′′ + 2 p−1−t .
 
    • b loose under p. Then it is loose under p + 1, and (iv) for πb U is the claim.
 
-   • b pinned under p and under p + 1. Here fp (U ) = p − 1 − t. If b is pure under p it is pure
+                                                 180
+   • b pinned under p and under p + 1. Here fp (U ) = p − 1 − t. If b is pure under p it is pure
      under p + 1, by the argument for the second case under b ∈ supp U in (ii), with z = 0, and
                           ′
      φp+1 (U ) = b + 2 p−d − 1 ≥ b + 2 p−t − 1 = φp (U ) + 2 p−1−t . If it is not pure under p, then
      φp (U ) = φ′′ and φp+1 (U ) ≥ φ′ ≥ φ′′ + 2 p−1−t .
 
-
-
-                                                 177
-   • b pinned under p and loose under p + 1. Then φ′′ < b − 1 ≤ φ′ and frp+1 (U ) = frp+1 (U ◦ +
+   • b pinned under p and loose under p + 1. Then φ′′ < b − 1 ≤ φ′ and frp+1 (U ) = frp+1 (U ◦ +
      ⟨πb (w)⟩) for w ∈ U \ U ◦ . If b is pure under p, then by (§) and (ii) the space U ◦ + ⟨πb (w)⟩
      is U ◦ + ⟨ρ⟩ with supp ρ ⊆ Rp (U ◦ ), so by (iii) and (iv) below m
                                                       ′
                φp+1 (U ) = φp+1 (U ◦ ) ≥ φ′ + 2 p−d ≥ b − 1 + 2 p−t = φp (U ) + 2 p−1−t .
+
       If b is not pure under p, then φp (U ) = φ′′ and, by (ii) below m, φp+1 (U ◦ + ⟨πb (w)⟩) ≥
       φ′ ≥ φ′′ + 2 p−1−t .
 
@@ -9027,15 +9191,18 @@ If pinned, both frozen parts are P ′ + ⟨πR′ (w)⟩. If loose, they are th
 again a is loose in both or pinned in both. If pinned, the frozen parts are P ′ + ⟨πR′ (u)⟩ and
 P ′ + ⟨πR′ (u + ek )⟩ with R′ = Rp−1 (W ), and k ∈ R′ by Lemma 25.19, so they are equal. If loose,
 they are those of W + ⟨πa (u)⟩ and W + ⟨πa (u) + ek ⟩, equal by induction.
-The last sentence follows because a query at k leaves the board as it is or passes from some
+
+
+
+                                                181
+The last sentence follows because a query at k leaves the board as it is or passes from some
 W + ⟨u⟩ to W + ⟨u + ek ⟩ with ek−1 ∈ W when k ≥ 2, as noted after Definition 25.13.
 
 With S registers and no mark this gives the first part of Theorem 25.14 a second time, by another
 road: the zero board has reach 2S − 1, queries leave the reach alone, and by Lemma 25.19 no
 whole answer is past it.
 
-                                                178
-Lemma 25.21 (Playing a board down). [shown] Call a sequence of queries free, and say it
+Lemma 25.21 (Playing a board down). [shown] Call a sequence of queries free, and say it
 stays within (p, N ) if every space along it has dimension at most p and no square above N . Let
 dim X ≤ p and Q = frp (X).
 
@@ -9079,16 +9246,14 @@ frp (πa X) = Q.
 (iv) The sequence of (iii) stays within dimension p + 1, so Lemma 25.20 applies with the budget
 p + 1 at each of its queries.
 
-Proposition 25.22 (The frozen part is a normal form). [shown] Let V and V ′ be boards of the
+                                                182
+Proposition 25.22 (The frozen part is a normal form). [shown] Let V and V ′ be boards of the
 mixing game with S registers.
 
   (i) A play without marks leads from V to V ′ exactly when frS (V ) = frS (V ′ ). In particular V
       is reached from the zero board without a mark exactly when frS (V ) = 0.
 
-
-
-                                                179
- (ii) No answer whole on a board that a play without marks reaches from V is larger than φS (V ),
+ (ii) No answer whole on a board that a play without marks reaches from V is larger than φS (V ),
       and if 1 ≤ φS (V ) ≤ n some such board holds φS (V ) whole.
 
 Proof. A query is undone by a query. By Lemma 25.20 a play without marks keeps frS , and by
@@ -9133,15 +9298,16 @@ ec ∈ frS (H) = L + ⟨πR′ (w)⟩ and L = πR′ (X0 ),
 
 Put X1 = πc (Hc ) = X0 + ⟨w + ec ⟩ = X0 + ⟨ρ⟩. By Lemma 25.18(iii), frS (X1 ) = frS (X0 ) = 0. So
 X1 is blank, and its squares are at most 4u.
-The part of V below c. Let Z = π≥c V . Since c − 1 ≥ top P , Lemma 25.18(v) gives frS (Z) =
+
+
+                                               183
+The part of V below c. Let Z = π≥c V . Since c − 1 ≥ top P , Lemma 25.18(v) gives frS (Z) =
 P . Also Z ⊇ π≥c H = X1 , and dim Z ≤ dim X1 + 1 because H is a hyperplane of V . By
 Lemma 25.18(v) for Z, the space π>a Z has top a and G = (π>a Z)◦ has frS−1 (G) = P<a . The
 squares of X1 are below a, so X1 = π>a (X1 ) ⊆ G; and dim G = dim π>a Z − 1 ≤ dim X1 . So
 G = X1 , and by Lemma 25.21(iv) frS (P<a ) = frS (frS−1 (X1 )) = frS (X1 ) = 0.
 
-
-                                               180
-Lemma 25.26 (A lone pin moves one step at most). [shown] In Lemma 25.25 let V be a lone
+Lemma 25.26 (A lone pin moves one step at most). [shown] In Lemma 25.25 let V be a lone
 pin, frS (V ) = ⟨ea ⟩. Then c ≤ a + u.
 
 Proof. Here RS (V ) = {1, . . . , 2u} ∪ {a + 1, . . . , a + 2u}, so by Lemma 25.18(i) every square of V
@@ -9167,9 +9333,7 @@ c − 1 ≤ φS−1 (Y ) = a + 2 S−2−dim Q − 1 ≤ a + u − 1.
 Theorem 25.27 (The wall of the mixing game). [shown] Let S ≥ 2, and let h(S, M ) be the
 largest answer whole on a board reached by a play of the mixing game with S registers and at
 most M marks, with n as large as needed. Then h(S, 0) = 2S − 1 and
-
                          h(S, M ) = 2S − 1 + (M + 1) 2S−2             (M ≥ 1).
-
 Hence a play that holds an answer N > 2S −1 whole has at least max 1, ⌈(N −2S +1)/2S−2 ⌉−1
                                                                                                          
 
@@ -9190,14 +9354,12 @@ with m = mt .
 
  (a) φS (Vt ) ≤ Bm .
 
- (b) If m ≥ 1 and Vt is anchored at c, then c ≤ (m + 3)u.
-
+                                                   184
+ (b) If m ≥ 1 and Vt is anchored at c, then c ≤ (m + 3)u.
   (c) No square of Vt exceeds Bm + 1. If m = 0 then frS (Vt ) = 0, and if m ≥ 1 no square of
       frS (Vt ) exceeds Bm−1 + 1.
 
-
-                                                   181
-Induct on t. For t = 0 the board is zero and its reach is 2S − 1 = B0 .
+Induct on t. For t = 0 the board is zero and its reach is 2S − 1 = B0 .
 Let Vt → Vt+1 be a query. By Lemma 25.20 the frozen part, the reach and the free squares do
 not change, so (a), (b) and the second half of (c) pass to Vt+1 . By Lemma 25.18(i) a square of
 Vt+1 is a square of the frozen part or a free square; the first is at most Bm + 1 by (c), and the
@@ -9243,14 +9405,13 @@ place it proves, by induction on top Z, that frq (Z) = frq πRp (U ) Z whenever 
 and dim Z − dim U ≤ q − p, which with U = Z and q = p + 1 is Lemma 25.21(iv). It proves
 Proposition 25.12 as well, with the ladder of Theorem 25.7 played on registers, for the machine
 with no move that adds one register into another: for every S ≥ 2 and every M a sequence of its
-moves with M erasures ends with hN alone in a register for N = h(S, M ). Every such sequence
+
+                                                185
+moves with M erasures ends with hN alone in a register for N = h(S, M ). Every such sequence
 is a play, so the game reaches h(S, M ) too. And it proves the count of marks: an answer N with
 BM −1 < N ≤ BM and M ≥ 1 is held alone by that machine with exactly M erasures, and by
 neither machine with fewer; and the same of plays of the game and their marks. For the machine
-
-
-                                                182
-that may also add one register into another, with any number S ≥ 1 of registers, one register
+that may also add one register into another, with any number S ≥ 1 of registers, one register
 being treated apart, it derives the wall 2S − 1 with nothing erased and the ceiling (M + 1)2S − 1
 of Proposition 25.16; for the game it derives that ceiling when S ≥ 2. What a chain costs
 pennies is Theorem 25.7, proved in Coq in monograph/checks/ch22_toll.v; setting the two
@@ -9301,13 +9462,13 @@ one another at no cost, the same search finds fewer ticks past N = S(S + 1)/2: 1
 S = 3, N = 7.
 
 
-25.2    How soon can a register show the answer?
+
+                                              186
+25.2    How soon can a register show the answer?
 
 Remember putting 7 down twice in the table replay? Let’s count every trip this time. Start
 with S empty rows; give them names so you can follow the same row all afternoon. One tick
-
-                                              183
-flips one bit in one row. For bit j > 1, a different row must hold the whole predecessor j − 1.
+flips one bit in one row. For bit j > 1, a different row must hold the whole predecessor j − 1.
 The input authorizes bit 1. No wipes this time, and put the whole-row button away. Stop as
 soon as any row holds just the bit you asked for.
 Watch one row go from a whole 3 to a whole 5. You might put 5 in before you take 3 out, or
@@ -9331,7 +9492,6 @@ can’t shorten that trip. This row contributes at least 1 + 2(d − 1) = 2d −
 no assignment contributes zero to our lower count. If u rows received assignments, the d’s sum
 to k and we subtract one for each of those u rows. No tick has been counted in two rows, so
 t ≥ 2k − u. Since u ≤ k and u ≤ S, both k and 2k − S are floors:
-
                                         t ≥ max(k, 2k − S).
 
 
@@ -9354,12 +9514,12 @@ sweep, taking the low pennies off from right to left bought three new squares be
 the lift of 5. The block 8, 9 then bought one more square beyond 9.
 Try any positive stock S. First fill a block of S consecutive squares after the input. In a block
 of length r, keep the right endpoint and lift the other r − 1 pennies from right to left. After
-each lift put the freed penny one square beyond the current right end. Each lift still has its left
+
+                                                187
+each lift put the freed penny one square beyond the current right end. Each lift still has its left
 neighbor, with the previous anchor or the input standing just before the block. Each placement
 has the rightmost penny to build from. The new block beyond the anchor has length r − 1. Stop
-
-                                                184
-when the block has just one penny. The successive blocks have added S, S − 1, . . . , 1 squares.
+when the block has just one penny. The successive blocks have added S, S − 1, . . . , 1 squares.
 Up to answer S there was one tick per arrival. Each further square took exactly two more ticks.
 So the floor is attained for every 1 ≤ k ≤ S(S + 1)/2, including stock one and answer one.
 With four rows that settles the first ten answers. With five it settles the first fifteen, ending
@@ -9407,10 +9567,7 @@ supposed shortest trip.
 Here’s a count to compare if you make the cards yourself. Each pair of columns gives a tick and
 the number of new cards at that tick. There are four pairs across the page.
 
-
-
-
-                                               185
+                                               188
              Tick    New      Tick      New       Tick      New      Tick       New
                 0       1       10     3,899        20   125,611       30    287,202
                 1       1       11     6,828        21   146,719       31    295,631
@@ -9464,7 +9621,7 @@ the two games take exactly the same time. Here are the last three readings.
                                   five registers 89 97 105
                                    five pennies 91 99 109
 
-                                               186
+                                               189
 Make five piles of slips on the table and number the piles. The first five instructions below put
 a 1 in the first pile, a 2 in the second, and so on through 5. Try the next instruction, (2, 6).
 There’s a 5 by itself in pile five, so you may put a 6 in pile two. That pile now holds both 2 and
@@ -9515,7 +9672,7 @@ there’s always a first circle. Every copied picture now has at most two slips 
 Take two consecutive pictures of a row. Use the last circle at or before the first picture and
 the next circle at or after the second, if there is one. Their slips give one list you can use on
 
-                                                    187
+                                                    190
 both pictures: at a circle its own slip survives; away from a circle these are exactly the ends we
 used to make our copy. If the row stayed put in the original, it stays put in the copy. In the
 one row that moved, either the flipped slip is on the list and the same flip appears, or the two
@@ -9567,7 +9724,7 @@ To get your hands back on the moves, keep the first board you find with your ans
 Through answer 28 the penny plays already attain the five-row times. For 29 and 30 you can
 start at the indicated layer. For 31, try the moves from layer 104; one gives you 31 at tick 105.
 
-                                                188
+                                                191
 Walk back one layer at a time. A flip is legal backwards because its key sat in a different row
 and didn’t move. Try the flips on your five named piles, sorting a copy only to look up its layer.
 Keep one flip that goes down a layer. At tick zero the piles are empty. Read your list backwards
@@ -9618,7 +9775,7 @@ and 6 with 7 in 18 and 17, do D(18, 17, 20; 16, 19) and undo both preparations. 
 P7 in 19. Put the product of 8 with 9 in 17, do D(10, 11, 17; 19, 18) and undo the preparation.
 Six gates leave the product of 8 through 11 in 18. Wire 17 is blank.
 
-                                                  189
+                                                  192
 Put the product of 12 with 13 in 17, do D(14, 15, 17; 18, 20) and undo the preparation. Call this
 six-gate stretch A. It toggles 20 by the product of 12 through 15. For B do
 
@@ -9671,7 +9828,7 @@ Follow the downstairs 2. It sits still, goes upstairs, then goes to 5. The upsta
 comes downstairs and sits still. Every other visitor stays on the same floor, so the last turn
 undoes the first.
 
-                                                        190
+                                                        193
 Do that exchange. Then exchange the downstairs 5 and the upstairs 2 by the same trick with 5
 in the middle test and the turns reversed. We’ve used six moves. Both 2 and 5 have changed
 places and everybody involved is on the wrong floor. Move seven changes floors wherever my
@@ -9724,7 +9881,7 @@ n and each spare place above that row to a common hook. Following strings upward
 every place to the hook, with just one choice at each step. We’ve got a tree.
 
 
-                                                191
+                                                194
 Walk down each string and back up it. At each fork visit the children in increasing order,
 finishing each visit before starting the next. At the hook take row n in order, then the spares in
 row order, then begin again. Each visit consists of going down, visiting each child, and coming
@@ -9778,7 +9935,7 @@ tests. Induction proves restoration, and at depth d = ⌈log2 max(1, q)⌉ the c
 4d + 4(4d − 1)/3, by four smaller calls and four products. This is the three-register trick of
 Ben-Or and Cleve.
 
-                                                192
+                                                195
 To exchange two addresses that differ in one bit, flip that bit when the rest match. For more
 differences, change one differing bit at a time to draw a path. Exchange neighbours all the way
 along the path, then retrace all but the last exchange. The first value travels to the far end and
@@ -9830,7 +9987,7 @@ q1 < · · · < qS = N be its survivors, q0 = 0, di = qi+1 − qi and Gi = {qi +
 a survivor; no square is placed twice, so a penny that comes off never returns. Call a removal
 clean when the square to its left is held at that moment, whatever the move was called, and
 
-                                                193
+                                                196
 a true merge otherwise; true merges are merges, so their number ti on squares of Gi satisfies
   i ti ≤ M .
 P
@@ -9893,7 +10050,7 @@ F (0, S) = G(0, S) = 0, by F (1, S) = 1 for S ≥ 1, and by
 
 
 
-                                                     194
+                                                     197
 with the value ∞ in every case not listed. For M ≥ 0 put
 
                                          n             k
@@ -9953,7 +10110,7 @@ Proof. The recipe can be played. For F by induction: play to {m}; play the recip
 with S − 1 pennies on the squares above m, which reads m as square 0; then run the recipe for
 m with S − 1 pennies backwards beneath the penny on n. The moves of the recipe for n stay at
 
-                                                 195
+                                                 198
 or below n, so the third leg never meets that penny. For K, after each round’s recipe the board
 is {a′ , a′ + g} and the penny on a′ comes off in one tick, for a mark unless a′ = 1.
 No play is shorter. Induction on the number of ticks T , for all a, S and M at once. Let a play
@@ -10007,7 +10164,7 @@ that some board Bt′ with t′ > tm has no high penny. The low moves up to t′
 a play to Bt′ , so, the play not being reducible, there is no high move before t′ . Then Btm = {m},
 and the moves into it and out of it are low moves without marks. Out of {m} such a move puts
 
-                                                 196
+                                                 199
 a penny on 1, with m ≥ 2: the only other one takes the penny off when m = 1 and empties the
 board. Into {m} with m ≥ 2 such a move takes a penny off 1. So Btm −1 = Btm +1 = {1, m}, the
 two moves can be cut out, and the play is reducible after all.
@@ -10070,7 +10227,7 @@ to 6.
 
 
 
-                                                197
+                                                200
 Proof. To construct the row, merge the fronts of the copy pile and the sum pile. Write the
 copied 1 first: no sum of two positive entries can be as small. Once j sums have been used, the
 row already has at least j + 1 entries. Thus if there is another sum to compute, both cSj+1 and
@@ -10133,7 +10290,7 @@ ends, and the proof by machine are not in the papers cited. The check beside the
 Lemma 25.34 and Theorems 25.35 and 25.36 in Coq, in both directions, for every S, M and
 N , with the recipe written as four inductive relations. It proves Proposition 25.37 in Coq as
 
-                                                    198
+                                                    201
 well: the lists are built by a function, and for every S and M no play holds square N in fewer
 ticks than the N smallest entries of P (S, M ), some play takes exactly that many, P (S, M ) has
 Nmax (S, M ) entries, and Nlin (S, M ) of them are at most 2; and the same for a play that ends
@@ -10187,7 +10344,7 @@ apiece. The price theorem gives the exact time
 
                                        B + v(1,000,000 − A).
 
-                                                199
+                                                202
 If C falls short, this is still a lower bound. Anything we have to buy above v only makes the
 trip dearer.
 
@@ -10243,7 +10400,7 @@ Proposition 25.40 (Two graphs without a long path). [shown]
      most two rows to one. So a network of c comparators that sorts every order of n distinct
      keys has 2c ≥ n!.
 
-                                                 200
+                                                 203
 Proof. (a) The inverse is (u, v) 7→ (u + v)/2, (u − v)/(2w) .
                                                                
 
@@ -10302,7 +10459,7 @@ can be reached, v ∗ among them.
   (i) A play that puts a penny on v ∗ takes at least 2N − S ticks.
 
 
-                                                 201
+                                                 204
  (ii) A play that takes exactly 2N − S ticks places each of the N nodes once, places no other
       node, and ends with S pennies on the board.
 (iii) A play within M marks is a play within any M ′ ≥ M , and a play with S pennies is a play
@@ -10354,7 +10511,7 @@ plays of (i) and (ii) machine-checked; the floors in (i) are Cook’s and the cl
 and (iii) is cited] Let h ≥ 1 and n ≥ 2, and write N for the number of nodes of the graph in
 hand.
 
-                                                  202
+                                                  205
   (i) No play puts a penny on the top of Πh with h + 1 pennies, whatever its marks. Hence none
       reaches the root of Th with h + 1, and none the last cell of Qn with n.
 
@@ -10408,7 +10565,7 @@ has no more marks than the whole, and the other subtree holds a penny throughout
 has more than h + 1.
 
 
-                                                      203
+                                                      206
 (v) By (i) and Proposition 25.42(iii) the fewest pennies within M marks lie between h + 2 and
 the value in (iii).
 
@@ -10465,7 +10622,7 @@ For h = 0 place the leaf. Let h ≥ 1, ∆ = ∆(h) and k = g(∆ − 1). Then k
 1 ≤ m ≤ g(∆) − g(∆ − 1) = 2k+∆−2 , and ∆(k) = ∆ − 1. Let c0 = v, let ci be the right child of
 
 
-                                                   204
+                                                   207
 ci−1 and Li its left child, for 1 ≤ i ≤ m; Li is the root of a copy of Th−i and cm of a copy of
 Tk . The play has five parts, and beside each is the most pennies it has at or below v, where
 ∆(h − i) ≤ ∆ is used.
@@ -10536,7 +10693,7 @@ than 3 + log2 h after. So 3h+1 (4/3)∆(h)−1 = 4h+1 (3/4)h+2−∆(h) ≤ 16  
                                                                             ≤ (2h+1 − 1)2 .
 
 
-                                                  205
+                                                  208
 What happens to this walk after height 133? Each time the foot changes, we do four
 copies of yesterday’s work. At an ordinary height we do three copies and some climbing. How
 much of the clock comes from those occasional fourth copies? Start a second clock at one. Triple
@@ -10589,7 +10746,7 @@ once, for any heights, and applies it. Its chain of three nodes is split one and
 its counts for h = 4 and 5 are 197 and 595. The check also writes the plays of (i) and (iii) out
 
 
-                                                 206
+                                                 209
 move by move for heights up to 9 and referees every move, and evaluates the recursion and the
 bounds of (ii) and (iv) to height 300.
 
@@ -10645,7 +10802,7 @@ h + 2 pennies, and L has at least π(h − 1) marked lifts. If not, let t1 be th
 at which the root of L is placed, and q the last moment from p to before t1 at which one of the
 two subtrees below that root was empty; at p one is, since L holds one penny. Call it X. After
 
-                                               207
+                                               210
 q and before t1 the other subtree of L and R each hold a penny, so X holds at most h; and just
 before t1 the board holds at most h + 1, so X holds at most h − 1, its root among them. So the
 moves in X are a play of Th−2 from nothing with h pennies ending with a penny to spare, and
@@ -10696,7 +10853,7 @@ the play of (iii) out move by move for heights 6 to 9 and the play of (iv) for h
 counts their marks, and Coq constructs legal plays for (iii) throughout its stated range and for
 the constructions of (iv) and (v) through height 43. The released foot gives the stronger ceiling
 
-                                                   208
+                                                   211
 h − 4 through height 51, and the explicit height-six foot gives h − 3 through height 133. Both
 constructions are checked in Coq; see the complete plays in Section 25.8. The stem certificate
 excludes the lower floor at height 36. Releasing the side input of the held checkpoint attains
@@ -10750,7 +10907,7 @@ The foot has m = j − 6 earlier roots waiting, so even that last preparation fi
 
 
 
-                                                209
+                                                212
 the foot and those m roots held, the right half has seven spares to climb m ≤ 126 squares. At
 least one is back in hand by the preceding count. This proves the promised one-mark cleanups.
 Now take the whole tree at height h ≥ 6 in h + 2 pennies. Walk its right edge to a height-four
@@ -10801,7 +10958,7 @@ the same forbidden height-(h − 1) reach in h + 1 slots. The argument works fro
 empty board too.
 Somewhere in its climb R holds h + 2 pennies, since a height-h tree cannot reach its root in less
 
-                                                210
+                                                213
 room even with unlimited marks. L holds the one penny left. If it is L’s root, watch L from the
 start to that board. Its clean finish in at most h + 3 slots cost a mark by the first consequence.
 If its singleton is elsewhere, watch from that board to its next root placement. Now R stays
@@ -10853,7 +11010,7 @@ the whole budget of (h + 1) − 5 marks. Look from that placement, when both chi
 held, to the first later board on which one side is empty. Throughout, the other side takes up at
 least one slot. Keep only the moves in the side that empties and run them backwards. They
 
-                                               211
+                                               214
 are all free. You would have reached a height-h root from empty in h + 2 pennies for no marks,
 which is impossible for h ≥ 5. So L keeps at least one penny down all the way from our cut to
 the end. It needn’t be the same penny.
@@ -10904,7 +11061,7 @@ holds a penny. In the table each board also has a label, the fewest marks spent 
 Try one entry. Place 15 and 16, place 10, then lift 15. So far the bill is zero. Lifting 10 now
 costs one mark because 15 is missing. That leaves just 16. What label goes beside the board
 
-                                                                      212
+                                                                      215
 with just 16? Zero. You could have started by putting a penny there. A route can spend more
 than the best price beside its final board.
 There are 279,411 entries, of which 97,675 have label zero and 181,736 have label one. Here is
@@ -10955,7 +11112,7 @@ Go back to the numbered triangle and cover its bottom row, 15 through 20. Say yo
 pennies down in the part you can see and you want to place 10. In the real drawing you’ll need
 15, 16 and the new penny. Four plus three fits. Five plus three doesn’t. To lift 10 for free you
 
-                                               213
+                                               216
 need space for the same pair below, but 10 is already among the visible pennies. Five down
 leaves just enough room. Six down means you must pay. Use these rules at all five places just
 above the covered row. With n visible pennies, allow placement there if n + 3 ≤ 7 and a free lift
@@ -11006,7 +11163,7 @@ the first one there, let alone get to the goal. Take the lowest penny you see. E
 between it and the bare parent must stay empty, starting with the one just above the parent.
 The penny you picked has no way to recover its support. It stays too. Call this fixed penny the
 
-                                               214
+                                               217
 anchor.
 We can now tell which side actually emptied. Look at the other side from the parent placement
 onward. It has spent no marks in that interval. Until t the first side kept a penny outside it.
@@ -11059,7 +11216,7 @@ that price through 133. Here are the exact scores for reaching the root in h + 2
 
 
 
-                                                  215
+                                                  218
                                 Height h           Fewest marks
                                 1 through 4        0
                                 5                  1
@@ -11113,7 +11270,7 @@ both children before each nonleaf move and count who’s outside the right board
 first list the left root takes one slot. In the second the whole root does. The count never exceeds
 eight. The clock reads 599 + 242 + 2 + 80 = 923, and the lone penny left is the whole root. That
 
-                                                216
+                                                219
 isn’t the quickest way. A search through every board finds that eight pennies and three marks
 can leave the height-six root alone in 753 ticks. What the foot has to supply below is its count
 of marks, and for that this play will do.
@@ -11171,7 +11328,7 @@ Write F (h, S) for the fewest marks at 2N − S ticks. Searches of the whole gam
 writing give F (h, h + 2) = 0, 1, 5, 13, 27 for h = 2, . . . , 6, the rows F (5, S) = 13, 9, 5, 3, 2, 1, 0
 for S = 7, . . . , 13 and F (6, S) = 27, 20, 14, 11, 9, 8, 7, 5, 3, 1, 0 for S = 8, . . . , 18, and so the least
 
-                                                     217
+                                                     220
 room for the fastest pace with no marks: 4, 6, 8, 13, 18 for h = 2, . . . , 6, where the count alone
 would allow 4, 5, 8, 11, 16. A search over clumps, which by the argument above loses no play,
 adds F (7, S) = 54, 41, 32, 29, 26 for S = 9, . . . , 13 and F (8, 10) = 103. The check beside the
@@ -11227,7 +11384,7 @@ and let N count those nodes.
      of those free at the end of that stage, and places the root. In particular the fastest reach of
      T7 in ten pennies takes 1001 + 532 + 1 = 1534 ticks.
 
-                                                   218
+                                                   221
 Proof. (i) is Proposition 25.42(i). (ii) Look at the last placement of v ∗ . Before it every
 other needed node has been placed and at most S − 1 are held, so that part takes at least
 2(N − 1) − (S − 1) = 2N − 1 − S ticks. After it v ∗ stays put. Read the rest backwards with v ∗
@@ -11282,7 +11439,7 @@ of each address alone. Outside that fork keep the address. Do the swap twice and
 is home. Depth stays the same, the root stays where it was, and the two children under each
 place go to the two children under its new address. Leaves still get their inputs for free.
 
-                                                    219
+                                                    222
 Now apply the swap to every penny on a board and to the address of the next move. You have
 the same number of pennies in hand. Any children the move had are still there at their new
 addresses. A child missing for a paid lift is missing there too. So you can follow a whole play,
@@ -11334,7 +11491,7 @@ and 14. Both children of 4 (8 and 9) are gone. That’s the one mark. The row en
 on tick 25. In the six-penny row every lift has its children and 1 goes down on tick 24. So full
 
 
-                                                  220
+                                                  223
 speed with just five pennies costs at least one mark and exactly one suffices. Full speed with no
 marks needs at least six pennies and exactly six suffice.
 
@@ -11384,7 +11541,7 @@ Here’s the check on the trick. A real leaf move has its arrow. Suppose both br
 every real move. At their fork a move in a branch therefore has its arrow, and a move of the fork
 
 
-                                               221
+                                               224
 itself has exactly the two root answers it needs. The card counts add up with the fork’s own
 penny, so a real move always fits. We included the empty line and followed every such arrow.
 Starting empty, we can trace any actual walk through the cards, one tick for each move. This
@@ -11436,7 +11593,7 @@ Pick up seven pennies. Here the clock stops as soon as a penny sits on the root.
 can still be on the tree. Allow one paid lift and the earliest you can get there is tick 241. Allow
 a second mark and you can get there at tick 183. A play you can follow move by move shows
 
-                                                  222
+                                                  225
 you can get there that soon. What rules out tick 182? To rule it out we’ll count what can be
 reached, one tick at a time.
 Starting from an empty tree, the fewest ticks to hold its root are as follows. The column is the
@@ -11489,7 +11646,7 @@ Use a stopping time H. For stocks seven, eight and nine take H = 241, 190, 161 r
 Begin at tick zero with the empty description and no marks spent. Generate all the next pairs
 
 
-                                                      223
+                                                      226
 (description, marks actually spent) one tick at a time. Drop duplicates already reached and
 paths over three marks. Record arrivals strictly before H. An arrival with one mark can improve
 columns one, two and three. In any column with no earlier arrival write H. A missing board
@@ -11527,7 +11684,7 @@ each row.
 
 
 
-                                               224
+                                               227
                       First tick    Nodes to toggle, in order
                               1     32, 36, 34, 38, 33, 37, 16, 32, 39, 33, 18, 36
                              13     19, 38, 35, 37, 17, 34, 8, 39, 35, 9, 4, 8
@@ -11582,7 +11739,7 @@ placements. If at most five pennies can still be down, at least two had to come 
 at least nine ticks. In general, if you put down P pennies over the play and end with f on the
 
 
-                                                 225
+                                                 228
 board, you picked up P − f . The clock reads P + (P − f ) = 2P − f . Since P ≥ N and f ≤ S,
 the clock reaches the proposed floor only with P = N and f = S.
 Go back to the fifteen-place drawing and cover everything except the two patches headed by 4
@@ -11636,7 +11793,7 @@ For the group headed by place 2, k = 2 and B = (1). The whole tree there has sev
 Cutting off the three below and including 4 leaves four, just as we counted.
 
 
-                                               226
+                                               229
 Write D(F, g) for the fewest marks budgeted for the releases needed to get the indicated waiting
 heads and old pennies. Work backwards from a desired list F . Choose one occurrence of k in it
 as the last head made. Replace that one entry by its fringe B to recover the previous list P . In
@@ -11687,7 +11844,7 @@ replacing its fringe by the new head. At that move both tests pass for the actua
 earlier heads, and putting the new head down adds exactly one. Induction gives the claimed
 lower bound at every step.
 
-                                                227
+                                                230
 What would 128 mean beside the single root of the 127-place tree? It would take at least 128
 different head placements, yet each place gets a penny only once. That rules the play out. Here
 are the three results. The last column counts the nonempty waiting lists in each check.
@@ -11742,7 +11899,7 @@ on their size, so there is no overflow or underflow, and “less than half a bit
 as: fewer than half the pairs share their output with another pair, and none with two.
 
 
-                                                  228
+                                                  231
 Argued in Chapter 22 of the book.
 
 Proposition 25.57 (A job read once, in fixed room). [shown] A one-pass machine with W
@@ -11803,7 +11960,7 @@ whether any bit was 1. Reading once, the last counting argument lets you handle 
 for free. Let’s put the very same row back on the table. Carry your place with you from the end
 
 
-                                                  229
+                                                  232
 of the first pass to the start of the second. Read left to right both times. No looking ahead and
 no spare pencil.
 On a zero, stay put. On a one, use the entry in this table. A triple gives the destinations from
@@ -11856,7 +12013,7 @@ please. For n ≥ 1 the cheapest bill for OR is still n − 1 bits, even with al
 
 
 
-                                                230
+                                                233
 Circle a position if any visit to it costs something. With two places a paid visit costs exactly one
 bit. A free visit has to keep the two places distinct for each possible input, so it either leaves
 them alone or swaps them.
@@ -11908,7 +12065,7 @@ product of K over the whole job means exactly log2 K bits. Write Cj (z, U ) for 
 product with j positions left. At zero positions write 1 if F (z) differs from every F (u) for u ∈ U ,
 
 
-                                                231
+                                                234
 and infinity otherwise. Use
 
                               Cj+1 (z, U ) = min m(A, D) Cj (z ′ , U ′ ).
@@ -11962,7 +12119,7 @@ board stays put. With no room for any penny the collisions involving a penny don
 the job is impossible. A mark here counts a wipe. The unit for the sign is paid separately.
 
 
-                                                 232
+                                                 235
 When can we put the sign up? Cross out wasted presses. One press turned the sign. Look
 back to the last placement of the target penny before that press. Turn the sign the instant after
 that placement instead. In the move version the penny comes straight back. In the copy version
@@ -12014,7 +12171,7 @@ Lift 1. Put it on 3. Move 3 into the sign. I have a penny stranded on 2. Put the
 on 1, lift 2 and lift 1. Eight ticks and no wipes. Spend a wipe on 2 instead and it takes six.
 You’ve bought time. Can you buy a longer strip?
 
-                                               233
+                                               236
 Number the squares from 1 to n, with n ≥ 1. With one penny only square 1 is possible. With
 S ≥ 2 put q = 2S−2 . Allow M wipes. The sign costs one separate unit on the bill. We already
 proved two lengths from the price lists. A reach goes as far as 4q − 1 + M q. A clean finish with
@@ -12067,7 +12224,7 @@ square 12, here are the first ticks on which each finish is possible. A dash mea
                                     clean      − 35 27 23
                                     move       48 34 28 24
 
-                                                234
+                                                237
 Here is a way to check the little table from scratch. Write down the empty set, OPEN and zero
 wipes on line zero. For each triple on a line, try each of the twelve squares. If its predecessor is
 covered (always for 1), toggle the square provided the resulting set has at most four members.
@@ -12119,7 +12276,7 @@ costs a mark because A − 1 is bare. We can count using copy, since with the in
 one more square the target still has no outgoing arrow. A move play can be converted to copy
 and back at the same wipe allowance.
 
-                                                235
+                                                238
 Cut at the copy. The return to empty must spend a mark. Otherwise reversing it would reach
 A + n from empty for free, beyond the free reach 2S − 1. The wall from the lone penny at A
 is A + 2S−1 − 1. In the strip wall rule that penny is pinned, since it sits above the entire free
@@ -12173,7 +12330,7 @@ in that inspection. If m = n, at some point n sat alone. We paid for a clean fin
 one more press, our second offer.
 
 
-                                               236
+                                               239
 Otherwise put d = n − m. Colour the moves at or below m red and the others blue. Read each
 colour on its own.
 
@@ -12223,7 +12380,7 @@ there. Which offer supplied the smaller trip?
      We have two extra ticks, one for entry and one to cover that difference. Its y copies of
      hS−2 fit into y fresh copies of hS−1 . That’s the second offer with x + 1 + y copies.
 
-                                              237
+                                              240
    3. Use the same placements with y − 1 copies instead of y. Doubled PS−2 fits inside doubled
       PS−1 . We have used x + y copies in the third offer.
 
@@ -12276,7 +12433,7 @@ it for free. So we owe at least µ + 1. Let’s see what will buy the trip.
 
 
 
-                                                  238
+                                                  241
 A path with a cupboard at every fork. Go down the right edge of the tree. Stop at height
 four above the leaves. Call this spot the foot. Coming up from the foot, number the path 1, 2, 3
 and so on to the root. At each fork we’ll need the other child too. Imagine opening a cupboard
@@ -12330,7 +12487,7 @@ to.
 
 
 
-                                               239
+                                               242
 The penny you can’t get back at height 44. One more level. Yesterday I gave you 45
 pennies. Today you get 46. Yesterday you spent 39 marks going up. Today you can still do it
 for 40. I’d have allowed you 41 for the whole job and gone to lunch. You’d still be there when I
@@ -12382,7 +12539,7 @@ lone root to empty. Read it backwards.
 
 
 
-                                                240
+                                                243
 Where the return mark goes. At the top fork R costs at least j − 4 because 43 ≤ j ≤ 65.
 The outward allowance is j − 3. Exactly one mark is lost when we cover L. So L itself must
 spend our one remaining mark to get home. Forget L from the cut onwards. The parent becomes
@@ -12433,7 +12590,7 @@ Try starting one square sooner and you get a miss, number 6. That’s the two ch
 root.
 We can now give the player that eighth penny. While a single strip penny remains, the foot still
 
-                                               241
+                                               244
 has at most seven. Its free moves therefore stay on the zero-mark list. To lift the very last strip
 penny for free it has to be on square 1. Any higher square would need another strip penny. And
 what do we need to lift 1? The very root that can’t be there. That rules out the cheaper trip.
@@ -12486,7 +12643,7 @@ in L. That’s at most two marks in all, saving at least two out of t = j − 2 
 reproduced the very side of the board we’ll be watching.
 
 
-                                               242
+                                               245
 At the top fork the side we keep already needs j − 3 marks. So we saved exactly one. The
 covered lone root takes our only return mark as before. We have a tree with a one-square strip
 above it and a free trip home with one extra penny.
@@ -12538,7 +12695,7 @@ and six pennies. For every board on the list, try putting down or picking up one
 within six and requiring the preceding penny for a move above square 1. Add each new board
 
 
-                                                243
+                                                246
 once. Stop when you can’t add any. There are 1,626,196 boards. None holds 64. We knew that
 last part already. Six pennies reach 26 − 1 = 63.
 For each row in the old table, try leaving it alone and try rubbing out each occupied bit in turn.
@@ -12588,7 +12745,7 @@ down is the answer.
 I owe you two pennies. How am I going to run my 200 moves backwards? I used thirteen and
 you’ve only got twelve to lend me now.
 
-                                                 244
+                                                 247
 I don’t have to. Play C and D instead of A and B on my half. That would put me on the
 very same two spots with just twelve pennies in 99 + 52 + 1 + 52 = 204 moves. Run that walk
 backwards. The answer stays up. We’ve done the job in 200 + 281 + 204 = 685 moves. The
@@ -12647,7 +12804,7 @@ and the highest count. Try my high with your low and your high with my low. If b
 exceed the supply, we’re stuck. Whichever finger we get to second, the other side has already
 promised to use at least its low from then on. There’s no room for the second side’s high.
 
-                                                   245
+                                                   248
 For instance, try 0, 1, 2, 1 on both sides with two pennies. Each walk fits and so does the finish.
 Put both fingers on the first 1. Both sums are three. Give me a third penny and I can finish my
 whole walk, leave you two and go and make the tea.
@@ -12699,7 +12856,7 @@ Here’s a promise we can make that friend. Look at any instant on a list. If we
 there and never go below i from there on, including that instant, write (i, u). Call i the floor.
 
 
-                                                246
+                                                249
 You may lower either number in a true report. For example, the 4 on my list gives (1, 4) and the
 5 on yours gives (3, 5). The floor can be zero.
 Two kinds of report are unavoidable on the combined list.
@@ -12754,7 +12911,7 @@ I owe you the same photograph. Let me have ten pennies. I’ll do the height-fiv
 63 places. No marks. You can have the answer in 140 moves. Now you’d like the other nine
 pennies back. How about 291 moves for the whole business?
 
-                                               247
+                                               250
 Here’s how I got 291. Just before I put the penny on top I want three pennies on the left and
 six on the right, with both children of the top covered. My cheapest shopping list says I can do
 that in 139 moves. One more for the top. For coming home I turn the page and look up the
@@ -12806,7 +12963,7 @@ remembers the highest count of the whole trip. If I substitute a cheaper slip, c
 move preserves the comparison. We strike out the same entries and raise what’s left to the same
 minimum. So I can copy every further move on the cards, and any partner that fitted before still
 
-                                                248
+                                                251
 fits. The slips can’t go on multiplying forever. Each has at most as many entries as there are
 pennies, each entry is at most that supply, and for a particular list we keep only its first time.
 Here’s a way to check the finished pile without taking my word for how I sorted it. Look for
@@ -12855,7 +13012,7 @@ instruction is to put a penny on top.
 You’d think by now I’d count them before I started.
 One lift will do it. On the left use the 339 moves that leave the answer alone. On the right make
 
-                                                249
+                                                252
 the 190-move visit with eight. Here’s which visit I mean. Number the right tree by itself from 0.
 Ask the numbered-place search for the board
 
@@ -12907,7 +13064,7 @@ left. Put the tenth on top.
 Now try to take the 176 moves back. Where do I get nine pennies with one on top and one on
 the left? Ask for those same eight places again, this time with only eight pennies to play with.
 
-                                                 250
+                                                 253
 We can do it in 190 moves. Read that walk backwards. The right side is clear. I have nine to
 work with on the left, so back out along the 339-move walk. We’ve taken
 
@@ -12961,7 +13118,7 @@ under 5 and 6.
 
   4. Cover 2. Count the pennies against the photograph.
 
-                                                  251
+                                                  254
 The two totals are 35 + 37 + 103 + 105 + 74 + 1 = 355 and 37 + 103 + 105 + 121 + 1 = 367. Put
 the penny on top in between and we have 355 + 1 + 367 = 723 moves.
 For any entry you want to check, put the stated starting board on the first line. Make the next
@@ -13015,7 +13172,7 @@ borrowed your tenth penny. You may feel I’ve had it quite long enough.
 
 
 
-                                                252
+                                                255
 Take the photograph just before the last placement on top. Read the trip home backwards, so
 we now have two walks to the photograph. Give the first walk ten pennies and the second nine.
 Here’s a question for just the left branch. How cheap can I make my two trips to that part of
@@ -13070,7 +13227,7 @@ photograph. On the way there you can use all ten.
 
 One branch has c ≤ 7. Two eights in that column would need eleven pennies. Call this branch
 
-                                                253
+                                                256
 the left. If it also has b ≤ 8, we owe at least 259 + 144. Otherwise the right has b ≤ 8, since two
 nines in the second column won’t fit.
 Try putting your left finger on the second high on the left and your right finger on the first on
@@ -13123,7 +13280,7 @@ my one. In the actual game try sending me up first. When you reach five I’ve s
 Send you first and when I get to six you’ve still got three. Eight is the best we can do.
 
 
-                                               254
+                                               257
 Here’s exactly how far out we can be. Give the longer slip to me, so n ≥ m. If we keep k < n
 entries apiece and pass every test there, the most extra pennies the two walks can need is
 
@@ -13174,7 +13331,7 @@ the very same three numbers.
 In general subtract s − k, stopping at zero. Call the shortened numbers xi on my slip and yj on
 yours. We have exactly the old test, now with k places on paper. For each i, j from one to k we
 
-                                               255
+                                               258
 need
                                  xi + j ≤ k     or     i + yj ≤ k.
 Indeed any high at most s − k can share with as many as k pennies opposite. A zero passes that
@@ -13223,7 +13380,7 @@ So we have a way to reach the top of the taller tree in ten places. Leave the an
 left, bring back one penny from the right and put it on top. That’s 1,001 + 532 + 1 = 1,534.
 Could you beat me by working on both sides at once?
 
-                                                256
+                                                259
 Stop the film. Suppose you’ve done it. Let’s watch the shortest play, right up to the first
 penny on top. Call the branch you start on the left.
 Once you start a branch it never empties. If it did, I could cut out every move you made there
@@ -13275,7 +13432,7 @@ Put a penny on 3, one on 4, one on 1 and pick up the penny on 3. I’ll do the s
 We got all that way with five pennies. Now give our friend only the bottom row. Can he tell
 who went first? Swap our turns and see how long it takes him to notice.
 
-                                                257
+                                                260
 What I want from him is a timetable. I give him our two rows without the waits. He gives us
 back the turns. We keep our own shopping lists, 3, 4, 1, 3 and 5, 6, 2, 5. If he says it’s my turn, I
 cross off the next number on mine and turn that spot over, penny to bare paper or bare paper
@@ -13326,7 +13483,7 @@ Do this whenever we can get a lift past a placement. We can’t go on forever. F
 count how many moves come after it and add up those numbers. Each exchange knocks at least
 one off the total. The placements stay in order and the finish never changes.
 
-                                                  258
+                                                  261
 Try allowing a second placement. Play 3, 4, 1, 3, 5, 6, 2, 0, 3, 1. Just after 0, can I lift 1 a move
 early? Its child 3 is missing. I have to put it back first.
 
@@ -13379,7 +13536,7 @@ back. Here I am with seven in my hand, and look what I do.
 There sit six pennies on seven pieces of paper. I have one left in my hand and a perfectly good
 answer on 0. What was the fourth move for? Cross it out. I could have left the penny on 3.
 
-                                                  259
+                                                  262
 The job now takes seven moves instead of eight. I do need all seven pennies now. With six I’d
 have been glad of that fourth move.
 I’d like to know exactly when I can get away with the fewest moves the count allows. No paid
@@ -13431,7 +13588,7 @@ Try it on both leaves under 1. Now ask me for a way of leaving both leaves cover
 I’ve just thrown it away twice.
 
 
-                                               260
+                                               263
 Here’s a test I can trust. We’re comparing ways of doing the same branch. We agree about
 whether its top penny stays. The replacement has no more down, no more staying, and every
 report of a high above a floor on the new slip was already on the old one. Count all the weaker
@@ -13481,7 +13638,7 @@ write its number once. If it must come off later, write its number on a separate
 Coming back up, take the two films of actual moves. On each unfinished side find the last highest
 count still ahead, then the last lowest count from there on. Play through that low on the side
 
-                                                  261
+                                                  264
 with the bigger fall. Take the left on a tie. Repeat until both films are spent. Put the parent
 down. If it stays, perform the owed lifts, parent before child within each branch. Otherwise put
 the parent at the head of the list of lifts owed.
@@ -13533,7 +13690,7 @@ might be coming home from the wrong house again.
 For column n take a line with n down and one with any number from n through 10 − n. Use
 the allowance slip twice. The other line must fit beside ours going out and it must fit beside
 
-                                               262
+                                               265
 ours coming home. Add the two prices and one for 0. Keep the least total in each column.
 Try the actual walk. In the branch under 1 we spent 101 + 71 + 1 = 173 going out and
 103 + 75 + 1 = 179 coming home. In the branch under 2 we spent 103 + 105 + 1 = 209 and
@@ -13585,7 +13742,7 @@ Three bargains at the same price. Which can I actually take home? I can vouch fo
 
 
 
-                                                263
+                                                266
 under three. Here are the shortened highs on the walk we made, with the moves in parentheses.
                                       eight down       three down
                                  out 4, 4, 2, 2 (146) 2, 2, 0, 0 (209)
@@ -13639,7 +13796,7 @@ Neither coordinate of the answer can increase. So trying just the dots covers ev
 pair can force. And we haven’t claimed a crossing too many, since the dots themselves are
 reports.
 
-                                                 264
+                                                 267
 Suppose we have t down at the instant the new penny goes on and e after the lifts. Slide any
 dot lying to the right of e back to e, keeping its height. Add the dot (e, t). That cuts the old
 shade off at the final count and adds exactly what the placement can report. Every old crossing
@@ -13676,7 +13833,7 @@ question we still owe when we go from these counts back to a numbered tree.
 
 
 
-                                               265
+                                               268
 Which ticket can I throw away? Let’s go back to those first visits with eleven and twelve
 pennies. I’ll look after one branch. You need to know what I’ll leave you to work with.
 I’ve come to the same place twice. Here are the counts on my two tickets. I put pennies on
@@ -13712,7 +13869,7 @@ trip I still have to show you the moves.
 
 
 
-                                              266
+                                              269
 25.14    Whose penny is it on the way home?
 
 Put two pennies on the table and set a third one above them. That’s the smallest tree with a
@@ -13764,7 +13921,7 @@ i + j ≤ M . There is one stock S for the whole job. The marks below pay only f
 
 
 
-                                               267
+                                               270
 permanent record also costs its one toll.
                              R = 1 + min DS (O, B; M ),
                                         B
@@ -13816,7 +13973,7 @@ Argued in Chapter 23 of the book.
 Proposition 26.2 (Two machines side by side). [shown] Let (SA , IA , δA ) and (SB , IB , δB ) carry
 boxes rA , rB that never fall and price lists cA , cB that obey the toll. The pair has states SA × SB ,
 
-                                                 268
+                                                 271
 moves IA ⊔ IB , each move acting on its own coordinate, and price cA or cB according to the
 move.
 
@@ -13870,7 +14027,7 @@ either grouping are always, bottom yes, both below yes. Thus these matches and t
 preserve the steps, prices, record comparisons and tests. A one-state yes with no calls has no
 
 
-                                                269
+                                                272
 rise. Deleting its coordinate preserves everything above, beside or below a part. Asking only
 for the upper yes would spoil that result with this blank on top of a cup initially down. An
 unchanging no under a cup blocks its rise, whereas above the cup it cannot.
@@ -13924,7 +14081,7 @@ So after the raise, the run makes two arrows meet among its own states or never 
 
 
 
-                                                 270
+                                                 273
 Proof. Compare xi−d and xj−d for d = 0, 1, . . . , i−k+1. They are equal at d = 0. At d = i−k+1,
 xk−1 has the box down and xj−i+k−1 , with j − i + k − 1 ≥ k, has it up, so they differ. At the
 least d where they differ, p = i − d and q = j − d give xp ̸= xq and xp+1 = xq+1 .
@@ -13975,7 +14132,7 @@ B, each half before stretching needs at least B/2.
 Here’s the one subtlety about adding those halves. Say the two lists together fit a budget C.
 Stop counting the first after any finite subtotal a. Every subtotal of the second fits C − a, since
 
-                                                 271
+                                                 274
 we can wait until both have been reached. So C − a ≥ B/2. Now every subtotal of the first fits
 C − B/2. This too must be at least B/2. Hence C ≥ B. The two lengths really do agree.
 Finally, leave every point where it is except for sending 0 to 1/2. The starts for any piece change
@@ -14028,7 +14185,7 @@ hypothesis of Proposition 26.12(c)] Every physical process that computes with fi
 has an exact description as a machine with one next state for every state, given by a program-
 computable step on a countable set of states, with inputs placed by a computable map, on which
 
-                                                272
+                                                275
 the answer is a computable box that no run from any input ever turns from up to down, on
 accepted and rejected inputs alike. Proposition 26.11 shows that everything in this statement
 but computability holds by definition of any process with final answers and a next state for every
@@ -14083,7 +14240,7 @@ Proof. Every map of that type is a table.
 
 
 
-                                                273
+                                                276
 Remark 26.14 (Turing’s own record). [cited (Turing, 1936)] Turing’s 1936 machines write the
 figures of the computed sequence on alternate squares, and of the rest he wrote, “It will only be
 these rough notes which will be liable to erasure”; the sequence computed is “the subsequence of
@@ -14139,7 +14296,7 @@ out(sn ) = y and sk ∈/ H for every k < n.
 
 
 
-                                                   274
+                                                   277
 Which photograph did I give you? Take the table with no instructions in it. Our clerk
 has already stopped. Take a photograph of the tape, the pencil and the clerk’s place in the
 rulebook. Press the button once. Take another photograph. I defy you to put them in order.
@@ -14193,7 +14350,7 @@ machines. What separates the models is part (c) of Theorem 26.16: the box and th
 no function of the tape’s picture gives.
 
 
-                                                 275
+                                                 278
 Proof. (a) The box only goes up, the first move from a start raises it, and every move costs 1;
 once the box is covered, the moves are exactly the steps of δ, so the run stops at the step where
 δ halts, with the same tape.
@@ -14248,7 +14405,7 @@ Proof. Draw the run from s to t. From t you can carry on along any legal path. E
 could then see was already somewhere you could reach from s, by taking the drawn run first.
 
 
-                                                276
+                                                279
 (a) and (b). A question kept at s has the same answer everywhere you can reach from s. The
 first step can only take possible futures off that list. The question therefore stays kept. Any
 two looks from s on agree. Conversely, if any two looks agree, take the first look right now at s.
@@ -14301,7 +14458,7 @@ today’s textbooks give it] Let f : S → S and xn = f n (x0 ).
      x0 ∈/ H and the run stops showing a, then Ba is open at x0 .
 
 
-                                               277
+                                               280
  (b) (figures) Let ϕ : S → F ∗ give the figures printed so far, in order, with ϕ(f (s)) al-
      ways an extension of ϕ(s), as in Remark 26.14. For a word w ∈ F ∗ , the question
      {s : ϕ(s) begins with w} is kept at every state where it holds. So the sequence computed
@@ -14352,7 +14509,7 @@ server that returns to the state it left has settled nothing alone; the pair it 
 keeps the reply has. A one-to-one machine on infinitely many states can settle things, by never
 repeating a state (Proposition 4.5).
 
-                                               278
+                                               281
 26.1    What did the reader get?
 
 Put two boxes on the table. Press either button and the box prints zero. One of them also adds
@@ -14403,7 +14560,7 @@ before the copy could have shown an empty cell, the copy is where the reader fir
 guarantee.
 
 
-                                               279
+                                               282
 Read a stream instead. Once its first ten letters are out, appending more can never change
 those ten. Suppose all ten were zeros. Can you now guarantee that the stream will stay zero
 forever? After any finite number of zeros it could still start printing ones and carry on doing
@@ -14455,7 +14612,7 @@ Conversely, if we have the program, our clerk can save the starting input and ev
 pressed so far. Each time you press another button, add it to the list, run the program again,
 and read out the new reply and reading. Earlier replies still agree because the box followed the
 
-                                                280
+                                                283
 very same buttons to get there. This clerk may use a ridiculous amount of paper, but every
 reply arrives after finitely many tape moves. If we also promise a fixed drawer of paper or a
 deadline, we have taken on another job.
@@ -14508,7 +14665,7 @@ a decision procedure for ∼ nor a finite-time verdict about an entire infinite 
 space and running time depend on the routines. For necessity of the dialogue criterion, run the
 
 
-                                                281
+                                                284
 proposed simulator on the supplied finite word and collect its observations. For sufficiency, store
 (x, w) after each press, append the next button, and compute the complete dialogue again. Its
 prefix is the dialogue already emitted by determinism. Emit the new entry. The empty word
@@ -14552,5 +14709,5 @@ Argued in Chapter 23 of the book.
 
 
 
-                                               282
+                                               285
 

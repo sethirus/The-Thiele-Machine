@@ -1,0 +1,77 @@
+"""Small exact controls for the finite-size lower-bound proof."""
+from fractions import Fraction as F
+from math import comb, exp, log, sqrt
+from itertools import product
+
+import pytest
+
+from research.frame.collective_rate import enclosure, source, wash, write
+
+
+def test_revision_must_match():
+    with pytest.raises(ValueError):
+        source(b"An older draft with the same title")
+
+
+@pytest.mark.parametrize("q,lower", [(F(1, 2), 421097686), (F(9, 10), 10377738170),
+                                     (F(99, 100), 223337813714)])
+def test_rates(q, lower):
+    lo, hi = enclosure(q*q, 1024)
+    assert lower < lo*10**9 < hi*10**9 < lower+1
+    assert hi < q*q / (1-q*q)**2
+
+
+def test_both_poles_and_remainders():
+    for n, k in product((1, 3, 5, 7), (4, 5, 7)):
+        image = set()
+        for x, letter in product(range(2**n), (0, 1, None)):
+            result = write(x, n, k, letter)
+            out, tag, flip, rem = result
+            assert tag == letter and rem < 2**(k-3)
+            before, after = x.bit_count() > n//2, out.bit_count() > n//2
+            assert after == (before if letter is None else letter)
+            assert before ^ after == flip
+            assert abs(2*out.bit_count()-n) >= abs(2*x.bit_count()-n)
+            image.add(result)
+        assert len(image) == 3*2**n
+
+
+def test_noise_and_conditional_moments():
+    # Independently enumerate the signed vote after each possible flip mask.
+    for n, q in product((1, 3, 5, 7), (F(1, 5), F(1, 2), F(9, 10))):
+        for wrong in range(n//2+1):
+            expected = [0]*(n+1)
+            p = (1-q)/2
+            for mask in range(2**n):
+                j = mask.bit_count()
+                expected[(mask ^ (2**wrong-1)).bit_count()] += p**j*(1-p)**(n-j)
+            law = wash(n, wrong, q)
+            assert expected == law and sum(law) == 1
+            avg = sum((n-2*i)*v for i, v in enumerate(law))
+            assert avg == q*(n-2*wrong)
+            assert sum((n-2*i-avg)**2*v for i, v in enumerate(law)) == n*(1-q*q)
+            for t in (0.1, 0.5, 1, 3):
+                moment = sum(float(v)*exp(-t*(n-2*i)/sqrt(n)) for i, v in enumerate(law))
+                assert log(moment) <= -t*float(avg)/sqrt(n)+(1-q*q)*t*t/2+4*t**3/(3*sqrt(n))
+
+
+def test_strictly_earlier_layer_and_binomial_ratio():
+    # Exercise both marked edges of each tied group without listing the strings.
+    for k in range(4, 21):
+        n = k*k + (k % 2 == 0)
+        divisor = 2**(k-3)
+        start = 0
+        positions = []
+        for d in range(n//2+1):
+            positions.append(start)
+            end = start + comb(n, d)
+            for rank in (start, end-1):
+                target = rank//divisor
+                back = max(i for i, x in enumerate(positions) if x <= target)
+                if back:
+                    assert comb(n, back-1) <= target and target*divisor < end
+                    prob = F(back-1, n)
+                    mode = comb(n, back-1)*prob**(back-1)*(1-prob)**(n+1-back)
+                    assert mode*(n+1) >= 1
+            start = end
+        assert start == 2**(n-1)

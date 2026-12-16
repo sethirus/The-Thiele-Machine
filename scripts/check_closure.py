@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "5fe63c0e04e39fad3a1f489177b4fe0143d2665ced5127c3b706ed64b7477a4d"
+INVENTORY_DIGEST = "873a6411ec16aba31f1a15a568cc7e4e98dcc3ebf3187f47455980c48dde6194"
 
 
 @dataclass(frozen=True)
@@ -1110,9 +1110,9 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "ee91802aac7ba222c25baf0182cfd810485cd25a2625f853e0741c9ea352498a",
-    SPEC: "ee9dc84f5534a50d0024ac22c2b2b143b9ccde030b0286d15bb75ac7898813ec",
-    MAP: "80575e77da4438c24ee4ff6f6a0e22e4f2608b90d2959ea8a6c531ec8ce1298b",
+    BOOK: "83495b857731ab221fa432864463624dae2c41cb1134b8a2b7b64d8003613406",
+    SPEC: "c3e5f00271687574c3a3cd2829333f4c69dc7976425df37a44e71bf9e3f461d3",
+    MAP: "e3043183594fcd9283d6606e147a7167ceefbb85c8d87f144f36ab29d9c7cd76",
 }
 
 TREE_BRANCHES = {
@@ -2615,7 +2615,13 @@ KEEPING_SCOPES = {
 
 
 NOISE_EVIDENCE = {
-    "research/frame/check_read.py": "afe8e1b24512d8fd5369f195feb525aea81415fee755c2df46f4845dc555ee32",
+    "research/frame/CollectiveDepth.lean": "199a5db4dc45ea3a796df30358b1a90bd39ca53c8df4cbb2c1d27a186bc0158c",
+    "research/frame/CollectiveRate.lean": "7a692dfc20d32c1d0519e620771ea0037b5b4120cfbc0fb4bae809d02270d3c8",
+    "research/frame/collective_rate.py": "51d3a592ff5b8c0231e1a407afbd453494228d97320c78d247894deb2104a7ca",
+    "research/frame/collective_rate.md": "7c88528f668fded0c50f91121eb9839d7605a38236850e840111743bdc993d20",
+    "monograph/collective_rate.tex": "43687324735ff9bcb120d9d55f58c618c1dd81ad94078be72459ddca49b7a873",
+    "tests/test_collective_rate.py": "2f6cc6169ceb22b8e2041924897429847910133cbaedb0a069754494ca98bb55",
+    "research/frame/check_read.py": "0ced61f3f44eded919dfa97b4e0d8adb20217a0d80b921f270cc12fac8cb2ee0",
     **WRITTEN,
     "research/frame/check_signal.py": "75a15a6e21ed97ce771ae88454de428179606d6d4fca4a21a4989021eb6b0607",
     "monograph/noisy_dial.tex": "0b240fac65b1b341388f865310ee83fce5e9d8e992a021e781a2f25a6cec97be",
@@ -2696,7 +2702,7 @@ NOISE_EVIDENCE = {
 DEPTH_EVIDENCE = {
     **NOISE_EVIDENCE,
     "monograph/reservoir_limit.tex": "49576226e3632e36d2daf0ee4eeb0288bdacf8eeec54f57643bad9b610acf7b9",
-    "research/frame/reservoir_limit.md": "e6a6ae774f2692588e549abfc2c53e8350de00e2fa174e2b55df41840796daf6",
+    "research/frame/reservoir_limit.md": "beee85c7ea19d6e752955f3d6c16d5706a7dd9bcfa48af0516e8f0c0067bda89",
     "research/frame/check_reservoir.py": "ed28745e0ad8b088cb0bd158a6222f4ae05715caf569b2558b95237c64981855",
     "tests/test_reservoir_limit.py": "cbf0083822d29e4bb638390a93924f8da850fb6a11b72c9aad001b37df836dcc",
     "research/frame/TwoBudgets.lean": "47b6553e0634a1dfcd3d009623ff3e6f3d16d367399628738a65e281dfd4ef02",
@@ -2735,7 +2741,7 @@ READ_EVIDENCE = {
     "research/frame/SignBoth.lean": "da80560440ad0e4ff0b398c97273cd3be180c1e15cffd515bd612da7e80509f7",
     "research/frame/SignEight.lean": "facc33492eebd77db2fc5ea86fe33190b314730cf20cf5943511f01a5c7d44e9",
     "monograph/delivery_ages.tex": "e7c36e065ab673029c408ea6d0e27e63c10e64e26cd9d60cc9e124d8e804fe18",
-    "research/frame/backwards_read.md": "63ab2357f80db430e6e4dd6e0306baba3682d1d0fb244d5c2b5428c6fc36e7c6",
+    "research/frame/backwards_read.md": "088cd3d072045fd422b8d83eb026c1278696e8b959d7d87f619f06084e66baf3",
     "tests/test_read_blocks.py": "7cd9be4bc7323c6d207b4215ce5e924d77a29bc326a32bce9fdb673ee39a487c",
     "tests/test_mixed_delivery.py": "fb0e7a1ba0c6eb6e791ab090c4ecfc16464eb2422a89646cc07e49cb4c4634d1",
     "research/frame/check_mixed.py": "2bc8b2213d4c9a7f7bb0e3fb0119b951642514834cc51f015a56e0b22d985393",
@@ -2889,8 +2895,8 @@ COPY_EVIDENCE = {
 
 OBSERVATION_FILES = {
     **WRITTEN,
-    "README.md": "86d2e71812cc246aaffeedd98b11dba0dce795c0c2945c5bc209a7db4b243b81",
-    "TECHNICAL_DISCLOSURE.md": "2e9930468cb3729a8f2b6658335d82a24c209f5f0feadb436b832e3f8374834d",
+    "README.md": "fa706c2672497da6412f3d66d21a18fd8b96c340dbadee12878e58aefcd5ecd7",
+    "TECHNICAL_DISCLOSURE.md": "0e948c51d6964abc9b8d4127e840a9adc05ffa6f7f59a42a27a22317d5c28d28",
     "monograph/checks/ch19_worth_keeping.py": "4b2dce6546142b8bb8230791815f588d080f5cac96514a62f7eabee0d9a64dbf",
     "research/pointer/amendment-1.md": "56c83381c65a8e26eac6d37fb23e9604511db2c928e946406e5ef251c72f3cd3",
     "research/pointer/amendment-2.md": "1a31c314f4640d7c482364b5897446aab519df66898af79084fe7572e4baf8df",
@@ -3457,7 +3463,7 @@ REVIEWS = {
         "cbeab9b6fa9b478bdf97125158b8674f0e6845b367b83b6ae08a850750938dfc",
         {
             **MIRROR_EVIDENCE,
-            "research/frame/synthesis.md": "92d3adea4f3c11a6e37482653a62da7f17029f24ac8e094de561f2cc31079d1d",
+            "research/frame/synthesis.md": "4028f8469fe0329bfecf15a3cce64f9c06335d2c670ea4dcc941ec094586a8cf",
             "tests/test_alarm_schedule.py": "b9fb82342da0d0f02962490540d69b483d1302a544b4a38fd069f4765f2c28d3",
             "research/frame/Alarm.lean": "82ebeebc03f6e3f19ecaf717ae64fd0aba80eabecf09aa08b8586f823faa988a",
             "research/frame/Schedule.lean": "fbea2f74d50ccbff9e22225c271b8ff5f7530c4ddd2a2a755e72c7abcf70f6ea",
@@ -4584,11 +4590,12 @@ REVIEWS = {
         "c016084f22596fc16788ee95ec41b25b02ee8279ba1cbddaa97770bd2fc33827",
         {
             **WRITTEN,
-            "monograph/borrowed_word.tex": "93ac97f9e41ce95b614973783fbe2665fe9fc8dda973f074a9085570a6e95a09",
+            "coq/kernel/nfi/UniversalCertificationCost.v": "77e044962562770fe1c5dbc417aacd21d810962c05c468d859d7148a014889cf",
+            "monograph/borrowed_word.tex": "2fe755ec68cba48de01f99f63c2b52ab144b1a6566b605ee167bb1a5e6d4f42f",
             "research/borrowed_room/check.py": "172d86b916867742b1bc560749825fc22b3316807cd9c103c7f4f7118e1c4404",
-            "research/borrowed_room/Envelope.v": "49ef9a6cf8816e50152f9e61ecafd7d5d14d0431a839c8f8e5596b76cc6a43e9",
+            "research/borrowed_room/Envelope.v": "e72c756d5ddeb8f01ba0ff506f53ab26bb5f62fc3dc55f0c20392c3d5c3c17ab",
             "research/borrowed_room/Envelope.lean": "a532aabcbd6f1fd45a5bbe20aebc96d45d0b360ddc48bea2dae754626f1534c0",
-            "research/borrowed_room/check_envelope.py": "2df31ef07a557d506a129bd5c6a4b28f9a623839bbf1f36442280bcb52c0d587",
+            "research/borrowed_room/check_envelope.py": "798241334a4de005b848166f849d290f73eb286aa986bb0ce5cb94e386c1b600",
             "research/borrowed_room/README.md": "2d00dc0671e9a5181e686c409d4781dd2d5da28b017cf871ed51f7a937ce7de5",
             "monograph/checks/lean/lean-toolchain": "26df5f74b79af0cd9e298b6583993699a54938d047ba1919428da80d3ae80c6e",
             "monograph/checks/lean/lake-manifest.json": "aaa8b340faf0af37e64120294bf217d7b83751b213ecf5fd92af4821ede788c6",
@@ -4647,6 +4654,8 @@ RESEARCH_DEPENDENCIES = {
     "RESERVOIR-LIMIT": {"L-91o"},
     "L-91q": {"L-91p"},
     "L-91r": {"L-91q"},
+    "L-91s": {"L-91q"},
+    "L-91t": {"L-91q"},
     "RESERVOIR-READ": {"L-91m", "L-91n", "L-91o", "L-91q", "L-91r", "ADVANCE"},
     "ADVANCE": {"SYNTHESIS"},
     "BREAKTHROUGH": {"SYNTHESIS", "ADVANCE"},

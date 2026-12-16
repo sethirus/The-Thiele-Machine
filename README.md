@@ -28,6 +28,10 @@ The results below are stated with their conditions in the exact statements, and 
 
 The proofs carry no axioms of their own. Where a check uses Coq's standard real numbers, the proof map says so.
 
+## A result under review
+
+Give two noisy machines different letters on Monday and identical mail from Tuesday on. How many days before even the best reader can no longer tell them apart? [Compare the limit on any reader](monograph/collective_rate.tex) with the collective memory of Baumann, Stein and Linnhoff-Popien. Each morning the same number of fresh wires arrives. Every wire gets washed independently, including the new ones. The two calculations give the same proposed limiting rate at each fixed retention and tolerance. An additional calculation specifies a sufficient box size. [The matched assumptions and outstanding checks](research/frame/collective_rate.md) include the authors' December draft and the proof steps still awaiting verification. The sealed memory problem above asks for an entangled pair to survive a different noise process.
+
 ## The picture
 
 Mark the crossing three across and two up on squared paper. Your friend can find it from those directions even if you rub out the ink. Give that place a question with two possible answers. Begin with it open. Either answer can shut it. What would the moves have to look like for the next person to rely on the answer still being there?

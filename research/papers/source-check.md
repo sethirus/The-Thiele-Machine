@@ -1,5 +1,12 @@
 # Primary sources checked for this edition
 
+**December 16 supplement.** The [matched comparison](../frame/collective_rate.md)
+identifies the authors' December version of the reservoir manuscript by
+commit and PDF digest. Its Theorem 1(iii) reaches the series in 91q. This
+changes the comparison for echo depth. Keep the October attribution below
+for the earlier paper. The separate sealed quantum memory paper concerns
+independent phase flips and a Bell test.
+
 The December 9 comparison below records what could be read again at a fixed source. Direct arXiv PDF requests for all seven IDs returned a gateway 403 before reaching arXiv, including a retry with expanded network permission. “Pending” means the particular passage could not be independently rechecked here. Earlier reading notes and an outside review are separate evidence.
 
 On December 13, 2026 the arXiv abstract page and metadata for all seven IDs returned HTTP 200. Each record's title, authors and year match the citation; the current version and its date are given in the second column. The full texts of 2610.24435 (v1) and 2609.00639 (v2 and v3) were read against the passages the book and the room, time and erasure paper rely on. A second pass on December 13 read the arXiv text of the other five (version 1 of each) against the passages cited; the rows below say what was read.
