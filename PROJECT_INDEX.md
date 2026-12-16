@@ -464,6 +464,8 @@ Read the first column as a permanent identifier. Links point to the strongest cu
 
 - MARK-GROWTH. [Two counterexamples and a uniform bound](research/uncomputation/tree_marks/speed.md) replace the two failed exact stock formulas. The minimum price times the stock lies between 2^h and 24 times that amount until the whole tree fits. MARK-SPEED still requires both marginal questions.
 
+- HEAT and L-73g. [Testing the last printed digit](research/frame/printed-precision.md) rules out a rounding-only explanation of the magnetic comparison and shows why the control with no tilt needs the original errors. The source checks still require the reports.
+
 ### Evidence already available
 
 The following describes the earlier edition's proof scopes. The new completion register above controls sign-off.

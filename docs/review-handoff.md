@@ -80,7 +80,7 @@ proof may already have partial constructions or supporting calculations.
 | L-22 | Match the English stamp requirement and California deed recording rule to the specified versions and charging unit. |
 | L-56b, L-60d | Verify the cited cache designs, record admission, deposits and contradiction mechanisms against their respective historical implementations. |
 | L-63b, L-63c | Compare the exact limit, oracle and mind-change conventions with their sources. Verify the fixed-level hierarchy statement and separate the open equality question. |
-| L-73g | Recheck the primary measurements and reported uncertainty, including the rounded magnetic comparison on page 324. |
+| L-73g | [Lean excludes rounding alone](../research/frame/printed-precision.md) for the magnetic comparison. Recheck the original estimators, units, reported uncertainty and effective temperature. |
 | L-85, L-103 | Check the cited historical claims about the dome, measurement and black holes, and the assumptions of the barrier-crossing calculation. |
 | L-108a, L-108b | Inspect each named averaged collapse model and its experimental claims. Check preservation of the uniform state separately from energy exchange. |
 | L-T24 | The endpoint reduction and polynomial-space test are in both editions. Verify both cited hardness sources alongside hard. |

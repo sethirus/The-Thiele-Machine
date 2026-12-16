@@ -3,6 +3,8 @@ from collections import Counter, deque
 from fractions import Fraction as F
 from itertools import permutations, product
 from math import factorial, log, prod
+from pathlib import Path
+import subprocess
 
 SPEC = "X:thiele_machine_math_spec:spec:"
 
@@ -15,6 +17,28 @@ def check(ok, subject):
 def entropy(weights):
     total = sum(weights)
     return sum(x / total * log(total / x) for x in weights if x)
+
+
+def printed_units(text):
+    rows = {
+        "What did the tilt change?": (r"(0.71\pm0.03)kT", r"(0.05\pm0.03)kT"),
+        "Does the material matter?": (r"(1.45\pm0.35)kT", r"(1.45-\ln 2)/0.35"),
+        "What did the controls know?": (r"(0.53\pm0.005)kT", r"0.78\times0.693"),
+    }
+    for label, values in rows.items():
+        matches = [line for line in text.splitlines() if line.startswith(label + " & ")]
+        check(len(matches) == 1 and all(x in matches[0] for x in values), label)
+
+
+def check_precision():
+    folder = Path(__file__).resolve().parent
+    book = folder.parents[1] / "monograph"
+    printed_units((book / "monograph.tex").read_text(encoding="utf-8"))
+    run = subprocess.run(["lake", "env", "lean", str(folder / "Precision.lean")],
+                         cwd=book / "checks/lean", text=True, check=True, stdout=subprocess.PIPE)
+    reports = [f"'Precision.{name}' depends on axioms: [propext, Classical.choice, Quot.sound]"
+               for name in ("magnetic", "tilted", "control", "feedback", "nominal")]
+    check(run.stdout.splitlines() == reports, "Unexpected assumptions in quoted-unit arithmetic")
 
 
 def thermal():
@@ -187,4 +211,5 @@ def replay():
 
 
 if __name__ == "__main__":
+    check_precision()
     print(*replay(), sep="\n")

@@ -3444,8 +3444,11 @@ PRINTED_MEMORY = {
 }
 
 COMPLETION_EVIDENCE = {
+    "research/frame/Precision.lean": "1a8a0cc59e51213dd8a9a9196bf40f6247c0c650438abf551fadd999b09e8322",
+    "research/frame/printed-precision.md": "4ce1ccc25b145138185f121891ae47e317de9d43b03903c854b1b7d9b2a4d237",
+    "tests/test_printed_precision.py": "0e1202c4eb43338e5708a1c3ee05168ba60474a1ae0c12711d660a7967312af6",
     **WRITTEN,
-    "research/frame/check_completion_pass.py": "50ebdb984e7d4fa8a5c74b4b8a00b8f8388fa1c21e93938175a7bc3adf6e8fd0",
+    "research/frame/check_completion_pass.py": "806d095761e3231ab6bcc8db6e4f9ed592c1cb7885ddf719d8826138b2556c95",
     "research/frame/completion_pass.md": "57731b095a7aaddc78cbc09fd958675e75aa28cff5cd88b2b7b663baa07eef95",
     "tests/test_completion_pass.py": "cdf0f774ac29dc060d85bd52679da3b4db7e1d04afd3f06640abd7ba8d80e7ce",
     "coq/kernel/nfi/UniversalCertificationCost.v": "77e044962562770fe1c5dbc417aacd21d810962c05c468d859d7148a014889cf",
