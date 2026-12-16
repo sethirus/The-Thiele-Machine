@@ -1,6 +1,7 @@
 # The Thiele Machine · project notes and proof status
 
 **Project completion is open.** [Go to the live register and evidence rules](#tier-1).
+Follow the [continuation and stopping rule](.github/CONTRIBUTING.md#continuation-and-stopping-rule) on every review pass.
 
 Draw a line on a sheet. Put the tip of your pencil on it and follow it wherever it goes. Now lift the paper with your other hand. What move along the line could have told the pencil that you lifted it? Someone who can read only the places visited along the line gets the same list either way. You can ask that question about a tape, too.
 

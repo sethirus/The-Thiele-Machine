@@ -10,6 +10,33 @@ Use [the completion register](../PROJECT_INDEX.md#tier-1) for this work. Follow 
 6. Require both the [cross-model synthesis and the breakthrough](../research/frame/synthesis.md) in addition to all previous work. Prove the shared result, use it in the advance, and check the comparison independently. Keep SYNTHESIS, BREAKTHROUGH and ADVANCE open until their separate requirements hold. No amount of unrelated progress satisfies them.
 7. Preserve Devon's authorship. Keep working records outside the published text. Publication, merging and sharing require their own authorization.
 
+## Continuation and stopping rule
+
+Keep working until every step available locally or online has been carried
+out and checked. After each result, commit or failed attempt, refresh
+`make closure-status` and start the next available step without waiting
+for another prompt. Use [the handoff](../docs/review-handoff.md) for context.
+The live register takes precedence over counts in earlier reports.
+
+Before reporting that all available work is exhausted, inspect **every
+remaining ID**, including release work. Complete independent parts of a
+blocked review. Try another proof or falsification, another accessible
+primary source or another way to reproduce the result. While a check runs,
+advance independent work and return to inspect the outcome.
+
+For each remaining ID record the revision, the attempted check and its
+result, the alternatives tried, the exact external input or action still
+needed and the next check when it becomes available. Recheck these
+dependencies on resumption. Difficulty, an interrupted run or a stale
+handoff cannot establish that further work is impossible. If interrupted,
+save the last verified result and the next runnable step. Respect an
+explicit request to pause.
+
+An externally blocked register stays open. Final sign-off still requires
+zero open reviews, `make closure` and successful strict CI on the exact
+revision under review. Keep the original proof and evidence requirements
+in force throughout.
+
 ## Commit checks and CI access
 
 Run `make install-hooks` once in each checkout. The installer also supports
