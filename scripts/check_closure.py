@@ -870,21 +870,42 @@ def marked_tables():
     return entries
 
 
-def replay_mark_clocks(root: Path) -> str:
+def check_mark_proofs(root: Path, files: tuple[tuple[str, int], ...], *, cases=False) -> None:
     folder = root / MARKS
     with tempfile.TemporaryDirectory() as tmp:
         names = []
-        for source, count in ((root / CERTIFICATION_SOURCE, 1),
-                              (root / "monograph/checks/ch22_toll.v", None),
-                              (folder / "Frontier.v", 5), (folder / "ShortFoot.v", 1)):
+        sources = [(root / CERTIFICATION_SOURCE, 1),
+                   (root / "monograph/checks/ch22_toll.v", None),
+                   (folder / "Frontier.v", 5)]
+        sources.extend((folder / name, count) for name, count in files)
+        if cases:
+            generated = Path(tmp) / "AllRows.v"
+            with generated.open("wb") as out:
+                subprocess.run([sys.executable, "-B", "zone_cases.py"], check=True,
+                               cwd=folder, stdout=out)
+            sources.append((generated, 46 + 26))
+        for source, count in sources:
             target = Path(tmp) / source.name
-            target.write_bytes(source.read_bytes())
+            if source != target:
+                target.write_bytes(source.read_bytes())
             names.append(source.stem)
             run = subprocess.run(["coqc", "-q", "-noglob", source.name],
                                  cwd=tmp, check=True, text=True, stdout=subprocess.PIPE)
             if count is not None and run.stdout.splitlines() != ["Closed under the global context"] * count:
                 raise ValueError("Unexpected assumptions in " + source.name)
         subprocess.run(["coqchk", "-silent", "-bytecode-compiler", "yes", *names], cwd=tmp, check=True)
+
+
+def replay_mark_data(root: Path) -> str:
+    check_mark_proofs(root, (("Gap.v", 3), ("Once.v", 1), ("Splice.v", 3),
+                             ("Zones.v", 2), ("ZoneCheck.v", 2)), cases=True)
+    room_cases(root, "tests/test_mark_gaps.py")
+    return "MARK-DATA"
+
+
+def replay_mark_clocks(root: Path) -> str:
+    folder = root / MARKS
+    check_mark_proofs(root, (("ShortFoot.v", 1),))
     subprocess.run([sys.executable, "-B", "check_clocks.py"], cwd=folder, check=True)
     room_cases(root, "tests/test_mark_clocks.py")
     return "MARK-CLOCK"
@@ -4596,7 +4617,7 @@ REVIEWS = {
             **TREE_EVIDENCE,
             **marked_tables(),
             "research/uncomputation/tree_marks/orbits.hpp": "272893f919da1cc177c9f8a1839fb8f7c3a93e0b418113368e3dabee6b4cdf60",
-            "research/uncomputation/tree_marks/README.md": "a01fa7801c32dfcfb9671b41bdee1de5d2d0d5377c27335480893e8b6eff92bd",
+            "research/uncomputation/tree_marks/README.md": "2d7759664bca2e968829f8a504e8d792477bc19584b98f40a773a5ee53359890",
             "research/uncomputation/tree_marks/clocks.cpp": "0235f0607b2aa4e690146cb7654d5c1cd6f35f20be3dce1d90a7aaf3229b6ea5",
             "research/uncomputation/tree_marks/clocks.md": "161956efc9ff56b4755fee49288f1b5ad401a160dd2a9587fe0f0e0de64e08e5",
             "research/uncomputation/tree_marks/ShortFoot.v": "7caaa98f2fff2866ff655ce31effe191c7dbff3b41f6184b17d5567f7354a019",
@@ -4620,6 +4641,30 @@ REVIEWS = {
         },
         replay_mark_clocks,
         requires=(CENSUS,),
+    ),
+    "MARK-DATA": Review(
+        "58c09de66270ac7e0bffc16a768d27efc75a99c31e3bfebf1c304a1e152fc20b",
+        {
+            **TREE_EVIDENCE,
+            **marked_tables(),
+            "research/uncomputation/tree_marks/README.md": "2d7759664bca2e968829f8a504e8d792477bc19584b98f40a773a5ee53359890",
+            "research/uncomputation/tree_marks/Frontier.v": "6cb89edc03e9948922cd642120d565871aadeae54c460ebe9fb4556daf4e4728",
+            "research/uncomputation/tree_marks/Gap.v": "50e13c5e1a4dbd7cbbf7706bbab2b4c513d1bdd23a5ac33f733dcfd086dddf43",
+            "research/uncomputation/tree_marks/Once.v": "2b160e17e4a1069359fe74292740c358ad53bec1cfaf67c7582196cf80fae60d",
+            "research/uncomputation/tree_marks/Splice.v": "04150e06b63a9db3e6b4f1f9d669442d610af104d82090b2ad8f2998471b70ab",
+            "research/uncomputation/tree_marks/Zones.v": "7c78e6d0cd9347f4f58d55bf28553ea97be9cc60ec04222c132faadbbdd6ea91",
+            "research/uncomputation/tree_marks/ZoneCheck.v": "efea5e7453784c51e3941ed4f03f61611e90a7645c796195f230f0071d192fb9",
+            "research/uncomputation/tree_marks/gaps.md": "787d46a37b1cb40eedc84640ec34f1262f48cf6e36e56f992eb008ebbe160a6c",
+            "research/uncomputation/tree_marks/load.py": "ae19f6853000d8a815697d8b160e24d4bb287910095fcd7037a57b1b58ba21d1",
+            "research/uncomputation/tree_marks/psi.py": "4bc3fc958dc42c309a4157c2cfe1d5e98d1b270b79baa0805814d9de346e3889",
+            "research/uncomputation/tree_marks/zone_cases.py": "cb3fb37c9ce4b6c1081dea66d721f239178d85659ebc27419b52dbe596aad2b8",
+            "research/uncomputation/tree_marks/raw.sha256": "960174966f87d566b442899eaa8c37913d76a9339620da60304aa21c6c2202b7",
+            "research/uncomputation/tree_marks/h5_large_S_certified.txt": "195cc77949f12f70ac72f9a2158b31e7e22cbe48c67d5b5566270d7f7d388399",
+            "tests/test_mark_gaps.py": "2eb61862c4f5cecb59adbb54a39ccbe5167f6cd8c2c69b9bd52f7dd01eedef39",
+            "research/uncomputation/tree_clock_tools/checked/Fill.v": "a10f2d4dbb509673254bdfd422e15b3ac7c9917136f363e5b0c95d8620709fc6",
+        },
+        replay_mark_data,
+        requires=("MARK-CLOCK",),
     ),
     "RETURN-BASE": Review(
         "04cabb162738df3503022a75fdacc59b4d312813f4c9e4a6abe5b9534f2e0b90",

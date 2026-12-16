@@ -459,6 +459,8 @@ Read the first column as a permanent identifier. Links point to the strongest cu
 
 - MARK-CLOCK. [Reversing the search order](research/uncomputation/tree_marks/clocks.md) checks elapsed moves first, including the three-mark height-six optimum. The one-mark comparison with extra space needs a correction at exactly 2^h places. The general gap and block proofs remain under their original IDs.
 
+- MARK-DATA. [Where the extra moves come from](research/uncomputation/tree_marks/gaps.md) proves the bound on re-placements, adds shortages without charging the same site twice and checks both directions of the one-mark formula under explicit child conditions. The lower-bound certificates cover all 225 measured budgets and 139 height-five intervals. MARK-CLOCK supplies the measured optima, including 753. The split and speed questions retain their full scope.
+
 ### Evidence already available
 
 The following describes the earlier edition's proof scopes. The new completion register above controls sign-off.

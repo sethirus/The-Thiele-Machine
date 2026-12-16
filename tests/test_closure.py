@@ -2382,3 +2382,13 @@ def test_every_mark_budget_and_both_objectives_are_required():
     assert gate.MARKS + "orbits.hpp" in gate.REVIEWS[gate.CENSUS].files
     for task in ["MARK-DATA", "MARK-BLOCK"]:
         assert "MARK-CLOCK" in gate.RESEARCH_DEPENDENCIES[task]
+
+
+def test_general_gaps_need_the_clocks_and_the_board_proof():
+    review = gate.REVIEWS["MARK-DATA"]
+    assert review.requires == ("MARK-CLOCK",)
+    assert review.replay is gate.replay_mark_data
+    for file in ["Once.v", "Gap.v", "Zones.v", "ZoneCheck.v", "Splice.v", "Frontier.v",
+                 "zone_cases.py", "psi.py", "h5_large_S_certified.txt"]:
+        assert gate.MARKS + file in review.files
+    assert set(gate.marked_tables()) <= set(review.files)
