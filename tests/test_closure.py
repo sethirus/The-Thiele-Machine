@@ -103,39 +103,54 @@ def test_repinning_cannot_erase_previous_obligations():
 
     current = gate.inventory(gate.ROOT)
     revisions = git("rev-list", "--first-parent", "HEAD", "--", gate.INDEX, gate.MAP, "scripts/check_closure.py")
-    examined = set()
-    for rev in revisions.splitlines():
-        index = git("show", f"{rev}:{gate.INDEX}")
-        if "<!-- obligations:start -->" not in index:
-            break  # Editions before the register.
-        table = index.split("<!-- obligations:start -->")[1].split("<!-- obligations:end -->")[0]
-        prior = set()
-        for row in table.splitlines()[3:]:
-            if not row.startswith("| "):
-                continue
-            key, track, _, scope = (cell.strip() for cell in row.strip("|").split("|"))
-            prior.add(key)
-            assert current[key].scope == scope, f"Preserve {rev} {key}. Add a clarification separately."
-            assert current[key].track == track
-        for row in git("show", f"{rev}:{gate.MAP}").splitlines():
-            if not row.startswith("| ") or row.startswith("| #"):
-                continue
-            cells = row.split("|")
-            key = "L-" + cells[1].strip()
-            prior.add(key)
-            if re.search(r"\b(shown|proved here|draft proof)\b", cells[4], re.I):
-                assert current[key].track == "Proof", f"Math demoted since {rev}: {key}"
-        # Most statement files stay unchanged across editions. Read each blob once.
-        sources = git("ls-tree", "-r", rev, "monograph", "research/papers")
-        for entry in sources.splitlines():
-            meta, path = entry.split("\t", 1)
-            if not path.endswith(".tex") or path.rsplit("/", 1)[0] not in ("monograph", "research/papers"):
-                continue
-            blob = meta.split()[-1]
-            if (path, blob) not in examined:
-                prior.update(gate.statements(path, git("cat-file", "blob", blob)))
-                examined.add((path, blob))
-        assert prior <= current.keys(), f"Obligations lost from {rev}: {prior - current.keys()}"
+    # Read every revision through one Git process. A separate process
+    # per blob used up the test deadline on a busy runner. Read exactly
+    # the advertised size so a newline in the text cannot end a record.
+    with subprocess.Popen(["git", "cat-file", "--batch"], cwd=gate.ROOT,
+                          stdin=subprocess.PIPE, stdout=subprocess.PIPE) as batch:
+        def blob_text(name):
+            batch.stdin.write((name + "\n").encode())
+            batch.stdin.flush()
+            _, kind, size = batch.stdout.readline().split()
+            assert kind == b"blob", name
+            content = batch.stdout.read(int(size))
+            assert len(content) == int(size) and batch.stdout.read(1) == b"\n"
+            return content.decode()
+
+        examined = set()
+        for rev in revisions.splitlines():
+            index = blob_text(f"{rev}:{gate.INDEX}")
+            if "<!-- obligations:start -->" not in index:
+                break  # Editions before the register.
+            table = index.split("<!-- obligations:start -->")[1].split("<!-- obligations:end -->")[0]
+            prior = set()
+            for row in table.splitlines()[3:]:
+                if not row.startswith("| "):
+                    continue
+                key, track, _, scope = (cell.strip() for cell in row.strip("|").split("|"))
+                prior.add(key)
+                assert current[key].scope == scope, f"Preserve {rev} {key}. Add a clarification separately."
+                assert current[key].track == track
+            for row in blob_text(f"{rev}:{gate.MAP}").splitlines():
+                if not row.startswith("| ") or row.startswith("| #"):
+                    continue
+                cells = row.split("|")
+                key = "L-" + cells[1].strip()
+                prior.add(key)
+                if re.search(r"\b(shown|proved here|draft proof)\b", cells[4], re.I):
+                    assert current[key].track == "Proof", f"Math demoted since {rev}: {key}"
+            # Most statement files stay unchanged across editions. Read each blob once.
+            sources = git("ls-tree", rev, "monograph/", "research/papers/")
+            for entry in sources.splitlines():
+                meta, path = entry.split("\t", 1)
+                if not path.endswith(".tex") or path.rsplit("/", 1)[0] not in ("monograph", "research/papers"):
+                    continue
+                blob = meta.split()[-1]
+                if (path, blob) not in examined:
+                    prior.update(gate.statements(path, blob_text(blob)))
+                    examined.add((path, blob))
+            assert prior <= current.keys(), f"Obligations lost from {rev}: {prior - current.keys()}"
+    assert batch.returncode == 0
 
 
 def test_construction_samples_cannot_replace_the_general_bound():
@@ -2279,6 +2294,30 @@ def test_tour_requires_both_printed_proofs_and_the_wire_replay(tmp_path, monkeyp
         with pytest.raises(ValueError, match="missing tour proof"):
             gate.replay_tour(tmp_path)
         (tmp_path / name).write_text(r"\input{chain_tour.tex}")
+
+
+def test_census_rejects_a_missing_board_class(monkeypatch):
+    review = gate.REVIEWS[gate.CENSUS]
+    assert {"T26-FULL", "L-T26", "X:thiele_machine_math_spec:spec:last-penny"} <= set(review.requires)
+    folder = "research/uncomputation/tree_marks/"
+    assert {folder + "census." + suffix for suffix in ("cpp", "txt", "md")} <= review.files.keys()
+    rows = (gate.ROOT / folder / "census.txt").read_bytes().splitlines(keepends=True)
+    rows[-1] = rows[-1].replace(b"138939147", b"138939146")
+
+    assert folder + "Census.v" in review.files
+    calls = []
+
+    def damaged(cmd, *, cwd, check, stdout=None, text=False):
+        assert check
+        calls.append(cmd[0])
+        if cmd[0] == "coqc":
+            count = 4 if cmd[-1] == "Census.v" else 1
+            return gate.subprocess.CompletedProcess(cmd, 0, "Closed under the global context\n" * count)
+        return gate.subprocess.CompletedProcess(cmd, 0, b"".join(rows))
+    monkeypatch.setattr(gate.subprocess, "run", damaged)
+    with pytest.raises(ValueError, match="changed one-mark census"):
+        review.replay(gate.ROOT)
+    assert calls[:4] == ["coqc", "coqc", "coqchk", "g++"]
 
 
 def test_binary_chain_rejects_missing_edition_and_incomplete_assumptions(tmp_path, monkeypatch):

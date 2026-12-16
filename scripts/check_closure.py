@@ -823,6 +823,36 @@ def replay_last_penny(root: Path) -> str:
     return "X:thiele_machine_math_spec:spec:last-penny"
 
 
+CENSUS = "X:thiele_machine_math_spec:spec:last-penny-reading"
+
+
+def replay_census(root: Path) -> str:
+    folder = root / "research/uncomputation/tree_marks"
+    with tempfile.TemporaryDirectory() as tmp:
+        meter = Path(tmp) / Path(CERTIFICATION_SOURCE).name
+        meter.write_bytes((root / CERTIFICATION_SOURCE).read_bytes())
+        base = subprocess.run(["coqc", "-q", "-noglob", meter.name], cwd=tmp,
+                              stdout=subprocess.PIPE, text=True, check=True)
+        if base.stdout.splitlines() != ["Closed under the global context"]:
+            raise ValueError("Unexpected base certificate assumptions")
+        proof = Path(tmp) / "Census.v"
+        proof.write_bytes((folder / proof.name).read_bytes())
+        reports = subprocess.run(["coqc", "-q", "-noglob", proof.name], cwd=tmp,
+                                 stdout=subprocess.PIPE, text=True, check=True)
+        if reports.stdout.splitlines() != ["Closed under the global context"] * 4:
+            raise ValueError("Unexpected one-mark graph assumptions")
+        subprocess.run(["coqchk", "-silent", "-bytecode-compiler", "yes", meter.stem, proof.stem],
+                       cwd=tmp, check=True)
+        exe = Path(tmp) / "census"
+        subprocess.run(["g++", "-std=c++17", "-O3", "-Wall", "-Wextra", "-Werror",
+                        str(folder / "census.cpp"), "-o", str(exe)], cwd=root, check=True)
+        result = subprocess.run([str(exe)], cwd=root, stdout=subprocess.PIPE, check=True)
+        if result.stdout != (folder / "census.txt").read_bytes():
+            raise ValueError("Incomplete or changed one-mark census")
+    room_cases(root, "tests/test_mark_census.py")
+    return CENSUS
+
+
 def replay_tree_returns(root: Path) -> str:
     run = subprocess.run([sys.executable, TREE + "tree_stack_return.py"], cwd=root,
                          text=True, stdout=subprocess.PIPE, check=True)
@@ -4509,6 +4539,19 @@ REVIEWS = {
         replay_last_penny,
         requires=("T26-FULL", "L-T26"),
     ),
+    CENSUS: Review(
+        "f6ab6e79628c3d93ceb147db0924f9af023f1a84f2c3b2d40950a640e0a8d06e",
+        {
+            **TREE_EVIDENCE,
+            "research/uncomputation/tree_marks/Census.v": "f275f30a5ff4b0b742b04f83dfe9c61c614b94118f3166e7170cab1b8ffc847b",
+            "research/uncomputation/tree_marks/census.cpp": "ff7eadd8f2501fad9c56aaea9ca9a49007617397e4c27b98bb547faaca80ef3a",
+            "research/uncomputation/tree_marks/census.md": "07dca778f2fe2e7fbc06d3f09706f63aa1285cea22bc5ff7ef140c22ca84c722",
+            "research/uncomputation/tree_marks/census.txt": "2c0e6d9838415d97af24d66ef40c5071c1cf9d50bd70bff33cb74d1af2ea064b",
+            "tests/test_mark_census.py": "f6613bf331fdc808f5837500954157a5f6c9a7210721ce0a1df7d4fa4621a4c0",
+        },
+        replay_census,
+        requires=("T26-FULL", "L-T26", "X:thiele_machine_math_spec:spec:last-penny"),
+    ),
     "RETURN-BASE": Review(
         "04cabb162738df3503022a75fdacc59b4d312813f4c9e4a6abe5b9534f2e0b90",
         TREE_EVIDENCE,
@@ -5219,6 +5262,7 @@ REVIEWS = {
 RESEARCH_DEPENDENCIES = {
     "TREE-ACROSS": {"L-T21"},
     "ALG-CHAIN": {"BINARY-CHAIN"},
+    CENSUS: {"T26-FULL", "L-T26", "X:thiele_machine_math_spec:spec:last-penny"},
     "T35-ROOM": {"TREE-SEVEN", "TREE-ACROSS", "X:room_time_erasure:thm:thresholds"},
     "TREE-GENERAL": {"SET-A", "SET-B"},
     "BORROW": {"L-32"},

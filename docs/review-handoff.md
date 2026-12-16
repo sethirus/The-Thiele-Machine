@@ -1,8 +1,8 @@
 # Review after the 78-item checkpoint
 
 The starting revision was f60d3aa. Of the 78 reviews then outstanding,
-22 now have registered checks. The strict rate test, spectral formula, polynomial factor and pole rule add four statements with their own replays. The whole-call proof, the split at stock h + 3 and the binary chain add three reviews. The register contains 758 obligations.
-Of these, 702 have checks and 56 remain open. These are review counts.
+23 now have registered checks. The strict rate test, spectral formula, polynomial factor and pole rule add four statements with their own replays. The whole-call proof, the split at stock h + 3 and the binary chain add three reviews. The register contains 758 obligations.
+Of these, 703 have checks and 55 remain open. These are review counts.
 Several reviews can depend on the same result. The current list always
 comes from `make closure-status`. The hard gate remains
 `make closure` and requires every replay.
@@ -24,6 +24,7 @@ comes from `make closure-status`. The hard gate remains
 | turing | Configuration versus observation, stuck states and the scope of the physical hypothesis. |
 | L-91s, L-91t | [Both echo rates](../research/frame/collective_rate.md#from-the-physical-wash-to-both-limits) from the full fixed-port update, including the joint history and the trace distance test. Independent comparison remains under ADVANCE. |
 | TREE-ACROSS | [Deadline equivalence](../research/uncomputation/tree_clock_tools/checked/Across.v) at stock h + 3 for every h ≥ 7. T21 identifies this as the least stock through 132. TREE-SEVEN already proves 1,534 moves in ten places. |
+| last-penny-reading | [The complete search](../research/uncomputation/tree_marks/census.md) gives no visit at height seven with nine places and one mark. At height six the check separates eight places for the visit from nine for the clean finish. It depends on the formal price theorem and the printed play checks. |
 | BINARY-CHAIN | [Two borrowed bits](../research/uncomputation/algebraic/chains/README.md#two-borrowed-bits-and-subexponential-time) suffice for every binary chain in subexponential time, even with single-entry reads. The program and proof both count the target among the two bits. |
 | TREE-CALLS | Exact minimum with whole child calls, a separate lower bound with interleaving, and restoration on arbitrary starting triples. [Proof and scope](../research/uncomputation/algebraic/README.md#how-much-can-a-different-schedule-save). |
 | TOUR | [Wire translation](../research/uncomputation/algebraic/chains/logspace.md#which-wires-does-the-program-actually-use), whole-table reads, address guards, signed carries and restoration. The Python and Coq lists match on three sizes. |
@@ -34,7 +35,7 @@ The thresholds label belongs to the room and erasure paper. The named
 register still specifies the complete burden for each item. An open
 proof may already have partial constructions or supporting calculations.
 
-## Open proof checks (28)
+## Open proof checks (27)
 
 | IDs | What prevents acceptance |
 |---|---|
@@ -57,7 +58,6 @@ proof may already have partial constructions or supporting calculations.
 | HEAT | The conditional results and dome replay do not verify each experimental premise. Reconcile L-73g at original precision, including work versus heat and feedback. |
 | wide-room | Validate the unrestricted persistent-space citation for both the tree and triangle and the conversion to visit space beyond the new T21 range. |
 | tree-poly, tree-poly-reading | Check that least-space identification and the source's exact question, then bind the prefix with a spare at the specified non-jump heights to the timed recursion. |
-| last-penny-reading | Check the historical one-mark enumeration at height seven and the separate clean and spare conditions alongside the formal mark theorem. |
 | wide-numbers | Match the larger height-six table searches and both endpoints against the pinned smaller searches and all-height bounds. |
 | hard | [Visit reduction](../research/frame/visit_reduction.md) transfers persistent hardness to unrestricted visiting. Check the original two-input, one-sink reductions and their endpoints. |
 | thesis-consequences | Follow the conditional product, shift and heat claims through their hypotheses and verify the named collapse equations under the same notion of a closed system. |
@@ -82,7 +82,7 @@ proof may already have partial constructions or supporting calculations.
 | L-85, L-103 | Check the cited historical claims about the dome, measurement and black holes, and the assumptions of the barrier-crossing calculation. |
 | L-108a, L-108b | Inspect each named averaged collapse model and its experimental claims. Check preservation of the uniform state separately from energy exchange. |
 | L-T24 | The endpoint reduction and polynomial-space test are in both editions. Verify both cited hardness sources alongside hard. |
-| L-116b | Verify the wipe and reusable-square comparison and the distinct assumptions behind the single-bath analogy. |
+| L-116b | The wipe and swap proofs are in [ch23_wiping](../monograph/checks/ch23_wiping.v). Verify the source-specific claims and single-bath comparison. See the access record below. |
 
 ## Open release checks (5)
 
@@ -93,3 +93,27 @@ proof may already have partial constructions or supporting calculations.
 | PRINT | Reconcile the original line and page decisions and inspect every change on the final edition. This pass checks the two corrected passages. |
 | BUILD | Rebuild all four PDFs and both text editions and replay the complete proof and test suite on the same final candidate. |
 | EDITION | Lock version, dates, rights, citations, receipts, hashes and strict CI against that candidate. Publication remains separate. |
+
+
+## Additional checks on the remaining work
+
+* **TREE-SLOT.** At `3b7df37` the sixteen-place lower search with ten
+  peaks still gives 509 against the 511-move play. To repeat the trial
+  in a temporary copy of [slot_bound.cpp](../research/uncomputation/tree_clock_tools/slot_bound.cpp),
+  use ten coordinates. Compare both final bytes separately in `dom`
+  and keep the first eight in `packed`. In `check_paths` use ten
+  six-bit lanes with high bit 32 and require that the stock is below 32.
+  With `g++ -O3 -std=c++17` and arguments `6 16 10 --audit` the
+  427,161 cards gave 153,335,976 offers. Both directions gave
+  665, 607, 553, 511, 509, 509, 509. A pair of offers that meet on
+  the same card can still disagree about the actual board. Check the
+  joint endpoints before claiming a saving.
+* **L-116b and SOURCES.** At `3b7df37` the primary texts were absent
+  locally. The public PDF requests and the retry outside the sandbox
+  returned HTTP 403 at the proxy for Wolf (1810.05276), Coiteux-Roy and
+  Wolf (2206.01501), Wolpert (1905.05669), the Springer copy of Bennett
+  (10.1007/BF02084158) and the Virginia copy of Turing. Alternate
+  requests to the arXiv export service, ar5iv and OpenAlex also failed.
+  When available compare the tape rules, the accounts of work value
+  and repeated use, and Bub’s treatment of Szilard with the chapter's
+  own heat-engine analogy. This access check establishes no citation.
