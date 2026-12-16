@@ -42,6 +42,13 @@ uses subadditivity and an upper bound on rounded sheets. It does not
 depend on the [draft spectral classification](growth/review.tex).
 Its polynomial degree and priority questions remain open for review.
 
+See the [definition audit](definition_audit.md) for the path formulation of
+92e and the difference between buying a wheel and testing one you own.
+The supplemental proofs check [fixed budgets](FixedWheel.lean),
+[Kraus trials](KrausDesk.lean), [degree certificates](Degree.lean)
+and [integer reserve arithmetic](ReserveGap.lean). The last two do
+not close the full growth or reserve reviews.
+
 ## Replay from the repository root
 
 Run the first command with standard Python. It prints reserves, the least
@@ -52,6 +59,7 @@ in the example calculator is intended for small tables.
 python research/frame/desk_limits.py
 python research/frame/check_button_room.py
 python research/frame/check_desk_limits.py
+python -m research.frame.growth.reserve
 python research/frame/growth/check.py .
 ```
 

@@ -16,6 +16,10 @@ REPORTS = {
     "DeskLoss": ("bound", "cap", "minimax"),
     "DeskForever": ("criterion", "integerize", "real_test"),
     "DeskRate": ("exists_rate", "upper", "scaling"),
+    "FixedWheel": ("lasting", "test"),
+    "KrausDesk": ("envelope", "trials", "exact"),
+    "Degree": ("sandwich", "bounds", "quadratic"),
+    "ReserveGap": ("formula", "small", "attain", "minimum"),
 }
 
 
@@ -42,7 +46,8 @@ def replay(tmp):
             raise RuntimeError(f"Unexpected proof report for {module}\n" + result.stdout)
         print(result.stdout, end="", flush=True)
     subprocess.run([sys.executable, "-m", "pytest", "-q", "--strict-backends", "--require-passes",
-                    "tests/test_book_ledger.py", "tests/test_desk_limits.py"], check=True, cwd=ROOT)
+                    "tests/test_book_ledger.py", "tests/test_desk_limits.py",
+                    "tests/test_desk_certificates.py"], check=True, cwd=ROOT)
     for row, slug in zip("efgh", ("quantum-desk", "desk-loss", "desk-forever", "desk-rate")):
         print(f"X:thiele_machine_math_spec:spec:{slug}")
         print(f"L-92{row}")

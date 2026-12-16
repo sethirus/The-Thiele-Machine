@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "36bc5896868cdec5828ed8df2624a28595e9a71aaf0230038400aba9651dd123"
+INVENTORY_DIGEST = "f225959f26fe12a413e507302c5a67fedc7398a0f95f12f61f9ca0070fac0c56"
 
 
 @dataclass(frozen=True)
@@ -1225,18 +1225,28 @@ OUTSIDE_EVIDENCE = {
 
 DESK_LIMIT_EVIDENCE = {
     **OUTSIDE_EVIDENCE,
+    "research/frame/Degree.lean": "b480dee028f648ecb0dbacd9ab0fef2b0c355de827d3b315d02332465e26b54a",
+    "research/frame/FixedWheel.lean": "d23c6c1a5da86f5b4735477989822f8f6a1ecd151047e73381dc0cb79fd16352",
+    "research/frame/KrausDesk.lean": "79814da2edf59c3edc17e93e398be65bdca88edef0e6ee8a48d0ebddf4a1fbdd",
+    "research/frame/ReserveGap.lean": "3818b47c75e411b3d3d810f2dfd43cb1aceacda171c3922e56c599087b1faeb7",
+    "research/frame/definition_audit.md": "995cd7fbe27aa67954cdf2198216e1ac6d5165159bec492b278c9e4c8087235e",
+    "research/frame/growth/certificate.py": "eff5d4a5105804a22a6603e66fb5f301acb0c726794ab786f23b4a10f62cc1dd",
+    "research/frame/growth/certificate.md": "1b08d13768f6733f47285023cf2a6e1af585a6223b93cce7479304b6d7a81304",
+    "research/frame/growth/reserve.py": "150c6685e1a06b06ee93c8283d6abb77725e71a680e1e7050e6e6e164ce7e63a",
+    "research/frame/growth/reserve.md": "408a69a77fbfe32e06ec4ea473b39ecbed4c7502a97127125f1e728a44a99904",
+    "tests/test_desk_certificates.py": "a7c71bfccc5af901131cb01d3504a73fea4a10c3f0047afac40d9085e6bd1b5b",
     "monograph/quantum_desk.tex": "2b296ed58ffa9e47bed8cf61741ae0a29d5b639f818e4ffb010efb6deb4c8df0",
     "monograph/desk_loss.tex": "cf86fdea649dbec0304acfca73482af7c7cdc58979436a006829f761eaf8cf93",
     "monograph/desk_forever.tex": "f1b4af2fd896595fc309e4dd681793f18de3b2a4ec244f23cf230aae97ce640d",
     "monograph/desk_rate.tex": "4453d67e63e7d58e89b5b74a8a1a0fc1c547bbb8213985bfcea0720f551eeb26",
-    "research/frame/check_desk_limits.py": "ab620704e0c58b6178ac99fba0d4f9450be6061357bce08439db9759fdca4a8f",
+    "research/frame/check_desk_limits.py": "b7eb3e22ebffe77aaf566a715f9aca3c6397f426504f2ad0ff1493b27578f006",
     "research/frame/DeskCounts.v": "58694a7e30a999c1e1dc2f9d834edbfab6db22d168b6ecaf73c0283dca5eb491",
     "research/frame/QuantumDesk.lean": "2635023cb325c6d7c901e0a0999c02a1d2787c34e3c0a59466f95e1a326f5dcc",
     "research/frame/DeskLoss.lean": "935047a151bc0e0de80786903773ff29a2a9f53f426f6781894b4f7720629aa2",
     "research/frame/DeskForever.lean": "13725734c9ad90cf74e77977ffce3a701b23b8b06560093c2058c6fdd3b8c3db",
     "research/frame/DeskRate.lean": "e80add0c6f1ab83964d9417a8bbb45d02985c7ea7014c29e4176450c698a299f",
     "research/frame/desk_limits.py": "1c99196416de6f3ad4987d178c77ca95f5822cb7b4f8ad81e3d9855d518a88cf",
-    "research/frame/desk_limits.md": "ac849871bc1dd0cf7fb7fbce547d0d2562c3b76c44b4f8dea4339d1c02afd880",
+    "research/frame/desk_limits.md": "9e03e18109118c9326f60ba17820a78d58ee916b9d6c604a4e4e9c67cc13dfd2",
     "research/frame/button_room.py": "aaa685fe215fe03e2f1ced1830552626009fe407d6f033b201eedf952926208f",
     "tests/test_book_ledger.py": "491d1d6dc8f10901976ea32e8388111cd4caf35bc604fe46048d2e194b8bf79c",
     "tests/test_desk_limits.py": "734fee4cf4f851c76d96055c3480bd786625616d2bb335583282daa71e78d75e",
