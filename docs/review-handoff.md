@@ -1,8 +1,8 @@
 # Review after the 78-item checkpoint
 
 The starting revision was f60d3aa. Of the 78 reviews then outstanding,
-24 now have registered checks. The strict rate test, spectral formula, polynomial factor and pole rule add four statements with their own replays. The whole-call proof, the split at stock h + 3, the binary chain and the marked clocks add four reviews. The register contains 759 obligations.
-Of these, 705 have checks and 54 remain open. These are review counts.
+24 now have registered checks. The strict rate test, spectral formula, polynomial factor and pole rule add four statements with their own replays. The whole-call proof, the split at stock h + 3, the binary chain and the marked clocks add four reviews. The fastest clean bound adds one more. The register contains 760 obligations.
+Of these, 706 have checks and 54 remain open. These are review counts.
 Several reviews can depend on the same result. The current list always
 comes from `make closure-status`. The hard gate remains
 `make closure` and requires every replay.
@@ -25,6 +25,7 @@ comes from `make closure-status`. The hard gate remains
 | L-91s, L-91t | [Both echo rates](../research/frame/collective_rate.md#from-the-physical-wash-to-both-limits) from the full fixed-port update, including the joint history and the trace distance test. Independent comparison remains under ADVANCE. |
 | TREE-ACROSS | [Deadline equivalence](../research/uncomputation/tree_clock_tools/checked/Across.v) at stock h + 3 for every h ≥ 7. T21 identifies this as the least stock through 132. TREE-SEVEN already proves 1,534 moves in ten places. |
 | last-penny-reading | [The complete search](../research/uncomputation/tree_marks/census.md) gives no visit at height seven with nine places and one mark. At height six the check separates eight places for the visit from nine for the clean finish. It depends on the formal price theorem and the printed play checks. |
+| MARK-GROWTH | [Two stock counterexamples and uniform bounds](../research/uncomputation/tree_marks/speed.md) for the fastest clean price, including the smallest feasible stock. |
 | MARK-DATA | [General gap and one-mark proofs](../research/uncomputation/tree_marks/gaps.md) in Coq, with explicit child conditions and a certificate for every reported lower bound. |
 | MARK-CLOCK | [All 225 budgets and 232 return files](../research/uncomputation/tree_marks/clocks.md) replay in order of time. Coq checks the pruning theorem and the numbered 753-move play. The lower exclusion is exhaustive C++ search. |
 | BINARY-CHAIN | [Two borrowed bits](../research/uncomputation/algebraic/chains/README.md#two-borrowed-bits-and-subexponential-time) suffice for every binary chain in subexponential time, even with single-entry reads. The program and proof both count the target among the two bits. |
@@ -52,7 +53,7 @@ proof may already have partial constructions or supporting calculations.
 | TREE-REACH | Prove or refute the all-height split at the jumps starting with 133 and g(5). |
 | TREE-CLEAN | Establish the optimum in minimum space, the two-switch alternatives on exceptional boards and the resulting exponent. |
 | MARK-BLOCK | Prove the clean decomposition or find a violating interleaving. Derive conditions covering the height-five failures on visits. |
-| MARK-SPEED | Establish the fast clean formulas, general growth and marginal saving per mark for both goals. |
+| MARK-SPEED | The two exact stock predictions fail and the order of growth is proved. Prove or refute diminishing marginal time savings for both goals. |
 | MIX | The bounded reach and distance replays leave the zero-erasure asymptotic clean clock unresolved. |
 | ALG-TREE | Prove optimality or tighten the advertised three-bit schedules under the identical algebraic instruction set, including borrowed contents. Whole calls are settled. At height two, unrestricted interleavings still leave 21 through 36 moves. |
 | ALG-CHAIN | BINARY-CHAIN covers binary chains in one and two bits. Prove the wider constructions, exclusions and comparisons. Charge bit and word reads consistently before comparing exponents. |

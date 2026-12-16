@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "4618fbbe12a18eb3a5d6581c67da5ac4690b225fda8613ef05cc65345178cab1"
+INVENTORY_DIGEST = "0cbdc2bb28d1748a12cf62e13e9772b18b7c7eed1e658dc90cb00fe367598a8c"
 
 
 @dataclass(frozen=True)
@@ -901,6 +901,13 @@ def replay_mark_data(root: Path) -> str:
                              ("Zones.v", 2), ("ZoneCheck.v", 2)), cases=True)
     room_cases(root, "tests/test_mark_gaps.py")
     return "MARK-DATA"
+
+
+def replay_mark_growth(root: Path) -> str:
+    check_mark_proofs(root, (("Gap.v", 3), ("Splice.v", 3), ("Zones.v", 2),
+                             ("Speed.v", 4), ("Earlier.v", 2)))
+    room_cases(root, "tests/test_fastest_clean.py")
+    return "MARK-GROWTH"
 
 
 def replay_mark_clocks(root: Path) -> str:
@@ -4617,7 +4624,7 @@ REVIEWS = {
             **TREE_EVIDENCE,
             **marked_tables(),
             "research/uncomputation/tree_marks/orbits.hpp": "272893f919da1cc177c9f8a1839fb8f7c3a93e0b418113368e3dabee6b4cdf60",
-            "research/uncomputation/tree_marks/README.md": "2d7759664bca2e968829f8a504e8d792477bc19584b98f40a773a5ee53359890",
+            "research/uncomputation/tree_marks/README.md": "ad75ddd20c1ca6a2d00ecbddbf536d278c5689c1238ddd3e95a4fca8c91443f0",
             "research/uncomputation/tree_marks/clocks.cpp": "0235f0607b2aa4e690146cb7654d5c1cd6f35f20be3dce1d90a7aaf3229b6ea5",
             "research/uncomputation/tree_marks/clocks.md": "161956efc9ff56b4755fee49288f1b5ad401a160dd2a9587fe0f0e0de64e08e5",
             "research/uncomputation/tree_marks/ShortFoot.v": "7caaa98f2fff2866ff655ce31effe191c7dbff3b41f6184b17d5567f7354a019",
@@ -4647,7 +4654,7 @@ REVIEWS = {
         {
             **TREE_EVIDENCE,
             **marked_tables(),
-            "research/uncomputation/tree_marks/README.md": "2d7759664bca2e968829f8a504e8d792477bc19584b98f40a773a5ee53359890",
+            "research/uncomputation/tree_marks/README.md": "ad75ddd20c1ca6a2d00ecbddbf536d278c5689c1238ddd3e95a4fca8c91443f0",
             "research/uncomputation/tree_marks/Frontier.v": "6cb89edc03e9948922cd642120d565871aadeae54c460ebe9fb4556daf4e4728",
             "research/uncomputation/tree_marks/Gap.v": "50e13c5e1a4dbd7cbbf7706bbab2b4c513d1bdd23a5ac33f733dcfd086dddf43",
             "research/uncomputation/tree_marks/Once.v": "2b160e17e4a1069359fe74292740c358ad53bec1cfaf67c7582196cf80fae60d",
@@ -4665,6 +4672,27 @@ REVIEWS = {
         },
         replay_mark_data,
         requires=("MARK-CLOCK",),
+    ),
+    "MARK-GROWTH": Review(
+        "0a734ff714a6b405db9945d4bcc58cb3d6b0d8c7d6a8f4b0d5da23c2a8d0d757",
+        {
+            **TREE_EVIDENCE,
+            **marked_tables(),
+            "research/uncomputation/tree_marks/README.md": "ad75ddd20c1ca6a2d00ecbddbf536d278c5689c1238ddd3e95a4fca8c91443f0",
+            "research/uncomputation/tree_marks/Frontier.v": "6cb89edc03e9948922cd642120d565871aadeae54c460ebe9fb4556daf4e4728",
+            "research/uncomputation/tree_marks/Gap.v": "50e13c5e1a4dbd7cbbf7706bbab2b4c513d1bdd23a5ac33f733dcfd086dddf43",
+            "research/uncomputation/tree_marks/Splice.v": "04150e06b63a9db3e6b4f1f9d669442d610af104d82090b2ad8f2998471b70ab",
+            "research/uncomputation/tree_marks/Zones.v": "7c78e6d0cd9347f4f58d55bf28553ea97be9cc60ec04222c132faadbbdd6ea91",
+            "research/uncomputation/tree_marks/Speed.v": "7daad8ab212f978aadcdc5c8ba0ce6fe0916bf7b84d43a149e00390300c0f7be",
+            "research/uncomputation/tree_marks/Earlier.v": "4cbf3163aabc85e23f9358c9547298adb3429e4d00ddeb944e9b5586cbe7257c",
+            "research/uncomputation/tree_marks/speed.md": "d23f58cd1424c88b30c5bb207c17a9b7f6b25b048591530ac28c70dacbe994a4",
+            "research/uncomputation/tree_marks/fastest.py": "5336d80c237d126b1b0787778557f66f0b11771aca72f139dd0c475959bb7f14",
+            "research/uncomputation/tree_marks/raw.sha256": "960174966f87d566b442899eaa8c37913d76a9339620da60304aa21c6c2202b7",
+            "research/uncomputation/tree_marks/load.py": "ae19f6853000d8a815697d8b160e24d4bb287910095fcd7037a57b1b58ba21d1",
+            "tests/test_fastest_clean.py": "86e1b4b6392b0f43d306679e56dc6e8201a742a81e438a91e156df5c7c9f8cad",
+        },
+        replay_mark_growth,
+        requires=("MARK-DATA",),
     ),
     "RETURN-BASE": Review(
         "04cabb162738df3503022a75fdacc59b4d312813f4c9e4a6abe5b9534f2e0b90",
@@ -5379,6 +5407,8 @@ RESEARCH_DEPENDENCIES = {
     "MARK-CLOCK": {CENSUS},
     "MARK-DATA": {"MARK-CLOCK"},
     "MARK-BLOCK": {"MARK-CLOCK"},
+    "MARK-GROWTH": {"MARK-DATA"},
+    "MARK-SPEED": {"MARK-GROWTH"},
     CENSUS: {"T26-FULL", "L-T26", "X:thiele_machine_math_spec:spec:last-penny"},
     "T35-ROOM": {"TREE-SEVEN", "TREE-ACROSS", "X:room_time_erasure:thm:thresholds"},
     "TREE-GENERAL": {"SET-A", "SET-B"},

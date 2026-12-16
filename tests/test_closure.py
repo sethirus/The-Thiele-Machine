@@ -2392,3 +2392,12 @@ def test_general_gaps_need_the_clocks_and_the_board_proof():
                  "zone_cases.py", "psi.py", "h5_large_S_certified.txt"]:
         assert gate.MARKS + file in review.files
     assert set(gate.marked_tables()) <= set(review.files)
+
+
+def test_clean_growth_leaves_both_marginal_questions_live():
+    review = gate.REVIEWS["MARK-GROWTH"]
+    assert review.requires == ("MARK-DATA",)
+    assert "MARK-GROWTH" in gate.RESEARCH_DEPENDENCIES["MARK-SPEED"]
+    for file in ["Gap.v", "Zones.v", "Splice.v", "Speed.v", "Earlier.v", "fastest.py"]:
+        assert gate.MARKS + file in review.files
+    assert "marginal saving per additional mark for reach and clean" in gate.inventory(gate.ROOT)["MARK-SPEED"].scope
