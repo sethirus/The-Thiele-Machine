@@ -436,6 +436,8 @@ Read the first column as a permanent identifier. Links point to the strongest cu
 
 - DESK-GROWTH, [degree from marked walks](monograph/desk_paths.tex). Chapter 21.13, Theorem 24.16 and row 92j settle the polynomial degree and the exponential alternative when every button has one ticket. [Lean](research/frame/MarkedWalk.lean) starts at the table and proves matching polynomial bounds or repeated doubling. [Coq](research/frame/DeskCounts.v) checks the one-lap inequality. [Run the classifier](research/frame/desk_limits.md#reading-the-degree-directly). On an open/shut latch the same mark gives linear growth with one ticket and bounded room with two. Next check the spectral base, polynomial factors on exponential growth and critical rounding with general ticket counts. Compare the marked-cycle criterion with growth of branching derivations and independent row choices before making any priority claim.
 
+- [Review following f60d3aa](docs/review-handoff.md). Of the 78 reviews then outstanding, 19 have new registered checks. The [proof notes](research/frame/completion_pass.md) cover the conditional heat argument, volumes, register costs, strip layers, branching and tree bounds. [VisitRoom](research/frame/VisitRoom.v) proves both visit-space inequalities through height 132. [The paper crosswalk](research/papers/review-map.md) identifies which dependencies remain open. The new table tests read all eleven displayed arrays and tables. Keep sign-off blocked on the 59 remaining reviews.
+
 ### Evidence already available
 
 The following describes the earlier edition's proof scopes. The new completion register above controls sign-off.

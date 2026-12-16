@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "fde43707328d6b249611952258a092e08a04d8b5dbb1c6cad3729b6c1984241f"
+INVENTORY_DIGEST = "0810597095cd05123d4f69bd03378bac1de8c6dff8e985530ea04821d8c7e38a"
 
 
 @dataclass(frozen=True)
@@ -1128,8 +1128,8 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "86ba76f81779bb5605f7f3d6ee507a9b313c24380e22c9c5191387c1411cd803",
-    SPEC: "196fb9753cc4a094fd84558b76aee29127ea7c63e21b41f0da17315d1eeb6a91",
+    BOOK: "853da078ec6b9e17f28b1f21d1e7b49162a09fa4873aec21ea49ffae67369555",
+    SPEC: "836852f70562bae6e7f15aa4e35e51ae411edcfa300e0853cf9e0017b4e9e903",
     MAP: "3a8d88cea3170101a06321fde70a469ea8965f52355f6e1e0f9544b18eec3ff1",
 }
 
@@ -3246,6 +3246,188 @@ PRINTED_MEMORY = {
     "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
 }
 
+COMPLETION_EVIDENCE = {
+    **WRITTEN,
+    "research/frame/check_completion_pass.py": "50ebdb984e7d4fa8a5c74b4b8a00b8f8388fa1c21e93938175a7bc3adf6e8fd0",
+    "research/frame/completion_pass.md": "57731b095a7aaddc78cbc09fd958675e75aa28cff5cd88b2b7b663baa07eef95",
+    "tests/test_completion_pass.py": "cdf0f774ac29dc060d85bd52679da3b4db7e1d04afd3f06640abd7ba8d80e7ce",
+    "coq/kernel/nfi/UniversalCertificationCost.v": "77e044962562770fe1c5dbc417aacd21d810962c05c468d859d7148a014889cf",
+    "research/frame/HeatTransfer.v": "c68955b696aded12d9ebe244451f337336a8199e72cf0355397c55dcfdbefe21",
+    "monograph/checks/ch20_heat.py": "c7e2a298d0f044dd9601471668531df110ee49d161a6edd27761f636b804f4f8",
+    "monograph/checks/ch20_walker.v": "9b2e8fe3f1f37f22f347f2c648275cc6d78028305401718b1c2b601449fa01c3",
+    "monograph/checks/ch20_newton.v": "21d47ecb5cd8b32fb9742df6ee4c3350c61b63cbaeae3a4c81e1216ffcf35edc",
+    "monograph/checks/ch22_rounding.v": "22915cee069892e3b21972a3e1c2bc06dc20c37a84317b1d861b2bd7dca48813",
+    "monograph/checks/ch22_toll.v": "1cc6f52480bac27bd7d6f16cf398731f2333a18b2dc06b3027ea23a3ebc94e2f",
+    "monograph/checks/ch22_wide.py": "c71625ed0166eeb89a00315d7e73343595da03ab983de0309dca256ed230e745",
+    "research/frame/turing_source.md": "567b112bff52e62b2ec1ddd93b5ffa918e0c761c0df558965652b377b4c147a9",
+    "research/frame/check_turing_source.py": "1d273c06a815ff58d3d1dbc635aef524a879ac23932aaa07637f805b56ac0313",
+}
+COMPLETION_SCOPES = {
+    "L-73": (
+        "6fbf53e4d3d86371d79885d4d40927bde2086603a802dc344a01ca9a4525f504",
+        ("L-73b",
+         "L-73c",
+         "L-73d",
+         "X:thiele_machine_math_spec:spec:thermal-floor",
+         "X:thiele_machine_math_spec:spec:raise-heat",)),
+    "L-73e": (
+        "249fe65414afdf6148c311ef8e7aeeedc9bdccbbea344102053b76845ed4f325",
+        ("L-73",
+         "L-73c",)),
+    "L-73f": (
+        "a426d2c167fbd18e503c83608c78d37956e82e68db8beff14292ae12e6da79a8",
+        ("L-73",
+         "L-73b",
+         "X:thiele_machine_math_spec:spec:known-state",)),
+    "L-78": (
+        "d2e66902cf988637e83b384c3af5b2e9a69d019ea89d0c24c98760fbbbb8de26",
+        ("L-73e",
+         "L-73f",)),
+    "L-82": (
+        "6ab8454b150ca5ec5f6066de204d20cd653b9c8e8709dd1cb007af131dc91b05",
+        ("L-P19",
+         "L-83",)),
+    "L-84": (
+        "468fdb2384459c0c14c1d7601950e9e4b1e3b35fe2eda9b958b9f1ece10c9750",
+        ("L-82",
+         "L-84b",)),
+    "L-T11": (
+        "e8cbed97f8db45d78454c9b800764a89c6a9c533067b1d74c31300a9e76ae068",
+        ("L-73b",
+         "L-73d",
+         "X:thiele_machine_math_spec:spec:known-state",
+         "L-T16",)),
+    "X:thiele_machine_math_spec:spec:landauer": (
+        "f1beb694c228cbac1177ada5a70ddf52331ca2a57f2df852d3e089804499605a",
+        ("L-73",
+         "L-73d",
+         "X:thiele_machine_math_spec:spec:thermal-floor",)),
+    "X:thiele_machine_math_spec:spec:floor-conditions": (
+        "023632296dd1104adbdf31127c0e43e6556e549caad3c2705273d30cb0eea1be",
+        ("L-73c",
+         "L-73d",
+         "X:thiele_machine_math_spec:spec:thermal-floor",)),
+    "X:thiele_machine_math_spec:spec:ldb": (
+        "c1182f219b05dde80e0d70d6d771025350b3b2330e85004a5eb7d41c6ea50e3b",
+        ("L-81",
+         "X:thiele_machine_math_spec:spec:walker",)),
+    "X:thiele_machine_math_spec:spec:rounding-reading": (
+        "0deb95519513b2c11be458842fc79f1438fa780a65fab70d11b29c6025b81e3d",
+        ("L-T23",
+         "X:thiele_machine_math_spec:spec:rounding",)),
+    "X:thiele_machine_math_spec:spec:energy": (
+        "6b0917cc1cd78db7458f369b7b50eb48bac5e59eabe8b188736985555886875e",
+        ("L-T11",
+         "X:thiele_machine_math_spec:spec:wall",
+         "X:thiele_machine_math_spec:spec:pacewall",
+         "X:thiele_machine_math_spec:spec:prices",
+         "X:thiele_machine_math_spec:spec:wide",)),
+    "X:thiele_machine_math_spec:remark-after-spec:turing": (
+        "31452b659eb60b8ee391e4cdb01e5f7bfa8d30d4cca5673e454bf84a8fb7834a",
+        ("L-109b",
+         "X:thiele_machine_math_spec:spec:turing",
+         "X:thiele_machine_math_spec:spec:physical-ct",
+         "X:thiele_machine_math_spec:spec:listing",
+         "X:thiele_machine_math_spec:spec:final-answers",)),
+}
+
+LAYER_AUDIT_EVIDENCE = {
+    **WRITTEN,
+    "research/frame/check_strip_layers.py": "4aec31521ed0ad49d1e0c832200ae1421dff998db397f574641a43f637add3a5",
+    "research/frame/completion_pass.md": "57731b095a7aaddc78cbc09fd958675e75aa28cff5cd88b2b7b663baa07eef95",
+    "tests/test_completion_pass.py": "cdf0f774ac29dc060d85bd52679da3b4db7e1d04afd3f06640abd7ba8d80e7ce",
+    "coq/kernel/nfi/UniversalCertificationCost.v": "77e044962562770fe1c5dbc417aacd21d810962c05c468d859d7148a014889cf",
+    "monograph/checks/ch22_toll.v": "1cc6f52480bac27bd7d6f16cf398731f2333a18b2dc06b3027ea23a3ebc94e2f",
+    "monograph/checks/ch22_mixexact.v": "744f9a3e591809c552a918905b52fa6bb8336f34956e4a61d2ca52d6f0d2e151",
+    "monograph/checks/ch22_xor_search.cpp": "d6dd0d038455d715dbe76db4f09452cd508d64b319f867e4bed1325f0ca437a5",
+    "monograph/checks/ch22_toll.py": "f96685ab77e772ddda06990bc44acfe09ba8a845bb06dd55e3a3f1206dd17796",
+    "research/frame/strip_layers.cpp": "8e21d4216a800ecf4bbf55d9aedeae534ff8a531991c2dea6e1b2bcd41ef7a5b",
+}
+LAYER_AUDIT_SCOPES = {
+    "X:thiele_machine_math_spec:spec:wall-prior": (
+        "321225c7c8b68913e3605c04956406c22b48e3fd4368c84e897a770e71459b80",
+        ("X:thiele_machine_math_spec:spec:wall",
+         "X:thiele_machine_math_spec:spec:pin-grow",
+         "X:thiele_machine_math_spec:spec:pin-free",
+         "X:thiele_machine_math_spec:spec:pin-merge",
+         "X:thiele_machine_math_spec:spec:pin-normal",
+         "L-T13",)),
+    "X:thiele_machine_math_spec:spec:staircase": (
+        "878ca92035afdedb83b2ad5ae9f2a2c0ef79ca745057183e30041a33add2f535",
+        ("X:thiele_machine_math_spec:spec:wall-prior",
+         "X:thiele_machine_math_spec:spec:pacewall",
+         "X:thiele_machine_math_spec:spec:cut",
+         "X:thiele_machine_math_spec:spec:lone",
+         "X:thiele_machine_math_spec:spec:timelaw",
+         "X:thiele_machine_math_spec:spec:prices",)),
+    "X:thiele_machine_math_spec:spec:mixing-scope": (
+        "6a6931f35bf9548749fc333256e2a38c8d6085967121a184f4e3c78672bd94f2",
+        ("X:thiele_machine_math_spec:spec:wall",
+         "X:thiele_machine_math_spec:spec:mixing",
+         "X:thiele_machine_math_spec:spec:mixing-play",
+         "X:thiele_machine_math_spec:spec:mixing-wall",
+         "X:thiele_machine_math_spec:spec:mixing-ceiling",
+         "X:thiele_machine_math_spec:spec:mixing-exact",
+         "L-T33",)),
+}
+
+BRANCH_AUDIT_EVIDENCE = {
+    **WRITTEN,
+    "research/uncomputation/check_branch_review.py": "09030c8a7dcdc3dc704b1e686f512f9c800a9274e2fea04ba3ef091d7e96bee2",
+    "research/frame/completion_pass.md": "57731b095a7aaddc78cbc09fd958675e75aa28cff5cd88b2b7b663baa07eef95",
+    "tests/test_completion_pass.py": "cdf0f774ac29dc060d85bd52679da3b4db7e1d04afd3f06640abd7ba8d80e7ce",
+    "coq/kernel/nfi/UniversalCertificationCost.v": "77e044962562770fe1c5dbc417aacd21d810962c05c468d859d7148a014889cf",
+    "research/uncomputation/branching-results.md": "5359107f5d287046e8ba779dfce557dd62602d23652198edac14323ddb0cd20f",
+    "research/uncomputation/branch_boards.py": "0c040638fb86045eb2c1b3e0c5643d1cd4326310a4a1f7f021281edb485a26d6",
+    "research/uncomputation/tree_mixture_path.py": "4a6e531568df398d7689da4c33e225c2a5af4277cb8e8a1318b7e0dfa3e914b5",
+    "research/uncomputation/tree_penny_path.cpp": "9e4df91614846e2bec0d40bd8f3468ed28dc1f0a66f1b11cf3dec81be3931c8b",
+    "research/uncomputation/tree_clock_tools/checked/AnySwap.v": "e1cea9b8d8a4249d2cb415c5d000f9a514af8eaecb0b88e13970f1cc76ab8a8d",
+    "research/uncomputation/tree_clock_tools/checked/check_swaps.py": "ac9743c661afb0a6adc113dffb0dd21b60243bc78b7103fa11b0c7de9cbf9d4b",
+    "monograph/checks/ch22_toll.v": "1cc6f52480bac27bd7d6f16cf398731f2333a18b2dc06b3027ea23a3ebc94e2f",
+}
+BRANCH_AUDIT_SCOPES = {
+    "BRANCH": (
+        "a3d241f33b18d43d76d377c411127ec256863066386b62a70b776ad05c804659",
+        ("COMPILER",
+         "TREE-CARDS",)),
+}
+
+PACE_AUDIT_EVIDENCE = {
+    **WRITTEN,
+    "research/frame/check_tree_pace.py": "680dc1e9afb76a0abd5b3ddf3ec3e41f3c1e0ede812f2808cf3dd2cec4ed8718",
+    "research/frame/completion_pass.md": "57731b095a7aaddc78cbc09fd958675e75aa28cff5cd88b2b7b663baa07eef95",
+    "tests/test_completion_pass.py": "cdf0f774ac29dc060d85bd52679da3b4db7e1d04afd3f06640abd7ba8d80e7ce",
+    "coq/kernel/nfi/UniversalCertificationCost.v": "77e044962562770fe1c5dbc417aacd21d810962c05c468d859d7148a014889cf",
+    "monograph/tree_pace.tex": "10628eaee507dcf693534c23db33514eebbab64002c7ed2477c3aedb4d6d9323",
+    "monograph/checks/ch22_toll.v": "1cc6f52480bac27bd7d6f16cf398731f2333a18b2dc06b3027ea23a3ebc94e2f",
+    "monograph/checks/ch22_wide.py": "c71625ed0166eeb89a00315d7e73343595da03ab983de0309dca256ed230e745",
+}
+PACE_AUDIT_SCOPES = {
+    "X:thiele_machine_math_spec:spec:tree-pace-reading": (
+        "8f397cac583628039e2bb7e2af7fb7336bd680214465dff6212d3fdea92c919d",
+        ("L-T27",
+         "X:thiele_machine_math_spec:spec:tree-pace",
+         "X:thiele_machine_math_spec:spec:pacewall",)),
+}
+
+VISIT_ROOM_EVIDENCE = {
+    **WRITTEN,
+    "research/frame/check_visit_room.py": "fce0355be1092e8b733babcae33f95a401f9c4fc53040f96bd5536a5f9442411",
+    "research/frame/completion_pass.md": "57731b095a7aaddc78cbc09fd958675e75aa28cff5cd88b2b7b663baa07eef95",
+    "tests/test_completion_pass.py": "cdf0f774ac29dc060d85bd52679da3b4db7e1d04afd3f06640abd7ba8d80e7ce",
+    "coq/kernel/nfi/UniversalCertificationCost.v": "77e044962562770fe1c5dbc417aacd21d810962c05c468d859d7148a014889cf",
+    "monograph/checks/ch22_toll.v": "1cc6f52480bac27bd7d6f16cf398731f2333a18b2dc06b3027ea23a3ebc94e2f",
+    "research/frame/VisitRoom.v": "ba54f452cf5c194ff32aa953f67ced8bcfea0fe33282e717783825f1f9df01c0",
+    "research/uncomputation/tree_clock.cpp": "589e8f93eb43bd230470637c045286c0fd25a5eecbbb1e1c917657a0dfe31d31",
+}
+VISIT_ROOM_SCOPES = {
+    "L-T21": (
+        "f8ed055ea864898abc6f05cb80d543af22f89a3f0af91b13356ab47ebcd264da",
+        ("L-T20",
+         "L-T22",)),
+}
+
+
 REVIEWS = {
     # Check this independent route before the long certificate searches.
     "PHASE-CODE": Review(
@@ -4812,6 +4994,21 @@ REVIEWS = {
         BatchReplay("research/renderer/check_rail.py", "CAMERA"),
         requires=("L-63f", "L-117j"),
     ),
+    **{key: Review(scope, COMPLETION_EVIDENCE,
+                   BatchReplay("research/frame/check_completion_pass.py", key), requires=deps)
+       for key, (scope, deps) in COMPLETION_SCOPES.items()},
+    **{key: Review(scope, LAYER_AUDIT_EVIDENCE,
+                   BatchReplay("research/frame/check_strip_layers.py", key), requires=deps)
+       for key, (scope, deps) in LAYER_AUDIT_SCOPES.items()},
+    **{key: Review(scope, BRANCH_AUDIT_EVIDENCE,
+                   BatchReplay("research/uncomputation/check_branch_review.py", key), requires=deps)
+       for key, (scope, deps) in BRANCH_AUDIT_SCOPES.items()},
+    **{key: Review(scope, PACE_AUDIT_EVIDENCE,
+                   BatchReplay("research/frame/check_tree_pace.py", key), requires=deps)
+       for key, (scope, deps) in PACE_AUDIT_SCOPES.items()},
+    **{key: Review(scope, VISIT_ROOM_EVIDENCE,
+                   BatchReplay("research/frame/check_visit_room.py", key), requires=deps)
+       for key, (scope, deps) in VISIT_ROOM_SCOPES.items()},
 }
 
 

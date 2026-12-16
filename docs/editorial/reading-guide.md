@@ -106,3 +106,33 @@ The original reading edition reached 20,974 individual decisions and 611 visual 
 | Checked execution | The installed checker issued edition-bound receipts. All four invalid current claims were rejected in each of 25 trials, and genuine releases and same-value reuse passed. Full trust assumptions and timing are reported with the workload. [Service and trials](../../tower/receipts.md) |
 | Four registered system cases | Git, SQLite and Ethereum were observed; the [CT inclusion proof](../../research/pointer/results-ct.md) verifies, while the monitor action remains inconclusive. On Ethereum the priced-record prediction failed and the revised claim is marked as written after the result. The [fresh sample](../../research/pointer/results-amendment-3.md) passed on 13 of 14 qualifying transactions. Retain both samples and the original failure. [Per-case results](../../research/pointer/results.md) |
 | Citation and public account | The source record identifies one full author manuscript, two authors' implementation or proof collections and four specific passages that needed primary copies. On December 13 all seven arXiv records were confirmed and the Thumann–Soloveichik and Schaefer texts were read in full; a second pass checked the remaining five texts, including Dorato–Faye and Treitz–Künnemann. Additional November source confirms the same clean chain wall as T18. Both README openings were corrected. The repository description requires a GitHub account authorized to edit repository settings. [Primary checks](../../research/papers/source-check.md) |
+
+### Two missing intermediate printings
+
+The original rereadings are preserved in
+[the record at 12bed3a](https://github.com/sethirus/The-Thiele-Machine/blob/12bed3a/docs/editorial/revised-lines.tsv).
+The text blobs 15fb5103c8d33e4cb6117890fe213fc2fa3b3564 (91 lines)
+and f85adb4f1f84eb91c312b19ce091eae5fb311ce9 (eight lines) were
+unavailable locally and by GitHub blob ID. Their old page locations
+cannot be verified. The replacement readings in revised-lines.tsv
+refer to the actual typeset text ce27eed079ab62b4d60a6aaf4cad30534d87df62.
+
+| Former page | Page checked again | Lines | Reading |
+|---|---|---|---|
+| 32 | 32 | 26–30 | The full description includes the slip. Line 28 now points to the two boxes on 425. |
+| 392 | 425 | 25–39 | The two screens agree. Returning the borrowed bit distinguishes the boxes. |
+| 393 | 426 | 2–41 | The grouping argument includes all finite continuations. Effective simulation must produce each response in finite time. |
+| 394 | 427 | 2–24 | Keeping the borrowed string attains the room bound. A different answer card on each floor does not give one effective procedure. |
+| 397 | 431 | 18–25 | The occlusion example holds the camera fixed and excludes ties. |
+| 454 | 494 | 31–38 | Ledger 117j retains finite trials and effective presentations as distinct conditions. |
+
+All 98 unchanged printed lines matched exactly once. Page 32 line 28
+matched after updating the page number. No original decision was
+deleted. The historical intermediate blobs remain unavailable.
+
+The only newly reflowed pages relative to f60d3aa are book page 324
+and mathematical edition page 213. Both were inspected as rendered.
+The uncertainty calculation stays inside the experimental column.
+The clean-chain attribution follows the Knill comparison before the
+visit list. The exponent on the latter page is typeset correctly in
+the PDF. The layout text export loses superscript positioning.

@@ -1,0 +1,43 @@
+# How to check the two specialist papers
+
+Use the current source, with section numbers local to each paper.
+Labels other than the papers' own labels refer to the mathematical edition.
+The ID in each row identifies the replay in scripts/check_closure.py.
+Run the numerical cross-check with
+`python -m pytest -q tests/test_paper_tables.py tests/test_threshold_reports.py tests/test_sealed_paper.py`.
+The table tests read both TeX sources and count all eleven displayed arrays and tables.
+The release review still requires the missing proofs indicated below.
+
+## Sealed quantum memory
+
+| Paper passage | Book and specification | Evidence and scope |
+|---|---|---|
+| §§1–2, one | Ch. 21, App. H, dephasing | X:sealed_dephasing:one and L-91b. One-site resolvent estimate with reference. Test noncommuting and deficient states. |
+| §3 | App. H, dephasing | L-91b. Commuting pinchings and data processing on the untouched sites. Correlated flips invalidate the product argument. |
+| §4, first theorem | App. H, dephasing | X:sealed_dephasing:theorem. The Bell score is the pass probability. Full pinching excludes positive time above 1/2. |
+| §4, last-layer | App. H, last-layer | X:sealed_dephasing:last-layer. Retain the final coherence before dividing. Requires at least one layer. |
+| §5, several pairs | App. H, dephasing | L-91b. Across the reference cut, squared overlap of a product with the maximally entangled vector is at most 1/d by Cauchy–Schwarz. Mixtures preserve the bound. Binary relative entropy decreases in its second argument up to F. Substitute 1/d for F above 1/d, then use the staircase. This is a joint test. |
+| §5, resets and added wires | Ch. 21, App. H, dephasing-rate | L-91b, reset-wire. Subadditivity limits the entropy removed by discarding one qubit to one bit. An added wire increases capacity by one. Count each supply once. |
+| §6, numerical table | App. H and last-layer | Both §4 rows. Decimal recomputation in test_paper_tables uses full precision before flooring both columns. |
+
+## Room, time and paid erasure
+
+| Paper passage | Book and specification | Evidence and scope |
+|---|---|---|
+| §§1–2, App. A | Ch. 22, App. I, recipe, cut, lone, timelaw, prices | Each of the five matching X:room_time_erasure rows, L-T14 and L-T18. The two price lists have different lengths. Use check_strip_layers.py to compare every intermediate visit time. |
+| §3, unmarked and marked reach | App. I, mixing-wall and mixing-exact | L-T29, L-T33. Use the stated controls on sums. |
+| §3 clock table, App. B move array and exclusion | App. I, mixing-clock and five_register_clock.tex | L-T30, L-T30b. The 89 steps prove an upper bound. The five-register kernel replay is required for exclusion. The table test separately executes all printed moves. |
+| §4 and App. C, both mark tables, triangle diagram | App. I, last-penny and last-penny-reading | L-T22, L-T26, T26-FULL, RETURN-BASE, RETURN-44 and RETURN-69. Check the cuts at 36 and 67 and the range through 133. The diagram numbers the 21 sites. |
+| §5, clean construction and exponent | App. I, wide-room and tree-poly | L-T25 and L-T25b. Timing the construction does not minimize the clock. The minimum-space citation is outstanding under wide-room. |
+| §6, small clock table | App. I, tree-floors | L-T34, TREE-CARDS, TREE-PHOTO, TREE-NINE and TREE-TEN. Rebuild check_layers.py --nine for the small cases. The wider height-five proofs use Finish10, Finish11, Finish12 and Five. T35-DIST still needs the larger visit certificates. |
+| §6, thm:floors and equality conditions | App. I, tree-floors, tree_fill.tex | X:room_time_erasure:thm:floors, TREE-FILL. Omit the last lift only when another slot can be occupied. |
+| §6, thm:thresholds | App. I, tree-floors and tree_branches.tex | TREE-MERGE, TREE-BRANCHES, TREE-FILL and L-T27. Reports and concrete walks reproduce the two columns. The lower proof for every retained profile and the recursion are outstanding under T35-ROOM. |
+| §6, three meetings and six ten-slot prices | tree_routes.tex, tree_ten.tex | TREE-ROUTES and TREE-TEN. Match both outgoing and reverse trips on the same board. |
+| §6, reserve, seven and truncated peaks | tree_spare.tex, tree_seven.tex and tree_ranks.tex | TREE-SPARE, TREE-SEVEN, TREE-RANKS. Endpoint room, shortage, involution and the 1,534-step bound have separate checks. |
+| §6, eleven and twelve | tree_eleven.tex and tree_twelve.tex | TREE-ELEVEN and TREE-TWELVE check clean minima. A shorter visit is a separate question. The extension by blocks through 133 belongs to T35-ROOM. |
+| §7, one pass | App. I, or-stream | L-T31. Count integer fibres, including k=1. |
+| §7, permutation table, repeated bound, width two, directory recurrence | repeated_passes.tex and or-stream-reading | L-T31b and SCAN. Use the same row on every pass. The test evaluates the table on all eight inputs. |
+
+The paper-only threshold label remains open. The last-layer refinement
+has its own row in both editions. Keep PAPERS open until every cited
+dependency above has a reproducible disposition.

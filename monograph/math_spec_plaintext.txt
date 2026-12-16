@@ -10896,19 +10896,21 @@ the four-tick stretch ends at S+1          +    +   S−1
 Theorem 25.35 with M = 0 is Knill’s Theorem 2.1, and the proof above follows his: the least
 square that always has a penny at or below it, the three plays cut out of the one, and the two
 ways a play that is not the shortest gives itself away. Part (i) of Proposition 25.37 is his Lemma
-2.5. The marks, the play that only holds its square, the list P (S, M ) with both walls as its two
-ends, and the proof by machine are not in the papers cited. The check beside the chapter proves
-Lemma 25.34 and Theorems 25.35 and 25.36 in Coq, in both directions, for every S, M and
-N , with the recipe written as four inductive relations. It proves Proposition 25.37 in Coq as
-well: the lists are built by a function, and for every S and M no play holds square N in fewer
-ticks than the N smallest entries of P (S, M ), some play takes exactly that many, P (S, M ) has
-Nmax (S, M ) entries, and Nlin (S, M ) of them are at most 2; and the same for a play that ends
-with one penny alone and the shorter list of (ii), with its length. The count of the entries equal
-to 4 is proved here only. It computes the recipe and the price list and finds them equal for S ≤ 8
-and M ≤ 3, plays the recipe’s moves on the board for S ≤ 6, and compares the recipe with
-a search of the whole game for S ≤ 4 with marks and S = 5 with one. Searches too large for
-that file, run while writing, agreed for S = 6 with twomarks and for S = 7 with none, over
-427,562,462 boards. Kráľovič’s Theorem 3.6 reaches p2 at Turing’s pace with p pebbles in a
+2.5. Yokoyama’s November Lean collection proves the same clean distance (M + 2)2S−2 for
+S ≥ 2 (B2) and when a clean play takes 2N − 1 ticks (Theorem A). Here P (S, M ) prices a visit,
+which may leave other pennies down, at every distance and mark budget. The check beside the
+chapter proves Lemma 25.34 and Theorems 25.35 and 25.36 in Coq, in both directions, for every
+S, M and N , with the recipe written as four inductive relations. It proves Proposition 25.37 in
+Coq as well: the lists are built by a function, and for every S and M no play holds square N in
+fewer ticks than the N smallest entries of P (S, M ), some play takes exactly that many, P (S, M )
+has Nmax (S, M ) entries, and Nlin (S, M ) of them are at most 2; and the same for a play that
+ends with one penny alone and the shorter list of (ii), with its length. The count of the entries
+equal to 4 is proved here only. It computes the recipe and the price list and finds them equal for
+S ≤ 8 and M ≤ 3, plays the recipe’s moves on the board for S ≤ 6, and compares the recipe
+with a search of the whole game for S ≤ 4 with marks and S = 5 with one. Searches too large
+for that file, run while writing, agreed for S = 6 with two  marks and for S = 7 with none, over
+                                                          p
+427,562,462 boards. Kráľovič’s Theorem 3.6 reaches 2 at Turing’s pace with p pebbles in a
 game that also clears the chain and pays a pebble for its first node, which is S(S + 1)/2 in the
 counting here.
 
@@ -10927,7 +10929,6 @@ Would another ten ticks save an erasure? With ten pennies we can reach square on
 million in 1,999,990 ticks if we spend 111,105 marks. Suppose I offer you a round two million
 ticks. I’d have expected a little change back on a purchase that large.
 Try 111,104 marks. The starting list has 55 entries cheaper than four ticks. They cost 100 ticks
-
 
                                                     213
 in all. Each mark supplies nine more at two ticks apiece. That gives us
