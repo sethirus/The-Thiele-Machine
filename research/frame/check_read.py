@@ -68,7 +68,14 @@ COLLECTIVE = {
     "CollectiveLayer": ("mode", "layer", "entropy"),
     "CollectiveRank": ("tail", "compare"),
     "CollectiveGain": ("scale", "square"),
+    "Majority": ("base_range", "blocks", "pairing", "paired", "notes", "mass", "tail"),
+    "CollectiveLists": ("place", "order", "unique", "half", "paired", "margin", "size",
+                        "leading", "prepares"),
     "CollectiveHistory": ("exactRate",),
+    "CollectiveOptimum": ("suffix", "actualPair", "allowance", "finite", "least",
+                          "bounded", "atOptimum", "attained", "realized", "sandwich",
+                          "width", "fromTrials", "both"),
+    "CollectiveWires": ("zeros", "legal", "wiring", "build", "normalize", "output", "physical"),
 }
 READ = {**AGE, **SIGNS, **COLLECTIVE}
 DEPENDENCIES = (*check_noise.REPORTS, *check_signal.BASE, *check_signal.SIGNAL)
@@ -77,6 +84,8 @@ MODULES = (*AGE_MODULES, *SIGNS, *COLLECTIVE)
 
 
 def report(module, name):
+    if (module, name) == ("CollectiveOptimum", "width"):
+        return "'CollectiveOptimum.width' depends on axioms: [propext, Quot.sound]"
     if (module, name) == ("CollectivePort", "back"):
         return "'CollectivePort.back' depends on axioms: [propext]"
     if (module, name) == ("ReadDigits", "digits"):

@@ -41,11 +41,25 @@ the logarithmic correction vanish. The right side before taking
 logs grows without bound, so eventually $W_k\ge1$ and using
 $W_k+1$ changes the logarithm by at most one bit. This gives the
 lower limit. For the upper limit use the delivery ages in 91q.
-The fixed machine is allowed there. If its depth is $d>0$, some
-two histories still differ by more than the tolerance after
-$d-1$ common letters. The bound on the logarithm of one plus
-that many steps is uniform in the size of the box, so it survives
-taking the supremum. This gives the other half.
+There is a small catch in taking the best of boxes of every size.
+What if each box forgets in finite time, but a bigger one always
+remembers longer?
+
+The bound in 91q holds at once for all sizes and all the earlier
+letters. It bounds the length of any common ending that still
+leaves a difference above tolerance. It applies for all sufficiently
+large wire allowances. For a smaller delivery, use that same bound
+at a larger allowance. The box still uses its own wires. So at each
+fixed $k$ there's a finite list of possible depths, even if we try
+infinitely many boxes.
+
+Now the best depth really is attained. If it's $d>0$, stop one
+letter short. Some pair of histories in a winning box still differs
+by more than $\varepsilon$ after $d-1$ common letters, or the box
+would have depth at most $d-1$. Apply 91q to that pair. Its bound
+on the logarithm of one plus the common length bounds $\log_2 d$
+itself. This gives the upper limit. The same argument works if
+we prescribe the number of working wires.
 
 The authors list the optimal rate at weak noise among their open
 questions. This calculation is for every \emph{fixed} retention,

@@ -119,6 +119,120 @@ between ln 2 ± C ln k/k, then uses the upper and lower rate proofs.
 Closing the external construction and independently checking the
 comparison remain separate from these implications.
 
+### Tests on both sides of the optimum
+
+[CollectiveOptimum](CollectiveOptimum.lean) takes the alphabet to be
+the set of allowed preparations. Equal letters give equal preparations.
+Conversely one may choose one representative for each preparation in
+the image of an encoding. Two echo histories with matching preparations
+can therefore be expressed using the same letters on the common suffix.
+
+The coordinates matter. Box zero contains one wire, so k port wires
+and m working wires use box k+m−1, with k+m positive. The layout splits
+the actual bit string after its first k bits. It cannot rearrange the
+input and working coordinates by a different permutation each day.
+Each past has trace-one states and exactly the specified update going
+back arbitrarily far. The source's echo existence and uniqueness are
+separate from these conditions. The upper bound applies even to this
+whole class of consistent pasts.
+
+* `suffix` reads the last T letters in forward execution order, starting
+  at the state T ticks ago. `actualPair` puts both resulting histories
+  into the signed trace bound. This includes the empty suffix.
+* `allowance` raises the upper limit on deliveries without changing the
+  channel. For fixed q and ε, take any c above the sum and an allowance
+  w at least k, at least the threshold in 91q and positive. A separation
+  after T common letters implies T+1 ≤ exp(c w ln 2). Thus `finite`
+  and `least` give a first passing length even for small k.
+* `bounded` puts all depths in a finite interval of integers at once.
+  For any nonempty family of machines a maximum is attained. At a
+  positive optimum d, `attained` gives a machine of depth d and an
+  actual failing pair at d−1. `atOptimum` gives the complementary result
+  for every permitted machine and pair at d. A shorter common suffix
+  imposes fewer equalities, so the failure at d−1 rules out every smaller
+  candidate. At zero depth only the passing statement is required.
+* `sandwich` uses (5) for any eligible machine at each sufficiently
+  large k, even when its depth is strictly below the maximum.
+  `both` gives another route. A supplier of trials at the least odd
+  width ≥ k² suffices for both families. The proof takes its readout
+  at each family's own optimum, so the two depths need never coincide.
+  The actual supply of these trials remains a premise.
+
+### Audit of the December lower estimate
+
+The following is a mathematical check of the cited proof on S12–S14.
+The formal rate comparison still takes the lower estimate as input.
+
+**Folded noise (S9).** Put N=2H+1, p=(1−q)/2. At distance a from
+one pole the number disagreeing with it after noise is the sum of
+independent binomials of sizes a and N−a with parameters 1−p and p.
+Changing a to a+1 increases the chance of crossing by coupling the
+changed bit. Delete that bit and call the remaining count J. At cut
+1 ≤ m ≤ H the change in the probability of ending at distance below
+m from the nearer pole is q (Pr[J=N−m]−Pr[J=m−1]).
+
+Here is a direct sign check. Pair each of the a high-probability
+bits with a low-probability bit. The unpaired count is binomial with
+parameter p and even size. Its mass at i below the centre dominates
+the reflected mass by the binomial formula. Adding a pair convolves
+with (p(1−p), p²+(1−p)², p(1−p)). In coordinates centred at zero,
+the differences between left and right masses undergo that same
+convolution. At distance one the only boundary contribution is the
+zero difference at the centre. Hence the differences stay nonnegative
+at every positive distance. The two indices in the cut comparison
+are reflections about (N−1)/2. This proves the sign. The new exact
+tests check every cut through N=15 and the end of every tied rank group.
+
+**Uniform comparison (S10–S11).** Use the last rank at each distance
+to get the largest compressed distance. It increases weakly with the
+old distance. Shared uniforms for successive quantiles preserve the
+order just proved. Starting the bounding chain at H thus bounds every
+initial distance and every letter. Its transition matrix is strictly
+positive because every flip mask has positive probability. Its unique
+stationary law is the limit of the iteration. Alternatively restart
+the comparison just M steps before the wash in question. The bound
+from H applies at that wash for every past, so stationarity is not
+needed to make the estimate uniform. Starting with a diagonal state
+in the remote past and using echo convergence retains the diagonal
+law. Sum the L+1 crossing probabilities on each of the two histories.
+The difference in majority probabilities is at least 1−2(L+1)p_N
+when p_N bounds each crossing. Strict separation for L+1 below
+(1−ε)/(2p_N) gives the ceiling minus one in S28, including exact ties.
+
+**Large registers (S12–S13).** Write Q for the standard Gaussian
+upper tail. The fair binomial distribution gives the fraction of
+strings up to a rank layer. Its largest atom tends to zero. Thus along
+any sequence of convergent finite polarizations y the two ends of the
+compressed layer converge to the same quantile T(y), where
+Q(T(y)) = Q(y)/2^(k−3). Conditional on the prepared string, the
+centred noisy signs are independent, bounded and have variance
+1−q² each. The triangular-array central limit theorem applies because
+each summand divided by the total standard deviation tends uniformly
+to zero. The next signed polarization tends to q T(y) + √(1−q²) G,
+with G standard normal. For a fixed number of washes, coupling by
+independent uniforms and iterating the quantiles gives convergence
+step by step. The last signed variable has no atom at zero.
+
+For u>0 the derivative of −ln Q(√u) is the Gaussian hazard at √u
+divided by 2√u. Integration by parts gives Q(x) ≥ φ(x)x/(1+x²)
+for x>0, with φ the Gaussian density. Differentiating the hazard
+divided by x now gives a nonpositive derivative. Concavity and
+continuity at zero imply T(y)² ≥ y² + T(0)². Since
+Q(T(0))=2^(−(k−2)), the same lower bound and Q(x) ≤ φ(x)/x
+give κₖ=T(0)²/2 = k ln 2 + O(ln k).
+
+Complete the square in the conditional Gaussian moment. With
+s=1−q², the coefficient A changes to A q²/(1+2As) and the
+prefactor is (1+2As)^(−1/2). Starting at A₀=q²/(2s), induction
+gives 2Aⱼ=q^(2j+2)/(1−q^(2j+2)). The Gaussian crossing tail
+contributes at most one half times the first exponential.
+Each compression contributes exp(−2κₖ Aⱼ). Keep the first
+prefactor, strictly below one. At fixed k this absorbs the missing
+tail of the convergent sum for sufficiently large finite M. The
+strict margin survives passage back to sufficiently large finite
+odd N. This explains why (5) needs no exchange of infinite limits
+and why the argument alone cannot certify N near k².
+
 ## From an ordered list to a lifetime
 
 Consider a string which has just lost its majority. Reversing all
@@ -162,19 +276,40 @@ error gives an upper bound, even when successive days are dependent.
   derives the gain from ranks and uses the same upper proof as 91s.
   Lean checks that both chains of results actually occur in its proof.
 
+### From ranks to actual wires
+
+[CollectiveLists](CollectiveLists.lean) represents a word by its set
+of false bits. On an odd number of wires, majority and minority
+positions determine the word in both directions. Each group of size
+h has exactly N choose h choices of positions. An arbitrary bijection
+orders the choices inside that group. Adding the sizes of all earlier
+groups gives disjoint consecutive rank intervals. The lower half of
+the binomial sum is exactly 2^(N−1), so no unused ranks remain.
+Complementing the word reverses the pole and leaves the rank unchanged.
+
+[CollectiveWires](CollectiveWires.lean) splits the k actual input bits
+into two command bits, one flip bit and k−3 remainder bits. Its
+numbering of the last block sends the all-false string to zero.
+The two possible encodings of a blank have the same effect on the
+work register. The word and command together determine the target pole.
+The checked permutation retains the command, the flip and the remainder.
+After taking the output relative to that pole, the word is precisely
+`CollectiveLists.compress`. The theorem `physical` puts the permutation
+matrix into one fixed machine with legal diagonal preparations and
+proves the required rank relation on every basis input. The source's
+k ≥ 4 supplies at least one compression bit. The wiring also makes
+sense for k = 3, with a single remainder value and no compression.
+
 ### What still has to be supplied
 
-The finite theorem takes two histories with the required daily rank
-positions, noise laws, path marginals and final readout condition at
-depth W. It also takes the positive-depth witnesses for the upper
-estimate. It assumes neither a square gain nor an asymptotic lifetime
-floor. The permutation lemma is separate. To finish the formal
-construction, identify the two rank lists with all odd-length strings,
-transport the permutation to a unitary on the wires, and derive those
-histories and the readout condition from the diagonal channel and
-echo limit. Derive the depth witnesses for the optimized machine class
-as well. A finite path test or a matching coefficient cannot discharge
-these existence obligations.
+The remaining formal step is to prove `CollectiveOptimum.supplies`
+for this device. On the diagonal, identify the physical wash with
+the independent flip law, including the discarded port. Build the
+two full echo histories and joint path distributions for each date,
+then bound the difference of the two majority probabilities by
+the physical trace distance. The upper witnesses and closing
+tolerance test follow from the optimization proof. A finite path test
+cannot discharge the remaining existence obligations.
 
 From the repository root run
 

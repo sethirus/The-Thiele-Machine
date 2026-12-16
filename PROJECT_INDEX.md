@@ -439,6 +439,8 @@ Read the first column as a permanent identifier. Links point to the strongest cu
 
 - [Review following f60d3aa](docs/review-handoff.md). Of the 78 reviews then outstanding, 19 have new registered checks. The [proof notes](research/frame/completion_pass.md) cover the conditional heat argument, volumes, register costs, strip layers, branching and tree bounds. [VisitRoom](research/frame/VisitRoom.v) proves both visit-space inequalities through height 132. [The paper crosswalk](research/papers/review-map.md) identifies which dependencies remain open. The new table tests read all eleven displayed arrays and tables. Keep sign-off blocked on the 59 remaining reviews.
 
+- [Echo depth at the optimum](research/frame/CollectiveOptimum.lean), following `22eaf84`. The proof now gives a passing test for every machine at the optimum and a failing pair in a winning machine one step earlier for any positive optimum. It covers unrestricted finite widths and the least odd width at least k². [The source review](research/frame/collective_rate.md#audit-of-the-december-lower-estimate) separates the cited lower estimate from the physical construction still needed for the finite proof. The two ledger reviews stay open.
+
 ### Evidence already available
 
 The following describes the earlier edition's proof scopes. The new completion register above controls sign-off.

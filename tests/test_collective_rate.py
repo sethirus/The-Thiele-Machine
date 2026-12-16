@@ -112,3 +112,40 @@ def test_joint_paths_are_not_independent_votes(n, k):
         assert wrong == (1-yes[bit] if bit else yes[bit])
         assert wrong < crossing_sum
     assert yes[1] - yes[0] == 1-2*wrong
+
+
+@pytest.mark.parametrize("q", [F(1, 10), F(1, 2), F(9, 10)])
+def test_folded_noise_and_worst_rank(q):
+    """Supplement VI.B. A smaller minority must dominate at every distance cut."""
+    for n in range(1, 16, 2):
+        h = n // 2
+        prior = None
+        for a in range(h + 1):
+            law = wash(n, a, q)
+            folded = [law[j] + law[n-j] for j in range(h + 1)]
+            crossing = sum(law[h+1:])
+            assert sum(folded) == 1 and all(v > 0 for v in folded)
+            if prior:
+                old, old_crossing = prior
+                assert old_crossing < crossing
+                # Delete the bit that changed sides. The two cut
+                # boundaries contribute with opposite signs.
+                rest = wash(n-1, a-1, q)
+                for m in range(1, h + 1):
+                    delta = sum(folded[:m]) - sum(old[:m])
+                    assert delta == q * (rest[n-m] - rest[m-1]) <= 0
+            prior = folded, crossing
+
+        # Use the last rank of each tied group, including ties that
+        # straddle a block of ranks sent to the same quotient.
+        for k in range(4, 9):
+            ends = [sum(comb(n, i) for i in range(j+1)) for j in range(h+1)]
+            worst = [-1]*(h+1)
+            for r in range(2**(n-1)):
+                before = next(j for j, end in enumerate(ends) if r < end)
+                after = next(j for j, end in enumerate(ends) if r // 2**(k-3) < end)
+                worst[before] = max(worst[before], after)
+            assert worst == sorted(worst)
+            for j, end in enumerate(ends):
+                last = (end - 1) // 2**(k-3)
+                assert (ends[worst[j]-1] if worst[j] else 0) <= last < ends[worst[j]]
