@@ -1,0 +1,101 @@
+\subsection{Can I call a branch just once?}
+\label{sec:tree-calls}
+
+Give me two leaves and one fork. Each leaf supplies one bit. The
+fork has a little table, one answer for each pair of bits. I can read
+one leaf or one whole table in a move. The order of my reads is fixed
+in advance. A move can rearrange my register contents any way I like,
+provided I can undo it given the same input. Every register starts
+full. I have to put each one back exactly, except for flipping the
+answer bit if the fork says yes.
+
+Eight moves will do. Can I do it in seven? It matters which promise
+I've made about the registers. If they start blank I can fetch the
+two leaves, use the table and undo the two fetches. Five moves.
+Try that on a borrowed bit. Adding the left leaf to it might give
+me the leaf or its opposite.
+
+\paragraph{Eight really are needed.}
+Set the table to give the product of its two arguments and a third
+bit of my choosing. Now each read depends on at most one of three
+independent bits. The whole program must leave every start alone
+unless all three are one. Then it must do something. That's enough
+for the lower bound.
+
+Here's the argument for any number $n\ge2$ of bits with that same
+test. Each bit has to occur at least twice. Miss it and I can't
+tell when it's the only zero. Read it once and hold a different bit
+at zero. Either choice at the one read has to give the same final
+answer on every start. Cancel the common moves before and after it.
+The two choices do exactly the same thing, even when I need them
+to differ.
+
+Suppose I read one bit just twice. Draw the program in a circle.
+We can start anywhere because a product of reversible moves is the
+identity exactly when a cyclic shift of it is. Call the runs between
+the two reads $A$ and $B$. Write the moves in execution order. With
+the chosen bit zero and then one the two products are
+\[
+             U_0 A V_0 B,\qquad U_1 A V_1 B .
+\]
+The first is always the identity. The second is the identity exactly
+when
+\[
+          X A Y=A,\qquad X=U_0^{-1}U_1,\quad Y=V_1V_0^{-1}.
+\]
+So $A$ alone has to see every other bit. The same holds for $B$
+by starting at the other read.
+
+Can two other bits each occur just once in $A$? Keep all the rest
+at one. Name the two in order of appearance. Write $A_{ij}$ for the
+result with those two set to $i,j$. Since they occur just once,
+$A_{ij}=P L_i Q R_j S$ with the same $P,Q,S$ throughout. Cancel to get
+\[
+                 A_{11}=A_{10} A_{00}^{-1} A_{01}.
+\]
+For the three terms on the right we have $X A_{ij} Y=A_{ij}$.
+Substitute those three equal expressions on the right. The inside
+$X$'s and $Y$'s cancel, leaving $X A_{11}Y=A_{11}$. That's the very
+case where the test has to fail.
+
+Each run therefore needs at least $2(n-1)-1$ moves. Add back the two
+reads. If there's no bit read just twice, the count is at least $3n$.
+Either way we need at least $\min(3n,4n-4)$ moves. For three bits
+that's eight. The reasoning even lets a read choose an arbitrary
+permutation of all the registers.
+
+\paragraph{How to spend the eight.}
+Use the three-bit construction of Ben-Or and Cleve. Write the table
+as $a+bx+cy+dxy$ with addition modulo two. Call the two borrowed
+contents $x,y$. Add the following four quantities to the answer bit,
+reading $x,y$ as they stand at the time. After each addition toggle
+the indicated register by the indicated leaf.
+\[
+\begin{array}{c|c}
+\text{add} & \text{then toggle}\\ \hline
+ dxy+bx+a & x\text{ by the left leaf}\\
+ dxy+bx+cy & y\text{ by the right leaf}\\
+ dxy+cy & x\text{ by the left leaf}\\
+ dxy & y\text{ by the right leaf}
+\end{array}
+\]
+Both loans come back. If the leaves are $l,r$, the four products
+sum to $dlr$, the two $b$ terms give $bl$ and the two $c$ terms
+give $cr$. Add the one $a$ and we're home.
+
+\paragraph{What if the leaves are calculations?}
+Suppose the only way to use either child is to call it in full,
+receive its answer as a toggle and have everything else restored.
+If the two calls cost $L,R\ge1$, we already counted one move for
+each call. We need at least two calls on each side, so add back at
+least $2(L-1)+2(R-1)$ moves. The displayed program hits the resulting
+$4+2L+2R$ exactly. The registers take turns being the target.
+With this rule at every fork of a complete binary tree the minimum
+is $t(0)=1$, $t(h+1)=4+4t(h)$, or $(7\cdot4^h-4)/3$.
+
+If I can interrupt a child and use its unfinished work, that last
+argument no longer applies. I still have a bound. Give each leaf
+its own bit and each fork its own bit multiplying the product of
+its children's answers. The root now asks for all $n=2^{h+1}-1$
+bits at once. The circle argument still gives $3n$ moves for
+$h\ge2$. At height two, that leaves a gap between 21 and 36.

@@ -1,5 +1,7 @@
 # Proof map
 
+[TREE-CALLS](../tree_calls.tex) has a separate [Lean proof](../../research/uncomputation/algebraic/Calls.lean). Theorems lower and fork apply to permutation programs on the conjunction restriction. Theorems weighted, whole and attain count complete child calls. Theorem restore handles every table and starting triple. The tests in [test_tree_calls.py](../../tests/test_tree_calls.py) compare the generator with that construction. The unrestricted whole-tree optimum remains open.
+
 Each row identifies the printed claim, its kind, any executable check and the theorems that verify it.
 For Coq, “Closed under the global context” is the result of `Print Assumptions` when a theorem uses no global axioms.
 “Coq real-number axioms” refers to `ClassicalDedekindReals.sig_forall_dec`, `ClassicalDedekindReals.sig_not_dec` and functional extensionality. Rows using classical logic may also use `Classical_Prop.classic`.

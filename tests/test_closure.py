@@ -2279,3 +2279,22 @@ def test_tour_requires_both_printed_proofs_and_the_wire_replay(tmp_path, monkeyp
         with pytest.raises(ValueError, match="missing tour proof"):
             gate.replay_tour(tmp_path)
         (tmp_path / name).write_text(r"\input{chain_tour.tex}")
+
+
+def test_tree_calls_rejects_missing_edition_and_incomplete_assumptions(tmp_path, monkeypatch):
+    proof = gate.REVIEWS["TREE-CALLS"]
+    assert {"monograph/tree_calls.tex", "research/uncomputation/algebraic/Calls.lean",
+            "research/uncomputation/algebraic/regprog.py", "tests/test_tree_calls.py"} <= proof.files.keys()
+    (tmp_path / gate.BOOK).parent.mkdir()
+    for name in (gate.BOOK, gate.SPEC):
+        (tmp_path / name).write_text("")
+    for name in (gate.BOOK, gate.SPEC):
+        with pytest.raises(ValueError, match="missing whole-call proof"):
+            proof.replay(tmp_path)
+        (tmp_path / name).write_text(r"\input{tree_calls.tex}")
+
+    def incomplete(*args, **kwargs):
+        return gate.subprocess.CompletedProcess(args, 0, "'Calls.fork' depends on axioms: [sorryAx]\n")
+    monkeypatch.setattr(gate.subprocess, "run", incomplete)
+    with pytest.raises(ValueError, match="Unexpected call proof reports"):
+        proof.replay(tmp_path)

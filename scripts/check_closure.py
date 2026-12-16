@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "6efdc12799d5a1efb431136f09d036d91c68e71626ba0bdd6ce201c91ae0824c"
+INVENTORY_DIGEST = "ae123b8d2f3339f87a38f218aedf33ef783107b1be47d204c47e3c73a102309d"
 
 
 @dataclass(frozen=True)
@@ -407,6 +407,28 @@ def replay_borrow_counter(root: Path) -> str:
         subprocess.run(["coqchk", "-silent", proof.stem], cwd=tmp, check=True)
     room_cases(root, "tests/test_borrow_counter.py")
     return "DIRTY"
+
+
+def replay_calls(root: Path) -> str:
+    for edition in (BOOK, SPEC):
+        if (root / edition).read_text().splitlines().count(r"\input{tree_calls.tex}") != 1:
+            raise ValueError("missing whole-call proof in " + edition)
+    source = root / "research/uncomputation/algebraic/Calls.lean"
+    result = subprocess.run(["lake", "env", "lean", "--root", str(source.parent), str(source)],
+                            cwd=root / LEAN, stdout=subprocess.PIPE, text=True, check=True)
+    expected = []
+    for name in ("rectangle", "pair", "lower", "fork", "weighted", "whole", "formula",
+                 "correct", "meets", "attain", "restore"):
+        used = "[propext, Classical.choice, Quot.sound]"
+        if name == "formula":
+            used = "[propext, Quot.sound]"
+        if name in ("correct", "restore"):
+            used = "[Quot.sound]"
+        expected.append(f"'Calls.{name}' depends on axioms: {used}")
+    if result.stdout.splitlines() != expected:
+        raise ValueError("Unexpected call proof reports:\n" + result.stdout)
+    room_cases(root, "tests/test_tree_calls.py")
+    return "TREE-CALLS"
 
 
 def replay_tour(root: Path) -> str:
@@ -1136,9 +1158,9 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "27fae6f50489b56d0c59b7376ed46c6810595d390a144c3afb0416d31d69969d",
-    SPEC: "eafec747cecf730b00e3d48a541e531033a819892e3078f5145ed93590bda6ca",
-    MAP: "1fea3068a9f825994b51f1e66a5d3a4daecd7c9e4ecd16050cd0e757aefd25e7",
+    BOOK: "30f8c8b12fa08fae63fad9c14596d1831706546631405749ff1478fb8522490a",
+    SPEC: "646d958d79482b4613c4e219dd49812977fa20a20e1100a9b87ca118080e48fe",
+    MAP: "e9215e910d6574743363a5b43cc2d89fde6cb164d830af87a246c0ad91b2566f",
 }
 
 TREE_BRANCHES = {
@@ -3669,6 +3691,19 @@ REVIEWS = {
         replay_refill,
         requires=("PHASE-GENERAL",),
     ),
+    "TREE-CALLS": Review(
+        "e62bc6947d90701f2218cdc80147ec53467ee9bb996e010a89084a60049ed8b4",
+        {
+            **WRITTEN,
+            **{name: pin for name, pin in ROOM_EVIDENCE.items() if name.startswith(LEAN + "/")},
+            "tests/conftest.py": ROOM_EVIDENCE["tests/conftest.py"],
+            "monograph/tree_calls.tex": "4039ddc418d4cfe46ce067637fbfdc1f6696c552b34a58fabcda7b08142663a0",
+            "research/uncomputation/algebraic/Calls.lean": "56f504acd604134ac328460da93e47af04d948bd611853c90b8279bf9b67d857",
+            "research/uncomputation/algebraic/regprog.py": "fb0c20cae0ec9387f49707b60cd3ff5ee06e6533a328f743b2bb633ba92e78f3",
+            "tests/test_tree_calls.py": "0628e7660c319b13a52ff7ab81fe78dc84cc5bb9d29f44e131599acf9efaaa31",
+        },
+        replay_calls,
+    ),
     "TOUR": Review(
         "a8ff78e8c61bd2bafaf7ccf89ddf540621f2b7e1cd79698f296546bf4af0643b",
         {
@@ -3684,7 +3719,7 @@ REVIEWS = {
             "research/frame/Wires.v": "504059cdad1c50bffa6acda7e593d18935f4a7a58e25c1619f580f6a7100c80c",
             "research/frame/RegisterBits.v": "6f6de3836a989698e1408841cbef1bd02b34115b55db713b847a6cc5271c900f",
             "research/frame/WordPath.v": "f07d04836992255e1d972efd793a42d0bf338e5fc5353749e37cd4636f6777c5",
-            "research/frame/TourLayout.v": "4efaa1b8e155149ac19b0e8968dbc07087db63d4ab33a2c378626315782d4928",
+            "research/frame/TourLayout.v": "3b763e7b037fdea95983c05214311bfad545c17525a57ea574882d552d32c961",
             "research/frame/TourProgram.v": "348d2e3e1da483be2ca941010b9a75a494c3ab3f2bf51705670123583ce4baa5",
             "coq/kernel/nfi/UniversalCertificationCost.v": "77e044962562770fe1c5dbc417aacd21d810962c05c468d859d7148a014889cf",
             "coq/kernel/foundation/AxCore.v": "206d8c50ac28f87f0fb37bd24f81dd197ff8db554052c204d48c96d4c6dfa382",

@@ -136,27 +136,27 @@ Proof.
   intros. split;[apply separate;unfold A,B;simpl;auto;lia|].
   split;unfold w;rewrite !Nat.pow_add_r;unfold K in *;change (2^2) with 4;nia.
 Qed.
-Definition atAddress (y p:nat) (bell:bool) :=
-  literal 0 w (4*(if bell then n*K else y)+2+p) ++
-  (if bell then [] else literal room d y).
-Lemma reading_test y p bell s : y<K -> p<2 ->
-  (check s (atAddress y p bell)=true <->
-    read 0 w s=4*(if bell then n*K else y)+2+p /\ (bell=true \/ read room d s=y)).
+Definition atAddress (y p:nat) (final_row:bool) :=
+  literal 0 w (4*(if final_row then n*K else y)+2+p) ++
+  (if final_row then [] else literal room d y).
+Lemma reading_test y p final_row s : y<K -> p<2 ->
+  (check s (atAddress y p final_row)=true <->
+    read 0 w s=4*(if final_row then n*K else y)+2+p /\ (final_row=true \/ read room d s=y)).
 Proof.
   intros hy hp. unfold atAddress,check. rewrite forallb_app,andb_true_iff.
-  assert (small:4*(if bell then n*K else y)+2+p<2^w).
+  assert (small:4*(if final_row then n*K else y)+2+p<2^w).
   { unfold w;rewrite !Nat.pow_add_r;change (2^2) with 4.
-    unfold K in *. destruct bell;nia. }
-  rewrite <-guarded by exact small. destruct bell;[simpl;tauto|].
+    unfold K in *. destruct final_row;nia. }
+  rewrite <-guarded by exact small. destruct final_row;[simpl;tauto|].
   rewrite <-guarded by exact hy. unfold check;intuition congruence.
 Qed.
-Lemma reading_safe y p bell : apart A B C O (atAddress y p bell).
+Lemma reading_safe y p final_row : apart A B C O (atAddress y p final_row).
 Proof.
   split.
   - apply separate;[unfold A;lia|unfold B;lia|].
     unfold atAddress. intros i hi. rewrite map_app,in_app_iff in hi.
     destruct hi as [lo|hi];[apply span in lo;lia|].
-    destruct bell;[inversion hi|]. apply span in hi. unfold room in hi. lia.
+    destruct final_row;[inversion hi|]. apply span in hi. unfold room in hi. lia.
   - unfold C,O,B,A. intros i hi. simpl. rewrite !in_seq in *. lia.
 Qed.
 Definition bells:= (1,true)::literal (2+d) r n.

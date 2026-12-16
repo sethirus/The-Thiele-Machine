@@ -55,9 +55,38 @@ The least room for pebbling with free erasures is h + 2. The least room for reve
 
 So the answer, for these trees, is yes. Algebra escapes the pebble law on erasure. With N nodes it needs constant room and about N² operations with no erasures at all, where pennies need room growing with the height or else pay marks. For tree evaluation, then, forgetting can be made free at polynomial cost in time. The toll is the whole cost there.
 
+## How much can a different schedule save?
+
+[The circle argument](../../../monograph/tree_calls.tex) counts one input
+per read. A table is one input. At a single fork the minimum is eight,
+even allowing each read to permute the whole register file arbitrarily.
+At height h the same lower bound applied recursively is sharp **when
+every child is called in full**. [Calls.lean](Calls.lean) checks the
+permutation argument, weighted count, closed form, and restoration for
+the three-register construction. In the lower bound set each fork's
+table to the product of its two arguments and a private bit. This
+restricts the problem to conjunction on one independent bit per vertex.
+The upper bound has to work on every table.
+
+| Height | Lower bound allowing interleaving | Minimum with whole calls |
+| ---: | ---: | ---: |
+| 1 | 8 | 8 |
+| 2 | 21 | 36 |
+| 3 | 45 | 148 |
+| 4 | 93 | 596 |
+| 5 | 189 | 2,388 |
+
+To reproduce from the repository root, run
+`python3 -c 'from scripts.check_closure import ROOT, replay_calls; print(replay_calls(ROOT))'`.
+The executable check gives each operation access to just its permitted
+inputs. It also runs all 524,288 combinations of data and borrowed
+registers at height two. Three blank registers at a single fork need
+only five moves by direct loading, lookup and unloading. This example
+shows why the lower bound needs the guarantee on all starts.
+
 ## What this doesn't settle
 
-- The algebraic counts are upper bounds. Whether three bits allow fewer operations is open.
+- For heights two and up it remains open here whether three bits and arbitrary interleaving can beat the whole-call schedule. The Cook–Mertz and hybrid counts are also upper bounds.
 - Trees are formulas. Ben-Or and Cleve's time grows as 4 to the depth, so evaluated directly a deep computation costs exponential time. [Chains](chains/README.md) show how far that goes: with a fixed number of values a chain of any length is still shallow once rewritten as a composition, and algebra beats the chain law there too, at a time exponent that grows with the width of a value. Whether every computation can forget nothing with almost linear time and space at once is still Buhrman, Tromp and Vitányi's open problem.
 - The control is counted, not charged. Ben-Or and Cleve's program counter takes 6, 8, 10 and 12 bits for h = 2 to 5. The natural recursive control resets a phase counter on entering each child, 340 times at height five. Every one of those resets overwrites the same finished value, so it erases no information, as `control.py` checks. Counters that wrap round avoid even the assignments. Registers plus program counter at height five come to 15 bits for Ben-Or and Cleve, 17 for reversible pebbling and 14 to 16 for pebbling with marks.
 
