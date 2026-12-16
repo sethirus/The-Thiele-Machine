@@ -1,9 +1,11 @@
 from load import *
 D=load()
 def Rk(h,S,k,e):
-    if S<1 or k<1: return INF
+    if S < (h+2 if h else 1) or k < 1: return INF
     if h==0: return 1
-    v=R(D,h,S,k,e); return INF if v is None else v
+    v=R(D,h,S,k,e)
+    if v is None: raise ValueError((h,S,k,e))
+    return v
 tot=0;ok1=0
 for (h,S) in sorted(D):
     if h<2: continue

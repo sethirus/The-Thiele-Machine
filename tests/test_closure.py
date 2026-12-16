@@ -2407,8 +2407,10 @@ def test_every_mark_budget_and_both_objectives_are_required():
     assert gate.CENSUS in review.requires
     assert sum(key.startswith(gate.MARKS + "out4/") for key in review.files) == 46
     assert sum(key.startswith(gate.MARKS + "outM/") for key in review.files) == 232
-    for path in ["ShortFoot.v", "Frontier.v", "orbits.hpp", "raw.sha256", "check_clocks.py"]:
+    for path in ["ShortFoot.v", "JoinVisit.v", "Visit10.v", "turns.md", "Frontier.v", "orbits.hpp", "raw.sha256", "check_clocks.py"]:
         assert gate.MARKS + path in review.files
+    assert "research/uncomputation/tree_clock_tools/checked/Weave.v" in review.files
+    assert "tests/test_mark_turns.py" in review.files
     assert gate.MARKS + "orbits.hpp" in gate.REVIEWS[gate.CENSUS].files
     for task in ["MARK-DATA", "MARK-BLOCK"]:
         assert "MARK-CLOCK" in gate.RESEARCH_DEPENDENCIES[task]

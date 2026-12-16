@@ -913,9 +913,10 @@ def replay_mark_growth(root: Path) -> str:
 
 def replay_mark_clocks(root: Path) -> str:
     folder = root / MARKS
-    check_mark_proofs(root, (("ShortFoot.v", 1),))
+    check_mark_proofs(root, (("ShortFoot.v", 1), ("../tree_clock_tools/checked/Weave.v", 3),
+                             ("JoinVisit.v", 6), ("Visit10.v", 3)))
     subprocess.run([sys.executable, "-B", "check_clocks.py"], cwd=folder, check=True)
-    room_cases(root, "tests/test_mark_clocks.py")
+    room_cases(root, "tests/test_mark_clocks.py", "tests/test_mark_turns.py")
     return "MARK-CLOCK"
 
 
@@ -4670,7 +4671,7 @@ REVIEWS = {
             **TREE_EVIDENCE,
             **marked_tables(),
             "research/uncomputation/tree_marks/orbits.hpp": "272893f919da1cc177c9f8a1839fb8f7c3a93e0b418113368e3dabee6b4cdf60",
-            "research/uncomputation/tree_marks/README.md": "ad75ddd20c1ca6a2d00ecbddbf536d278c5689c1238ddd3e95a4fca8c91443f0",
+            "research/uncomputation/tree_marks/README.md": "a84122ade0710a42137039c8c7fec4e38a86034db744ad64f86b682c22f2f7b9",
             "research/uncomputation/tree_marks/clocks.cpp": "0235f0607b2aa4e690146cb7654d5c1cd6f35f20be3dce1d90a7aaf3229b6ea5",
             "research/uncomputation/tree_marks/clocks.md": "161956efc9ff56b4755fee49288f1b5ad401a160dd2a9587fe0f0e0de64e08e5",
             "research/uncomputation/tree_marks/ShortFoot.v": "7caaa98f2fff2866ff655ce31effe191c7dbff3b41f6184b17d5567f7354a019",
@@ -4678,7 +4679,7 @@ REVIEWS = {
             "research/uncomputation/tree_marks/check_clocks.py": "102fc669bc5010c270b5842b1423df5d218ab14db4dbaecd3a07e5aa28c8c09a",
             "research/uncomputation/tree_marks/blocks.py": "ff0786739e74726c51c305c450d71cb325d60fb0d41fe66bdfb011f6d3cea2ce",
             "research/uncomputation/tree_marks/testcrossed.py": "19c3f8c12fd981eb223474250298de1d64742c3a4cb1bdd09996ff7ec349590f",
-            "research/uncomputation/tree_marks/testreach.py": "51570c28445e93041776e1c61df1ac9d66776efe8109c43d60008ae71204fd44",
+            "research/uncomputation/tree_marks/testreach.py": "775aa5b8807adc7c922e4347bc75fcdcdd2009215ce74a33b7d0c540da1e5493",
             "research/uncomputation/tree_marks/test1.py": "64c42aa4420a7f9e5df9a9076073cdb7cd90142e2ab3032b620075e281263de4",
             "research/uncomputation/tree_marks/h5large.py": "c6d962320693535bbb66b0f576c4498250ab536feeca5bb78b383d5c81fbbb65",
             "research/uncomputation/tree_marks/psi.py": "4bc3fc958dc42c309a4157c2cfe1d5e98d1b270b79baa0805814d9de346e3889",
@@ -4690,6 +4691,12 @@ REVIEWS = {
             "research/uncomputation/tree_marks/load.py": "ae19f6853000d8a815697d8b160e24d4bb287910095fcd7037a57b1b58ba21d1",
             "research/uncomputation/tree_marks/pm4.cpp": "d51cdaf41e29ee2749db5a2d0c0f476386f13d8128398055075ab4d919e389c8",
             "research/uncomputation/tree_marks/pmM.cpp": "42099f33a1bacd9286d8f36af4fc674f72d6e8b78d69bebca39c99cbd708578d",
+            "research/uncomputation/tree_marks/turns.md": "a4ffb29e0be27aec818293da34ee5d22cd322e64bde1bed0fb48f95dc2a91e8c",
+            "research/uncomputation/tree_marks/JoinVisit.v": "e3ea713e0ef7d42937aba54606b08401187bc6f9e9ede550e7c908f8af594fde",
+            "research/uncomputation/tree_marks/Visit10.v": "ebf4174b7f25d6d08a21b8040eee72ade2aa5d03987428e6a44e38df4b87f9f8",
+            "research/uncomputation/tree_marks/testreach2.py": "015d4a5c64f7c426954b853ad322715f76aa2c6c19ff8add4ba5e3bacf7a0055",
+            "research/uncomputation/tree_clock_tools/checked/Weave.v": "3ae416de4a26e0856d12650d4344ea03f8a297f1c837ffe9f97714fb0cb23766",
+            "tests/test_mark_turns.py": "3fbb8b22c261fa4f3616b6a84857549f1510a4b369358640bc72ebf6598d4a73",
             "tests/test_mark_clocks.py": "49ddff9feb86f1168c47a78b8fcc0096adb01b32202a06bd1840e40a2ffb4546",
         },
         replay_mark_clocks,
@@ -4700,7 +4707,7 @@ REVIEWS = {
         {
             **TREE_EVIDENCE,
             **marked_tables(),
-            "research/uncomputation/tree_marks/README.md": "ad75ddd20c1ca6a2d00ecbddbf536d278c5689c1238ddd3e95a4fca8c91443f0",
+            "research/uncomputation/tree_marks/README.md": "a84122ade0710a42137039c8c7fec4e38a86034db744ad64f86b682c22f2f7b9",
             "research/uncomputation/tree_marks/Frontier.v": "6cb89edc03e9948922cd642120d565871aadeae54c460ebe9fb4556daf4e4728",
             "research/uncomputation/tree_marks/Gap.v": "50e13c5e1a4dbd7cbbf7706bbab2b4c513d1bdd23a5ac33f733dcfd086dddf43",
             "research/uncomputation/tree_marks/Once.v": "2b160e17e4a1069359fe74292740c358ad53bec1cfaf67c7582196cf80fae60d",
@@ -4724,7 +4731,7 @@ REVIEWS = {
         {
             **TREE_EVIDENCE,
             **marked_tables(),
-            "research/uncomputation/tree_marks/README.md": "ad75ddd20c1ca6a2d00ecbddbf536d278c5689c1238ddd3e95a4fca8c91443f0",
+            "research/uncomputation/tree_marks/README.md": "a84122ade0710a42137039c8c7fec4e38a86034db744ad64f86b682c22f2f7b9",
             "research/uncomputation/tree_marks/Frontier.v": "6cb89edc03e9948922cd642120d565871aadeae54c460ebe9fb4556daf4e4728",
             "research/uncomputation/tree_marks/Gap.v": "50e13c5e1a4dbd7cbbf7706bbab2b4c513d1bdd23a5ac33f733dcfd086dddf43",
             "research/uncomputation/tree_marks/Splice.v": "04150e06b63a9db3e6b4f1f9d669442d610af104d82090b2ad8f2998471b70ab",

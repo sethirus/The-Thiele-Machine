@@ -2,9 +2,10 @@ from load import *
 import sys
 D=load()
 def Rk(h,S,k,e):
-    if S<1 or k<1: return INF
+    if S < (h+2 if h else 1) or k < 1: return INF
     v=R(D,h,S,k,e)
-    return INF if v is None else v
+    if v is None: raise ValueError((h,S,k,e))
+    return v
 def split(h,S,e):
     best=INF;arg=None
     for e1 in range(e+1):

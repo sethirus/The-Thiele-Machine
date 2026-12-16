@@ -53,7 +53,7 @@ proof may already have partial constructions or supporting calculations.
 | TREE-SLOT | Resolve the remaining CM and CV inequalities including the disputed stock at height six. Account for the shorter 667-step witness in 13 slots. |
 | TREE-REACH | Prove or refute the all-height split at the jumps starting with 133 and g(5). |
 | TREE-CLEAN | Establish the optimum in minimum space, the two-switch alternatives on exceptional boards and the resulting exponent. |
-| MARK-BLOCK | Prove the clean decomposition or find a violating interleaving. Derive conditions covering the height-five failures on visits. |
+| MARK-BLOCK | [The visit criterion and three failures](../research/uncomputation/tree_marks/turns.md) are checked. Settle the clean decomposition across all budgets. |
 | MARK-SPEED | The two exact stock predictions fail and the order of growth is proved. Prove or refute diminishing marginal time savings for both goals. |
 | MIX | The bounded reach and distance replays leave the zero-erasure asymptotic clean clock unresolved. |
 | ALG-TREE | Prove optimality or tighten the advertised three-bit schedules under the identical algebraic instruction set, including borrowed contents. Whole calls are settled. At height two, unrestricted interleavings still leave 21 through 36 moves. |
