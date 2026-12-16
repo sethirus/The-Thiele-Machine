@@ -239,9 +239,10 @@ void emit(int stock, int expected, const vector<vector<int>> &turns) {
 
 // Four height-three trees. Lift q leaves temporarily to make room.
 // Each parent is present whenever we need to lift or replace it.
-vector<int> four_trees(int q) {
+vector<int> four_trees(int supply) {
   vector<int> result;
-  for (int root = 7; root <= 10; ++root, ++q) {
+  for (int root = 7; root <= 10; ++root, --supply) {
+    int q = max(0, 15 - supply);
     int place[15] = {root};
     for (int i = 1; i < 15; ++i)
       place[i] = 2 * place[(i - 1) / 2] + 2 - i % 2;
@@ -257,37 +258,62 @@ vector<int> four_trees(int q) {
   }
   return result;
 }
-void fifteen() {
-  // Four roots stay on the left. We need a search in just eleven
-  // places on the right. At the change of shift we need three free
-  // places and then keep one more on the left.
-  make(11);
-  D out = reach(11), back = reach(10);
-  D end = reach(10, &out, 8), home = reach(9, &back, 7);
-  auto [cost, id] = cheapest(9, end, home);
+// Keep both four-tree openings and let the left hold either, both
+// or neither of 3 and 4 at the meeting. See four_roots.md.
+void compare_loads(int left, const D &out, const D &back) {
+  int fixed = four_trees(16).size() + four_trees(15).size() +
+              2 * (10 - left) + 1;
+  for (int right = 1; left + right <= 15; ++right) {
+    auto [cost, id] = cheapest(right, out, back);
+    if (out[id] >= INF || back[id] >= INF)
+      throw logic_error("no common right endpoint");
+    cerr << "left " << left << " right " << right << " cost " << fixed + cost
+         << " " << out[id] << " " << back[id] << endl;
+  }
+}
+void four_roots(int stock, bool compare) {
+  // After four small trees the right gets r places. The shift
+  // needs three free places and then keeps one more on the left.
+  int r = stock - 4;
+  make(r);
+  D out = reach(r), back = reach(r - 1);
+  D end = reach(r - 1, &out, r - 3), home = reach(r - 2, &back, r - 4);
+  if (compare) {
+    compare_loads(5, end, home);
+    for (int i : {6, 7}) {
+      D there = reach(stock - i, &out, r - 3);
+      D again = reach(stock - i - 1, &back, r - 4);
+      compare_loads(i, there, again);
+    }
+  }
+  auto [cost, id] = cheapest(r - 2, end, home);
   fill(deps, deps + 63, 0);
   init(5, 0);
   assign_heap(5, 0, 2);
   U w = value(dec(id)), z = w;
-  auto r2 = undo(w, end, 10, &out, 8), r1 = undo(w, out, 11);
-  auto rb2 = undo(z, home, 9, &back, 7), rb1 = undo(z, back, 10);
+  auto r2 = undo(w, end, r - 1, &out, r - 3), r1 = undo(w, out, r);
+  auto rb2 = undo(z, home, r - 2, &back, r - 4), rb1 = undo(z, back, r - 1);
   if (w || z)
     throw logic_error("right not clean");
-  auto left = four_trees(0), last = four_trees(1);
+  auto left = four_trees(stock), last = four_trees(stock - 1);
   for (auto v : {&r1, &r2, &last})
     reverse(v->begin(), v->end());
   vector<int> shift{3, 4, 1, 4, 3};
-  emit(15, left.size() + last.size() + cost + 11,
+  emit(stock, left.size() + last.size() + cost + 11,
        {left, r1, shift, r2, {0}, rb2, shift, rb1, last});
 }
 int main(int argc, char **argv) {
-  if (argc == 2 && string(argv[1]) == "15") {
-    fifteen();
+  if (argc == 2 && (string(argv[1]) == "15" || string(argv[1]) == "16")) {
+    four_roots(stoi(argv[1]), false);
+    return 0;
+  }
+  if (argc == 3 && string(argv[1]) == "16" && string(argv[2]) == "--compare") {
+    four_roots(16, true);
     return 0;
   }
   if (argc > 2 ||
       (argc == 2 && string(argv[1]) != "13" && string(argv[1]) != "14")) {
-    cerr << "expected 13, 14 or 15 places" << endl;
+    cerr << "expected 13 to 16 places" << endl;
     return 2;
   }
   int stock = argc == 1 ? 13 : stoi(argv[1]);

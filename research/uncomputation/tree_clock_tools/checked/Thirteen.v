@@ -1,4 +1,4 @@
-(* Clean plays with thirteen, fourteen and fifteen places. Zero is the root. *)
+(* Clean plays with thirteen through sixteen places. Zero is the root. *)
 From Coq Require Import List Arith.
 Require Import ch22_tree_floors.
 Import ListNotations.
@@ -190,3 +190,42 @@ Proof.
  split; [apply alone_check; vm_compute; reflexivity|reflexivity].
 Qed.
 Print Assumptions four_little_trees.
+
+Definition start_right := [
+102; 101; 50; 100; 99; 49; 24; 98; 97; 48; 97; 96;
+95; 47; 96; 95; 23; 11; 24; 110; 50; 109; 102; 54;
+101; 108; 49; 107; 100; 53; 99; 26; 54; 110; 109; 53;
+108; 107; 106; 105; 52; 104; 103; 51; 23; 97; 48; 25;
+98; 12; 97; 5; 12; 118; 25; 117; 52; 58; 106; 116;
+105; 115; 51; 57; 104; 28; 58; 118; 117; 57; 116; 115;
+114; 113; 56; 112; 111; 103; 96; 95; 47; 55; 96; 27;
+95; 13; 27; 122; 56; 121; 114; 60; 113; 120; 55; 119;
+112; 59; 111; 29; 60; 126; 122; 125; 121; 62; 126; 125;
+124; 123; 59; 61; 120; 30; 61; 124; 123; 119; 14; 6;
+14].
+Definition finish_right := [
+123; 124; 61; 30; 111; 61; 112; 123; 55; 111; 112; 113;
+124; 125; 126; 62; 114; 125; 56; 126; 27; 13; 27; 111;
+112; 55; 111; 112; 56; 113; 114; 115; 116; 57; 117; 118;
+58; 28; 103; 57; 115; 116; 58; 117; 118; 119; 120; 59;
+121; 122; 60; 29; 104; 59; 51; 119; 105; 120; 106; 60;
+52; 121; 25; 122; 12; 5; 95; 12; 96; 25; 47; 95;
+96; 97; 98; 51; 48; 97; 23; 98; 103; 104; 52; 105;
+106; 107; 108; 53; 109; 110; 54; 26; 99; 53; 100; 107;
+49; 108; 101; 54; 102; 109; 50; 110; 24; 11; 23; 95;
+96; 47; 95; 96; 97; 98; 48; 97; 98; 24; 49; 99;
+100; 50; 101; 102].
+
+Definition with_sixteen :=
+ little_tree 7 0 ++ little_tree 8 0 ++ little_tree 9 1 ++ little_tree 10 2 ++
+ start_right ++ change_shift ++ [2;0;2;14;6;14] ++ change_shift ++ finish_right ++ rev (four_trees 0).
+
+Theorem sixteen_places :
+ legal (tree_size 6) (heap_kids (tree_size 6)) 16 empty with_sixteen /\
+ (forall u, u < tree_size 6 -> (run empty with_sixteen u = true <-> u = 0)) /\
+ length with_sixteen = 511.
+Proof.
+ split; [apply legalb_sound; vm_compute; reflexivity|].
+ split; [apply alone_check; vm_compute; reflexivity|reflexivity].
+Qed.
+Print Assumptions sixteen_places.

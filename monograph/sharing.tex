@@ -620,3 +620,193 @@ Five and nine. That's where the last two moves were hiding.
 The minimum in the last row is 557. If the count stands,
 our walk takes exactly the least time. The fourteenth penny
 saved 56 moves. The fifteenth saved $611-557=54$.
+
+\paragraph{Where would you put the sixteenth?}
+I thought you'd get to spend it on your first little tree.
+Go ahead. See if you can find somewhere to put it.
+Fifteen places, sixteen pennies.
+
+It's the \emph{second} tree that gets the benefit. You can
+fill that one too. On your four little trees use
+$q=0,0,1,2$. That's $29+29+31+33=122$ moves. Same four
+tops as before. I've got twelve pennies to play with.
+Here's what I'll do with them.
+\begin{samepage}\small
+\begin{verbatim}
+102 101  50 100  99  49  24  98  97  48  97  96
+ 95  47  96  95  23  11  24 110  50 109 102  54
+101 108  49 107 100  53  99  26  54 110 109  53
+108 107 106 105  52 104 103  51  23  97  48  25
+ 98  12  97   5  12 118  25 117  52  58 106 116
+105 115  51  57 104  28  58 118 117  57 116 115
+114 113  56 112 111 103  96  95  47  55  96  27
+ 95  13  27 122  56 121 114  60 113 120  55 119
+112  59 111  29  60 126 122 125 121  62 126 125
+124 123  59  61 120  30  61 124 123 119  14   6
+ 14
+\end{verbatim}
+\end{samepage}
+After those 121 moves I've got 5, 6, 11, 13, 26, 28, 29, 30
+and 62. You've got 7 through 10. Three left between us.
+We can use exactly the same change of shift again.
+You play $3,4,1,4,3$. I put down 2. You put down 0.
+That's move 250. I play $2,14,6,14$ and you play
+$3,4,1,4,3$ again. Here are my last 124 moves.
+\begin{samepage}\small
+\begin{verbatim}
+123 124  61  30 111  61 112 123  55 111 112 113
+124 125 126  62 114 125  56 126  27  13  27 111
+112  55 111 112  56 113 114 115 116  57 117 118
+ 58  28 103  57 115 116  58 117 118 119 120  59
+121 122  60  29 104  59  51 119 105 120 106  60
+ 52 121  25 122  12   5  95  12  96  25  47  95
+ 96  97  98  51  48  97  23  98 103 104  52 105
+106 107 108  53 109 110  54  26  99  53 100 107
+ 49 108 101  54 102 109  50 110  24  11  23  95
+ 96  47  95  96  97  98  48  97  98  24  49  99
+100  50 101 102
+\end{verbatim}
+\end{samepage}
+That clears my side. Check those two lists as before.
+The first needs twelve pennies and the second eleven.
+Now we've got fifteen pennies besides the one on top.
+You know how to clear up with fifteen. Read your first
+128 moves from the previous walk backwards. That gives us
+\[
+122+121+5+1+1+4+5+124+128=511.
+\]
+The extra penny did three jobs. It saved you six moves
+going out and eight coming home. It saved me $277-245$
+moves on my two long turns.
+
+\paragraph{Can we answer one question before the other?}
+How much time would that sixteenth penny have to save to
+beat the fifteenth? More than 54. That would mean getting
+home in fewer than $557-54=503$ moves. We might be able
+to rule that out well before we know the shortest way home.
+
+Go back to the three extra distances at each of heights
+four and five, before we put in the four tie breakers.
+Allow sixteen going out and fifteen coming back. Keep eight
+peaks, raising any present entry below seven to seven.
+Here are the counts so you can catch me if I go wrong.
+\begin{center}
+\begin{tabular}{r|r r r}
+height & positions & cards & directed exits\\\hline
+1 & 6 & 6 & 10\\
+2 & 42 & 36 & 108\\
+3 & 1,332 & 365 & 1,654\\
+4 & 114,149 & 13,353 & 107,444\\
+5 & 80,353,148 & 427,161 & 5,327,082
+\end{tabular}
+\end{center}
+I get 140,390,090 surviving offers. Subtract eight on the
+way out and seven on the way home, stopping at zero. Or
+use the shorter comparison above with $15-n$ in place of
+$14-n$. Include the move at the top.
+\begin{center}
+\begin{tabular}{r|rrrrrrr}
+smaller load&1&2&3&4&5&6&7\\\hline
+eight peaks&665&607&553&511&507&507&509
+\end{tabular}
+\end{center}
+Take the smallest number, 507. Can I do it in 507? That's
+a fair question. But look what we can already say. If
+the counts stand, the most that penny can save is
+$557-507=50$ moves. We've just seen it save at least
+$557-511=46$. Either way it saved less than the fifteenth.
+
+Keep one more peak on those same cards. Round up to six
+and subtract seven going out and six coming home. I get
+149,928,289 surviving offers.
+\begin{center}
+\begin{tabular}{r|rrrrrrr}
+smaller load&1&2&3&4&5&6&7\\\hline
+nine peaks&665&607&553&511&509&509&509
+\end{tabular}
+\end{center}
+There goes 507. And 510 is out too. Empty is even.
+One penny is odd. Every move changes sides. That leaves
+509 or 511, a saving of 48 or 46.
+
+Try splitting the cards again. With at most three down,
+allow fifteen pennies dropping to eleven, or sixteen
+dropping to thirteen. With at most two down, allow sixteen
+dropping to twelve, or fifteen dropping to eleven.
+Keep nine peaks. At height five I get
+\begin{center}
+\begin{tabular}{r|r r r}
+height & positions & cards & directed exits\\\hline
+5 & 80,353,148 & 848,352 & 10,716,712
+\end{tabular}
+\end{center}
+There are 174,920,609 surviving offers this time.
+\begin{center}
+\begin{tabular}{r|rrrrrrr}
+smaller load&1&2&3&4&5&6&7\\\hline
+split cards&665&607&553&511&509&509&509
+\end{tabular}
+\end{center}
+Still 509. Two trips can end on the same card and leave
+the pennies in different places. Before I can spend those
+last two moves I need a walk that actually fits together,
+or a proof that none can.
+
+\par\newpage
+\paragraph{Could I save two moves on my side?}
+Suppose you like the four little trees. You'd like to keep
+your first 122 moves and your last 128 and have me do the
+rest a little quicker. Fair enough. Let's give me every
+chance. Keep my hands off the board during those two turns
+of yours. In between, I can play whatever I like on the
+right. I can even interrupt you.
+
+Put 0 down once. Read both trips towards the photograph
+as usual. On each, after you've finished the four trees,
+put down 3, 4 and 1 in order. Leave 3 and 4 where they are
+or lift either or both. Leave the same places occupied on
+both trips. You can finish with five, six or seven down.
+If it's six, I don't care which parent you kept. I'll never
+need it to make a move.
+
+What if I interrupt you just as you reach for 1?
+Look at the instant you put it down. You have seven pennies
+on the left. So I have at most nine on the right going out
+and eight coming home. Put a bookmark in my moves there.
+Now play all my moves before the bookmark while you still
+have just your four pennies down. There's at least as much
+room for each as before. Make your whole change in one go.
+It fits because you had seven down at the bookmark. Do all
+my remaining moves after you've lifted whatever you're
+going to lift. Again there's at least as much room.
+My interruptions bought me nothing.
+
+Call your final count $i$. On the right, start from empty
+with twelve places. At every board with at most nine down,
+write the earliest time we could get there. From all those
+boards continue with $16-i$ places. Start each at its own
+time. Repeat with eleven, eight and $15-i$ on the other
+trip. Each time, work through the times in order. A cheaper
+arrival we missed would have to come from a cheaper pause
+we missed or from a move whose starting board we should
+already have reached one tick earlier.
+
+At each board with 2 occupied add the two times.
+\emph{Then} take the least sum for each number down on my
+side. Add $122+128+2(10-i)+1$ for your two long turns, your
+two changes and the penny on top. Here are the totals.
+Start each row at one penny on my side and stop when
+we've used all fifteen besides the one on top.
+\begin{center}\small
+\begin{tabular}{r|rrrrrrrrrr}
+$i$&1&2&3&4&5&6&7&8&9&10\\\hline
+5&763&673&633&597&571&549&533&519&515&511\\
+6&761&671&631&595&569&547&531&517&515&\\
+7&759&669&629&593&567&545&529&515&&
+\end{tabular}
+\end{center}
+Five on your side and ten on mine. Right back where we
+started. If that count stands and there's a walk of 509
+moves, something else has to give. I'd start by letting
+me get my hands on the board sooner.
+\par\newpage

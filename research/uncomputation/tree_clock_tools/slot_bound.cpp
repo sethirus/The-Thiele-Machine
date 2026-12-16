@@ -18,7 +18,7 @@ using Graph = vector<Card>;
 // Exhaustive lower bound for an unmarked tree. See slot_bound.md.
 // A card may identify different boards. Its union of legal exits can
 // make the clock too fast. The output is never an upper witness.
-constexpr int max_stock = 15, max_width = 9;
+constexpr int max_stock = 16, max_width = 9;
 int cap, width;
 bool audit, refined;
 void require(bool pass, const char *reason) {
@@ -55,7 +55,7 @@ Graph combine(const Graph &g, int first, int h) {
   cerr << "height " << h << " cells " << raw.size() << " ";
   // Distances only split ties. Load and the root bit must agree.
   // Zero means unreachable, so store each actual distance plus one.
-  using Key = array<unsigned short, 24>;
+  using Key = array<unsigned short, max_stock + 9>;
   vector<Key> key(raw.size());
   for (size_t i = 0; i < raw.size(); i++) {
     key[i][0] = load(raw[i]);
@@ -105,24 +105,24 @@ Graph combine(const Graph &g, int first, int h) {
         }
     };
     if (h == 4) {
-      refine(17, 0, 10, 1);
+      refine(max_stock + 2, 0, 10, 1);
       if (cap >= 13) {
-        refine(18, 0, 9, 1);
-        refine(19, 0, 11, 1);
+        refine(max_stock + 3, 0, 9, 1);
+        refine(max_stock + 4, 0, 11, 1);
       }
     }
     if (h == 5 && cap >= 9) {
-      refine(17, 9, 6, 3);
+      refine(max_stock + 2, 9, 6, 3);
       if (cap >= 13) {
-        refine(18, 10, 7, 3);
-        refine(19, 11, 8, 4);
+        refine(max_stock + 3, 10, 7, 3);
+        refine(max_stock + 4, 11, 8, 4);
         // Endpoints with two or three occupied sites are especially
-        // cheap to exchange by mistake in the fifteen-place table.
+        // cheap to exchange by mistake in the largest tables.
         if (refined) {
-          refine(20, 14, 10, 3);
-          refine(21, 15, 12, 3);
-          refine(22, 15, 11, 2);
-          refine(23, 14, 10, 2);
+          refine(max_stock + 5, cap - 1, cap - 5, 3);
+          refine(max_stock + 6, cap, cap - 3, 3);
+          refine(max_stock + 7, cap, cap - 4, 2);
+          refine(max_stock + 8, cap - 1, cap - 5, 2);
         }
       }
     }
@@ -560,13 +560,14 @@ int main(int argc, char **argv) try {
   bool control = argc == 5 && string(argv[4]) == "--audit-refined";
   audit = control || (argc == 5 && string(argv[4]) == "--audit");
   if (argc != 4 && !audit)
-    throw invalid_argument("expected height (2..6), slots (4..15), width "
+    throw invalid_argument("expected height (2..6), slots (4..16), width "
                            "(1..min(9,slots-1)) [--audit | --audit-refined]");
   int height = read_int(argv[1], 2, 6);
   cap = read_int(argv[2], 4, max_stock);
   width = read_int(argv[3], 1, min(max_width, cap - 1));
-  if (control && !(height == 6 && cap == 15 && width == 8))
-    throw invalid_argument("--audit-refined requires 6 15 8");
+  if (control && !(height == 6 && ((cap == 15 && width == 8) ||
+                                  (cap == 16 && width == 9))))
+    throw invalid_argument("--audit-refined requires 6 15 8 or 6 16 9");
   refined = control || (cap == 15 && width == 9);
   Graph g{{0, 0, {1}}, {1, 1, {0}}};
   for (int h = 1; h < height; h++)

@@ -1,4 +1,4 @@
-# Pennies thirteen through fifteen at height six
+# Pennies thirteen through sixteen at height six
 
 With no marks, the job is to go from an empty 127-place binary tree
 to the root alone. The earlier 685-move solution leaves two pennies on
@@ -30,6 +30,14 @@ tables for all three supplies await Coq certification.** The savings from the tw
 pennies are 60, 56 and 56 by this calculation. The fifteenth saves 54. This resolves three
 local comparisons computationally. It leaves the general question open.
 
+[Thirteen.sixteen_places](checked/Thirteen.v) checks 511 moves with
+sixteen pennies. Fill the second little tree as well as the first.
+The four left turns cost 122 going out and 128 coming home. The long
+right turns cost 121 and 124. Place the root on move 250. With the
+earlier minimum of 557, **any floor above 503** for the new clock
+already implies that the sixteenth saving is strictly less than 54.
+In particular the eight-peak calculation suffices for this comparison.
+
 ## Replay
 
 From the project root with Coq, Python, pytest and a C++17 compiler
@@ -53,6 +61,7 @@ g++ -std=c++17 -O3 research/uncomputation/tree_clock_tools/slot_bound.cpp -o /tm
 /tmp/slot_bound 6 15 8 --audit
 /tmp/slot_bound 6 15 8 --audit-refined
 /tmp/slot_bound 6 15 9 --audit
+python3 research/uncomputation/tree_clock_tools/check_sixteen.py
 ```
 
 Arguments are height, supply and number of peak entries retained. An
@@ -69,6 +78,21 @@ particular, retaining too few peaks can give a price nobody can pay.
 |15|7|671, 617, 575, 559, 551, 553, 555|551|
 |15|8|671, 617, 575, 559, 555, 555, 555|555|
 |15|9|671, 617, 575, 559, 557, 557, 557|557|
+|16|8|665, 607, 553, 511, 507, 507, 509|507|
+|16|9|665, 607, 553, 511, 509, 509, 509|509|
+|16|9 (refined)|665, 607, 553, 511, 509, 509, 509|509|
+
+The sixteen-place replay runs the large cases one at a time. Allow
+several minutes per case and at least 12 GiB of free memory. At
+width eight, use the same three extra distances at heights four and
+five as the fifteen-place width-eight test. Keep the cards fixed for
+the move to nine entries. The two searches store 140,390,090 and
+149,928,289 offers. The third run uses `6 16 9 --audit-refined`.
+At three down the extra distances allow 15 dropping to 11 and 16
+to 13. At two down they allow 16 dropping to 12 and 15 to 11.
+This splits the same positions into 848,352 cards with 10,716,712
+exits and 174,920,609 surviving offers. These finite lower calculations also await
+kernel certification.
 
 The eleven-slot fifth entry is a bound for this particular grouping.
 The existing [eleven-slot replay](checked/check_eleven.py) uses a
@@ -164,6 +188,15 @@ finite lower table to the kernel remains part of TREE-SLOT.
 
 ## Finding the route again
 
+With sixteen pennies the four roots leave twelve places. The index
+has 116,125,770 positions. Use twelve places and then eleven from
+pauses with at most nine down. For the trip home search from empty
+with eleven places and then ten from pauses with at most eight down.
+Match the same ten-penny endpoint on both trips.
+[Changing the handoff](four_roots.md) tests all 27 endpoint loads
+for this construction with the optional `16 --compare` argument. The prices are
+121 + 1 and 4 + 124.
+
 For the fifteen-penny walk the search on the right needs just eleven
 places. Index 39,264,806 possible boards. From empty, search with
 eleven places, then continue from all pauses with at most eight down
@@ -185,6 +218,7 @@ g++ -O3 -std=c++17 research/uncomputation/tree_clock_tools/slot_walk.cpp -o /tmp
 /tmp/slot_walk 13
 /tmp/slot_walk 14
 /tmp/slot_walk 15
+/tmp/slot_walk 16
 ```
 
 The search fixes a pattern of pauses. The right branch can use all

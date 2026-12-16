@@ -50,7 +50,7 @@ def test_printed_thirteen_places():
     visit = embed(2, e)
     formal = (CHECKS / "Thirteen.v").read_text()
     for name, path in (("outward", outward), ("visit", visit), ("other_outward", other)):
-        line = formal.split(f"Definition {name} : list nat := [")[1].split("].")[0]
+        line = formal.split(f"Definition {name} ")[1].split(":= [")[1].split("].")[0]
         assert list(map(int, line.split(";"))) == path
     assert list(walk(6, 12, other))[-1] == {1, 3}
     trip = outward + visit + [0] + visit[::-1] + other[::-1]
@@ -158,7 +158,7 @@ def test_fourteen_places():
     formal = (CHECKS / "Thirteen.v").read_text()
 
     def numbers(name):
-        raw = formal.split(f"Definition {name} : list nat := [")[1].split("].")[0]
+        raw = formal.split(f"Definition {name} ")[1].split(":= [")[1].split("].")[0]
         return list(map(int, raw.split(";")))
 
     block = new.split(r"\begin{verbatim}")[1].split(r"\end{verbatim}")[0]
@@ -185,14 +185,19 @@ def test_fourteen_places():
     assert len(boards[297]) == 14 and boards[-1] == {0}
 
 
-def fifteen_turns():
+def four_root_turns(stock):
     """Reconstruct the short walks independently from the diagram numbering."""
-    tex = (ROOT / "monograph/sharing.tex").read_text().split(r"\paragraph{Fifteen pennies.}")[1]
+    if stock == 15:
+        heading, names = "Fifteen pennies.", ("first_right", "last_right")
+    else:
+        assert stock == 16
+        heading, names = "Where would you put the sixteenth?", ("start_right", "finish_right")
+    tex = (ROOT / "monograph/sharing.tex").read_text().split(r"\paragraph{" + heading + "}")[1]
     formal = (CHECKS / "Thirteen.v").read_text()
     right = [list(map(int, block.split(r"\end{verbatim}")[0].split()))
              for block in tex.split(r"\begin{verbatim}")[1:3]]
-    for moves, name in zip(right, ("first_right", "last_right"), strict=True):
-        raw = formal.split(f"Definition {name} : list nat := [")[1].split("].")[0]
+    for moves, name in zip(right, names, strict=True):
+        raw = formal.split(f"Definition {name} ")[1].split(":= [")[1].split("].")[0]
         assert moves == list(map(int, raw.split(";")))
 
     def little(root, missing):
@@ -206,18 +211,18 @@ def fifteen_turns():
         assert max(map(len, boards)) == 15-missing
         return [sites[i] for i in moves]
 
-    def left(q):
-        return sum((little(7+j, q+j) for j in range(4)), [])
+    def left(supply):
+        return sum((little(7+j, max(0, 15+j-supply)) for j in range(4)), [])
 
     shift = [3, 4, 1, 4, 3]
-    turns = [left(0), right[0], shift, [2], [0], [2, 14, 6, 14],
-             shift, right[1], left(1)[::-1]]
-    assert list(map(len, turns)) == [128, 136, 5, 1, 1, 4, 5, 141, 136]
+    turns = [left(stock), right[0], shift, [2], [0], [2, 14, 6, 14],
+             shift, right[1], left(stock-1)[::-1]]
     return turns
 
 
 def test_fifteen_places():
-    turns = fifteen_turns()
+    turns = four_root_turns(15)
+    assert list(map(len, turns)) == [128, 136, 5, 1, 1, 4, 5, 141, 136]
     trip = sum(turns, [])
     boards = list(walk(6, 15, trip))
     four = {7, 8, 9, 10}
@@ -229,12 +234,50 @@ def test_fifteen_places():
     assert max(map(len, boards[128:264])) == max(map(len, boards[280:421])) == 15
 
 
+def test_sixteen_places():
+    turns = four_root_turns(16)
+    assert list(map(len, turns)) == [122, 121, 5, 1, 1, 4, 5, 124, 128]
+    trip = sum(turns, [])
+    boards = list(walk(6, 16, trip))
+    four = {7, 8, 9, 10}
+    pause = four | {5, 6, 11, 13, 26, 28, 29, 30, 62}
+    assert len(trip) == 511 and trip[249] == 0 and trip.count(0) == 1
+    assert boards[121] == four and boards[242] == pause
+    assert boards[249] == pause | {0, 1, 2}
+    assert boards[382] == four | {0} and boards[-1] == {0}
+    assert max(map(len, boards[122:243])) == max(map(len, boards[259:383])) == 16
+
+
 @pytest.mark.per_test_timeout(180)
-def test_find_fifteen(tmp_path):
+@pytest.mark.parametrize("stock,total", [(15, 557), (16, 511)])
+def test_find_four_roots(tmp_path, stock, total):
     exe = tmp_path / "find"
     subprocess.run(["g++", "-std=c++17", "-O3", "-Wall", "-Wextra", "-Werror",
                     CHECKS.parent / "slot_walk.cpp", "-o", exe], check=True)
-    result = subprocess.run([exe, "15"], text=True, capture_output=True,
+    args = [exe, str(stock)] + (["--compare"] if stock == 16 else [])
+    result = subprocess.run(args, text=True, capture_output=True,
                             check=True, timeout=160)
-    assert result.stderr.splitlines()[-1] == "557 moves, root alone"
-    assert [list(map(int, row.split())) for row in result.stdout.splitlines()] == fifteen_turns()
+    assert result.stderr.splitlines()[-1] == f"{total} moves, root alone"
+    assert [list(map(int, row.split())) for row in result.stdout.splitlines()] == four_root_turns(stock)
+
+    if stock == 16:
+        rows = {}
+        for line in result.stderr.splitlines():
+            if line.startswith("left "):
+                _, left, _, right, _, price, out, back = line.split()
+                pair = int(left), int(right)
+                assert pair not in rows
+                assert int(price) == 122 + 128 + 2*(10-int(left)) + 1 + int(out) + int(back)
+                rows[pair] = int(price)
+        text = (CHECKS.parent / "four_roots.md").read_text()
+        printed = (ROOT / "monograph/sharing.tex").read_text().split(
+            r"\paragraph{Could I save two moves on my side?}")[1]
+        table = [line.rstrip("\\&").split("&") for line in printed.splitlines()
+                 if line.startswith(("5&", "6&", "7&"))]
+        assert set(rows) == {(i, j) for i in (5, 6, 7) for j in range(1, 16-i)}
+        for i in (5, 6, 7):
+            row = [str(i)] + [str(rows[i, j]) for j in range(1, 16-i)]
+            assert " ".join(row) in text.splitlines()
+            assert table[i-5] == row
+        assert sorted(rows.values())[:2] == [511, 515]
+        assert rows[5, 10] == 511

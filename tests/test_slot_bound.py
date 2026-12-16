@@ -68,7 +68,7 @@ def test_height_five_checked_clocks(clock, stock, expected):
     assert run(clock, 5, stock, 4) == str(expected)
 
 
-@pytest.mark.parametrize("args", [("6", "16", "4"), ("6", "14", "10"), ("3", "5", "4", "--audit-refined"), ("3", "4", "4"),
+@pytest.mark.parametrize("args", [("6", "17", "4"), ("6", "14", "10"), ("3", "5", "4", "--audit-refined"), ("3", "4", "4"),
                                   ("3", "5", "0"), ("6j", "10", "4")])
 def test_unsupported(clock, args):
     assert subprocess.run([clock, *args], capture_output=True).returncode != 0
@@ -103,6 +103,34 @@ def test_last_placement_bound(clock, stock, width, bills, offers):
     assert f"{offers:,} surviving offers" in book
 
 
-@pytest.mark.parametrize("stock,width", [(9, 8), (10, 9), (11, 9)])
+@pytest.mark.parametrize("stock,width", [(9, 8), (10, 9), (11, 9), (16, 9)])
 def test_long_words(clock, stock, width):
     assert run(clock, 3, stock, width) == plain(3, stock)
+
+
+def test_sixteen_report_reader():
+    """A headline minimum alone must never discharge the table check."""
+    from research.uncomputation.tree_clock_tools.check_sixteen import BOOK, compare
+
+    text = BOOK.read_text().split(r"\paragraph{Can we answer one question before the other?}")[1]
+    report = """height 1 cells 6 cards 6 arcs 10
+height 2 cells 42 cards 36 arcs 108
+height 3 cells 1332 cards 365 arcs 1654
+height 4 cells 114149 cards 13353 arcs 107444
+height 5 cells 80353148 cards 427161 arcs 5327082
+retained offers 140390090
+load 1 665
+load 2 607
+load 3 553
+load 4 511
+load 5 507
+load 6 507
+load 7 509
+checked cards, offers and conflicts
+lower 507"""
+    assert compare(report, "eight peaks", text) == 507
+    for damaged in (report.replace("665", "663"), report.replace("427161", "427160"),
+                    report.replace("140390090", "140390089"), report.replace("checked", "missing"),
+                    report.replace("lower 507", "lower 505"), report.splitlines()[-1]):
+        with pytest.raises(ValueError):
+            compare(damaged, "eight peaks", text)
