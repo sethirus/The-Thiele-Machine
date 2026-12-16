@@ -386,3 +386,237 @@ The minimum lands right on our trip, five pennies on my side
 and eight on yours when we place the top. If these counts
 stand, the last three savings are 60, 56 and 56. So even
 where the savings don't grow, they needn't shrink every time.
+
+\paragraph{Can a rounded number grow teeth?}
+Suppose I needed only four pennies and wrote seven on my slip
+because the rules told me to round up to seven. Next turn you
+read that seven. How do we know I haven't just cost you three
+pennies you were entitled to use?
+
+Here's a way of checking even a stranger's pile of slips.
+Call the supply $s$. Keep $k$ peaks, with $1\le k<s$. The number
+we round up to is $d=s-1-k$. On a slip with $n$ pennies down,
+give me back a list of length $n$. Put $n$ in every place past
+the first $k$. Within those first $k$ places copy each entry
+above $d$ exactly. Replace every smaller entry, including $d$
+itself, by $n$. That's safe because each written peak was at
+least $n$. Both subtractions, by $d+1$ going out and by $d$
+coming home, still give exactly the same lists after clipping
+at zero. And the test for fitting in the room gives the same
+answer on every recorded peak, since both supplies are at least
+$d$. We check the load itself separately.
+
+Start me on a free, empty slip. For each exit of each card,
+either way, you must show me a slip on the next card costing at
+most one move more. If the new load is $m$, each of its written
+peaks must be at most the largest of $m$, $d$ and the old written
+peak in that place. Read a missing peak as zero. Look at the
+lists we just put back together. A new entry of $m$ passes
+automatically. Any larger entry survived because it was above
+$d$. It must have come from an old peak at least that large,
+so that old peak survived too. Every restored entry is therefore
+at most the larger of $m$ and the corresponding old entry.
+
+Follow any actual play, taking the promised slip at each move.
+Its price never outruns the clock. A new conflict with the other
+side cannot come from $m$, since the two loads fit. If both
+entries on a pair of levels now demand too much room, the
+one on the side that just moved must have been there at least
+as high before the move. That would have been a conflict
+already. Starting empty it never happens. Apply this argument
+again from the finish, with the top penny set aside. At the
+photograph we have both slips on each actual card, and their
+four prices plus one are at most the length of the play.
+That's why checking the exits and the final bargains is enough,
+even if we never watched the stranger make the slips.
+\paragraph{Fifteen pennies.}
+Give me one more penny and I'll let you have first crack at
+the left side this time. Look just three rows down from the
+top. The four places on your side are 7, 8, 9 and 10. Each
+has a little tree of fifteen places hanging from it, counting
+the place itself. Fifteen pennies. You could fill the first
+one right up.
+
+All I want back from each little tree is its top penny.
+That leaves you fourteen to fill the second tree. You're a
+penny short. Put one of the leaves back in your pocket as
+soon as you've placed its parent. Now you're even. On the
+third tree put two away and on the fourth put three away.
+Remember to put them back when you clear up.
+
+Here's the whole trick to doing that. Number the little tree
+from 0 afresh, children $2i+1$ and $2i+2$, and call the number
+you're short $q$. Place the eight leaves 7 through 14, then
+5 and 6. Lift the first $q$ leaves starting at 11. Place
+3, 4, 1, 2 and finally 0. Leave 0 there and undo everything
+else in reverse order. The missing leaves belong to 5 and 6.
+Their next job is to let you lift those two parents, and they're
+back in time. Even with the top held there's room. The two
+peaks to check are $15-q$ when the top goes on and eleven when
+the leaves are all back. We can be short by as many as four.
+That's $29+2q$ moves, counting a lift and a replacement for
+each leaf we borrowed.
+
+Start with the whole board empty. Work on those four trees in
+order, with $q=0,1,2,3$. You've spent $29+31+33+35=128$ moves
+and left me eleven pennies. Here we go. Back to the numbering
+of the big tree. Here's my first turn.
+\begin{samepage}\small
+\begin{verbatim}
+110 109  54 108 106 105  52 104 103  51  25  52
+107 105  53 104  26 103  12  26  54 110 109  53
+108 107 105  52  25  52 106 105 104 103  51 104
+103 102 101  50 100  99  49 100  99  24  98  97
+ 48  98  97  96  95  47  96  95  23  11   5  11
+118  24 117  50  58 102 101 100  99  49 116 100
+115  99  57  23  28  58 118 117  57 116 115 114
+113  56 112  98  97  48 111  98  97  96  95  47
+ 55  96  27  95  13  27 122  56 121 114  60 113
+120  55 119 112  59 111  29  60 126 122 125 121
+ 62 126 125 124 123  59  61 120  30  61 124 123
+119  14   6  14
+\end{verbatim}
+\end{samepage}
+My 136 moves leave 5, 6, 12, 13, 28, 29, 30 and 62 on my side.
+Count yours too. Three pennies left. Your turn.
+Put pennies on 3, 4 and 1. Lift 4 and 3. I'll put one on 2
+and you can put the last one on 0. That's move 271.
+
+See why I kept 29 and 30?
+Watch the change of shift. I lift 2. I can put 14 down on
+the strength of 29 and 30, lift 6 on the strength of 13 and
+14, and lift 14 again. That gives you the room to do
+$3,4,1,4,3$ again. This time 1 comes off. Here's my last turn.
+\begingroup\small
+\begin{verbatim}
+123 124  61  30 111  61 112 123  55 111 112 113
+124 125 126  62 114 125  56 126  27  13  27 111
+112  55 111 112  56 113 114 115 116  57 117 118
+ 58  28  95  57  96 115  47  95  96 116  58 117
+118 119 120  59 121 122  60  29  97  59  98 119
+ 48  97  23  98  99 120 100  60  49  99 100 101
+102 121  50 101  24 122  11   5  11  23  95  96
+ 47  95  96  97  98  48  97  98  24  99 100  49
+ 99 100 101  50 101 102 103 104  51 103 104 105
+106  52  25  52 105 106 107 108  53 109 110  54
+ 26  12 103  26 104  53 105 107 106 108  52  25
+ 51 103 104  52 105 106  54 109 110
+\end{verbatim}
+\endgroup
+Those 141 moves clear my side. You have the same four little
+trees to clear as before, with one penny tied up on the top
+of the big tree. Take the four walks with $q=1,2,3,4$ instead.
+Together they'd have left you the same four pennies. Run the
+whole lot backwards, starting at 10 with the walk for $q=4$.
+The count comes to
+\[
+ 128+136+5+1+1+4+5+141+136=557.
+\]
+Check the long turns with the same two-child test as before.
+They peak at eleven and ten pennies on my side. That puts
+fifteen on the whole board in each case. When we finish the
+only one down is 0.
+
+\paragraph{Was the fifteenth penny worth more?}
+Let me show you how close I came to stopping two moves early. The fourteenth saved 56. To save more than
+that the fifteenth would have to get us home in fewer than
+$611-56=555$ moves.
+
+Give the same card count fifteen places. Start the distance
+lists at fifteen. The three extra distances at each of heights
+four and five stay as before.
+\begin{center}
+\begin{tabular}{r|rrr}
+height & positions & cards & directed exits\\ \hline
+1 & 6 & 6 & 10\\
+2 & 42 & 36 & 108\\
+3 & 1,332 & 365 & 1,654\\
+4 & 107,127 & 13,243 & 106,642\\
+5 & 54,898,507 & 342,521 & 4,033,428
+\end{tabular}
+\end{center}
+Keep eight peaks. Round every present entry below six up to
+six. I get 93,750,248 surviving offers. Take cards with their
+tops occupied and at most thirteen down. Allow fourteen on
+the return trip and fourteen in the two loads together.
+Subtract seven going out and six coming home, clipping at zero.
+Test both lists with eight in place of five. Here are the two
+counts side by side.
+\begin{center}
+\begin{tabular}{c|rrrrrrr}
+smaller load&1&2&3&4&5&6&7\\ \hline
+seven peaks&671&617&575&559&551&553&555\\
+eight peaks&671&617&575&559&555&555&555
+\end{tabular}
+\end{center}
+For the first row round up to seven instead, subtract eight
+and seven and use seven in the test. That row lets a bargain
+through at 551. The eighth peak rules it out.
+
+If these counts stand, 555 is a floor. Our walk gives a
+ceiling of 557. Could the answer be 556? Count the placements
+and lifts. We place one more penny than we lift, so their sum
+is odd. That leaves 555 and 557. The saving is 56 or 54.
+Either way, the fifteenth penny can't have saved more than
+the fourteenth.
+
+\paragraph{What happened to the last two moves?}
+Look at the photograph at move 271. Count mine. There are
+\emph{nine} pennies down on my side. How much did my side
+need after I put the ninth one down for the last time?
+Go ahead and look on the slip. I gave you eight places to
+write in.
+
+Try keeping the ninth entry. First let's make sure that
+changing the cards and changing the length of a slip don't
+get mistaken for one another. I'll do them one at a time.
+
+At height five give each position four more distances for
+breaking ties. Here are the four changes of supply. As before,
+try every permitted pause, paying the price to get there.
+\begin{center}
+\begin{tabular}{c|rrrr}
+start with&14&15&15&14\\
+at most this many down at the pause&3&3&2&2\\
+continue with&10&12&11&10
+\end{tabular}
+\end{center}
+The same 54,898,507 positions now give 628,388 cards and
+7,371,356 directed exits. Keep eight peaks for the moment.
+I count 110,495,270 surviving offers. Look at the first row
+below. We got rid of the 555s under six and seven. There's
+still one under five. That's the only column here where the
+other side might have nine pennies down and the price might
+still beat our walk.
+
+Same cards. Give each slip nine places. Round present entries
+below five up to five. Subtract six going out and five coming
+home. Keep zero whenever the subtraction would take us below
+it. This time try all pairs of indices from one through nine,
+with nine on the right of both inequalities. I get
+117,576,822 surviving offers.
+\begin{center}
+\begin{tabular}{c|rrrrrrr}
+smaller load&1&2&3&4&5&6&7\\ \hline
+eight peaks&671&617&575&559&555&557&557\\
+nine peaks&671&617&575&559&557&557&557
+\end{tabular}
+\end{center}
+
+There's a little economy if you're doing the count.
+Suppose I have $n$ down. You can have at most $14-n$.
+In the test with $k$ peaks you can ask about at most
+$b=\min(k,14-n)$ of yours. If our supply for this trip is
+$r$, any peak of mine at most $r-b$ will fit beside every
+one of those levels. So I can subtract $r-b$ from my peaks
+and clip at zero, testing my side against $b$. You use the
+corresponding number for your side. To check it, take your
+level $j$ between one and $b$. My peak $p$ conflicts with it
+precisely when $p+j>r$, or equivalently when
+$\max(0,p-(r-b))+j>b$. This saves space in the price table
+without changing a single comparison.
+
+Five and nine. That's where the last two moves were hiding.
+The minimum in the last row is 557. If the count stands,
+our walk takes exactly the least time. The fourteenth penny
+saved 56 moves. The fifteenth saved $611-557=54$.

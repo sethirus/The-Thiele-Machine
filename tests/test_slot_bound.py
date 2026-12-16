@@ -68,7 +68,7 @@ def test_height_five_checked_clocks(clock, stock, expected):
     assert run(clock, 5, stock, 4) == str(expected)
 
 
-@pytest.mark.parametrize("args", [("6", "15", "4"), ("6", "14", "8"), ("3", "4", "4"),
+@pytest.mark.parametrize("args", [("6", "16", "4"), ("6", "14", "10"), ("3", "5", "4", "--audit-refined"), ("3", "4", "4"),
                                   ("3", "5", "0"), ("6j", "10", "4")])
 def test_unsupported(clock, args):
     assert subprocess.run([clock, *args], capture_output=True).returncode != 0
@@ -78,6 +78,7 @@ def test_unsupported(clock, args):
 @pytest.mark.parametrize("stock,width,bills,offers", [
     (13, 5, [713, 671, 675, 667, 667, 667], 14058017),
     (14, 7, [679, 631, 617, 615, 611, 613], 44409519),
+    (15, 9, [671, 617, 575, 559, 557, 557, 557], 117576822),
 ])
 def test_last_placement_bound(clock, stock, width, bills, offers):
     """Rebuild the complete table and run the independent inequalities."""
@@ -86,11 +87,22 @@ def test_last_placement_bound(clock, stock, width, bills, offers):
     assert result.stdout.splitlines() == [
         *(f"load {i} {t}" for i, t in enumerate(bills, 1)), f"lower {min(bills)}"]
     book = (SOURCE.parents[3] / "monograph/sharing.tex").read_text()
-    assert "moves&" + "&".join(map(str, bills)) in book.splitlines()
+    heading = "nine peaks" if stock == 15 else "moves"
+    assert heading + "&" + "&".join(map(str, bills)) in book.splitlines()
     rows = result.stderr.splitlines()
     for height, row in enumerate(rows[:5], 1):
         h, cells, cards, edges = map(int, row.split()[1::2])
         assert h == height
-        assert f"{h} & {cells:,} & {cards:,} & {edges:,}" in book
+        if stock == 15 and height == 5:
+            assert (cells, cards, edges) == (54898507, 628388, 7371356)
+            for number in (cells, cards, edges):
+                assert f"{number:,}" in book
+        else:
+            assert f"{h} & {cells:,} & {cards:,} & {edges:,}" in book
     assert rows[5:] == [f"retained offers {offers}", "checked cards, offers and conflicts"]
     assert f"{offers:,} surviving offers" in book
+
+
+@pytest.mark.parametrize("stock,width", [(9, 8), (10, 9), (11, 9)])
+def test_long_words(clock, stock, width):
+    assert run(clock, 3, stock, width) == plain(3, stock)

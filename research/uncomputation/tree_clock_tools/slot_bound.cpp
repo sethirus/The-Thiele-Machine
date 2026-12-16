@@ -1,6 +1,7 @@
 #include <algorithm>
 #include <array>
 #include <cstdint>
+#include <cstring>
 #include <iostream>
 #include <limits>
 #include <map>
@@ -17,9 +18,9 @@ using Graph = vector<Card>;
 // Exhaustive lower bound for an unmarked tree. See slot_bound.md.
 // A card may identify different boards. Its union of legal exits can
 // make the clock too fast. The output is never an upper witness.
-constexpr int max_stock = 14, max_width = 7;
+constexpr int max_stock = 15, max_width = 9;
 int cap, width;
-bool audit;
+bool audit, refined;
 void require(bool pass, const char *reason) {
   if (!pass)
     throw logic_error(reason);
@@ -54,7 +55,7 @@ Graph combine(const Graph &g, int first, int h) {
   cerr << "height " << h << " cells " << raw.size() << " ";
   // Distances only split ties. Load and the root bit must agree.
   // Zero means unreachable, so store each actual distance plus one.
-  using Key = array<unsigned short, 19>;
+  using Key = array<unsigned short, 24>;
   vector<Key> key(raw.size());
   for (size_t i = 0; i < raw.size(); i++) {
     key[i][0] = load(raw[i]);
@@ -104,17 +105,25 @@ Graph combine(const Graph &g, int first, int h) {
         }
     };
     if (h == 4) {
-      refine(16, 0, 10, 1);
+      refine(17, 0, 10, 1);
       if (cap >= 13) {
-        refine(17, 0, 9, 1);
-        refine(18, 0, 11, 1);
+        refine(18, 0, 9, 1);
+        refine(19, 0, 11, 1);
       }
     }
     if (h == 5 && cap >= 9) {
-      refine(16, 9, 6, 3);
+      refine(17, 9, 6, 3);
       if (cap >= 13) {
-        refine(17, 10, 7, 3);
-        refine(18, 11, 8, 4);
+        refine(18, 10, 7, 3);
+        refine(19, 11, 8, 4);
+        // Endpoints with two or three occupied sites are especially
+        // cheap to exchange by mistake in the fifteen-place table.
+        if (refined) {
+          refine(20, 14, 10, 3);
+          refine(21, 15, 12, 3);
+          refine(22, 15, 11, 2);
+          refine(23, 14, 10, 2);
+        }
       }
     }
   }
@@ -167,13 +176,18 @@ Graph combine(const Graph &g, int first, int h) {
   return out;
 }
 using P = array<unsigned char, max_width>;
-bool dom(const P &a, const P &b) {
-  for (int i = 0; i < width && a[i]; i++)
-    if (a[i] > b[i])
-      return false;
-  return true;
+// Each peak is smaller than 128. Subtract independently in eight
+// byte lanes. The mask prevents borrows between adjacent entries.
+uint64_t packed(const P &p) {
+  uint64_t z;
+  static_assert(sizeof(z) + 1 == max_width);
+  std::memcpy(&z, p.data(), sizeof(z));
+  return z;
 }
-
+bool dom(const P &a, const P &b) {
+  constexpr uint64_t mask = 0x8080808080808080ULL;
+  return a[8] <= b[8] && (((packed(b) | mask) - packed(a)) & mask) == mask;
+}
 struct Offer {
   P p;
   int t;
@@ -183,109 +197,67 @@ Paths offers(const Graph &g) {
   // Each coordinate remembers the peak since the last dip below
   // that level. At most width levels can affect the clipped test.
   Paths paths(g.size());
-  paths[0].push_back({{}, 0});
-  vector<pair<int, P>> layer{{0, {}}};
+  // Only the lowest peaks seen so far can reject a later arrival.
+  // Keep each earlier price in paths, even if a slower walk later
+  // improves its peaks. Equal-time arrivals compete before expansion.
+  vector<vector<P>> low(g.size()), pending(g.size());
+  low[0].push_back({});
+  pending[0].push_back({});
+  vector<int> layer{0};
   int t = 0;
   while (!layer.empty()) {
-    vector<pair<int, P>> later;
-    for (auto &[i, p] : layer) {
-      if (none_of(paths[i].begin(), paths[i].end(),
-                  [&](auto &z) { return z.p == p; }))
-        continue;
+    vector<int> later;
+    for (int i : layer) {
+      auto &now = pending[i];
+      for (auto &p : now)
+        paths[i].push_back({p, t});
       for (int j : g[i].edge) {
         int n = g[j].load;
         if (!n)
-          continue; // a return to empty costs more than starting over
-        P q = p;
-        if (n < g[i].load) {
+          continue;
+        auto &v = low[j];
+        auto &next = pending[j];
+        for (auto q : now) {
           if (n < width)
             q[n] = 0;
-        } else
           for (int k = 0; k < min(n, width); k++)
-            q[k] = max<int>(q[k], n);
-        // Peaks below this floor clip to zero on both trips. Taking
-        // a future maximum commutes with applying this floor now.
-        for (int k = 0; k < min(n, width); k++)
-          q[k] = max<int>(q[k], cap - 1 - width);
-        auto &v = paths[j];
-        if (any_of(v.begin(), v.end(), [&](auto &x) { return dom(x.p, q); }))
-          continue;
-        v.erase(remove_if(v.begin(), v.end(),
-                          [&](auto &x) { return x.t == t + 1 && dom(q, x.p); }),
-                v.end());
-        v.push_back({q, t + 1});
-        later.emplace_back(j, q);
+            q[k] = max({int(q[k]), n, cap - 1 - width});
+          if (any_of(v.rbegin(), v.rend(),
+                     [&](const P &p) { return dom(p, q); }))
+            continue;
+          auto dominated = [&](const P &p) { return dom(q, p); };
+          v.erase(remove_if(v.begin(), v.end(), dominated), v.end());
+          v.push_back(q);
+          // Edges change load by one. Every arrival at j has the
+          // parity of its load, so next contains only time t+1.
+          if (next.empty())
+            later.push_back(j);
+          next.erase(remove_if(next.begin(), next.end(), dominated),
+                     next.end());
+          next.push_back(q);
+        }
       }
+      now.clear();
     }
     t++;
     layer.swap(later);
   }
   return paths;
 }
-// All decreasing clipped words in lexicographic order. A predecessor
-// is obtained by lowering one entry while preserving that order.
-struct Words {
-  vector<P> words;
-  vector<pair<int, int>> edges;
-  vector<int> partner;
-  vector<int> index;
-  int code(P p, int offset = 0) const {
-    int x = 0;
-    for (int i = 0; i < width; i++)
-      x = x * 8 + max(0, p[i] - offset);
-    return x;
-  }
-  void append(P p, int i, int top) {
-    if (i == width) {
-      index[code(p)] = words.size();
-      words.push_back(p);
-      return;
-    }
-    for (int j = 0; j <= top; j++) {
-      p[i] = j;
-      append(p, i + 1, j);
-    }
-  }
-  Words() : index(1 << (3 * width), -1) {
-    append({}, 0, width);
-    for (int i = 0; i < (int)words.size(); i++) {
-      auto p = words[i];
-      P other{};
-      for (int k = 0; k < width; k++) {
-        if (p[k] && (k + 1 == width || p[k] > p[k + 1])) {
-          P prev = p;
-          prev[k]--;
-          edges.emplace_back(lookup(prev), i);
-        }
-        // At level k+1 of the opposite branch, count how many levels
-        // of this one can conflict. This gives the largest legal peak.
-        other[k] = width;
-        for (int u : p)
-          if (u + k + 1 > width)
-            other[k]--;
-      }
-      partner.push_back(lookup(other));
-    }
-  }
-  int lookup(P p, int offset = 0) const {
-    int i = index.at(code(p, offset));
-    if (i < 0)
-      throw logic_error("invalid word");
-    return i;
-  }
-};
 constexpr int inf = numeric_limits<int>::max() / 4;
 
-// Verify a covering family without replaying the queue. One byte per
-// level. With all entries below 128, adding 128 to each byte before
-// subtraction makes its high bit exactly the >= comparison. There
-// can be neither carry nor borrow between bytes.
+// Independently check the covering inequalities using nine lanes
+// of seven bits. Entries are below 64, so adding the high bits
+// before subtraction prevents both carries and borrows between lanes.
 void check_paths(const Graph &g, const Paths &paths) {
-  constexpr uint64_t high = 0x8080808080808080ULL;
+  static_assert(max_width * 7 <= 64 && max_stock < 64);
+  uint64_t high = 0;
+  for (int i = 0; i < max_width; ++i)
+    high = (high << 7) | 64;
   auto pack = [](const P &p) {
     uint64_t v = 0;
     for (int x : p)
-      v = (v << 8) + x;
+      v = (v << 7) + x;
     return v;
   };
   require(paths[0].size() == 1 && paths[0][0].t == 0 && paths[0][0].p == P{},
@@ -296,26 +268,47 @@ void check_paths(const Graph &g, const Paths &paths) {
       require(x.t >= 0 && x.t < inf / 4, "invalid price");
       for (int k = 0; k < max_width; k++) {
         int a = x.p[k];
+        if (k > 0)
+          require(x.p[k - 1] >= a, "peaks out of order");
         require(k < min(width, g[i].load) ? a >= g[i].load && a <= cap : a == 0,
                 "invalid peak");
       }
       rows[i].emplace_back(x.t, pack(x.p));
     }
+  // Sort the target offers by price ourselves. For each arrow,
+  // admit only targets affordable at this step and check whether
+  // one of them covers the requested peaks. An admitted target
+  // can be retired once another admitted target beats all its peaks.
+  for (auto &r : rows)
+    sort(r.begin(), r.end());
+  vector<uint64_t> eligible;
   for (size_t i = 0; i < g.size(); i++)
     for (int j : g[i].edge) {
       int n = g[j].load;
+      eligible.clear();
+      size_t next = 0;
+      int prev = -1;
       for (const auto &x : paths[i]) {
         P goal{};
         for (int u = 0; u < min(n, width); u++)
           goal[u] = max({int(x.p[u]), n, cap - 1 - width});
         uint64_t limit = high + pack(goal);
         const auto &r = rows[j];
-        require(any_of(r.begin(), r.end(),
-                       [&](const auto &y) {
-                         return y.first <= x.t + 1 &&
-                                ((limit - y.second) & high) == high;
-                       }),
-                "uncovered offer");
+        require(x.t >= prev, "out of order price");
+        prev = x.t;
+        while (next < r.size() && r[next].first <= x.t + 1) {
+          uint64_t value = r[next++].second;
+          eligible.erase(remove_if(eligible.begin(), eligible.end(),
+                                   [&](uint64_t z) {
+                                     return ((high + z - value) & high) == high;
+                                   }),
+                         eligible.end());
+          eligible.push_back(value);
+        }
+        require(
+            any_of(eligible.rbegin(), eligible.rend(),
+                   [&](uint64_t z) { return ((limit - z) & high) == high; }),
+            "uncovered offer");
       }
     }
 }
@@ -385,84 +378,176 @@ void check_pairs(const Graph &g, const Paths &paths, const vector<int> &bills) {
   }
   require(actual == bills, "direct conflict table disagrees");
 }
-void price(const Graph &g, const Paths &paths) {
-  Words w;
-  int count = w.words.size();
-  vector<vector<int>> cost(cap, vector<int>(count * count, inf));
-  vector<int> a(count, inf), b(count, inf);
-  long long total = 0;
-  for (size_t i = 0; i < g.size(); i++) {
-    total += paths[i].size();
-    int n = g[i].load;
-    if (!g[i].root || n > cap - 2)
-      continue;
-    // A fast trip in each direction only counts if BOTH end on
-    // this card. Collapse equal ticket pairs across cards afterwards.
-    vector<int> out, back;
-    for (auto &x : paths[i]) {
-      int u = w.lookup(x.p, cap - width);
-      if (a[u] == inf) {
-        a[u] = x.t;
-        out.push_back(u);
-      }
-      if (x.p[0] < cap) {
-        int v = w.lookup(x.p, cap - 1 - width);
-        if (b[v] == inf) {
-          b[v] = x.t;
-          back.push_back(v);
+// A word of load n has exactly min(width,n) working entries.
+// Each live peak is at least n. Only allocate that rectangle.
+struct Words {
+  // For a load n the other branch has at most cap-1-n
+  // entries. Nothing below supply - depth can conflict with one.
+  int len, depth, bottom;
+  vector<P> words;
+  vector<pair<int, int>> pred;
+  map<P, int> ids;
+  void append(P p, int i, int top) {
+    if (i == len) {
+      ids.emplace(p, words.size());
+      words.push_back(p);
+      return;
+    }
+    for (int j = bottom; j <= top; j++) {
+      p[i] = j;
+      append(p, i + 1, j);
+    }
+  }
+  Words(int n, int supply)
+      : len(min(n, width)), depth(min(width, cap - 1 - n)),
+        bottom(max(0, n + depth - supply)) {
+    append({}, 0, depth);
+    for (int i = 0; i < int(words.size()); i++) {
+      auto p = words[i];
+      for (int u = 0; u < len; u++)
+        if (p[u] > bottom && (u + 1 == len || p[u] > p[u + 1])) {
+          P prev = p;
+          prev[u]--;
+          pred.emplace_back(ids.at(prev), i);
+        }
+    }
+  }
+  int lookup(P p, int supply) const {
+    for (auto &v : p)
+      v = max(0, int(v) + depth - supply);
+    return ids.at(p);
+  }
+  vector<int> partners(const Words &left, bool direct) const {
+    vector<int> result;
+    for (const P &p : left.words) {
+      P other{};
+      for (int j = 0; j < len; j++) {
+        other[j] = depth;
+        if (!direct) {
+          for (int x : p)
+            if (x + j + 1 > left.depth)
+              other[j]--;
+        } else {
+          // Independently try all values against the two-index test.
+          for (int i = 0; i < width; i++)
+            if (p[i] + j + 1 > left.depth)
+              while (other[j] + i + 1 > depth)
+                --other[j];
         }
       }
+      result.push_back(other[len - 1] < bottom ? -1 : ids.at(other));
     }
-    for (int u : out)
-      for (int v : back) {
-        auto &p = cost[n][u * count + v];
-        p = min(p, a[u] + b[v]);
-      }
-    for (int u : out)
-      a[u] = inf;
-    for (int v : back)
-      b[v] = inf;
+    return result;
   }
+};
+struct Quotes {
+  Words a, b;
+  int rows, cols;
+  vector<int> cost;
+  Quotes(int n)
+      : a(n, cap), b(n, cap - 1), rows(a.words.size()), cols(b.words.size()),
+        cost(size_t(rows) * cols, inf) {}
+  void gather(const Graph &g, const Paths &paths, int n) {
+    vector<int> first(rows, inf), second(cols, inf);
+    for (size_t i = 0; i < g.size(); i++) {
+      if (!g[i].root || g[i].load != n)
+        continue;
+      vector<int> x, y;
+      for (auto &p : paths[i]) {
+        int u = a.lookup(p.p, cap);
+        if (first[u] == inf)
+          x.push_back(u);
+        first[u] = min(first[u], p.t);
+        if (p.p[0] < cap) {
+          int v = b.lookup(p.p, cap - 1);
+          if (second[v] == inf)
+            y.push_back(v);
+          second[v] = min(second[v], p.t);
+        }
+      }
+      for (int u : x) {
+        int *r = cost.data() + u * cols;
+        for (int v : y)
+          r[v] = min(r[v], first[u] + second[v]);
+      }
+      for (int u : x)
+        first[u] = inf;
+      for (int v : y)
+        second[v] = inf;
+    }
+  }
+  // Both coordinates are in lexicographic order. Lowering one
+  // entry visits a predecessor with a smaller index. Hence these
+  // two sweeps reach every coordinatewise cheaper pair of words.
+  vector<int> minima() const {
+    auto best = cost;
+    for (auto [lo, hi] : a.pred)
+      for (int j = 0; j < cols; j++)
+        best[hi * cols + j] = min(best[hi * cols + j], best[lo * cols + j]);
+    for (int i = 0; i < rows; i++)
+      for (auto [lo, hi] : b.pred)
+        best[i * cols + hi] = min(best[i * cols + hi], best[i * cols + lo]);
+    return best;
+  }
+  int match(const Quotes &left, const vector<int> &best, int part,
+            bool direct) const {
+    auto x = a.partners(left.a, direct), y = b.partners(left.b, direct);
+    for (int u = 0; u < left.rows; u++)
+      if (x[u] >= 0)
+        for (int v = 0; v < left.cols; v++)
+          if (y[v] >= 0) {
+            int d = left.cost[u * left.cols + v], e = best[x[u] * cols + y[v]];
+            part = min(part, d + e + 1);
+          }
+    return part;
+  }
+};
+void price(const Graph &g, const Paths &paths) {
+  long long total = 0;
+  for (auto &v : paths)
+    total += v.size();
   cerr << "retained offers " << total << endl;
-  // Two independent prefix minima on the partial order of words,
-  // one for each trip. Each row keeps the same final load.
-  auto best = cost;
-  for (auto &row : best) {
-    for (auto [lo, hi] : w.edges)
-      for (int k = 0; k < count; k++) {
-        int &p = row[hi * count + k];
-        p = min(p, row[lo * count + k]);
-      }
-    for (int k = 0; k < count; k++)
-      for (auto [lo, hi] : w.edges) {
-        int &p = row[k * count + hi];
-        p = min(p, row[k * count + lo]);
-      }
+  int count = (cap - 1) / 2;
+  vector<int> bills(count, inf);
+  // The existing small-table audit uses all pairs of active words.
+  // For eight or nine entries, reverse the roles of the sides instead. Build
+  // prefix minima on the smaller load and scan every price on the
+  // larger load, computing conflicts directly in the opposite direction.
+  const bool reverse_test = audit && width >= 8;
+  vector<int> reverse_bills(count, inf);
+  vector<vector<int>> small;
+  vector<Quotes> saved;
+  saved.reserve(count);
+  for (int m = 1; m <= cap - 2; m++) {
+    saved.emplace_back(m);
+    auto &right = saved.back();
+    right.gather(g, paths, m);
+    auto best = right.minima();
+    if (reverse_test && m <= count)
+      small.push_back(best);
+    for (int n = 1; n <= m && m + n < cap; n++) {
+      bills[n - 1] = right.match(saved[n - 1], best, bills[n - 1], false);
+      if (reverse_test)
+        reverse_bills[n - 1] =
+            saved[n - 1].match(right, small[n - 1], reverse_bills[n - 1], true);
+    }
+    if (m > count)
+      saved.pop_back();
   }
-  int floor = inf;
-  vector<int> bills;
-  for (int n = 1; 2 * n < cap; n++) {
-    int part = inf;
-    for (int i = 0; i < count; i++)
-      for (int j = 0; j < count; j++) {
-        int d = cost[n][i * count + j];
-        if (d == inf)
-          continue;
-        int v = w.partner[i] * count + w.partner[j];
-        for (int m = n; m + n < cap; m++)
-          part = min(part, 1 + d + best[m][v]);
-      }
+  for (int n = 1; n <= count; n++)
     cout << "load " << n << " "
-         << (part == inf ? "unreachable" : to_string(part)) << "\n";
-    bills.push_back(part);
-    floor = min(floor, part);
-  }
+         << (bills[n - 1] == inf ? "unreachable" : to_string(bills[n - 1]))
+         << endl;
+  int floor = *min_element(bills.begin(), bills.end());
   if (audit) {
     check_paths(g, paths);
-    check_pairs(g, paths, bills);
+    if (reverse_test)
+      require(reverse_bills == bills, "reverse conflict table disagrees");
+    else
+      check_pairs(g, paths, bills);
     cerr << "checked cards, offers and conflicts" << endl;
   }
-  cout << "lower " << (floor == inf ? "unreachable" : to_string(floor)) << "\n";
+  cout << "lower " << (floor == inf ? "unreachable" : to_string(floor)) << endl;
 }
 int read_int(const char *arg, int lower, int upper) {
   size_t used;
@@ -472,13 +557,17 @@ int read_int(const char *arg, int lower, int upper) {
   return n;
 }
 int main(int argc, char **argv) try {
-  audit = argc == 5 && string(argv[4]) == "--audit";
+  bool control = argc == 5 && string(argv[4]) == "--audit-refined";
+  audit = control || (argc == 5 && string(argv[4]) == "--audit");
   if (argc != 4 && !audit)
-    throw invalid_argument("expected height (2..6), slots (4..14), width "
-                           "(1..min(7,slots-1)) [--audit]");
+    throw invalid_argument("expected height (2..6), slots (4..15), width "
+                           "(1..min(9,slots-1)) [--audit | --audit-refined]");
   int height = read_int(argv[1], 2, 6);
   cap = read_int(argv[2], 4, max_stock);
   width = read_int(argv[3], 1, min(max_width, cap - 1));
+  if (control && !(height == 6 && cap == 15 && width == 8))
+    throw invalid_argument("--audit-refined requires 6 15 8");
+  refined = control || (cap == 15 && width == 9);
   Graph g{{0, 0, {1}}, {1, 1, {0}}};
   for (int h = 1; h < height; h++)
     g = combine(g, cap >= 13 ? (h == 5 ? 5 : 2) : (h == 5 ? 7 : 4), h);

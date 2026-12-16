@@ -214,9 +214,80 @@ pair<int, int> cheapest(int n, const D &a, const D &b) {
     throw logic_error("no match");
   return best;
 }
+void emit(int stock, int expected, const vector<vector<int>> &turns) {
+  // Final replay works on the ungrouped 127 nodes of the whole tree.
+  bool occupied[127] = {};
+  int down = 0, steps = 0;
+  for (const auto &turn : turns) {
+    for (int v : turn) {
+      if (v < 0 || v >= 127 ||
+          (v < 63 && (!occupied[2 * v + 1] || !occupied[2 * v + 2])))
+        throw logic_error("missing child");
+      occupied[v] = !occupied[v];
+      down += occupied[v] ? 1 : -1;
+      if (down > stock)
+        throw logic_error("too many pennies");
+      steps++;
+      cout << v << " ";
+    }
+    cout << "\n";
+  }
+  if (down != 1 || !occupied[0] || steps != expected)
+    throw logic_error("bad finish");
+  cerr << steps << " moves, root alone" << endl;
+}
+
+// Four height-three trees. Lift q leaves temporarily to make room.
+// Each parent is present whenever we need to lift or replace it.
+vector<int> four_trees(int q) {
+  vector<int> result;
+  for (int root = 7; root <= 10; ++root, ++q) {
+    int place[15] = {root};
+    for (int i = 1; i < 15; ++i)
+      place[i] = 2 * place[(i - 1) / 2] + 2 - i % 2;
+    vector<int> before{7, 8, 9, 10, 11, 12, 13, 14, 5, 6};
+    for (int i = 0; i < q; ++i)
+      before.push_back(11 + i);
+    before.insert(before.end(), {3, 4, 1, 2});
+    for (int i : before)
+      result.push_back(place[i]);
+    result.push_back(root);
+    for (auto i = before.rbegin(); i != before.rend(); ++i)
+      result.push_back(place[*i]);
+  }
+  return result;
+}
+void fifteen() {
+  // Four roots stay on the left. We need a search in just eleven
+  // places on the right. At the change of shift we need three free
+  // places and then keep one more on the left.
+  make(11);
+  D out = reach(11), back = reach(10);
+  D end = reach(10, &out, 8), home = reach(9, &back, 7);
+  auto [cost, id] = cheapest(9, end, home);
+  fill(deps, deps + 63, 0);
+  init(5, 0);
+  assign_heap(5, 0, 2);
+  U w = value(dec(id)), z = w;
+  auto r2 = undo(w, end, 10, &out, 8), r1 = undo(w, out, 11);
+  auto rb2 = undo(z, home, 9, &back, 7), rb1 = undo(z, back, 10);
+  if (w || z)
+    throw logic_error("right not clean");
+  auto left = four_trees(0), last = four_trees(1);
+  for (auto v : {&r1, &r2, &last})
+    reverse(v->begin(), v->end());
+  vector<int> shift{3, 4, 1, 4, 3};
+  emit(15, left.size() + last.size() + cost + 11,
+       {left, r1, shift, r2, {0}, rb2, shift, rb1, last});
+}
 int main(int argc, char **argv) {
-  if (argc > 2 || (argc == 2 && string(argv[1]) != "13" && string(argv[1]) != "14")) {
-    cerr << "expected 13 or 14 places" << endl;
+  if (argc == 2 && string(argv[1]) == "15") {
+    fifteen();
+    return 0;
+  }
+  if (argc > 2 ||
+      (argc == 2 && string(argv[1]) != "13" && string(argv[1]) != "14")) {
+    cerr << "expected 13, 14 or 15 places" << endl;
     return 2;
   }
   int stock = argc == 1 ? 13 : stoi(argv[1]);
@@ -227,7 +298,8 @@ int main(int argc, char **argv) {
   int first = stock - 11, second = stock - 8;
   D out = reach(stock), back = reach(stock - 1);
   D out11 = reach(11), back10 = reach(10);
-  D mid = reach(stock - 4, &out, first), midBack = reach(stock - 5, &back, first);
+  D mid = reach(stock - 4, &out, first),
+    midBack = reach(stock - 5, &back, first);
   D leftOut = reach(8, &out11, 4), leftBack = reach(7, &back10, 4);
   D rightOut = reach(stock - 5, &mid, second);
   D rightBack = reach(stock - 6, &midBack, second);
@@ -253,25 +325,6 @@ int main(int argc, char **argv) {
   for (auto v : {&r1, &l1, &r2, &l2, &r3})
     reverse(v->begin(), v->end());
   vector<int> root{0};
-  // Final replay works on the ungrouped 127 nodes of the whole tree.
-  bool occupied[127] = {};
-  int down = 0, steps = 0;
-  for (auto turn :
-       {&r1, &l1, &r2, &l2, &r3, &root, &rb3, &lb2, &rb2, &lb1, &rb1}) {
-    for (int v : *turn) {
-      if (v < 0 || v >= 127 ||
-          (v < 63 && (!occupied[2 * v + 1] || !occupied[2 * v + 2])))
-        throw logic_error("missing child");
-      occupied[v] = !occupied[v];
-      down += occupied[v] ? 1 : -1;
-      if (down > stock)
-        throw logic_error("too many pennies");
-      steps++;
-      cout << v << " ";
-    }
-    cout << "\n";
-  }
-  if (down != 1 || !occupied[0] || steps != left.first + right.first + 1)
-    throw logic_error("bad finish");
-  cerr << steps << " moves, root alone" << endl;
+  emit(stock, left.first + right.first + 1,
+       {r1, l1, r2, l2, r3, root, rb3, lb2, rb2, lb1, rb1});
 }

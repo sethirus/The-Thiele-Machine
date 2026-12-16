@@ -1,5 +1,5 @@
-(* Two clean plays in thirteen places. Zero is the root. *)
-From Coq Require Import List.
+(* Clean plays with thirteen, fourteen and fifteen places. Zero is the root. *)
+From Coq Require Import List Arith.
 Require Import ch22_tree_floors.
 Import ListNotations.
 
@@ -143,3 +143,50 @@ Proof.
  split; [apply alone_check; vm_compute; reflexivity|reflexivity].
 Qed.
 Print Assumptions keep_twelve.
+
+(* Fifteen places. Read the four little trees in their own numbering. *)
+Fixpoint on_branch (fuel root i : nat) : nat :=
+ match fuel, i with
+ | 0, _ | _, 0 => root
+ | S t, S j => 2 * on_branch t root (j / 2) + 1 + j mod 2
+ end.
+Definition little_tree root q :=
+ let before := seq 7 8 ++ [5; 6] ++ seq 11 q ++ [3; 4; 1; 2] in
+ map (on_branch 3 root) (before ++ [0] ++ rev before).
+Definition four_trees q :=
+ little_tree 7 q ++ little_tree 8 (S q) ++
+ little_tree 9 (q+2) ++ little_tree 10 (q+3).
+Definition first_right : list nat := [
+  110; 109; 54; 108; 106; 105; 52; 104; 103; 51; 25; 52; 107; 105; 53; 104;
+  26; 103; 12; 26; 54; 110; 109; 53; 108; 107; 105; 52; 25; 52; 106; 105;
+  104; 103; 51; 104; 103; 102; 101; 50; 100; 99; 49; 100; 99; 24; 98; 97;
+  48; 98; 97; 96; 95; 47; 96; 95; 23; 11; 5; 11; 118; 24; 117; 50;
+  58; 102; 101; 100; 99; 49; 116; 100; 115; 99; 57; 23; 28; 58; 118; 117;
+  57; 116; 115; 114; 113; 56; 112; 98; 97; 48; 111; 98; 97; 96; 95; 47;
+  55; 96; 27; 95; 13; 27; 122; 56; 121; 114; 60; 113; 120; 55; 119; 112;
+  59; 111; 29; 60; 126; 122; 125; 121; 62; 126; 125; 124; 123; 59; 61; 120;
+  30; 61; 124; 123; 119; 14; 6; 14].
+Definition last_right : list nat := [
+  123; 124; 61; 30; 111; 61; 112; 123; 55; 111; 112; 113; 124; 125; 126; 62;
+  114; 125; 56; 126; 27; 13; 27; 111; 112; 55; 111; 112; 56; 113; 114; 115;
+  116; 57; 117; 118; 58; 28; 95; 57; 96; 115; 47; 95; 96; 116; 58; 117;
+  118; 119; 120; 59; 121; 122; 60; 29; 97; 59; 98; 119; 48; 97; 23; 98;
+  99; 120; 100; 60; 49; 99; 100; 101; 102; 121; 50; 101; 24; 122; 11; 5;
+  11; 23; 95; 96; 47; 95; 96; 97; 98; 48; 97; 98; 24; 99; 100; 49;
+  99; 100; 101; 50; 101; 102; 103; 104; 51; 103; 104; 105; 106; 52; 25; 52;
+  105; 106; 107; 108; 53; 109; 110; 54; 26; 12; 103; 26; 104; 53; 105; 107;
+  106; 108; 52; 25; 51; 103; 104; 52; 105; 106; 54; 109; 110].
+Definition change_shift := [3; 4; 1; 4; 3].
+Definition with_fifteen :=
+ four_trees 0 ++ first_right ++ change_shift ++ [2; 0; 2; 14; 6; 14] ++
+ change_shift ++ last_right ++ rev (four_trees 1).
+
+Theorem four_little_trees :
+ legal (tree_size 6) (heap_kids (tree_size 6)) 15 empty with_fifteen /\
+ (forall u, u < tree_size 6 -> (run empty with_fifteen u = true <-> u = 0)) /\
+ length with_fifteen = 557.
+Proof.
+ split; [apply legalb_sound; vm_compute; reflexivity|].
+ split; [apply alone_check; vm_compute; reflexivity|reflexivity].
+Qed.
+Print Assumptions four_little_trees.

@@ -2,6 +2,9 @@
 from itertools import product
 from pathlib import Path
 import re
+import subprocess
+
+import pytest
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -180,3 +183,58 @@ def test_fourteen_places():
     assert all(12 in state for state in boards[102:502])
     assert max(map(len, boards[:103])) == max(map(len, boards[502:])) == 14
     assert len(boards[297]) == 14 and boards[-1] == {0}
+
+
+def fifteen_turns():
+    """Reconstruct the short walks independently from the diagram numbering."""
+    tex = (ROOT / "monograph/sharing.tex").read_text().split(r"\paragraph{Fifteen pennies.}")[1]
+    formal = (CHECKS / "Thirteen.v").read_text()
+    right = [list(map(int, block.split(r"\end{verbatim}")[0].split()))
+             for block in tex.split(r"\begin{verbatim}")[1:3]]
+    for moves, name in zip(right, ("first_right", "last_right"), strict=True):
+        raw = formal.split(f"Definition {name} : list nat := [")[1].split("].")[0]
+        assert moves == list(map(int, raw.split(";")))
+
+    def little(root, missing):
+        sites = [root]
+        for i in range(7):
+            sites.extend([2*sites[i]+1, 2*sites[i]+2])
+        before = [*range(7, 15), 5, 6, *range(11, 11+missing), 3, 4, 1, 2]
+        moves = before + [0] + before[::-1]
+        boards = list(walk(3, 15-missing, moves))
+        assert len(boards) == 29+2*missing and boards[-1] == {0}
+        assert max(map(len, boards)) == 15-missing
+        return [sites[i] for i in moves]
+
+    def left(q):
+        return sum((little(7+j, q+j) for j in range(4)), [])
+
+    shift = [3, 4, 1, 4, 3]
+    turns = [left(0), right[0], shift, [2], [0], [2, 14, 6, 14],
+             shift, right[1], left(1)[::-1]]
+    assert list(map(len, turns)) == [128, 136, 5, 1, 1, 4, 5, 141, 136]
+    return turns
+
+
+def test_fifteen_places():
+    turns = fifteen_turns()
+    trip = sum(turns, [])
+    boards = list(walk(6, 15, trip))
+    four = {7, 8, 9, 10}
+    pause = four | {5, 6, 12, 13, 28, 29, 30, 62}
+    assert len(trip) == 557 and trip[270] == 0 and trip.count(0) == 1
+    assert boards[127] == four and boards[263] == pause
+    assert boards[270] == pause | {0, 1, 2}
+    assert boards[420] == four | {0} and boards[-1] == {0}
+    assert max(map(len, boards[128:264])) == max(map(len, boards[280:421])) == 15
+
+
+@pytest.mark.per_test_timeout(180)
+def test_find_fifteen(tmp_path):
+    exe = tmp_path / "find"
+    subprocess.run(["g++", "-std=c++17", "-O3", "-Wall", "-Wextra", "-Werror",
+                    CHECKS.parent / "slot_walk.cpp", "-o", exe], check=True)
+    result = subprocess.run([exe, "15"], text=True, capture_output=True,
+                            check=True, timeout=160)
+    assert result.stderr.splitlines()[-1] == "557 moves, root alone"
+    assert [list(map(int, row.split())) for row in result.stdout.splitlines()] == fifteen_turns()

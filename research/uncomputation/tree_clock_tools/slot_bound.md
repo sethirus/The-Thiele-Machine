@@ -1,4 +1,4 @@
-# The thirteenth and fourteenth pennies at height six
+# Pennies thirteen through fifteen at height six
 
 With no marks, the job is to go from an empty 127-place binary tree
 to the root alone. The earlier 685-move solution leaves two pennies on
@@ -15,9 +15,19 @@ that place. Replace the opening 132 moves with 103 and the last 136
 with 109. [Thirteen.keep_twelve](checked/Thirteen.v) checks the
 611 moves, including the top at 298.
 
-The lower calculations match both walks. **Both lower tables await
-Coq certification.** The savings from the twelfth through fourteenth
-pennies are 60, 56 and 56 by this calculation. This resolves the two
+[Thirteen.four_little_trees](checked/Thirteen.v) checks a 557-move
+route with fifteen pennies. Pay 128 moves to leave the four roots
+7 through 10, then use the eleven free places for a 136-move turn
+on the right. Three free places let the left put down 3, 4 and 1,
+then release 4 and 3. Place 2, then 0 on move 271. Undo 2 and use
+29 and 30 to place 14, lift 6 and lift 14. The left can now undo
+its five moves. The right clears in 141 moves, and the four little
+trees go home in 136. The last four walks would have produced
+the same roots from empty under a budget of fourteen.
+
+The lower calculations match all three walks. **The finite lower
+tables for all three supplies await Coq certification.** The savings from the twelfth through fourteenth
+pennies are 60, 56 and 56 by this calculation. The fifteenth saves 54. This resolves three
 local comparisons computationally. It leaves the general question open.
 
 ## Replay
@@ -40,6 +50,9 @@ g++ -std=c++17 -O3 research/uncomputation/tree_clock_tools/slot_bound.cpp -o /tm
 /tmp/slot_bound 6 12 4 --audit
 /tmp/slot_bound 6 13 5 --audit
 /tmp/slot_bound 6 14 7 --audit
+/tmp/slot_bound 6 15 8 --audit
+/tmp/slot_bound 6 15 8 --audit-refined
+/tmp/slot_bound 6 15 9 --audit
 ```
 
 Arguments are height, supply and number of peak entries retained. An
@@ -53,6 +66,9 @@ particular, retaining too few peaks can give a price nobody can pay.
 |12|4|777, 727, 723, 723, 723|723|
 |13|5|713, 671, 675, 667, 667, 667|667|
 |14|7|679, 631, 617, 615, 611, 613|611|
+|15|7|671, 617, 575, 559, 551, 553, 555|551|
+|15|8|671, 617, 575, 559, 555, 555, 555|555|
+|15|9|671, 617, 575, 559, 557, 557, 557|557|
 
 The eleven-slot fifth entry is a bound for this particular grouping.
 The existing [eleven-slot replay](checked/check_eleven.py) uses a
@@ -67,6 +83,43 @@ before grouping, 258,191 cards, 2,833,574 directed exits and 44,409,519
 surviving offers. Round each present peak up to at least six and
 subtract seven on the way out and six on the return, clipping at zero.
 The lowest price has five pennies on one side and eight on the other.
+
+With fifteen pennies the eighth entry removes a false bargain.
+The seven-entry floor of 551 cannot be attained. The eight-entry
+pass uses 342,521 cards and 93,750,248 surviving offers.
+Odd length leaves 555 and 557. In particular 611 minus the new
+time cannot exceed 56.
+
+At width nine and supply fifteen add four height-five tie breakers.
+With at most three down allow 14 dropping to 10 or 15 to 12.
+With at most two down allow 15 dropping to 11 or 14 to 10.
+On the resulting 628,388 cards and 7,371,356 exits, width eight
+alone gives 110,495,270 offers and prices 671, 617, 575, 559, 555,
+557, 557. The `--audit-refined` command above holds this grouping fixed
+for the eight-entry control.
+The nine-entry calculation has 117,576,822 offers. It rules out
+the last apparent 555, at a five-nine split. On the return trip
+a peak of six on one side and level nine on the other already
+exceed fourteen. Eight entries can miss that conflict.
+
+For load n the other load is at most stock minus one minus n.
+In the price table the largest relevant opposite index is the
+smaller of this and the width. Call it b. Clip a peak by subtracting
+supply minus b and compare against b. This preserves every conflict
+with an index at most b. The two directions use different supplies.
+The queue still retains all nine entries when present.
+
+The queue retains all earlier prices for the final comparison.
+When deciding whether to add an offer at the next time, it suffices
+to look at the lowest peak lists seen so far. If a later offer has
+lower peaks it can reject any future arrival the earlier offer could
+reject, since all arrivals are processed in time order. Offers tied
+at one time are reduced before they are extended. An edge changes
+the load by one, so its two ends have opposite time parity.
+At a fixed load only the occupied coordinates through the chosen
+width are needed. Each live peak is at least the load. This lets us
+allocate a separate price table for each load and discard the larger
+side's table after matching it against every possible smaller load.
 
 ## What the second pass checks
 
@@ -84,7 +137,7 @@ The lowest price has five pennies on one side and eight on the other.
    the order of the queue or which offers were pruned. With five
    entries at supply thirteen, rounding a live peak below seven up to
    seven changes neither clipped list. Absent entries stay zero.
-3. Reprice each occupied card separately, taking explicit minima over
+3. Through seven peaks, reprice each occupied card separately, taking explicit minima over
    all its offers in either direction. Compare words by testing every
    pair of positive indices on the two branches for simultaneous
    overflow. Minimize first over compatible outward words, then over
@@ -93,14 +146,37 @@ The lowest price has five pennies on one side and eight on the other.
    partners and a table of prefix minima. Both computations include
    the final root placement and reserve its penny on the way home.
 
+4. At eight or nine peaks the direct table of every pair of active words is
+   expensive. Repeat the minimization in reverse, looking up each
+   larger-load price against minima on the smaller side. For each
+   partner coordinate start at the maximum and decrease it until
+   every simultaneous overflow is excluded. This reuses the per-card
+   prices and prefix-minimum routine. Compare all load minima.
+
 The second pass shares the generated data and compiler with the first.
-It checks these finite inequalities directly. The separate kernel
-check covers the walk and the general sharing test. Porting the new
+It checks these finite inequalities directly. [Rounding](checked/Rounding.v) proves why the load-dependent conflict tests are exact and the local rounded
+comparisons suffice, including the transition to
+[Crossing.last_root](checked/Crossing.v). Recheck it with
+`python3 research/uncomputation/tree_clock_tools/checked/check_ranks.py`.
+The proof assumes valid cards and coverage and a checked final price.
+The kernel checks the walks and the rule for the lower test. Porting the new
 finite lower table to the kernel remains part of TREE-SLOT.
 
 ## Finding the route again
 
-The route finder uses more memory than replaying the printed moves.
+For the fifteen-penny walk the search on the right needs just eleven
+places. Index 39,264,806 possible boards. From empty, search with
+eleven places, then continue from all pauses with at most eight down
+using ten. Do the same with ten, then nine from pauses with at most
+seven down. Select an identical nine-penny finish with the branch
+root occupied that minimizes the sum. This costs 136 + 1 moves
+going out and 4 + 141 coming back. The left walks use the elementary
+leaf rule printed in the book. The program checks every final toggle
+on all 127 numbered places before reporting success. It writes nine
+turns for this supply and needs less than one GiB here.
+
+
+For thirteen and fourteen places the route finder uses more memory than replaying the printed moves.
 Allow about 10 GiB at thirteen places and 18 GiB at fourteen. It prints eleven lines in heap numbering with
 the length and progress reports on standard error.
 
@@ -108,6 +184,7 @@ the length and progress reports on standard error.
 g++ -O3 -std=c++17 research/uncomputation/tree_clock_tools/slot_walk.cpp -o /tmp/slot_walk
 /tmp/slot_walk 13
 /tmp/slot_walk 14
+/tmp/slot_walk 15
 ```
 
 The search fixes a pattern of pauses. The right branch can use all

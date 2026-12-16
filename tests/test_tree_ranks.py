@@ -155,3 +155,62 @@ def test_same_visible_data_different_room():
                     assert schedule(x, y, need)
                     if (s, n, m, k) == (6, 3, 3, 1):
                         assert (len(x)-1, len(y)-1, need) == (13, 7, 8)
+
+
+def test_rounded_slip_survives_either_trip():
+    """Compare the restored list with the actual peaks after every small walk."""
+    for stock in range(2, 10):
+        for width in range(1, stock):
+            floor = stock - 1 - width
+
+            def restored(load, raw):
+                return tuple(raw[i] if i < len(raw) and raw[i] > floor else load
+                             for i in range(load))
+
+            seen = {()}
+            for _ in range(12):
+                layer = set()
+                for peaks in seen:
+                    n = len(peaks)
+                    raw = tuple(max(floor, x) for x in peaks[:width])
+                    old = restored(n, raw)
+                    for supply in (stock, stock-1):
+                        if n > supply:
+                            continue
+                        assert (max(old, default=0) <= supply) == (max(peaks, default=0) <= supply)
+                        if max(old, default=0) <= supply:
+                            assert word(old, supply, width) == tuple(
+                                max(0, x + width - supply) for x in peaks[:width]
+                            ) + (0,) * max(0, width-n)
+                    for m in (n-1, n+1):
+                        if not 0 <= m <= stock:
+                            continue
+                        actual = tuple(max(x, m) for x in (peaks + (0,))[:m])
+                        layer.add(actual)
+                        updated = tuple(max(x, floor, m) for x in (raw + (0,))[:min(m, width)])
+                        assert updated == tuple(max(floor, x) for x in actual[:width])
+                        assert all(y <= max(m, x) for x, y in
+                                   zip(old + (0,), restored(m, updated)))
+                seen = layer
+
+
+def test_load_dependent_clipping():
+    """Compare rectangular tests with every two-level conflict on small slips."""
+    for stock in range(3, 8):
+        for supply in (stock, stock - 1):
+            for width in range(1, stock):
+                def tickets(n):
+                    k = min(n, width)
+                    depth = min(width, stock - 1 - n)
+                    for peaks in combinations_with_replacement(range(n, supply + 1), k):
+                        full = peaks[::-1] + (n,) * (n - k)
+                        clipped = [max(0, p + depth - supply) for p in full[:k]]
+                        yield full, clipped, depth
+
+                for n in range(1, stock - 1):
+                    for m in range(1, stock - n):
+                        for (p, u, a), (q, v, b) in product(tickets(n), tickets(m)):
+                            ok = all(x + j <= a or y + i <= b
+                                     for i, x in enumerate(u, 1)
+                                     for j, y in enumerate(v, 1))
+                            assert fits(p, q, supply) == ok
