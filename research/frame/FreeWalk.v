@@ -323,3 +323,54 @@ Example two_components :
 Proof.
   split; rewrite blank by (apply unit_fits; lia); vm_compute; congruence.
 Qed.
+
+(* A whole answer can appear on a free walk. Could it itself be the
+   certification indicator in a faithful zero-price implementation?
+   Both directions of the walk are needed to rule out a fall as well. *)
+Require Import UniversalCertificationCost.
+Section Reading.
+Variable p n : nat.
+Variable C : CertificationSystem.
+Variable encode : list N -> cs_state C.
+Hypothesis implement : forall k X Y, k <= n -> fits p n X -> fits p n Y ->
+  query_at k X Y -> exists i, cs_cost C i = 0 /\ cs_step C (encode X) i = encode Y.
+
+Lemma no_raise X Y : walk p n X Y ->
+  cs_cert C (encode X) = false -> cs_cert C (encode Y) = false.
+Proof.
+  induction 1; [auto| |auto].
+  intro start_false. destruct (implement k X Y H H0 H1 H2) as [i [fee e]].
+  destruct (cs_cert C (encode Y)) eqn:q; auto. rewrite <- e in q.
+  pose proof (cs_cert_costs C _ _ start_false q). lia.
+Qed.
+
+Theorem frozen_reading X Y : fits p n X -> fits p n Y -> fr p X = fr p Y ->
+  cs_cert C (encode X) = cs_cert C (encode Y).
+Proof.
+  intros x y same. apply (proj2 (normal _ _ _ _ x y)) in same.
+  destruct (cs_cert C (encode X)) eqn:a, (cs_cert C (encode Y)) eqn:b; auto.
+  - pose proof (no_raise _ _ (backwards _ _ _ _ same) b). congruence.
+  - pose proof (no_raise _ _ same a). congruence.
+Qed.
+End Reading.
+
+(* Four places. Dropping one dimension may increase the reach
+   by twice the ordinary step, even though the global wall holds. *)
+Definition pair := [N.lxor (e 8) (e 19); e 15].
+Definition line := [N.lxor (e 8) (e 19)].
+
+Example one_mark :
+  canonical pair /\ canonical line /\ sub line pair /\
+  length pair = S (length line) /\ length pair <= 4 /\
+  fr 4 pair = [e 15; e 8] /\ fr 4 [e 8] = [] /\
+  fr 4 line = [e 19] /\ reach 4 (fr 4 pair) = 18 /\
+  reach 4 (fr 4 line) = 26 /\
+  reach 4 (fr 4 line) = reach 4 (fr 4 pair) + 2 * 2^(4-2).
+Proof.
+  assert (a : canonical pair) by (change (canonical (canon pair)); apply canonical_canon).
+  assert (b : canonical line) by (change (canonical (canon line)); apply canonical_canon).
+  split; [exact a|]. split; [exact b|]. split.
+  - intros v h. eapply span_mono; [|exact h]. unfold line, pair, incl.
+    simpl. tauto.
+  - vm_compute. repeat split; try lia.
+Qed.

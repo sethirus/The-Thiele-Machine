@@ -1,5 +1,6 @@
 """Rebuild the strip, register, graph and arithmetic results and recheck their dependencies."""
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -13,7 +14,7 @@ SOURCES = {"UniversalCertificationCost.v": "coq/kernel/nfi/UniversalCertificatio
 SOURCES.update({name + ".v": f"monograph/checks/{name}.v" for name in (
     "ch22_toll", "ch22_mixexact", "ch22_xor", "ch22_transform", "ch22_rounding",
     "ch22_threshold_clock", "ch22_tree_clock_growth", "ch22_tree_walk", "ch22_tree_floors")})
-for module in ("FreeWalk", "ClockComparison", "Butterfly", "StripChecks", "WordChecks", "BoardChecks", "DeadlineChecks", "GraphBudget", "Gap", "Orders"):
+for module in ("FreeWalk", "NamedRows", "ClockComparison", "Butterfly", "StripChecks", "WordChecks", "BoardChecks", "DeadlineChecks", "GraphBudget", "Gap", "Orders"):
     SOURCES[module + ".v"] = f"research/frame/{module}.v"
 SOURCES["pace_groups.v"] = "monograph/checks/certificates/pace_groups.v"
 EXAMPLES = [f"monograph/checks/ch22_{name}.py" for name in (
@@ -273,7 +274,19 @@ SPEC["mix-play"] = names("FreeWalk", """
     carry_query carry toggle ladder accessible free_predecessor reach_tight change_free
     descend descend_tight spare""")
 SPEC["mix-normal"] = names("FreeWalk", """
-    backwards normal stable blank ceiling attain two_components""")
+    backwards normal stable blank ceiling attain two_components no_raise frozen_reading""")
+SPEC["mixing-book"] = names("NamedRows", """
+    prepare advance reverse new_mix finish normalize executable distinct pennies
+    whole ceiling project retained meter""") | SPEC["mixing-wall"]
+MIX_PARTS = (
+    "mixing-game", "mixing-wall", "mixing-ceiling", "mixing-play", "mixing-exact",
+    "mix-read", "mix-whole", "mix-free", "mix-gap", "mix-back", "mix-lone", "wall",
+)
+SPEC["mixing-exact-scope"] = set.union(*(SPEC[key] for key in MIX_PARTS)) | {
+    "FreeWalk.one_mark",
+} | names("ch22_mixexact", """
+    query_split a_swap_is_a_query play_inv inv_zero inv_query inv_mark wall_le
+    prun_run run_play with_nothing_erased_the_wall_is_bennetts""")
 SPEC["wide-reading"] = SPEC["wide"] | ROWS["T12"] | ROWS["T17"]
 CLAIMS = {f"L-{k}": v for k, v in ROWS.items()}
 CLAIMS["X:room_time_erasure:thm:floors"] = ROWS["T34"]
@@ -329,12 +342,52 @@ def distances(room):
             raise ValueError(f"Missing or changed {game} certificate")
 
 
+MIX_SEARCH = "monograph/checks/ch22_mixexact_search.cpp"
+
+
+def check_boards(text):
+    lines = text.splitlines()
+    if len(lines) != 9 or lines[0] != "S=3 n=18: 279482 boards in 6444 classes":
+        raise ValueError("Missing complete three-register search")
+    for m, (count, wall, anchor) in enumerate([
+            (886, 7, 0), (7372, 11, 8), (26964, 13, 10),
+            (73052, 15, 12), (171208, 17, 14)]):
+        if lines[m + 1] != (
+            f"  {m} marks: {count} boards first reached; farthest whole answer {wall}; "
+            f"wall {wall}; farthest anchor {anchor}, allowed {anchor}"
+        ):
+            raise ValueError(f"Missing or altered layer at {m} marks")
+    if (lines[-1] != "failures: 0" or re.findall(r"\d+", lines[-3]) != ["0"] * 6
+            or re.findall(r"\d+", lines[-2]) != ["2084", "0", "1416", "0", "576"]):
+        raise ValueError("Changed mark, anchor or query checks")
+
+
+def search(room):
+    binary = room / "mix-search"
+    subprocess.run(["g++", "-O2", "-std=c++17", str(ROOT / MIX_SEARCH), "-o", str(binary)],
+                   check=True, cwd=room)
+
+    def run(*args):
+        return subprocess.run([str(binary), *map(str, args)], check=True, cwd=room,
+                              text=True, stdout=subprocess.PIPE).stdout
+
+    check_boards(run("play", 3, 18, 4))
+    # mt19937_64, seed 1. Only the preceding test exhausts a space.
+    for slots, squares, counts in [(4, 44, [1462, 0, 1028, 0, 236]),
+                                   (5, 60, [1568, 0, 1045, 0, 83])]:
+        lines = run("marks", slots, squares, 40000, 1).splitlines()
+        if (len(lines) != 2 or lines[1] != "failures: 0"
+                or list(map(int, re.findall(r"\d+", lines[0]))) != counts):
+            raise ValueError(f"Changed sample for {slots} registers")
+
+
 def replay():
     with tempfile.TemporaryDirectory(prefix="strip-") as tmp:
         room = Path(tmp)
         compile_sources(room)
         confirmed = reports(room)
         distances(room)
+        search(room)
         return confirmed
 
 

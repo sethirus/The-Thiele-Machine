@@ -2168,3 +2168,31 @@ def test_free_walk_reviews_require_construction_and_converse():
         assert "research/frame/FreeWalk.v" in gate.REVIEWS[key].files
     assert {play, prefix + "mix-whole", prefix + "mix-free"} <= set(gate.REVIEWS[normal].requires)
     assert prefix + "mix-read" in gate.REVIEWS[play].requires
+
+
+def test_named_registers_preserve_the_actual_rows_and_meter():
+    from research.frame import check_strips
+    prefix = "X:thiele_machine_math_spec:spec:"
+    key = prefix + "mixing-book"
+    assert check_strips.SOURCES["NamedRows.v"] == "research/frame/NamedRows.v"
+    required = "prepare normalize executable distinct pennies ceiling project retained meter"
+    assert check_strips.names("NamedRows", required) <= check_strips.CLAIMS[key]
+    assert "research/frame/NamedRows.v" in gate.REVIEWS[key].files
+    assert prefix + "mixing-wall" in gate.REVIEWS[key].requires
+    assert "FreeWalk.frozen_reading" in check_strips.CLAIMS[prefix + "mix-normal"]
+
+
+def test_mixed_wall_review_needs_the_proof_and_all_five_layers():
+    from research.frame import check_strips as batch
+    prefix = "X:thiele_machine_math_spec:spec:"
+    key = prefix + "mixing-exact-scope"
+    review = gate.REVIEWS[key]
+    assert {prefix + k for k in batch.MIX_PARTS} <= set(review.requires)
+    assert batch.MIX_SEARCH in review.files
+    assert {"FreeWalk.one_mark", "ch22_mixexact.play_inv",
+            "ch22_mixexact.cut_keeps_frozen", "ch22_mixexact.prun_run",
+            "ch22_mixexact.the_marks_an_answer_costs_in_the_game"} <= batch.CLAIMS[key]
+    with pytest.raises(ValueError, match="Missing complete"):
+        batch.check_boards("failures: 0\n")
+    with pytest.raises(ValueError, match="layer at 0"):
+        batch.check_boards("S=3 n=18: 279482 boards in 6444 classes\n" + "absent\n" * 8)

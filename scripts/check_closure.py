@@ -2085,11 +2085,13 @@ SCAN_SCOPES = {
 }
 
 STRIP_EVIDENCE = {
-    "research/frame/FreeWalk.v": "765e91fd14f84000bb2eeb30874ced8b8e81797942d4cd7152ca147ead915514",
+    "monograph/checks/ch22_mixexact_search.cpp": "58359713c2ca2d6995288ce6fcfc3431d9b0e80839bf4fec09cbb2dca3e00f52",
+    "research/frame/NamedRows.v": "a9a39cafe30d745f7902ab7dd6d037135729ab48e5a1072690e4aa7a337ca439",
+    "research/frame/FreeWalk.v": "e8d0fbb49616c0149316cad3e61d1b15043fa25c49e9667fa482a3fcdaf48a68",
     **WRITTEN,
     CERTIFICATION_SOURCE: "77e044962562770fe1c5dbc417aacd21d810962c05c468d859d7148a014889cf",
-    "research/frame/check_strips.py": "21b517957411132f26c049ebc616f24c6642f49ff3fd109332b9ab74196704b0",
-    "research/frame/strips.md": "ce98e498c58718083e698206346c48a60f532a643b43b678bec5c8da6ec9b66a",
+    "research/frame/check_strips.py": "99424a1edd31094e9ace623774e629c13d4fa917e692f30fcaddb29684f18ce8",
+    "research/frame/strips.md": "a51e1cbe311ee98cfff5a11016e311649fc693c0c16889d22bd3217e50602b2b",
     "research/papers/room_time_erasure.tex": "5a0954f8d77ccdf47e7936868cf540febe45450bf746f34838c9b34e472e8c88",
     "monograph/mixing_penny_table.tex": "2cc5b3389f8e98741fcb59a8f71697506232a6911c462aa761169b554cd2c988",
     "monograph/mixed_delivery.tex": "3a153949d5f440a0194d70820ed93870be227dabe3859cfba493eba9554d7047",
@@ -2148,6 +2150,8 @@ FIVE_EVIDENCE = {
 }
 
 STRIP_PREREQUISITES = {
+    "X:thiele_machine_math_spec:spec:mixing-book": (
+        "X:thiele_machine_math_spec:spec:mixing-wall", "L-T3"),
     "X:thiele_machine_math_spec:spec:mix-read": ("X:thiele_machine_math_spec:spec:mix-walk",),
     "X:thiele_machine_math_spec:spec:mix-play": (
         "X:thiele_machine_math_spec:spec:mix-read",
@@ -2156,6 +2160,19 @@ STRIP_PREREQUISITES = {
         "X:thiele_machine_math_spec:spec:mix-play",
         "X:thiele_machine_math_spec:spec:mix-free",
         "X:thiele_machine_math_spec:spec:mix-whole"),
+    "X:thiele_machine_math_spec:spec:mixing-exact-scope": (
+        "X:thiele_machine_math_spec:spec:mixing-game",
+        "X:thiele_machine_math_spec:spec:mixing-wall",
+        "X:thiele_machine_math_spec:spec:mixing-ceiling",
+        "X:thiele_machine_math_spec:spec:mixing-play",
+        "X:thiele_machine_math_spec:spec:mixing-exact",
+        "X:thiele_machine_math_spec:spec:mix-read",
+        "X:thiele_machine_math_spec:spec:mix-whole",
+        "X:thiele_machine_math_spec:spec:mix-free",
+        "X:thiele_machine_math_spec:spec:mix-gap",
+        "X:thiele_machine_math_spec:spec:mix-back",
+        "X:thiele_machine_math_spec:spec:mix-lone",
+        "X:thiele_machine_math_spec:spec:wall"),
     "X:thiele_machine_math_spec:spec:sorting-floor": ("X:thiele_machine_math_spec:spec:question-tree",),
     "X:thiele_machine_math_spec:spec:wide-reading": (
         "X:thiele_machine_math_spec:spec:wide", "X:thiele_machine_math_spec:spec:row-shrinks",
@@ -2163,6 +2180,8 @@ STRIP_PREREQUISITES = {
     "X:room_time_erasure:thm:floors": ("L-T34",),
 }
 STRIP_SCOPES = {
+    "X:thiele_machine_math_spec:spec:mixing-exact-scope": "e4e747a9112ff59969cd3c44cf18cda741f1e192a4f233d83d8d1870a9baed2d",
+    "X:thiele_machine_math_spec:spec:mixing-book": "94cef38eb1368374d52225236411b7c81e22674fc3d6febaab87f58718e3bc5b",
     "X:thiele_machine_math_spec:spec:mix-play": "b4e4d688c4d2beac90b8d5d070a7cc752f050b06f02d5a4ec7a87b6085c59269",
     "X:thiele_machine_math_spec:spec:mix-normal": "04fc8ef37aee26165b5df6827575c0390383ada1c04f943c2b0036d92166194e",
     "X:thiele_machine_math_spec:spec:mix-walk": "91e886a8e84c8b79fd1656f0f370befee35bb633a3ac3f80021649860ff6228d",

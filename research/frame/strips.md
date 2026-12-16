@@ -282,3 +282,87 @@ is between one and the paper's end. `two_components` checks both
 directions on one register and two squares. This result concerns
 reachability. It gives no shortest time and makes no promise about
 the contents of individual named rows.
+
+The price rule has a consequence here. Suppose a machine represents
+each board by a state, and each allowed query by an instruction that
+takes its price as zero. On any walk a false certification must stay
+false. Now read the walk backwards. If the two ends had different
+readings, one direction would raise a certification for free.
+`FreeWalk.frozen_reading` therefore makes that reading constant on
+each frozen part. A whole answer that comes and goes on the walk
+cannot itself serve as that certification.
+
+## Can we put every register back exactly?
+
+For the narrower query rules in the book, name the rows A, B, C and
+so on. Suppose the last row holds 2 mixed with 4. It matters whether
+that pair is in A or C. The proof about spans above cannot tell you.
+The argument in Chapter 22 and in the specification under “The book's
+machine” keeps the names. It forbids both wipes and row additions.
+
+In [NamedRows.v](NamedRows.v), a query toggles one label and a new
+label goes at the front of a list. No label occurs twice. List order
+simply records arrival order. The proof keeps even that extra information.
+
+* `prepare` works before the first removal from a mixture. Pick any
+  member of any mixed row. Either it could have been omitted already
+  or a second run has it alone and agrees on every blank and single
+  row. In the second case lifting it there suffices to finish the first
+  run with just that member missing.
+* `new_mix` starts the second run just before the first mix. `advance`
+  keeps doing the ordinary moves in the second run and skips fresh
+  mixtures. `reverse` justifies undoing an ordinary move after the
+  lift. Its support never depended on a mixed row.
+* At an actual cancellation the required support is present.
+  `finish` can therefore perform the lift. Induction on the queries
+  gives `normalize`. The resulting run remains legal by `executable`.
+  It may take longer.
+* `pennies` follows the oldest occupant of each nonempty row. It puts
+  a penny on the strip for the first copy and lifts it for the last.
+  `meter` runs the same strip moves through the certification system
+  with no merge charge. `ceiling` applies the strip bound to any
+  prefix, including the case of one register.
+* `project` drops all queries above a chosen limit. `retained` shows
+  that every lower whole answer stays whole in its own named register.
+  These two statements apply to the original run, before any rewriting.
+
+## Why the reach alone cannot price a wipe
+
+Give me four places and the two words 8 mixed with 19, and 15 alone.
+The frozen answers are 15 and 8. If I drop the whole 15, the one
+remaining mixture freezes at 19. I can reach 26 where I could only
+reach 18 before. The increase is eight, twice the usual four squares.
+`FreeWalk.one_mark` checks the two bases, the inclusion, the loss of
+exactly one dimension, both frozen parts and both reaches.
+
+The wall proof uses the history from the empty board. In
+[ch22_mixexact.v](../../monograph/checks/ch22_mixexact.v) the invariant
+`inv` keeps the reach, the limits on anchors, the top square and the
+frozen squares together. `inv_zero`, `inv_query` and `inv_mark` give
+`play_inv`. A mark can keep the same board. `wall_le` justifies a
+budget even when a play uses fewer marks. `query_split` and
+`a_swap_is_a_query` check the two descriptions of a query. The wall
+proof uses `cut_keeps_frozen` for the extra place. The separate walk
+proof gives actual paths. `prun_run` and `run_play` carry the attaining
+plays into the larger game. The proofs of the minimum number of marks
+apply between successive walls, including targets short of the next wall.
+
+The Python check covers every subspace on the small strips and samples
+larger ones up to six registers. From blank it visits two registers
+through five marks and three registers through three marks. The C++
+replay extends the three-register calculation to four marks. Eighteen
+squares suffice since the highest whole answer is 17 and even a touched
+square lies at most one farther. Among 279,482 boards in 6,444 frozen
+classes, here are the counts at the first budget that buys each board.
+
+| Marks | New boards | Farthest whole answer so far | Farthest anchor so far |
+| ---: | ---: | ---: | ---: |
+| 0 | 886 | 7 | 0 |
+| 1 | 7,372 | 11 | 8 |
+| 2 | 26,964 | 13 | 10 |
+| 3 | 73,052 | 15 | 12 |
+| 4 | 171,208 | 17 | 14 |
+
+The regular replay also tries 40,000 candidate draws each at four and
+five registers with seed 1. These are samples. Only the induction gives
+a result at every size.
