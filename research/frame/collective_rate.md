@@ -82,10 +82,65 @@ and requires the shared theorem and these intervening steps.
    the rank table. Only the strictly stronger layer is guaranteed to
    precede the chosen string. Above the margin cutoff the test must use
    the capped tilt. Otherwise the third-order error need not be small.
-   Check all m washes before increasing m. Lean checks the tangent,
-   coefficient update, capped exponent and accumulation of additive errors.
-   The binomial and probability arguments and their asymptotic estimates
-   still require a complete formal derivation.
+   Check all m washes before increasing m. For the finite proof below,
+   read the hypotheses of `CollectiveHistory.exactRate` first.
+
+## From an ordered list to a lifetime
+
+Consider a string which has just lost its majority. Reversing all
+votes restores the winning side to the front of the list without
+changing its rank in the corresponding list. This is why the same
+preparation can act on the relative votes after either letter. Two
+reversals put the answer back. Counting every reversal as a possible
+error gives an upper bound, even when successive days are dependent.
+
+* [The port](CollectivePort.lean) works in pole and rank coordinates.
+  The quotient, remainder and flip flag recover the input on the fresh
+  port slice. A single permutation extends this map to all port values.
+  Its second command bit is retained even for a blank.
+* [The binomial layer](CollectiveLayer.lean) and [rank comparison](CollectiveRank.lean)
+  use the entire old tie group for the upper count and a strictly
+  stronger group for the lower count. [The square gain](CollectiveGain.lean)
+  follows with an explicit allowance. For k² ≤ N ≤ k²+1, B+2 < √k
+  and z ≤ B√k, set t = z+2/√N. Then t²/2 ≤ z²/2+4 and
+  t⁴/N ≤ (B+2)⁴. Using N+1 ≤ 3k² gives
+
+      z² − y² ≥ 2[(k−3) ln 2 − ln 3 − 2 ln k − 4 − (B+2)⁴].
+
+  This bound can be negative at small k. Dividing by k gives a limit
+  of 2 ln 2 for every fixed positive B.
+* [One sign](CollectiveSign.lean) has tilted mean v in [−1,1],
+  with derivative 1−v². The derivative of 1−v² is −2v(1−v²) ≤ 8.
+  Integrating these inequalities from zero bounds the logarithm of
+  the moment. [The whole wash](CollectiveWash.lean) multiplies the
+  independent one-wire factors over every possible output string.
+  [The capped estimate](CollectiveTilt.lean) pays a cubic remainder
+  at most 4(qB√k/(1−q²))³/(3√N).
+* [The last m days](CollectiveWindow.lean) average over the previous
+  day's strings at each step. [The readout](CollectiveReadout.lean)
+  uses odd reversal parity on a path of length d+1. If the two final
+  probabilities of reading one differ by at most ε, then 1−ε is at
+  most 2(d+1) times the per-day crossing bound.
+* [The error terms](CollectiveScale.lean) vanish in the exponent
+  divided by k. [The finite comparison](CollectiveFinite.lean)
+  takes m large enough for a proposed strictly smaller rate, then
+  fixes B, then sends k to infinity. [The resulting theorem](CollectiveHistory.lean)
+  derives the gain from ranks and uses the same upper proof as 91s.
+  Lean checks that both chains of results actually occur in its proof.
+
+### What still has to be supplied
+
+The finite theorem takes two histories with the required daily rank
+positions, noise laws, path marginals and final readout condition at
+depth W. It also takes the positive-depth witnesses for the upper
+estimate. It assumes neither a square gain nor an asymptotic lifetime
+floor. The permutation lemma is separate. To finish the formal
+construction, identify the two rank lists with all odd-length strings,
+transport the permutation to a unitary on the wires, and derive those
+histories and the readout condition from the diagonal channel and
+echo limit. Derive the depth witnesses for the optimized machine class
+as well. A finite path test or a matching coefficient cannot discharge
+these existence obligations.
 
 From the repository root run
 

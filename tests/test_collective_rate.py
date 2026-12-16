@@ -75,3 +75,40 @@ def test_strictly_earlier_layer_and_binomial_ratio():
                     assert mode*(n+1) >= 1
             start = end
         assert start == 2**(n-1)
+
+
+@pytest.mark.parametrize("n,k", [(3, 4), (5, 5)])
+def test_joint_paths_are_not_independent_votes(n, k):
+    """Count reversals separately from a wrong answer after a write and two blanks."""
+    q = F(3, 5)
+    p = (1-q)/2
+    masks = {x: p**x.bit_count()*(1-p)**(n-x.bit_count()) for x in range(2**n)}
+    yes = [F(), F()]
+    for bit in (0, 1):
+        # Deliberately start on the opposite side for the write.
+        paths = {(0 if bit else 2**n-1, 0): F(1)}
+        crossing_sum = F()
+        for letter in (bit, None, None):
+            next_paths = {}
+            for (x, reversals), mass in paths.items():
+                prepared = write(x, n, k, letter)[0]
+                pole = int(prepared.bit_count() > n//2)
+                assert pole == bit ^ (reversals % 2)
+                # In coordinates relative to the intended majority, the same
+                # rank update must serve both commands and either old pole.
+                relative = prepared ^ (2**n-1 if pole else 0)
+                assert relative == write(x, n, k, 0)[0]
+                for mask, chance in masks.items():
+                    y = prepared ^ mask
+                    flip = int(y.bit_count() > n//2) ^ pole
+                    key = (y, reversals+flip)
+                    next_paths[key] = next_paths.get(key, F()) + mass*chance
+                    crossing_sum += mass*chance*flip
+            paths = next_paths
+            assert sum(paths.values()) == 1
+        assert any(r == 2 and mass > 0 for (_, r), mass in paths.items())
+        yes[bit] = sum(mass for (x, _), mass in paths.items() if x.bit_count() > n//2)
+        wrong = sum(mass for (_, r), mass in paths.items() if r % 2)
+        assert wrong == (1-yes[bit] if bit else yes[bit])
+        assert wrong < crossing_sum
+    assert yes[1] - yes[0] == 1-2*wrong

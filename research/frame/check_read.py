@@ -55,8 +55,20 @@ SIGNS = {
 }
 # Audit the new comparison without issuing a completion receipt for either draft.
 COLLECTIVE = {
-    "CollectiveRate": ("meet", "unroll", "next", "tangent", "exponent"),
-    "CollectiveDepth": ("exactRate",),
+    "CollectiveRate": ("above", "meet", "unrollFinite", "unroll", "next", "tangent", "exponent"),
+    "CollectiveDepth": ("ceiling", "exactRate"),
+    "CollectiveSign": ("sign",),
+    "CollectiveWash": ("unit", "moment"),
+    "CollectivePort": ("back", "permutation"),
+    "CollectiveTilt": ("tilt",),
+    "CollectiveWindow": ("condition", "crossing"),
+    "CollectiveReadout": ("count", "read", "distinguish"),
+    "CollectiveScale": ("negligible", "decay"),
+    "CollectiveFinite": ("lower", "rateOfTraces"),
+    "CollectiveLayer": ("mode", "layer", "entropy"),
+    "CollectiveRank": ("tail", "compare"),
+    "CollectiveGain": ("scale", "square"),
+    "CollectiveHistory": ("exactRate",),
 }
 READ = {**AGE, **SIGNS, **COLLECTIVE}
 DEPENDENCIES = (*check_noise.REPORTS, *check_signal.BASE, *check_signal.SIGNAL)
@@ -65,6 +77,8 @@ MODULES = (*AGE_MODULES, *SIGNS, *COLLECTIVE)
 
 
 def report(module, name):
+    if (module, name) == ("CollectivePort", "back"):
+        return "'CollectivePort.back' depends on axioms: [propext]"
     if (module, name) == ("ReadDigits", "digits"):
         return "'ReadDigits.digits' depends on axioms: [propext]"
     return check_reservoir.report(module, name)
