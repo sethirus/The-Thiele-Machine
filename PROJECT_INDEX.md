@@ -470,6 +470,12 @@ Read the first column as a permanent identifier. Links point to the strongest cu
 
 The [marked visit test](research/uncomputation/tree_marks/turns.md) lifts the load criterion to numbered plays and checks all three height-five separations. MARK-BLOCK still requires the clean split.
 
+For ALG-TREE, [the four-letter search](research/uncomputation/algebraic/three_reads.md) rules out five inputs each read only three times in the three-bit XOR program. This raises the unrestricted height-two lower bound under those updates from 21 to 24. The exact minimum remains open.
+
+For TREE-SLOT the [sixteen-place calculation](research/uncomputation/tree_clock_tools/slot_bound.md) meets the numbered 511-move walk. The numerical lower bounds still need kernel certification.
+
+[Two more numbered plays](research/uncomputation/tree_clock_tools/slot_bound.md#two-more-places) bound the next two savings. The [grid replay](research/uncomputation/decomposition/graphs/grid_clock.md) checks the visit and the clean endpoint on all 50 rows, including the square of side six.
+
 ### Evidence already available
 
 The following describes the earlier edition's proof scopes. The new completion register above controls sign-off.

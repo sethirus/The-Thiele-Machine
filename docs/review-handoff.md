@@ -50,18 +50,18 @@ proof may already have partial constructions or supporting calculations.
 | T35-DIST | Complete the lower certificates for height-six first visits with 11 and 12 slots. The clean times 783 and 723 and visit witnesses 369 and 344 answer different questions. Coq checks the split and both final comparisons. [VisitBranch](../research/uncomputation/tree_clock_tools/checked/VisitBranch.v) isolates the remaining three premises. Certify graph validity, local drawer coverage and the price bounds on branch walks including the sparse improvements. The C++ replay covers these inputs separately. |
 | T35-ROOM | [Converse.decides_both](../research/uncomputation/tree_clock_tools/checked/Converse.v) checks the recursion for both endpoints at every positive height. The two largest threshold rows now have kernel checks. Finish the split through 133 and the clean formula through seven. At 133 the other branch can hold two pennies. [Exchange.jump](../research/uncomputation/tree-clock.md#a-visit-that-cannot-leave-a-spare) reduces this to comparing the savings from 136 to 137 at every smaller height with that at 132. The comparison at 133 concerns 134. |
 | L-T35, tree-floors | Use the checked thresholds and the height-seven time together with the outstanding split and clean comparisons in each source. |
-| TREE-SLOT | Resolve the remaining CM and CV inequalities including the disputed stock at height six. Account for the shorter 667-step witness in 13 slots. |
+| TREE-SLOT | The [finite searches](../research/uncomputation/tree_clock_tools/slot_bound.md) match the height-six witnesses at stocks 13 through 16. Upper bounds of 491 and 477 extend the CV comparisons through stock 16. Certify the numerical floors and resolve the remaining CM and CV inequalities, including CV at 17. |
 | TREE-REACH | Prove or refute the all-height split at the jumps starting with 133 and g(5). |
 | TREE-CLEAN | Establish the optimum in minimum space, the two-switch alternatives on exceptional boards and the resulting exponent. |
 | MARK-BLOCK | [The visit criterion and three failures](../research/uncomputation/tree_marks/turns.md) are checked. Settle the clean decomposition across all budgets. |
 | MARK-SPEED | The two exact stock predictions fail and the order of growth is proved. Prove or refute diminishing marginal time savings for both goals. |
 | MIX | The bounded reach and distance replays leave the zero-erasure asymptotic clean clock unresolved. |
-| ALG-TREE | Prove optimality or tighten the advertised three-bit schedules under the identical algebraic instruction set, including borrowed contents. Whole calls are settled. At height two, unrestricted interleavings still leave 21 through 36 moves. |
+| ALG-TREE | Prove optimality or tighten the advertised three-bit schedules under the identical algebraic instruction set, including borrowed contents. Whole calls are settled. [Three borrowed bits with Boolean updates](../research/uncomputation/algebraic/three_reads.md) now need at least 24 moves at height two. The upper bound is 36. |
 | ALG-CHAIN | BINARY-CHAIN covers binary chains in one and two bits. Prove the wider constructions, exclusions and comparisons. Charge bit and word reads consistently before comparing exponents. |
 | HEAT | The conditional results and dome replay do not verify each experimental premise. Reconcile L-73g at original precision, including work versus heat and feedback. |
 | wide-room | Validate the unrestricted persistent-space citation for both the tree and triangle and the conversion to visit space beyond the new T21 range. |
 | tree-poly, tree-poly-reading | Check that least-space identification and the source's exact question, then bind the prefix with a spare at the specified non-jump heights to the timed recursion. |
-| wide-numbers | Match the larger height-six table searches and both endpoints against the pinned smaller searches and all-height bounds. |
+| wide-numbers | [Fifty labelled grid searches](../research/uncomputation/decomposition/graphs/grid_clock.md) now cover both endpoints through height or side six. Reconcile the tree and least-space dependencies with the full printed remark. |
 | hard | [Visit reduction](../research/frame/visit_reduction.md) transfers persistent hardness to unrestricted visiting. Check the original two-input, one-sink reductions and their endpoints. |
 | thesis-consequences | Follow the conditional product, shift and heat claims through their hypotheses and verify the named collapse equations under the same notion of a closed system. |
 | PAPERS | The crosswalk and table checks now exist. The least-stock theorem, its referenced source and the remaining tree proof dependencies still require review. |
@@ -118,6 +118,9 @@ proof may already have partial constructions or supporting calculations.
   (15,10,3). Arguments `6 16 9 --audit-refined` verified 1,216,047
   cards and 197,045,977 offers. The lower bound stayed at 509.
   Load six rose to 511, leaving only loads five and seven at 509.
+  The later `6 16 10 --audit-ten` run separates more endpoints. Both
+  directions give 665, 607, 553, 513, 511, 511, 511. This resolves the
+  earlier 509 question by finite search.
 * **L-116b and SOURCES.** At `3b7df37` the primary texts were absent
   locally. The public PDF requests and the retry outside the sandbox
   returned HTTP 403 at the proxy for Wolf (1810.05276), Coiteux-Roy and

@@ -806,7 +806,57 @@ $i$&1&2&3&4&5&6&7&8&9&10\\\hline
 \end{tabular}
 \end{center}
 Five on your side and ten on mine. Right back where we
-started. If that count stands and there's a walk of 509
-moves, something else has to give. I'd start by letting
-me get my hands on the board sooner.
+started. So to save those two moves we'd have to change
+something else. Let's let both of us start whenever we like.
+
+\par\newpage
+\paragraph{Where did the two moves go?}
+You and I can finish our trips with five pennies in the same
+places. What if one of us needed the whole table until the last
+minute and the other gave most of it back early? The next player
+can tell the difference. I'd like our cards to remember it.
+
+Write $(15,12,2)$ for a trip with fifteen places until we
+choose to pause with at most two occupied, then twelve places
+for the rest. Put the least time to each board under that rule
+on its card. Give an unreachable board a separate mark.
+Two boards can still share a card if all the entries agree.
+This only separates boards. We haven't asked the players
+to pause anywhere.
+
+At height five keep the earlier splits and add these entries.
+Read across each row.
+\[
+\begin{array}{llll}
+(15,12,2)&(15,10,5)&(16,12,4)&(15,9,6)\\
+(16,10,6)&(15,8,7)&(16,9,7)&(15,10,4)\\
+(15,10,3)&(13,9,3)&(14,9,3)&(16,13,1)\\
+(16,14,1)&(14,8,5)&(13,7,5)&(15,11,2)\\
+(15,12,1)&(15,7,4)&(14,7,4)&(15,10,6)\\
+(16,15,1)&(15,14,1)&(15,14,2)&(15,14,3)\\
+(16,7,4)&(15,11,1)&(14,11,1)&(13,11,1)\\
+(12,11,1)&(12,11,9)&(11,10,8)&
+\end{array}
+\]
+Five more entries allow a second pause. After $(15,12,1)$
+drop to eleven with at most nine down. After each of
+$(a,11,1)$ for $a=12,13,14,15$ drop to ten with at most
+eight down. Keep ten peaks. Here is what I get.
+\begin{center}
+\begin{tabular}{r|r r r}
+height & positions & cards & directed exits\\\hline
+5 & 80,353,148 & 1,384,964 & 17,035,488
+\end{tabular}
+
+\smallskip
+211,682,468 surviving offers
+
+\begin{tabular}{r|rrrrrrr}
+smaller load&1&2&3&4&5&6&7\\\hline
+ten peaks&665&607&553&513&511&511&511
+\end{tabular}
+\end{center}
+Even with the freedom to trade boards on the same card,
+we need 511. We already walked it. The sixteenth penny
+saved exactly $557-511=46$ moves by this search.
 \par\newpage

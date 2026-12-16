@@ -31,6 +31,8 @@ def compare(report, label, text):
         raise ValueError(f"{label} table disagrees")
     if lines[-1] != f"lower {min(bills)}" or min(bills) > 511:
         raise ValueError(lines[-1])
+    if label == "ten peaks" and min(bills) != 511:
+        raise ValueError("ten-peak bound does not meet the numbered walk")
     return min(bills)
 
 
@@ -40,8 +42,10 @@ def main():
         solver = Path(d) / "clock"
         subprocess.run(["g++", "-O3", "-std=c++17", "-Wall", "-Wextra", "-Werror",
                         HERE / "slot_bound.cpp", "-o", solver], check=True)
-        for width, label in [(8, "eight peaks"), (9, "nine peaks"), (9, "split cards")]:
-            mode = "--audit-refined" if label == "split cards" else "--audit"
+        for width, label, mode in [(8, "eight peaks", "--audit"),
+                                   (9, "nine peaks", "--audit"),
+                                   (9, "split cards", "--audit-refined"),
+                                   (10, "ten peaks", "--audit-ten")]:
             report = subprocess.check_output([solver, "6", "16", str(width), mode],
                                              text=True, stderr=subprocess.STDOUT)
             print(report, end="", flush=True)

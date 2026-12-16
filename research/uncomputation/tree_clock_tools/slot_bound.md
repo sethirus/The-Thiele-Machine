@@ -81,9 +81,10 @@ particular, retaining too few peaks can give a price nobody can pay.
 |16|8|665, 607, 553, 511, 507, 507, 509|507|
 |16|9|665, 607, 553, 511, 509, 509, 509|509|
 |16|9 (refined)|665, 607, 553, 511, 509, 509, 509|509|
+|16|10 (further splits)|665, 607, 553, 513, 511, 511, 511|511|
 
 The sixteen-place replay runs the large cases one at a time. Allow
-several minutes per case and at least 12 GiB of free memory. At
+several minutes per case and at least 16 GiB of free memory. At
 width eight, use the same three extra distances at heights four and
 five as the fifteen-place width-eight test. Keep the cards fixed for
 the move to nine entries. The two searches store 140,390,090 and
@@ -93,6 +94,24 @@ to 13. At two down they allow 16 dropping to 12 and 15 to 11.
 This splits the same positions into 848,352 cards with 10,716,712
 exits and 174,920,609 surviving offers. These finite lower calculations also await
 kernel certification.
+
+**Closing the two-move gap.** Run `/tmp/slot_bound 6 16 10 --audit-ten`.
+Keep the earlier grouping through height four. At height five add the
+36 distance columns printed in [the book](../../../monograph/sharing.tex).
+For each of the first 31 triples (a,b,c), seed all boards of load at most
+c with their distances at stock a. Continue at stock b. Five further
+columns use one of those new distances as the seed price for another drop.
+The seed depends on the entire earlier trip. Charging only the final leg
+would let a pause hide a costly prefix. These columns just separate ties.
+They do not restrict which walks can be used.
+
+The 80,353,148 positions give 1,384,964 cards, 17,035,488 directed exits
+and 211,682,468 surviving offers. The ten-entry check compares the first
+eight bytes together and the two remaining bytes individually. The audit
+packs all ten into six-bit fields with bit 32 reserved in each field.
+The largest entry is 16. Both directions give 511 as the smallest bound.
+The numbered play attains it, so the saving from the sixteenth penny is
+46 by these finite calculations. The lower search remains outside Coq.
 
 The eleven-slot fifth entry is a bound for this particular grouping.
 The existing [eleven-slot replay](checked/check_eleven.py) uses a
@@ -243,3 +262,52 @@ the sum. Recover paths by trying concrete toggles that reduce the recorded
 distance by one. Reverse the outward lists, interleave the turns, and check
 the resulting whole-tree moves directly. The pauses constrain this upper
 search only. The lower calculation allows arbitrary interleavings.
+
+## Two more places
+
+Take the first 121 moves on the right of the sixteen-place walk.
+With one more place we can keep leaf 97 between moves 11 and 46.
+Delete both moves. With two more places also keep 96 between moves
+15 and 79, using the original numbering. Both changes save a lift and
+a replacement. The right branch now takes 119 or 117 moves to leave the
+same nine pennies in place.
+
+Build the four little trees on the left with all the available places,
+then make the right moves just described. With seventeen places, play
+3, 4, 1, 4, 2. With eighteen, play 3, 4, 1, 2 instead. Place 0.
+Reverse the trip with one fewer place available, keeping the same short
+list at the turn. This gives
+
+* 17 places, (118 + 119 + 5) + 1 + (122 + 121 + 5) = 491 moves.
+* 18 places, (116 + 117 + 4) + 1 + (118 + 119 + 4) = 479 moves.
+
+[NextTwo.v](checked/NextTwo.v) checks both plays at the numbered sites.
+Neither witness alone determines the optimum. Yet the clean floor
+4·127 − 1 − 2S gives at least 473 moves in 17 places and 471 in 18.
+Thus the saving from place 17 is at most 511 − 473 = 38, below 46.
+It is also at least 511 − 491 = 20. The saving from place 18 is at
+most 491 − 471 = 20. These settle (CV) at 15 and 16 given the finite
+optima at 15 and 16. At 17 the comparison with the nineteenth place
+still needs a stronger argument.
+
+## Lending a leaf for two moves
+
+The 479 can be improved. Read the [eighteen-place visit](reach_h6_s18.txt)
+up to the placement on top, leaving that last move out. At just three
+instants all eighteen places are in use. Make a second copy in which
+we lift a leaf before each of those moves and replace it just after the
+following move. Here are the original move numbers and the sites, with
+the top numbered zero.
+
+| Peak | Leaf lent | Place it back after |
+|---:|---:|---:|
+| 200 | 93 | 201 |
+| 214 | 82 | 215 |
+| 230 | 85 | 231 |
+
+The second copy needs just seventeen places and ends on the same board.
+Do the original 235 moves, place 0, and undo the second copy. The total
+is 235 + 1 + 241 = 477. [Peaks18](checked/Peaks18.v) checks every move.
+With the nineteenth place the floor 469 is attained. Thus a lower bound
+of 485 at seventeen places would suffice for the remaining comparison
+since 485 + 469 = 2 · 477. No assumption of optimality at 477 is needed.

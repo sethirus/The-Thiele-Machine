@@ -18,7 +18,7 @@ using Graph = vector<Card>;
 // Exhaustive lower bound for an unmarked tree. See slot_bound.md.
 // A card may identify different boards. Its union of legal exits can
 // make the clock too fast. The output is never an upper witness.
-constexpr int max_stock = 16, max_width = 9;
+constexpr int max_stock = 16, max_width = 10;
 int cap, width;
 bool audit, refined;
 void require(bool pass, const char *reason) {
@@ -26,6 +26,7 @@ void require(bool pass, const char *reason) {
     throw logic_error(reason);
 }
 
+template<bool detail>
 Graph combine(const Graph &g, int first, int h) {
   if (g.size() > 22000)
     throw runtime_error("child graph too large");
@@ -55,7 +56,7 @@ Graph combine(const Graph &g, int first, int h) {
   cerr << "height " << h << " cells " << raw.size() << " ";
   // Distances only split ties. Load and the root bit must agree.
   // Zero means unreachable, so store each actual distance plus one.
-  using Key = array<unsigned short, max_stock + 9>;
+  using Key = array<unsigned short, max_stock + (detail ? 45 : 9)>;
   vector<Key> key(raw.size());
   for (size_t i = 0; i < raw.size(); i++) {
     key[i][0] = load(raw[i]);
@@ -123,6 +124,32 @@ Graph combine(const Graph &g, int first, int h) {
           refine(max_stock + 6, cap, cap - 3, 3);
           refine(max_stock + 7, cap, cap - 4, 2);
           refine(max_stock + 8, cap - 1, cap - 5, 2);
+          // Extra columns distinguish boards with different costs of
+          // reaching them after one or two reductions in available space.
+          if constexpr (detail) {
+            struct Drop { int source, budget, cut; };
+            constexpr Drop drops[] = {
+                {15, 12, 2}, {15, 10, 5}, {16, 12, 4},
+                {15, 9, 6}, {16, 10, 6}, {15, 8, 7},
+                {16, 9, 7}, {15, 10, 4}, {15, 10, 3},
+                {13, 9, 3}, {14, 9, 3}, {16, 13, 1},
+                {16, 14, 1}, {14, 8, 5}, {13, 7, 5},
+                {15, 11, 2}, {15, 12, 1}, {15, 7, 4},
+                {14, 7, 4}, {15, 10, 6}, {16, 15, 1},
+                {15, 14, 1}, {15, 14, 2}, {15, 14, 3},
+                {16, 7, 4}, {15, 11, 1}, {14, 11, 1},
+                {13, 11, 1}, {12, 11, 1}, {12, 11, 9},
+                {11, 10, 8}, {max_stock + 24, 11, 9}, {max_stock + 33, 10, 8},
+                {max_stock + 34, 10, 8}, {max_stock + 35, 10, 8}, {max_stock + 36, 10, 8},
+            };
+            static_assert(sizeof(drops) / sizeof(Drop) == 36);
+            int column = max_stock + 9;
+            for (auto d : drops) {
+              // refine reads column source + 1, which must already exist.
+              require(d.source + 1 < column, "missing earlier price");
+              refine(column++, d.source, d.budget, d.cut);
+            }
+          }
         }
       }
     }
@@ -180,13 +207,13 @@ using P = array<unsigned char, max_width>;
 // byte lanes. The mask prevents borrows between adjacent entries.
 uint64_t packed(const P &p) {
   uint64_t z;
-  static_assert(sizeof(z) + 1 == max_width);
+  static_assert(sizeof(z) + 2 == max_width);
   std::memcpy(&z, p.data(), sizeof(z));
   return z;
 }
 bool dom(const P &a, const P &b) {
   constexpr uint64_t mask = 0x8080808080808080ULL;
-  return a[8] <= b[8] && (((packed(b) | mask) - packed(a)) & mask) == mask;
+  return a[9] <= b[9] && a[8] <= b[8] && (((packed(b) | mask) - packed(a)) & mask) == mask;
 }
 struct Offer {
   P p;
@@ -246,18 +273,18 @@ Paths offers(const Graph &g) {
 }
 constexpr int inf = numeric_limits<int>::max() / 4;
 
-// Independently check the covering inequalities using nine lanes
-// of seven bits. Entries are below 64, so adding the high bits
+// Independently check the covering inequalities using ten lanes
+// of six bits. Entries are below 32, so adding the high bits
 // before subtraction prevents both carries and borrows between lanes.
 void check_paths(const Graph &g, const Paths &paths) {
-  static_assert(max_width * 7 <= 64 && max_stock < 64);
+  static_assert(max_width * 6 <= 64 && max_stock < 32);
   uint64_t high = 0;
   for (int i = 0; i < max_width; ++i)
-    high = (high << 7) | 64;
+    high = (high << 6) | 32;
   auto pack = [](const P &p) {
     uint64_t v = 0;
     for (int x : p)
-      v = (v << 7) + x;
+      v = (v << 6) + x;
     return v;
   };
   require(paths[0].size() == 1 && paths[0][0].t == 0 && paths[0][0].p == P{},
@@ -510,7 +537,7 @@ void price(const Graph &g, const Paths &paths) {
   int count = (cap - 1) / 2;
   vector<int> bills(count, inf);
   // The existing small-table audit uses all pairs of active words.
-  // For eight or nine entries, reverse the roles of the sides instead. Build
+  // For eight or more entries, reverse the roles of the sides instead. Build
   // prefix minima on the smaller load and scan every price on the
   // larger load, computing conflicts directly in the opposite direction.
   const bool reverse_test = audit && width >= 8;
@@ -558,20 +585,26 @@ int read_int(const char *arg, int lower, int upper) {
 }
 int main(int argc, char **argv) try {
   bool control = argc == 5 && string(argv[4]) == "--audit-refined";
-  audit = control || (argc == 5 && string(argv[4]) == "--audit");
+  bool detail = argc == 5 && string(argv[4]) == "--audit-ten";
+  audit = detail || control || (argc == 5 && string(argv[4]) == "--audit");
   if (argc != 4 && !audit)
     throw invalid_argument("expected height (2..6), slots (4..16), width "
-                           "(1..min(9,slots-1)) [--audit | --audit-refined]");
+                           "(1..min(9,slots-1)) [--audit | --audit-refined] or 6 16 10 --audit-ten");
   int height = read_int(argv[1], 2, 6);
   cap = read_int(argv[2], 4, max_stock);
-  width = read_int(argv[3], 1, min(max_width, cap - 1));
+  width = read_int(argv[3], 1, min(detail ? max_width : 9, cap - 1));
+  if (detail && !(height == 6 && cap == 16 && width == 10))
+    throw invalid_argument("--audit-ten requires 6 16 10");
   if (control && !(height == 6 && ((cap == 15 && width == 8) ||
                                   (cap == 16 && width == 9))))
     throw invalid_argument("--audit-refined requires 6 15 8 or 6 16 9");
-  refined = control || (cap == 15 && width == 9);
+  refined = detail || control || (cap == 15 && width == 9);
   Graph g{{0, 0, {1}}, {1, 1, {0}}};
   for (int h = 1; h < height; h++)
-    g = combine(g, cap >= 13 ? (h == 5 ? 5 : 2) : (h == 5 ? 7 : 4), h);
+    if (detail && h == 5)
+      g = combine<true>(g, 5, h);
+    else
+      g = combine<false>(g, cap >= 13 ? (h == 5 ? 5 : 2) : (h == 5 ? 7 : 4), h);
   price(g, offers(g));
   return 0;
 } catch (const exception &e) {

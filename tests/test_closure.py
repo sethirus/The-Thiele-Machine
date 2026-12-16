@@ -2342,6 +2342,10 @@ def test_binary_chain_rejects_missing_edition_and_incomplete_assumptions(tmp_pat
 
 def test_tree_calls_rejects_missing_edition_and_incomplete_assumptions(tmp_path, monkeypatch):
     proof = gate.REVIEWS["TREE-CALLS"]
+    assert {"research/uncomputation/algebraic/ThreeReads.cpp",
+            "research/uncomputation/algebraic/three_reads.md",
+            "research/uncomputation/algebraic/three_reads.py",
+            "tests/test_three_reads.py"} <= proof.files.keys()
     assert {"monograph/tree_calls.tex", "research/uncomputation/algebraic/Calls.lean",
             "research/uncomputation/algebraic/regprog.py", "tests/test_tree_calls.py"} <= proof.files.keys()
     (tmp_path / gate.BOOK).parent.mkdir()

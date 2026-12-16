@@ -98,4 +98,27 @@ argument no longer applies. I still have a bound. Give each leaf
 its own bit and each fork its own bit multiplying the product of
 its children's answers. The root now asks for all $n=2^{h+1}-1$
 bits at once. The circle argument still gives $3n$ moves for
-$h\ge2$. At height two, that leaves a gap between 21 and 36.
+$h\ge2$. At height two that gives 21 against 36.
+
+What if we stick to our three borrowed bits and each read
+toggles one of them, using the other two and the input it reads?
+Then we can raise 21 to 24. Here is how the extra restriction
+helps. Set aside the effect of a read when its input is zero.
+What changes when the input is one is a swap on some pairs
+of starts. Doing it twice puts everything back. Moving a fixed
+rearrangement past it only changes the names on the pairs.
+
+Now suppose five inputs each get just three reads. Freeze all
+other inputs at one. The check beside this chapter tries the
+possible orders around the circle. Twelve survive its first
+test. In every one we can freeze one more input and get one of
+three orders on four letters. On eight starts we can try every
+choice of swaps in those orders. Every choice that leaves all
+starts alone on the fifteen incomplete settings also leaves them
+alone when all four inputs are one. That rules out the five.
+
+So either some input gets two reads, where the circle argument
+already gives $4n-4$, or at most four inputs get three and the
+rest need at least four. Again we get $4n-4$. This last count
+uses a finite computer search. At height two I still have twelve
+moves between the lower bound and a program I can run.

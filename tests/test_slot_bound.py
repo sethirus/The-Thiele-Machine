@@ -68,7 +68,8 @@ def test_height_five_checked_clocks(clock, stock, expected):
     assert run(clock, 5, stock, 4) == str(expected)
 
 
-@pytest.mark.parametrize("args", [("6", "17", "4"), ("6", "14", "10"), ("3", "5", "4", "--audit-refined"), ("3", "4", "4"),
+@pytest.mark.parametrize("args", [("6", "15", "10", "--audit-ten"), ("6", "16", "9", "--audit-ten"),
+                                  ("6", "17", "4"), ("6", "14", "10"), ("3", "5", "4", "--audit-refined"), ("3", "4", "4"),
                                   ("3", "5", "0"), ("6j", "10", "4")])
 def test_unsupported(clock, args):
     assert subprocess.run([clock, *args], capture_output=True).returncode != 0
@@ -129,6 +130,12 @@ load 7 509
 checked cards, offers and conflicts
 lower 507"""
     assert compare(report, "eight peaks", text) == 507
+    ten = (report.replace("427161", "1384964").replace("5327082", "17035488")
+           .replace("140390090", "211682468").replace("load 4 511", "load 4 513")
+           .replace("507", "511").replace("509", "511"))
+    assert compare(ten, "ten peaks", text) == 511
+    with pytest.raises(ValueError):
+        compare(ten.replace("511", "509"), "ten peaks", text.replace("511", "509"))
     for damaged in (report.replace("665", "663"), report.replace("427161", "427160"),
                     report.replace("140390090", "140390089"), report.replace("checked", "missing"),
                     report.replace("lower 507", "lower 505"), report.splitlines()[-1]):

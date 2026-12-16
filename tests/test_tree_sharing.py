@@ -190,7 +190,7 @@ def four_root_turns(stock):
     if stock == 15:
         heading, names = "Fifteen pennies.", ("first_right", "last_right")
     else:
-        assert stock == 16
+        assert stock in (16, 17, 18)
         heading, names = "Where would you put the sixteenth?", ("start_right", "finish_right")
     tex = (ROOT / "monograph/sharing.tex").read_text().split(r"\paragraph{" + heading + "}")[1]
     formal = (CHECKS / "Thirteen.v").read_text()
@@ -213,6 +213,13 @@ def four_root_turns(stock):
 
     def left(supply):
         return sum((little(7+j, max(0, 15+j-supply)) for j in range(4)), [])
+
+    if stock > 16:
+        def prefix(room):
+            drop = {16: (), 17: (11, 46), 18: (11, 15, 46, 79)}[room]
+            r = [v for i, v in enumerate(right[0], 1) if i not in drop]
+            return left(room) + r + ([3, 4, 1, 4, 2] if stock == 17 else [3, 4, 1, 2])
+        return [prefix(stock), [0], prefix(stock - 1)[::-1]]
 
     shift = [3, 4, 1, 4, 3]
     turns = [left(stock), right[0], shift, [2], [0], [2, 14, 6, 14],
@@ -281,3 +288,30 @@ def test_find_four_roots(tmp_path, stock, total):
             assert table[i-5] == row
         assert sorted(rows.values())[:2] == [511, 515]
         assert rows[5, 10] == 511
+
+
+@pytest.mark.parametrize("stock,total", [(17, 491), (18, 479)])
+def test_extra_leaves(stock, total):
+    turns = four_root_turns(stock)
+    trip = sum(turns, [])
+    boards = list(walk(6, stock, trip))
+    assert len(trip) == total and trip.count(0) == 1
+    assert max(map(len, boards)) == stock and boards[-1] == {0}
+    assert len(boards[len(turns[0])]) == stock
+
+
+def test_three_peak_loans():
+    words = (CHECKS.parent / "reach_h6_s18.txt").read_text().split()
+    assert words[-1] == "+*" and len(words) == 236
+    numbers = [int("1" + w[1:].translate(str.maketrans("LR", "01")), 2) - 1
+               for w in words[:-1]]
+    formal = (CHECKS / "Peaks18.v").read_text().split(":= [")[1].split("].")[0]
+    assert numbers == list(map(int, formal.split(";")))
+    peak = [i for i, b in enumerate(walk(6, 18, numbers), 1) if len(b) == 18]
+    assert peak == [200, 214, 230]
+    other = numbers.copy()
+    for tick, leaf in reversed(list(zip(peak, [93, 82, 85], strict=True))):
+        other.insert(tick+1, leaf)
+        other.insert(tick-1, leaf)
+    trip = numbers + [0] + other[::-1]
+    assert len(trip) == 477 and list(walk(6, 18, trip))[-1] == {0}

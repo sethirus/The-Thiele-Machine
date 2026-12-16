@@ -84,6 +84,8 @@ registers at height two. Three blank registers at a single fork need
 only five moves by direct loading, lookup and unloading. This example
 shows why the lower bound needs the guarantee on all starts.
 
+[A stronger counting bound](three_reads.md) applies to the three borrowed bits with Boolean target updates. Even with interleaving, a tree with n vertices needs at least 4n − 4 operations. The whole-call upper bounds above still apply.
+
 ## What this doesn't settle
 
 - For heights two and up it remains open here whether three bits and arbitrary interleaving can beat the whole-call schedule. The Cook–Mertz and hybrid counts are also upper bounds.
