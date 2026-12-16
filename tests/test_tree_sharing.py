@@ -147,3 +147,36 @@ def test_eleven_turns():
         start += size
         assert boards[start-1] == expected
     assert boards[-1] == {0}
+
+
+def test_fourteen_places():
+    tex = (ROOT / "monograph/sharing.tex").read_text()
+    old, new = tex.split(r"\paragraph{Keep the change.}")
+    formal = (CHECKS / "Thirteen.v").read_text()
+
+    def numbers(name):
+        raw = formal.split(f"Definition {name} : list nat := [")[1].split("].")[0]
+        return list(map(int, raw.split(";")))
+
+    block = new.split(r"\begin{verbatim}")[1].split(r"\end{verbatim}")[0]
+    turns = {}
+    for row in block.strip().splitlines():
+        key, nums = row.split("|")
+        if key.strip():
+            current = int(key)
+            assert current not in turns
+            turns[current] = []
+        turns[current].extend(map(int, nums.split()))
+    assert turns == {1: numbers("first14"), 11: numbers("last14")}
+    assert (len(turns[1]), len(turns[11])) == (103, 109)
+    assert "first14 ++ firstn 399 (skipn 132 turns) ++ last14" in formal
+    middle = numbers("turns")[132:-136]
+    assert len(middle) == 399 and 12 not in middle
+    assert "The eleven turns." in old
+    trip = turns[1] + middle + turns[11]
+    boards = list(walk(6, 14, trip))
+    assert len(trip) == 611 and trip[297] == 0 and trip.count(0) == 1
+    assert boards[102] == {5, 12, 13} and boards[501] == {0, 5, 12, 13}
+    assert all(12 in state for state in boards[102:502])
+    assert max(map(len, boards[:103])) == max(map(len, boards[502:])) == 14
+    assert len(boards[297]) == 14 and boards[-1] == {0}

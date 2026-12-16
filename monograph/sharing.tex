@@ -303,3 +303,86 @@ On the tree one level down the thirteenth penny saves
 $241-225=16$, so the taller tree gains more from that
 penny. We still need to check other heights and supplies
 before making either comparison a general rule.
+
+\paragraph{Keep the change.}
+One more penny. What would you do with it?
+
+I can tell you where mine spends the middle 399 moves of the
+game. On 12. It sits there doing absolutely nothing.
+And it saves us another 56 moves.
+
+Look at the end of your first turn. You had 5 and 13.
+To get 5 you needed 11 and 12. You went to all the trouble
+of taking 12 off again. Leave it. I'll still have my eleven
+pennies to work with. At the other end of the game, when you
+want to lift 5, there's 12 waiting for you.
+
+Here's how to try it. Replace just turns 1 and 11 on the long
+slip. Keep every number on turns 2 through 10. You can check
+that 12 never appears among them. Every old permission still
+works. Whenever we had thirteen down, we now have fourteen.
+
+\begingroup\small
+\begin{verbatim}
+ 1 | 118 117  58 116 115  57  28 114 113  56 112 111
+   |  55 111  27  13  28  58 118 117  57 116 115  27
+   |  56 114 113 111  55 112 111 110 109  54 108 107
+   |  53  26 106 105  52 104 103  51 104 103  25  12
+   |  26  54 110 109  53 108 107  25  52 106 105 104
+   | 103  51 104 103 102 101  50 100  99  98  97  48
+   |  96  95  47  23  48  49  97  24  96  95  11   5
+   |  11  24  50 102 101  49 100  99  97  48  23  48
+   |  98  97  96  95  47  96  95
+11 |  95  96  47  95  96  97  98  48  23  48  97  98
+   |  99 100  49 101 102  50  24  11   5  11  95  96
+   |  24  97  49  98  99  48  23  47  95  96  48  97
+   |  98 100  50 101 102 103 104  51 103 104 105 106
+   |  52  25  52 107 108  53 109 110  54  26  12 103
+   |  26 104  53  52  25  51 103 104  52 105 106 107
+   | 108  54 109 110 111 112  55 111 112 113 114  56
+   |  27 115 116  57 117 118  58  28  13  27 111 112
+   |  55 111 112  56 113 114  28  57 115 116  58 117
+   | 118
+\end{verbatim}
+\endgroup
+
+Read the first turn from empty. Its 103 moves leave 5, 12 and
+13. The old middle takes us to 0, 5, 12 and 13. The last
+109 moves leave just 0. Each new turn peaks at fourteen.
+The top goes on at move 298. The whole trip takes
+$103+399+109=611$. We saved 29 going out and 27 coming back.
+
+Could somebody save more? Run the card count again with fourteen
+places. Start the distance lists at fourteen. Keep the same
+extra distances for breaking ties. Here is the new count.
+\begin{center}
+\begin{tabular}{r|rrr}
+height & positions & cards & directed exits\\ \hline
+1 & 6 & 6 & 10\\
+2 & 42 & 36 & 108\\
+3 & 1,331 & 364 & 1,648\\
+4 & 98,785 & 12,904 & 104,366\\
+5 & 33,699,169 & 258,191 & 2,833,574
+\end{tabular}
+\end{center}
+Keeping five peaks gives a floor of 589. Six gives 607.
+That's an interesting way of finding out what the sixth
+number on a slip was worth. Keep seven. Round each present
+peak below six up to six. This changes nothing after subtracting
+seven going out or six coming home and clipping at zero.
+I get 44,409,519 surviving offers. Take cards with the top
+occupied and load at most twelve. Allow at most thirteen on
+the first peak of the return offer and thirteen for the sum
+of the two loads. Test the two lists in each direction as before,
+using seven in place of five in both inequalities and as the
+last index. The same argument covers every real trip.
+\begin{center}
+\begin{tabular}{c|rrrrrr}
+smaller load&1&2&3&4&5&6\\ \hline
+moves&679&631&617&615&611&613
+\end{tabular}
+\end{center}
+The minimum lands right on our trip, five pennies on my side
+and eight on yours when we place the top. If these counts
+stand, the last three savings are 60, 56 and 56. So even
+where the savings don't grow, they needn't shrink every time.

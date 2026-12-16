@@ -6,6 +6,7 @@
 #include <ctime>
 #include <iostream>
 #include <stdexcept>
+#include <string>
 #include <unordered_map>
 #include <vector>
 using namespace std;
@@ -74,14 +75,14 @@ unordered_map<U, int> ids;
 // Enumerate the exact height-four shapes in order of load. Equal
 // subtrees can be exchanged. Neighbours are sorted so a full board
 // can stop at the first larger ID (all edges change load by one).
-void make() {
+void make(int stock) {
   for (int b = 0; b < 32768; b++) {
     int x = canon(2, (b >> 1) & 127), y = canon(2, b >> 8);
     small[b] = (b & 1) | (min(x, y) << 1) | (max(x, y) << 8);
   }
   init(4, 0);
 
-  for (int s = 0; s <= 13; s++) {
+  for (int s = 0; s <= stock; s++) {
     for (int i = 0; i < 32768; i++)
       if (i == small[i] && load(i) <= s)
         for (int j = i; j < 32768; j++)
@@ -101,16 +102,16 @@ void make() {
     for (int k = 0; k < 31; k++)
       if ((b & deps[k]) == deps[k]) {
         U y = canon(4, b ^ (1ULL << k));
-        if (load(y) <= 13)
+        if (load(y) <= stock)
           adj[i].push_back(ids.at(y));
       }
     sort(adj[i].begin(), adj[i].end());
     adj[i].erase(unique(adj[i].begin(), adj[i].end()), adj[i].end());
   }
   for (int b = 0; b <= 1; b++)
-    for (int i = 0; 2 * load(nodes[i]) + b <= 13; i++) {
+    for (int i = 0; 2 * load(nodes[i]) + b <= stock; i++) {
       off[b].push_back(size5);
-      size5 += len[13 - b - load(nodes[i])] - i;
+      size5 += len[stock - b - load(nodes[i])] - i;
     }
   cerr << "size " << size5 << " " << nodes.size() << endl;
 }
@@ -213,18 +214,25 @@ pair<int, int> cheapest(int n, const D &a, const D &b) {
     throw logic_error("no match");
   return best;
 }
-int main() {
-  make();
-  D out13 = reach(13), back12 = reach(12);
+int main(int argc, char **argv) {
+  if (argc > 2 || (argc == 2 && string(argv[1]) != "13" && string(argv[1]) != "14")) {
+    cerr << "expected 13 or 14 places" << endl;
+    return 2;
+  }
+  int stock = argc == 1 ? 13 : stoi(argv[1]);
+  make(stock);
+  // R pauses leaving eleven free. L pauses with four down, then
+  // R leaves eight free. Finish L with five, then R with all but
+  // the last place. Each homeward allowance is one smaller.
+  int first = stock - 11, second = stock - 8;
+  D out = reach(stock), back = reach(stock - 1);
   D out11 = reach(11), back10 = reach(10);
-  // R pauses at two. L pauses at four. R pauses again at five.
-  // Finish L with five down, then R with seven. The return uses
-  // these allowances minus the single place taken by the top.
-  D right9 = reach(9, &out13, 2), right8 = reach(8, &back12, 2);
+  D mid = reach(stock - 4, &out, first), midBack = reach(stock - 5, &back, first);
   D leftOut = reach(8, &out11, 4), leftBack = reach(7, &back10, 4);
-  D rightOut = reach(8, &right9, 5), rightBack = reach(7, &right8, 5);
+  D rightOut = reach(stock - 5, &mid, second);
+  D rightBack = reach(stock - 6, &midBack, second);
   auto left = cheapest(5, leftOut, leftBack),
-       right = cheapest(7, rightOut, rightBack);
+       right = cheapest(stock - 6, rightOut, rightBack);
   fill(deps, deps + 63, 0);
   init(5, 0);
   U w = value(dec(left.second)), z = w;
@@ -235,10 +243,11 @@ int main() {
     throw logic_error("left not clean");
   w = z = value(dec(right.second));
   assign_heap(5, 0, 2);
-  auto r3 = undo(w, rightOut, 8, &right9, 5),
-       r2 = undo(w, right9, 9, &out13, 2), r1 = undo(w, out13, 13);
-  auto rb3 = undo(z, rightBack, 7, &right8, 5),
-       rb2 = undo(z, right8, 8, &back12, 2), rb1 = undo(z, back12, 12);
+  auto r3 = undo(w, rightOut, stock - 5, &mid, second),
+       r2 = undo(w, mid, stock - 4, &out, first), r1 = undo(w, out, stock);
+  auto rb3 = undo(z, rightBack, stock - 6, &midBack, second),
+       rb2 = undo(z, midBack, stock - 5, &back, first),
+       rb1 = undo(z, back, stock - 1);
   if (w || z)
     throw logic_error("right not clean");
   for (auto v : {&r1, &l1, &r2, &l2, &r3})
@@ -255,7 +264,7 @@ int main() {
         throw logic_error("missing child");
       occupied[v] = !occupied[v];
       down += occupied[v] ? 1 : -1;
-      if (down > 13)
+      if (down > stock)
         throw logic_error("too many pennies");
       steps++;
       cout << v << " ";

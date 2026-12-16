@@ -17,7 +17,7 @@ FLOORS = ROOT / "monograph/checks/ch22_tree_floors.v"
 def main():
     with TemporaryDirectory(prefix="sharing-") as work:
         build_meter(work)
-        sources = ((FLOORS, 8), (HERE / "Thirteen.v", 2), (HERE / "Weave.v", 3))
+        sources = ((FLOORS, 8), (HERE / "Thirteen.v", 3), (HERE / "Weave.v", 3))
         for source, count in sources:
             copyfile(source, Path(work) / source.name)
             print("Checking", source.name, flush=True)
@@ -27,7 +27,7 @@ def main():
                 raise RuntimeError(f"{source.name} unexpected assumptions report\n{proof.stdout}")
         run(["coqchk", "-bytecode-compiler", "yes", "-silent", *(source.stem for source, _ in sources)],
             cwd=work, check=True)
-    print("Checked the sharing test and clean plays of 685 and 667 moves in 13 slots.")
+    print("Checked the sharing test and clean plays of 685 and 667 moves in 13 slots and 611 in 14.")
 
 
 if __name__ == "__main__":

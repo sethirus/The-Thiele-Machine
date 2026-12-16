@@ -68,20 +68,23 @@ def test_height_five_checked_clocks(clock, stock, expected):
     assert run(clock, 5, stock, 4) == str(expected)
 
 
-@pytest.mark.parametrize("args", [("6", "14", "4"), ("3", "4", "4"),
+@pytest.mark.parametrize("args", [("6", "15", "4"), ("6", "14", "8"), ("3", "4", "4"),
                                   ("3", "5", "0"), ("6j", "10", "4")])
 def test_unsupported(clock, args):
     assert subprocess.run([clock, *args], capture_output=True).returncode != 0
 
 
 @pytest.mark.per_test_timeout(20 * 60)
-def test_thirteen_place_lower_bound(clock):
+@pytest.mark.parametrize("stock,width,bills,offers", [
+    (13, 5, [713, 671, 675, 667, 667, 667], 14058017),
+    (14, 7, [679, 631, 617, 615, 611, 613], 44409519),
+])
+def test_last_placement_bound(clock, stock, width, bills, offers):
     """Rebuild the complete table and run the independent inequalities."""
-    result = subprocess.run([clock, "6", "13", "5", "--audit"], capture_output=True,
+    result = subprocess.run([clock, "6", str(stock), str(width), "--audit"], capture_output=True,
                             text=True, check=True, timeout=19 * 60)
-    bills = [713, 671, 675, 667, 667, 667]
     assert result.stdout.splitlines() == [
-        *(f"load {i} {t}" for i, t in enumerate(bills, 1)), "lower 667"]
+        *(f"load {i} {t}" for i, t in enumerate(bills, 1)), f"lower {min(bills)}"]
     book = (SOURCE.parents[3] / "monograph/sharing.tex").read_text()
     assert "moves&" + "&".join(map(str, bills)) in book.splitlines()
     rows = result.stderr.splitlines()
@@ -89,5 +92,5 @@ def test_thirteen_place_lower_bound(clock):
         h, cells, cards, edges = map(int, row.split()[1::2])
         assert h == height
         assert f"{h} & {cells:,} & {cards:,} & {edges:,}" in book
-    assert rows[5:] == ["retained offers 14058017", "checked cards, offers and conflicts"]
-    assert "14,058,017 surviving offers" in book
+    assert rows[5:] == [f"retained offers {offers}", "checked cards, offers and conflicts"]
+    assert f"{offers:,} surviving offers" in book

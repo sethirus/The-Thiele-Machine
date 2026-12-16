@@ -1,4 +1,4 @@
-# The thirteenth penny at height six
+# The thirteenth and fourteenth pennies at height six
 
 With no marks, the job is to go from an empty 127-place binary tree
 to the root alone. The earlier 685-move solution leaves two pennies on
@@ -9,9 +9,16 @@ more moves, with one place now occupied permanently.
 
 The printed [eleven turns](../../../monograph/sharing.tex) and
 [Thirteen.eleven_turns](checked/Thirteen.v) give an upper witness
-without relying on the search. The lower calculation gives the same
-number. **The 667 lower bound is computational and awaits a Coq
-certificate.** No all-height comparison follows from this example.
+without relying on the search. Try leaving 12 occupied on the first turn. With fourteen pennies,
+the same 399 moves in the middle still work, since they never touch
+that place. Replace the opening 132 moves with 103 and the last 136
+with 109. [Thirteen.keep_twelve](checked/Thirteen.v) checks the
+611 moves, including the top at 298.
+
+The lower calculations match both walks. **Both lower tables await
+Coq certification.** The savings from the twelfth through fourteenth
+pennies are 60, 56 and 56 by this calculation. This resolves the two
+local comparisons computationally. It leaves the general question open.
 
 ## Replay
 
@@ -32,6 +39,7 @@ g++ -std=c++17 -O3 research/uncomputation/tree_clock_tools/slot_bound.cpp -o /tm
 /tmp/slot_bound 6 11 4 --audit
 /tmp/slot_bound 6 12 4 --audit
 /tmp/slot_bound 6 13 5 --audit
+/tmp/slot_bound 6 14 7 --audit
 ```
 
 Arguments are height, supply and number of peak entries retained. An
@@ -44,6 +52,7 @@ particular, retaining too few peaks can give a price nobody can pay.
 |11|4|871, 787, 783, 787, 797|783|
 |12|4|777, 727, 723, 723, 723|723|
 |13|5|713, 671, 675, 667, 667, 667|667|
+|14|7|679, 631, 617, 615, 611, 613|611|
 
 The eleven-slot fifth entry is a bound for this particular grouping.
 The existing [eleven-slot replay](checked/check_eleven.py) uses a
@@ -51,6 +60,13 @@ different grouping and gets 795 there. Both give 783 overall. At
 thirteen, keeping six peaks gives 713, 671, 675, 667, 667, 671.
 Changing the discount can change individual entries even when the
 overall minimum stays the same.
+
+At fourteen places a five-peak calculation gives only 589, and six
+peaks give 607. Seven suffice. The half-tree has 33,699,169 positions
+before grouping, 258,191 cards, 2,833,574 directed exits and 44,409,519
+surviving offers. Round each present peak up to at least six and
+subtract seven on the way out and six on the return, clipping at zero.
+The lowest price has five pennies on one side and eight on the other.
 
 ## What the second pass checks
 
@@ -85,12 +101,13 @@ finite lower table to the kernel remains part of TREE-SLOT.
 ## Finding the route again
 
 The route finder uses more memory than replaying the printed moves.
-Allow about 10 GiB. It prints eleven lines in heap numbering with
+Allow about 10 GiB at thirteen places and 18 GiB at fourteen. It prints eleven lines in heap numbering with
 the length and progress reports on standard error.
 
 ```sh
 g++ -O3 -std=c++17 research/uncomputation/tree_clock_tools/slot_walk.cpp -o /tmp/slot_walk
-/tmp/slot_walk
+/tmp/slot_walk 13
+/tmp/slot_walk 14
 ```
 
 The search fixes a pattern of pauses. The right branch can use all
@@ -101,8 +118,13 @@ up to four. Return to the right and pause at up to five. Finish
 the left with five, then the right with seven. Repeat the search
 from empty with one fewer place at each stage for the trip home.
 
+With fourteen places the right branch gets fourteen, ten and nine
+on the outward trip. Pause with at most three down, then at most six.
+End with eight. The left keeps the old allowances. The branch index has
+841,128,526 positions built from 1,234,999 smaller shapes.
+
 Within each 63-place branch, enumerate boards up to child exchanges.
-The 873,744 possible smaller subtree shapes give 322,215,124 indexed
+At thirteen places, the 873,744 possible smaller subtree shapes give 322,215,124 indexed
 positions including unreachable ones. Each change of allowance seeds
 the next search with every permitted pause at its actual arrival cost.
 Select a common endpoint for the two directions on each side by minimizing

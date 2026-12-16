@@ -114,3 +114,32 @@ Proof.
  split; [apply alone_check; vm_compute; reflexivity|reflexivity].
 Qed.
 Print Assumptions eleven_turns.
+
+(* In fourteen places keep the same 399 moves between the two new turns. *)
+Definition first14 : list nat := [
+  118; 117; 58; 116; 115; 57; 28; 114; 113; 56; 112; 111; 55; 111; 27; 13;
+  28; 58; 118; 117; 57; 116; 115; 27; 56; 114; 113; 111; 55; 112; 111; 110;
+  109; 54; 108; 107; 53; 26; 106; 105; 52; 104; 103; 51; 104; 103; 25; 12;
+  26; 54; 110; 109; 53; 108; 107; 25; 52; 106; 105; 104; 103; 51; 104; 103;
+  102; 101; 50; 100; 99; 98; 97; 48; 96; 95; 47; 23; 48; 49; 97; 24;
+  96; 95; 11; 5; 11; 24; 50; 102; 101; 49; 100; 99; 97; 48; 23; 48;
+  98; 97; 96; 95; 47; 96; 95].
+Definition last14 : list nat := [
+  95; 96; 47; 95; 96; 97; 98; 48; 23; 48; 97; 98; 99; 100; 49; 101;
+  102; 50; 24; 11; 5; 11; 95; 96; 24; 97; 49; 98; 99; 48; 23; 47;
+  95; 96; 48; 97; 98; 100; 50; 101; 102; 103; 104; 51; 103; 104; 105; 106;
+  52; 25; 52; 107; 108; 53; 109; 110; 54; 26; 12; 103; 26; 104; 53; 52;
+  25; 51; 103; 104; 52; 105; 106; 107; 108; 54; 109; 110; 111; 112; 55; 111;
+  112; 113; 114; 56; 27; 115; 116; 57; 117; 118; 58; 28; 13; 27; 111; 112;
+  55; 111; 112; 56; 113; 114; 28; 57; 115; 116; 58; 117; 118].
+Definition with_fourteen := first14 ++ firstn 399 (skipn 132 turns) ++ last14.
+
+Theorem keep_twelve :
+ legal (tree_size 6) (heap_kids (tree_size 6)) 14 empty with_fourteen /\
+ (forall u, u < tree_size 6 -> (run empty with_fourteen u = true <-> u = 0)) /\
+ length with_fourteen = 611.
+Proof.
+ split; [apply legalb_sound; vm_compute; reflexivity|].
+ split; [apply alone_check; vm_compute; reflexivity|reflexivity].
+Qed.
+Print Assumptions keep_twelve.
