@@ -1,8 +1,8 @@
 # Review after the 78-item checkpoint
 
 The starting revision was f60d3aa. Of the 78 reviews then outstanding,
-26 now have registered checks. The strict rate test, spectral formula, polynomial factor and pole rule add four statements with their own replays. The whole-call proof, the split at stock h + 3, the binary chain and the marked clocks add four reviews. The fastest clean bound adds one more. The exact width for two readings adds one review. The register contains 761 obligations.
-Of these, 709 have checks and 52 remain open. These are review counts.
+26 now have registered checks. The strict rate test, spectral formula, polynomial factor and pole rule add four statements with their own replays. The whole-call proof, the split at stock h + 3, the binary chain and the marked clocks add four reviews. The fastest clean bound adds one more. The exact width for two readings adds one review. The timed visit adds one more. The register contains 762 obligations.
+Of these, 710 have checks and 52 remain open. These are review counts.
 Several reviews can depend on the same result. The current list always
 comes from `make closure-status`. The hard gate remains
 `make closure` and requires every replay.
@@ -24,6 +24,7 @@ comes from `make closure-status`. The hard gate remains
 | turing | Configuration versus observation, stuck states and the scope of the physical hypothesis. |
 | L-91s, L-91t | [Both echo rates](../research/frame/collective_rate.md#from-the-physical-wash-to-both-limits) from the full fixed-port update, including the joint history and the trace distance test. Independent comparison remains under ADVANCE. |
 | Paper, thm:thresholds | [All 18 minimum stocks](../research/uncomputation/tree_clock_tools/checked/Printed.v) on numbered trees through height nine, with both endpoints and lower exclusions. |
+| TREE-PREFIX | [All heights](../monograph/tree_handoff.tex) for the prefix in tree-poly (iii), including the exact spare test. For every numbered clean parent play there is a shorter visit with two fewer places. Every visit gives a clean parent in less than six times its length. Smallest stocks differ by two. |
 | TREE-ACROSS | [Deadline equivalence](../research/uncomputation/tree_clock_tools/checked/Across.v) at stock h + 3 for every h ≥ 7. T21 identifies this as the least stock through 132. TREE-SEVEN already proves 1,534 moves in ten places. |
 | last-penny-reading | [The complete search](../research/uncomputation/tree_marks/census.md) gives no visit at height seven with nine places and one mark. At height six the check separates eight places for the visit from nine for the clean finish. It depends on the formal price theorem and the printed play checks. |
 | MARK-GROWTH | [Two stock counterexamples and uniform bounds](../research/uncomputation/tree_marks/speed.md) for the fastest clean price, including the smallest feasible stock. [Ordered cuts](../research/uncomputation/tree_marks/cut_price.md) give exact minima of 15 and 16 in the two examples. |
@@ -60,8 +61,8 @@ proof may already have partial constructions or supporting calculations.
 | MIX | The bounded reach and distance replays leave the zero-erasure asymptotic clean clock unresolved. |
 | ALG-TREE | Prove optimality or tighten the advertised three-bit schedules under the identical algebraic instruction set, including borrowed contents. Whole calls are settled. [Three borrowed bits with Boolean updates](../research/uncomputation/algebraic/three_reads.md) now need at least 24 moves at height two. The upper bound is 36. |
 | HEAT | The conditional results and dome replay do not verify each experimental premise. Reconcile L-73g at original precision, including work versus heat and feedback. |
-| wide-room | Validate the unrestricted persistent-space citation for both the tree and triangle and the conversion to visit space beyond the new T21 range. |
-| tree-poly, tree-poly-reading | Check that least-space identification and the source's exact question, then bind the prefix with a spare at the specified non-jump heights to the timed recursion. |
+| wide-room | Validate the unrestricted persistent-space citation for both the tree and triangle at all heights. TREE-PREFIX supplies the conversion to visit space. |
+| tree-poly, tree-poly-reading | Check that least-space identification and the source's exact question, including the year and model. TREE-PREFIX checks the timed prefix and spare. |
 | wide-numbers | [Fifty labelled grid searches](../research/uncomputation/decomposition/graphs/grid_clock.md) now cover both endpoints through height or side six. Reconcile the tree and least-space dependencies with the full printed remark. |
 | hard | [Visit reduction](../research/frame/visit_reduction.md) transfers persistent hardness to unrestricted visiting. Check the original two-input, one-sink reductions and their endpoints. |
 | thesis-consequences | Follow the conditional product, shift and heat claims through their hypotheses and verify the named collapse equations under the same notion of a closed system. |

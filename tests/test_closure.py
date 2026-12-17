@@ -2458,3 +2458,24 @@ def test_chain_comparisons_require_all_endpoints_and_the_actual_gate_checks(tmp_
         gate.replay_two_reads(tmp_path)
     with pytest.raises(ValueError, match="word proof"):
         review.replay(tmp_path)
+
+
+@pytest.mark.parametrize("edition", [gate.BOOK, gate.SPEC])
+@pytest.mark.parametrize("copies", [0, 2])
+def test_timed_visit_needs_one_proof_in_each_edition(tmp_path, edition, copies):
+    (tmp_path / "monograph").mkdir()
+    for path in (gate.BOOK, gate.SPEC):
+        (tmp_path / path).write_text("\\input{tree_handoff.tex}\n" * (copies if path == edition else 1))
+    with pytest.raises(ValueError, match="missing timed visit proof"):
+        gate.REVIEWS["TREE-PREFIX"].replay(tmp_path)
+
+
+@pytest.mark.parametrize("label", ["wide-room", "tree-poly"])
+def test_visit_conversion_cannot_certify_unrestricted_minima(label):
+    key = "X:thiele_machine_math_spec:spec:" + label
+    items = gate.inventory(gate.ROOT)
+    visit = gate.REVIEWS["TREE-PREFIX"]
+    attempt = replace(visit, scope_digest=gate.digest(items[key].scope),
+                      requires=("TREE-PREFIX",))
+    with pytest.raises(ValueError, match="distinct supporting evidence"):
+        gate.validate(gate.ROOT, items, {"TREE-PREFIX": visit, key: attempt})

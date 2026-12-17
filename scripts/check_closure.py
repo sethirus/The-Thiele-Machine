@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "5475c6a3761729d04725b4c740914928ad1d7a3504ff0c95e27fcd34a2086f49"
+INVENTORY_DIGEST = "efc700a2452bb04d51273a8aa4fe277a9a15cdc4f34626333f308c08c9563ae9"
 
 
 @dataclass(frozen=True)
@@ -1156,6 +1156,14 @@ def replay_tree_spare(root: Path) -> str:
     return "TREE-SPARE"
 
 
+def replay_timed_visit(root: Path) -> str:
+    for edition in (BOOK, SPEC):
+        if (root / edition).read_text().splitlines().count(r"\input{tree_handoff.tex}") != 1:
+            raise ValueError("missing timed visit proof in " + edition)
+    room_cases(root, "tests/test_timed_visit.py")
+    return "TREE-PREFIX"
+
+
 def replay_tree_across(root: Path) -> str:
     command = root / "research/uncomputation/tree_clock_tools/checked/check_across.py"
     subprocess.run([sys.executable, str(command)], cwd=root, check=True)
@@ -1350,8 +1358,8 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "621c88634faecb7e5ee2fdf7527f594d57c575f8d6561ea4af0cac03f71bacb6",
-    SPEC: "79525f5bd82e6473ed8c8335ac80702273f94bf2523d15181a94f4f1c26fbcfa",
+    BOOK: "74ab2bd6a9e1733460993e4f2cd7601410f21db87d4a630e85498b75c3250a1f",
+    SPEC: "898e8b419387ce3333d068b75c22c2bf6f46ea564796123cbffb32df2782c268",
     MAP: "5c0e07fd6a7c8e206e534338e55e765e9ad7e6b510d760efd255ccd396137fb0",
 }
 
@@ -5532,6 +5540,29 @@ REVIEWS = {
         replay_algebraic_chain,
         requires=("BINARY-CHAIN", "TWO-READS", "L-T14", "L-T18", "TOUR"),
     ),
+    "TREE-PREFIX": Review(
+        "5d980a69ac089f16c826295f2dd219d37895319c54bbffbf91ccdccddf1d05b7",
+        {
+            **WRITTEN,
+            "monograph/tree_handoff.tex": "0ef590da9deaf5f8bae4e2dbce61152b16ebcc6aab1a5ad94c6de702992533d8",
+            "monograph/checks/ch22_tree_walk.v": "a08d36aad81046af0aca35dbbf0d80ea423d37f6024d1a71bd9c31003ad71926",
+            "monograph/checks/ch22_tree_floors.v": "2599d58d7119f8b8617035878b4546a8ea46205315a6cb69a474b27666e7a09a",
+            "coq/kernel/nfi/UniversalCertificationCost.v": "77e044962562770fe1c5dbc417aacd21d810962c05c468d859d7148a014889cf",
+            "tests/test_timed_visit.py": "82d533a7867a360451880b69ed673a18dacd4c982304a794b1bc22892975a8af",
+            "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
+            "research/uncomputation/tree_clock_tools/checked/TimedVisit.v": "b1e546c18dba9b92aecd2730fa46a4c315d5a56541996af16102523e3a5a9280",
+            "research/uncomputation/tree_clock_tools/checked/TreeView.v": "6c5e680d6776a137ea74c59969a451b4dc570964945634dfe5014cd13563d15f",
+            "research/uncomputation/tree_clock_tools/checked/Fold.v": "aa67bb1c26ee22d9e76d8983118bd0c5dc05950879500c91123576be264cbaac",
+            "research/uncomputation/tree_clock_tools/checked/Crossing.v": "a419bb4f3c381ba0585548893f90b47454117137fad9f2c6ca97db33c93988cf",
+            "research/uncomputation/tree_clock_tools/checked/Recover.v": "eb1b384862bba956bbc4cafcfb9cd4030dc80d9487579bcf79519593d98c9b0a",
+            "research/uncomputation/tree_clock_tools/checked/Watch.v": "341f3dd305bcbf530f49d15062020c755851252076b06ea51dd755400443abf3",
+            "research/uncomputation/tree_clock_tools/checked/Exchange.v": "b94245b180748ea749657b8dc64491732215c23d99187602cd2469f876e4a378",
+            "research/uncomputation/tree_clock_tools/checked/ParentVisit.v": "c45d1b9b7b572b348e86e9e700bbe39ed492c627eedc7a83fd9c2370324d07db",
+            "research/uncomputation/tree_clock_tools/checked/certification.py": "979e8db47999930437d1b62a3cb4cde885760282a8227cc24331382330caea67",
+            "research/uncomputation/tree_clock_tools/checked/check_ten.py": "a0fae34ff68c389d0fc9d4c05ee4ec71eda9728b096058289780b5f6a4c43393",
+        },
+        replay_timed_visit,
+    ),
     "TREE-ACROSS": Review(
         "4cab7ad7221d2ce23b011570f31fdc07db082c740deff560890a9d05882a12cb",
         {
@@ -5556,6 +5587,8 @@ REVIEWS = {
 RESEARCH_DEPENDENCIES = {
     PAPER_THRESHOLDS: {"TREE-PLAN"},
     "TREE-ACROSS": {"L-T21"},
+    "X:thiele_machine_math_spec:spec:wide-room": {"TREE-PREFIX"},
+    "X:thiele_machine_math_spec:spec:tree-poly": {"TREE-PREFIX"},
     "ALG-CHAIN": {"BINARY-CHAIN", "TWO-READS", "L-T14", "L-T18", "TOUR"},
     "MARK-CLOCK": {CENSUS},
     "MARK-DATA": {"MARK-CLOCK"},

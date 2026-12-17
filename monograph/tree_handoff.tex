@@ -1,0 +1,62 @@
+\paragraph{On which visits is every penny down?}
+Suppose we want to reach the root and stop there. We can leave
+pennies anywhere else on the board. Try heights 131, 132 and 133.
+For the walk below, the numbers of pennies left in your hand are
+one, zero and 136. How can the last jump be so large?
+
+Use the foot the clean walk would choose for a tree one storey
+\emph{taller}. Call its height $k$. Write $d=\Delta(h+1)-1$ for
+the number of changes of foot through that taller height. We have
+$h+d$ pennies. Follow the right edge down $n=h-k$ links, leaving
+one clean left root beside each link. Finish the foot cleanly too.
+This leaves $n+1$ down. Each left job at depth $i$ has $i-1$ pennies
+tied up above it and needs at most $h-i+d+1$ of its own. The foot
+needs $k+d$, since its own change count is $d-1$.
+
+Now climb the $n$ links back up. Take the largest power of two that
+fits in the distance left. Climb that stretch cleanly, keep its last
+penny and repeat. A stretch of $2^j$ costs $3^j$ ticks and uses
+$j+1$ places. Each new exponent is smaller, so each penny you keep
+can come from the places just released. Set
+$q=\lceil\log_2(n+1)\rceil$. The climb needs at most $q$ places
+and takes at most $(3^q-1)/2$ ticks. Even for $n=0$ this works.
+Since $q\le h$, the climb costs less than the $t(h)$ ticks for the
+one left job we omitted from the taller walk. We reach the root in
+less than half the time of that walk.
+
+Each one in the binary expansion of $n$ leaves one penny on the
+climb. There were $k+d-1$ available, and the threshold rule gives
+$n\le 2^{k+d-1}-1$. All those places fill exactly when equality
+holds, that is, when $h+1$ is itself a threshold. At 131 the foot
+is five and 126 has six ones. At 132 the same foot leaves 127 links
+and seven ones. At 133 the foot is the entire tree, with no links
+left to climb. This counts the pennies at the finish of this walk.
+It makes no claim that a different walk must leave as many down.
+
+\paragraph{Why does going up one storey cost two more pennies?}
+For any $h$ and $s$, we can visit a tree of height $h$ in $s$
+places exactly when we can leave the root alone on a tree of height
+$h+1$ in $s+2$ places, without marks. Here is a timed version of the
+space conversion in Kr\'a\v{l}ovi\v{c}'s Lemma 4.3.
+
+Suppose a visit takes $t$ moves. On the left, do the visit and play
+it backwards, skipping every move at its root on the way back. All
+moves below it still work. The root stays down, costing at most one
+extra place. At least one move was skipped, so this takes at most
+$2t-1$ moves. With that one penny waiting, do the visit on the right.
+Place the new root. Reverse the right visit with the two roots above
+and beside it held, then reverse the entire left job with just the
+new root held. We used at most $s+2$ places and
+$2(2t-1)+2t+1=6t-1$ moves.
+
+Conversely, play a clean finish backwards from the lone root. Just
+before we first lift it both children must be down. Up to that instant
+the two branches together have only $s+1$ places. Go back to the last
+instant at which either branch was empty. Pick a branch then empty.
+The other one is occupied throughout the remaining stretch, since
+only one move happens at a time. The picked branch can therefore
+reach its root in $s$ places starting empty. Its moves take strictly
+less time than the whole clean play, which also has to lift the top.
+Even two places cannot suffice for the clean play since both children
+must be held at the placement. This gives the exact difference of two
+in the least stocks. It does not identify the fastest walk.
