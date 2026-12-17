@@ -84,7 +84,9 @@ cost enters a subtraction.
 
 These are finite search results. The check of the earlier prefixes
 and the comparison with the two child clocks use separate records.
-The longer rerun by mark budget is a further check. Neither the
+The independent run by mark budget reproduced all nine height-five
+rows at stock 12 byte for byte, including the counts for each load.
+The height-six extension still needs that comparison. Neither the
 searches nor the conditional theorem settle all heights or stocks.
 
 ## What to replay

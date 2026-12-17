@@ -1218,7 +1218,11 @@ actual grid and checks all 3,106 twelve-place addresses. Its conclusion
 requires the price comparison alone for each of the 40 correction lists.
 [Address11](checked/Address11.v) gives the corresponding implication for
 the indexed requests. The large replay generates a proof for each of
-the 66 lists and checks them together in Locations11. Run the first
+the 66 lists and checks them together in Locations11. The full
+eleven-place run passed coqc and coqchk, including all 1,073,693
+requests. This settles the address equalities under child swaps.
+Each price comparison still needs the labels at those addresses.
+Run the first
 two commands below to check the prices independently from the C++
 search. The last two rebuild the much larger kernel checks, one stock
 at a time. Use the exports above, keeping the temporary directory.
