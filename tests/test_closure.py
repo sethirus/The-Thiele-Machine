@@ -2702,3 +2702,30 @@ def test_tree_source_rejects_a_substituted_edition():
     for _, _, _, digest, anchors in SOURCES:
         with pytest.raises(ValueError, match="Wrong edition"):
             scan(b"unverified page", digest, anchors)
+
+
+def test_split_one_mark_replays_in_both_editions_and_leaves_exact_question_open(tmp_path, monkeypatch):
+    review = gate.REVIEWS["MARK-ONE"]
+    assert gate.MARKS + "FirstSplit.v" in review.files
+    assert "monograph/separate_jobs.tex" in review.files
+    assert "tests/test_one_more_mark.py" in review.files
+    assert "MARK-SPLIT" in review.requires
+    assert "MARK-ONE" in gate.RESEARCH_DEPENDENCIES["MARK-BLOCK"]
+    calls = []
+    monkeypatch.setattr(gate, "check_mark_proofs", lambda root, args: calls.append(args))
+    monkeypatch.setattr(gate, "room_cases", lambda root, name: calls.append(name))
+    for edition in (gate.BOOK, gate.SPEC):
+        target = tmp_path / edition
+        target.parent.mkdir(exist_ok=True)
+        target.write_text((gate.ROOT / edition).read_text())
+    assert review.replay(tmp_path) == "MARK-ONE"
+    assert calls == [(("FirstSplit.v", 6),), "tests/test_one_more_mark.py"]
+    for edition in (gate.BOOK, gate.SPEC):
+        target = tmp_path / edition
+        text = target.read_text()
+        for copies in (0, 2):
+            line = r"\input{separate_jobs.tex}"
+            target.write_text(text.replace(line, "\n".join([line] * copies)))
+            with pytest.raises(ValueError, match="missing split bound"):
+                review.replay(tmp_path)
+        target.write_text(text)

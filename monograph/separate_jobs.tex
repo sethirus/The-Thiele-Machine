@@ -1,0 +1,28 @@
+\paragraph{How much can taking turns save?}
+Let the clock run longer. A place can now be filled twice. Give
+me any play that leaves just the root, on a complete tree of height
+at least two. I can finish one half first, in the same room, by the
+same deadline, with at most one extra mark.
+
+Stop just before the last placement of the root. Look back to the
+last time either half was empty. Call that half the right and forget
+its earlier work. From then until the turn the left always held at
+least one penny. After the turn the root itself stays down. So the
+right can do all its remaining work with one place held out.
+
+Do the left first. Follow its moves up to the turn. Then follow its
+moves after the turn, skipping every move on its own top. Keep that
+penny in the place the parent would have taken. No lower move needs
+it. This leaves the left top alone. We saved at least one move,
+since originally that penny came off.
+
+Now play the right to the turn. Both tops fit beside the parent
+because they did before. Place the parent, pay to lift the left
+top and finish the right. The lift uses the move we saved. If a
+skipped lift cost a mark, it pays for this one too.
+
+So at any attainable deadline the least bill for this order equals
+the least unrestricted bill or exceeds it by one. With room for the
+whole tree the unrestricted bill is zero and this particular order
+insists on a paid lift. Can the extra mark ever be necessary when
+the unrestricted minimum is already positive?

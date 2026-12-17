@@ -15,6 +15,35 @@ The active Coq project (`coq/_CoqProject`) is the source of truth for the formal
 
 These theorems establish only the propositions stated by their types. A model of an external system covers the model only; the deployed system is outside it.
 
+## Proof files beside the book
+
+Run `python -m scripts.proof_links --list` to trace each Coq and Lean source
+under `monograph/checks` and `research` to review IDs. A dependency is a
+file whose digest a review checks. A supplement gives a related example
+or supports work still under review. Only the individual statements in
+the proof and its hypotheses determine what it establishes. Neither
+type of link certifies every sentence in a file.
+
+Use `python -m scripts.proof_links --replay` for six supplementary Coq
+files. The three opening examples deal with finite probability weights,
+whole-number entropy inequalities and a particular two-bit rotation.
+A correlated start can make both parts individually more predictable.
+The example permits reopening. It therefore respects the restriction
+in Claim 91 on a unitary that preserves the entire shut subspace.
+The other three files prove the landing-pile characterization in 51b,
+the motions on the dome in 83 and a conditional exclusion used for T26.
+The exclusion still needs the numbered table to pass its check.
+
+The research supplements have separate replays for the
+[one-bath cycle](../research/frame/one_bath.md),
+[whole reserve](../research/frame/growth/two_wheel.md),
+[visit reduction](../research/frame/visit_reduction.md),
+[price comparisons](../research/uncomputation/tree_marks/marginal.md)
+and [board addresses and prices](../research/uncomputation/tree_clock_tools/README.md).
+The Lean book entry point collects imports for BUILD.
+COVERAGE also requires a claim-by-claim reading of the surrounding
+prose, data, assumptions, and code.
+
 ## Executable verification
 
 The repository runs source-level probes, dependency-enabled `coqchk` over every module of the project, the assumption receipt, the Inquisitor proof audit, the kernel-conversion vacuity audit, and the Python test suite. These establish reproducibility and the behavior of the tested finite cases. They do not extrapolate finite traces to all states or all executions.

@@ -1,9 +1,9 @@
 # Review after the 78-item checkpoint
 
 The starting revision was f60d3aa. Of the 78 reviews then outstanding,
-40 now have registered checks. The register also tracks 22 additional
-results separately. It contains 773 obligations.
-Of these, 734 have checks and 39 remain open. These are review counts.
+40 now have registered checks. The register also tracks 23 additional
+results separately. It contains 774 obligations.
+Of these, 735 have checks and 39 remain open. These are review counts.
 Several reviews can depend on the same result. The current list always
 comes from `make closure-status`. The hard gate remains
 `make closure` and requires every replay.
@@ -13,6 +13,25 @@ comes from `make closure-status`. The hard gate remains
 [Original requirements](../PROJECT_INDEX.md#tier-1)
 
 ## Newly registered
+
+[MARK-ONE](../monograph/separate_jobs.tex) measures what interleaving
+can save at an arbitrary deadline on a complete tree of height at least
+two. Splitting the jobs uses the same stock and costs at most one extra
+paid lift. The [Coq proof](../research/uncomputation/tree_marks/FirstSplit.v)
+goes both ways between the numbered moves and the two jobs. The split
+requires one paid lift even when unrestricted cleanup is free.
+The clean rebuild and coqchk checked all six proof reports. I checked
+the layout on book pages 801–802 and specification pages 262–263.
+Text reflows through 851 and 290 respectively. The book's reference
+on page 398 now points to 810. Both paper layouts are unchanged.
+
+[COVERAGE](ASSURANCE.md#proof-files-beside-the-book) now maps 742
+Coq and Lean sources in the book and research directories. At this
+revision 724 occur in review file lists. The remaining 18 have explicit
+links to related reviews. A separate rebuild and coqchk verified the six
+companion files beside the book with 146 closed assumption reports.
+This identifies files to inspect. It cannot establish complete
+statement coverage.
 
 [PRICE](../research/pointer/paid/README.md) tested the revised second
 prediction in two controlled matches under the prior registration at
@@ -151,7 +170,7 @@ checked together at 2fa4c7f. The rest of PRINT remains open.
 | L-T35, tree-floors | Complete T35-DIST and replay the combined dependencies against the updated statements. |
 | TREE-SLOT | The [finite searches](../research/uncomputation/tree_clock_tools/slot_bound.md) match the height-six witnesses at stocks 13 through 16. [The visit threshold](../research/uncomputation/tree_clock_tools/slot_bound.md#one-peak-is-enough) gives at least 477 at stock 17 and an exact 473 at stock 18, settling CV at 17. The [third search at 17](../research/uncomputation/tree_clock_tools/slot_bound.md#the-clock-at-seventeen) reaches 483, matching the five-loan schedule. This gives successive savings of 46, 28, 10 and 4. Certify the finite numerical floors and resolve the remaining CM and CV inequalities. |
 | TREE-CLEAN | Establish the optimum in minimum space, the two-switch alternatives on exceptional boards and the resulting exponent. |
-| MARK-BLOCK | [The visit criterion and three failures](../research/uncomputation/tree_marks/turns.md) are checked. MARK-SPLIT proves the clean decomposition at 2N−1 moves. MARK-WIDE covers all budgets with s ≥ 2^(h−1)+1 and h ≥ 4, plus equality s = 2^(h−1) from height five. Settle the remaining cases requiring repeated placements. |
+| MARK-BLOCK | [The visit criterion and three failures](../research/uncomputation/tree_marks/turns.md) are checked. MARK-SPLIT proves the clean decomposition at 2N−1 moves. MARK-WIDE covers all budgets with s ≥ 2^(h−1)+1 and h ≥ 4, plus equality s = 2^(h−1) from height five. MARK-ONE bounds the extra cost by one at any deadline. Settle equality when repeated placements are needed and the minimum bill is positive. |
 | MARK-SPEED | The two exact stock predictions fail and the order of growth is proved. [The endpoint comparison](../research/uncomputation/tree_marks/marginal.md) only needs split optima at the outer budgets. The time-ordered searches reach both counting floors at all 46 measured stocks. The independent budget-ordered replay agrees on all nine height-five rows at stock 12. Complete the height-six replay at stock 9. Prove or refute diminishing savings for arbitrary stock and height, including comparisons starting at zero and first visits. |
 | MIX | [Label counts and time](../research/frame/overlap.md) give the ordinary clean exponent for sublinear excess support, an unconditional superlinear floor and exact clocks for five registers cleaning 16. Determine the unrestricted exponent when a linear excess of labels can live at once. |
 | HEAT | The conditional results and dome replay do not verify each experimental premise. Reconcile L-73g at original precision, including work versus heat and feedback. |
@@ -161,7 +180,7 @@ checked together at 2fa4c7f. The rest of PRINT remains open.
 | thesis-consequences | Follow the conditional product, shift and heat claims through their hypotheses and verify the named collapse equations under the same notion of a closed system. |
 | JOINT-TEST | Check the several-pair binary divergence at the exact product threshold and the final reserve, including the zero-layer case for the printed bound. |
 | PAPERS | The [crosswalk](../research/papers/review-map.md) has 21 passages. Run `python -m scripts.paper_scope` to identify unregistered dependencies. JOINT-TEST is still outstanding. The weaker several-pair formula in the specification cannot justify the sharper one in the paper. |
-| COVERAGE | Check ordinary prose, notes, assumptions, tables and executable invariants against the complete set of IDs. The TeX environment inventory cannot find all of these. |
+| COVERAGE | Run `python -m scripts.proof_links --list` for the file links. Check ordinary prose, notes, assumptions, tables and executable invariants against the complete set of IDs. The TeX environment inventory cannot find all of these. |
 
 [Claim 60d](../research/frame/record_sources/README.md) now links the
 work, admission and deposit rules to versioned source lines. All nine

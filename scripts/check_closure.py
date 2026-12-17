@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "a578c50d0c5b9194428a4a58d18407aaae256ce76d3a61510574d2ce6c1c8397"
+INVENTORY_DIGEST = "b04ca1f555c609f55120bb8b08fee1e2d95dbcb794dd96e3265dfb00bdbd4b37"
 
 
 @dataclass(frozen=True)
@@ -621,6 +621,15 @@ def replay_paper_site(root: Path) -> str:
 def replay_paid_messages(root: Path) -> str:
     room_cases(root, "tests/test_paid_messages.py")
     return "PRICE"
+
+
+def replay_mark_one(root: Path) -> str:
+    for edition in (BOOK, SPEC):
+        if (root / edition).read_text().splitlines().count(r"\input{separate_jobs.tex}") != 1:
+            raise ValueError("missing split bound in " + edition)
+    check_mark_proofs(root, (("FirstSplit.v", 6),))
+    room_cases(root, "tests/test_one_more_mark.py")
+    return "MARK-ONE"
 
 
 def replay_paper_clocks(root: Path) -> str:
@@ -1498,8 +1507,8 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "d80f8cbfc74d3a6090ab00dfaac176866515c2fa4490acadedde1451165ee453",
-    SPEC: "6a4134c71842b3485813c3a9cbed0678aea9a81bd493cbf1e830031009fcce67",
+    BOOK: "241c9784a8b12c7a56f9bef6d4403f30c4479cbf97cedfb745eae8cfb8b71ea5",
+    SPEC: "4770b0a0a762c5893c5956c69485d6d02c3ce9153f0de56752560756276f9000",
     MAP: "9a37a5b55e25a7a04935b80b5a8de427825f074a66409e31bce5a2d0e1d269ae",
 }
 
@@ -6164,11 +6173,25 @@ REVIEWS = {
         },
         BatchReplay("research/frame/check_read.py", "RATE-LIMIT"), requires=("L-91s", "L-91t"),
     ),
+    "MARK-ONE": Review(
+        "c49399c157694cb108be6da147af07e208527b1064c8bf330678ae5ae41cc18a",
+        {
+            **WRITTEN,
+            "coq/kernel/nfi/UniversalCertificationCost.v": "77e044962562770fe1c5dbc417aacd21d810962c05c468d859d7148a014889cf",
+            "monograph/checks/ch22_toll.v": "1cc6f52480bac27bd7d6f16cf398731f2333a18b2dc06b3027ea23a3ebc94e2f",
+            "monograph/separate_jobs.tex": "1db1e0bc59dbb77f192e617d4136dbce6a72a7cb1c17486cfbbaaa7d9f8a2def",
+            "research/uncomputation/tree_marks/FirstSplit.v": "2d8714b383f20b677400967d6047cf0d23d057a84d3077864245762eb5fa9f77",
+            "research/uncomputation/tree_marks/Frontier.v": "6cb89edc03e9948922cd642120d565871aadeae54c460ebe9fb4556daf4e4728",
+            "tests/test_one_more_mark.py": "4f055e82562a143a4adca1822bc07c06c3b8dc105a2e0a3b6a1c2a513e275b53",
+        },
+        replay_mark_one, requires=("MARK-SPLIT",),
+    ),
 }
 
 
 # These obligations require distinct evidence in addition to the common reserve.
 RESEARCH_DEPENDENCIES = {
+    "MARK-ONE": {"MARK-SPLIT",},
     "PRICE": {"RELIANCE"},
     "RATE-LIMIT": {"L-91s", "L-91t"},
     "PAPER-CLOCKS": {"TREE-CARDS", "TREE-PHOTO", "TREE-NINE", "TREE-TEN"},
@@ -6185,7 +6208,7 @@ RESEARCH_DEPENDENCIES = {
     "ALG-CHAIN": {"BINARY-CHAIN", "TWO-READS", "L-T14", "L-T18", "TOUR"},
     "MARK-CLOCK": {CENSUS},
     "MARK-DATA": {"MARK-CLOCK"},
-    "MARK-BLOCK": {"MARK-CLOCK", "MARK-SPLIT", "MARK-WIDE"},
+    "MARK-BLOCK": {"MARK-CLOCK", "MARK-SPLIT", "MARK-WIDE", "MARK-ONE"},
     "MARK-WIDE": {"MARK-SPLIT"},
     "MARK-SPLIT": {"MARK-GROWTH"},
     "MARK-GROWTH": {"MARK-DATA"},
