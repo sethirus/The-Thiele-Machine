@@ -202,3 +202,43 @@ def test_reduce_only_removes_proved_menu_rows():
         assert "Definition remaining : list ticket := []" in full
         assert f"Theorem all_rows : paid Replay{stock}.prices." in full
         assert "apply retain." not in full and full.count(".walk_bound.") == count
+
+
+def test_price_order_preserves_every_original_request_and_needs_each_survivor():
+    from pathlib import Path
+    from research.uncomputation.tree_clock_tools.checked import check_addresses as checker
+
+    for stock, full, expected in [(11, False, 56), (12, False, 66),
+                                  (11, True, 268), (12, True, 603)]:
+        basis = checker.price_basis(stock, full)
+        assert len(basis) == expected
+        stem = "full" if full else "visit"
+        path = Path(checker.__file__).with_name(f"{stem}{stock}.txt")
+        for line in path.read_text().splitlines():
+            if line.startswith("price "):
+                _, time, key = line.split()
+                covers = {k for k, (cost, _) in basis.items()
+                          if cost >= int(time) and len(k) == len(key)
+                          and all(x <= y for x, y in zip(key, k))}
+                assert covers
+                if key in basis:
+                    assert covers == {key}
+    assert checker.price_basis(11)["6999"] == (196, (9, 9, 9, 6))
+    assert "5999" not in checker.price_basis(11)
+
+
+def test_ordered_prices_discharge_only_certified_rows():
+    import pytest
+    from research.uncomputation.tree_clock_tools.checked import check_addresses as checker
+
+    for stock, prefix, redundant in [(11, "Price", "5999"), (12, "Price12_", "69aaa")]:
+        keys = [prefix + key for key in checker.price_basis(stock)]
+        for size in [0, 1, len(keys) - 1, len(keys)]:
+            code = checker.aggregate(stock, keys[:size], ordered=True)
+            assert f"MenuCut.short{stock}_all" in code
+            assert code.count("apply retain.") == len(keys) - size
+            assert code.count(".walk_bound.") == size
+            assert ("Theorem all_rows" in code) == (size == len(keys))
+            assert f"paid remaining -> paid Replay{stock}.prices." in code
+        with pytest.raises(ValueError):
+            checker.aggregate(stock, [prefix + redundant], ordered=True)

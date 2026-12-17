@@ -1320,6 +1320,30 @@ also ask Coq to prove the unconditional menu bound. This is a large
 computation. The graph and drawer premises of `VisitBranch.first11`
 and `VisitBranch.first12` are still separate.
 
+How many prices require separate proofs? Take the eleven-place requests
+D5999 and D6999. Both require at least 196 ticks when four places
+remain occupied. The second permits one more occupied place at the
+fourth level. A lower bound that holds even with this extra freedom also
+holds under the tighter limit. A bound at a different final load would
+say nothing here.
+
+[PriceOrder](checked/PriceOrder.v) checks this implication for every
+request in both tables. It also proves that no smaller selection from
+each table covers that table by this comparison alone. A different proof
+could still need fewer requests.
+
+| Route | Eleven places | Twelve places |
+|---|---:|---:|
+| Using drawers | 56 of 84 | 66 of 72 |
+| Full supply | 268 of 285 | 603 of 751 |
+
+Run `python3 checked/check_addresses.py --check-order` to rebuild all four
+comparisons, check the lists selected by Python against Coq and recheck
+the proofs with coqchk. This proves the reductions with the remaining
+prices as premises. To prove the prices on the drawer route, use
+`--ordered-prices` in place of `--all-prices`. Both ask for exactly
+the original joint bound. The graph and drawer checks are still required.
+
 [FinishRows.coverage](checked/FinishCards.v) generates candidate
 finishes from the required number of occupied places. Put the lighter
 branch first. If the two branches have the same load, keep both orders.

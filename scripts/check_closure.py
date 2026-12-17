@@ -1291,7 +1291,10 @@ def replay_tree_plan(root: Path) -> str:
 def replay_tree_offers(root: Path) -> str:
     command = root / "research/uncomputation/tree_clock_tools/checked/check_supply.py"
     subprocess.run([sys.executable, str(command)], cwd=root, check=True)
+    subprocess.run([sys.executable, str(command.with_name("check_addresses.py")),
+                    "--check-order"], cwd=root, check=True)
     room_cases(root, "tests/test_tree_offers.py")
+    room_cases(root, "tests/test_tree_addresses.py")
     return "TREE-OFFERS"
 
 
@@ -5509,6 +5512,11 @@ REVIEWS = {
     "TREE-OFFERS": Review(
         "923cc53dfa15b73fbf4a08269e9b752398da11b781ec199e8b5bb36c0e60c50c",
         {
+            "tests/test_tree_addresses.py": "400690d25641e5ecf24d697361b3fd393b34a6d344346072b0c42fd917043e4f",
+            "research/uncomputation/tree_clock_tools/checked/PriceOrder.v": "87e34b844a99412329b575cb180ecb2c337f6b10d9987f6ffff3c7a34691a06d",
+            "research/uncomputation/tree_clock_tools/checked/check_addresses.py": "bf6088aa1b0dc8f412e7b3826945057342aac90f33f323dae9e5ad5a108cdbc8",
+            "research/uncomputation/tree_clock_tools/checked/check_ten.py": "a0fae34ff68c389d0fc9d4c05ee4ec71eda9728b096058289780b5f6a4c43393",
+            "research/uncomputation/tree_clock_tools/checked/price_rows.py": "c7ca56970abaafdd3721d1984ed8e7d0b9de5c20ace189baa8077fbed4aa2284",
             **WRITTEN,
             CERTIFICATION_SOURCE: "77e044962562770fe1c5dbc417aacd21d810962c05c468d859d7148a014889cf",
             "research/uncomputation/tree_clock_tools/checked/certification.py": "979e8db47999930437d1b62a3cb4cde885760282a8227cc24331382330caea67",
@@ -5549,7 +5557,7 @@ REVIEWS = {
             "research/uncomputation/tree_clock_tools/checked/IndexedRaises.v": "561cdce7afc037bc75ee53c642c501ddf812431725b3cfcdff7ab7fc4a877ba8",
             "research/uncomputation/tree_clock_tools/checked/check_eleven_raises.py": "cd6b231b1d9f0bb10468c8acb19fb06344eb2f57f603a500f3f011cb645326ab",
             "research/uncomputation/tree_clock_tools/checked/raises12.txt": "5bfd88b5cd6c69e43a14f2579436fc827724f6929d00adc8c6bd8da4bdbcf645",
-            "research/uncomputation/tree_clock_tools/checked/check_supply.py": "c8c62e30ec423c9799ec9ee78a4ea7252861c1d4a7e410a48a54be92afa5e4a2",
+            "research/uncomputation/tree_clock_tools/checked/check_supply.py": "982f07acadf4d893ba59e88afaf0683ec14a35c5c96f86f86f02cc23c625dabf",
         },
         replay_tree_offers,
         requires=("TREE-WEAVE", "TREE-CARDS"),

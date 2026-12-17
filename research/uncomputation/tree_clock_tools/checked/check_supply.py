@@ -16,15 +16,16 @@ else:
     from visit_tables import CASES, direct_source, source
 
 
-def compile_modules(work):
+def compile_modules(work, *, price_inputs_only=False):
     sources = {"ch22_tree_floors": 8, "TreeView": 2, "Fold": 2,
                "Weave": 3, "Supply": 3, "Offers": 6, "Drawer": 4, "VisitCards": 4,
                "Distances": 7, "BoardSwap": 4, "VisitPairs": 4,
                **{f"Replay{stock}": 1 for stock in CASES}, "VisitCut": 4,
-               "VisitBranch": 5, **{f"Load{stock}": 1 for stock in CASES},
-               "CheckedPrices": 3, "Raised": 4, "GridCode": 1, "IndexCards": 1,
-               "SmallGrid": 3, "SwapCode": 3, "LocalRaises": 5, "Cert12": 5,
-               "IndexedRaises": 1, "BinaryRaises": 1}
+               "VisitBranch": 5, **{f"Load{stock}": 1 for stock in CASES}}
+    if not price_inputs_only:
+        sources.update({"CheckedPrices": 3, "Raised": 4, "GridCode": 1, "IndexCards": 1,
+                        "SmallGrid": 3, "SwapCode": 3, "LocalRaises": 5, "Cert12": 5,
+                        "IndexedRaises": 1, "BinaryRaises": 1})
     here = Path(__file__).resolve().parent
     build_meter(work)
     for name, count in sources.items():

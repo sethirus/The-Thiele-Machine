@@ -42,7 +42,26 @@ def proofs(names):
     return "\n".join(lines) + "\n"
 
 
-def aggregate(stock, modules):
+def price_basis(stock, full=False):
+    """Discard a request only when another of equal load covers it."""
+    if stock not in CASES:
+        raise ValueError("Unknown stock")
+    stem = "full" if full else "visit"
+    expected = {11: 285, 12: 751}[stock] if full else CASES[stock][2]
+    rows = {}
+    for line in Path(__file__).with_name(f"{stem}{stock}.txt").read_text().splitlines():
+        if line.startswith("price "):
+            _, time, key = line.split()
+            rows[key] = (int(time), tuple(int(c, 16) for c in reversed(key)))
+    if len(rows) != expected:
+        raise ValueError("Missing or repeated price rows")
+    return {key: (time, p) for key, (time, p) in rows.items()
+            if not any(other != key and len(q) == len(p) and cost >= time
+                       and all(x <= y for x, y in zip(p, q))
+                       for other, (cost, q) in rows.items())}
+
+
+def aggregate(stock, modules, *, ordered=False):
     """Reduce the exact VisitBranch premise to the unproved rows in menu order."""
     if stock not in (11, 12):
         raise ValueError("Expected eleven or twelve places")
@@ -51,12 +70,19 @@ def aggregate(stock, modules):
     keys = [line.split()[2] for line in menu if line.startswith("price ")]
     if len(keys) != CASES[stock][2]:
         raise ValueError("Missing price rows")
+    if ordered:
+        keys = list(price_basis(stock))
     wanted = set(modules)
-    if (not wanted or len(modules) != len(wanted) or len(keys) != len(set(keys))
+    if ((not wanted and not ordered) or len(modules) != len(wanted) or len(keys) != len(set(keys))
             or not wanted <= {prefix + key for key in keys}):
         raise ValueError("Expected distinct modules from this stock's price menu")
     cap = 251 if stock == 11 else 227
     steps, missing = [], []
+    imports = ["Require " + " ".join(sorted(wanted)) + "."] if wanted else []
+    if ordered:
+        imports.append("Require Import PriceOrder.")
+        steps.append(f" refine (fun H => MenuCut.short{stock}_all "
+                     f"((_:paid remaining -> paid MenuCut.short{stock}) H)).")
     for key in keys:
         module = prefix + key
         if module in wanted:
@@ -71,7 +97,7 @@ Print Assumptions all_rows.
 """
     return f"""From Coq Require Import List.
 Require Import ch22_tree_floors TreeView Drawer VisitPairs VisitCut VisitBranch.
-Require {' '.join(sorted(wanted))}.
+{chr(10).join(imports)}
 Import ListNotations.
 Local Notation paid := (VisitBranch.lower 5 {stock} {cap}).
 Definition obligation (r:ticket) :=
@@ -102,7 +128,27 @@ Qed.
 """
 
 
-def addresses(work, stock, names, prices=()):
+def verify_order(work):
+    compile_modules(work, price_inputs_only=True)
+    compile_module(work, "PriceOrder", 5)
+    for stock in CASES:
+        code = aggregate(stock, [], ordered=True)
+        direct = ";".join(f"({t},[{';'.join(map(str, p))}])"
+                          for t, p in price_basis(stock, full=True).values())
+        code += f"""Example same_visit : remaining = MenuCut.short{stock}.
+Proof. reflexivity. Qed.
+Example same_direct : [{direct}] = MenuCut.direct{stock}.
+Proof. reflexivity. Qed.
+"""
+        name = f"Basis{stock}"
+        (work / (name + ".v")).write_text(code)
+        compile_module(work, name, 1, True)
+    run(["coqchk", "-silent", "-bytecode-compiler", "yes", "PriceOrder",
+         "Basis11", "Basis12"], cwd=work, check=True)
+    print("Checked same-load price reductions for both routes at 11 and 12 places.")
+
+
+def addresses(work, stock, names, prices=(), *, ordered=False):
     compile_module(work, f"Address{stock}", 3 if stock == 12 else 2)
     goal = "Address12"
     if stock == 11:
@@ -113,9 +159,9 @@ def addresses(work, stock, names, prices=()):
         compile_module(work, name, 4, True)
     if prices:
         menu = f"Menu{stock}"
-        code = aggregate(stock, prices)
+        code = aggregate(stock, prices, ordered=ordered)
         (work / (menu + ".v")).write_text(code)
-        compile_module(work, menu, 2 if len(prices) == CASES[stock][2] else 1, True)
+        compile_module(work, menu, 2 if "Theorem all_rows" in code else 1, True)
         prices = [*prices, menu]
     print("Rechecking", goal, "and dependencies", flush=True)
     run(["coqchk", "-silent", "-bytecode-compiler", "yes",
@@ -123,7 +169,7 @@ def addresses(work, stock, names, prices=()):
         cwd=work, check=True)
 
 
-def replay(work, rows, selected=(), dozen=()):
+def replay(work, rows, selected=(), dozen=(), *, ordered=False):
     if selected and rows is None:
         raise ValueError("Select a price schedule from the eleven-place export")
     if dozen and rows is not None:
@@ -136,6 +182,8 @@ def replay(work, rows, selected=(), dozen=()):
         price_rows.ticket(name, 12)
     prices = []
     compile_modules(work)
+    if ordered:
+        compile_module(work, "PriceOrder", 5)
     compile_module(work, "Address", 1)
     compile_module(work, "RejectAddress", 1)
     compile_module(work, "CardDistances", 3)
@@ -165,7 +213,7 @@ def replay(work, rows, selected=(), dozen=()):
         count = large_sides.PARTS[stock]
     pieces(work, "G", count)
     compile_module(work, f"Sides{stock}", 3, True)
-    addresses(work, stock, names, prices)
+    addresses(work, stock, names, prices, ordered=ordered)
     print(f"Checked {stock}-place addresses and child exchanges, "
           f"including {len(prices)} price schedules. The full visit bound needs the complete menu and drawers.")
 
@@ -178,16 +226,31 @@ if __name__ == "__main__":
                      help="Also check a graph price column group, e.g. D999, with --eleven.")
     cli.add_argument("--price12", action="append", default=[], metavar="SCHEDULE",
                      help="Also prove a twelve-place walk bound, e.g. D69aaa. Repeat to check more.")
-    cli.add_argument("--all-prices", action="store_true",
+    mode = cli.add_mutually_exclusive_group()
+    mode.add_argument("--check-order", action="store_true",
+                      help="Prove both menu reductions, without assuming any price proved.")
+    mode.add_argument("--ordered-prices", action="store_true",
+                      help="Prove every undominated price and derive the original joint bound.")
+    mode.add_argument("--all-prices", action="store_true",
                      help="Prove every row in the selected price menu and their joint bound.")
     args = cli.parse_args()
-    if args.all_prices:
+    if args.check_order:
+        if args.price or args.price12 or args.eleven is not None:
+            cli.error("Use --check-order alone")
+        with TemporaryDirectory(prefix="tree-order-") as directory:
+            verify_order(Path(directory))
+        raise SystemExit(0)
+    if args.all_prices or args.ordered_prices:
         if args.price or args.price12:
-            cli.error("Use --all-prices alone or with --eleven ROWS")
+            cli.error("Use the complete menu alone or with --eleven ROWS")
         stock = 11 if args.eleven is not None else 12
         selected = args.price if stock == 11 else args.price12
-        selected.extend("D" + line.split()[2] for line in
-                        Path(__file__).with_name(f"visit{stock}.txt").read_text().splitlines()
-                        if line.startswith("price "))
+        if args.ordered_prices:
+            selected.extend("D" + key for key in price_basis(stock))
+        else:
+            selected.extend("D" + line.split()[2] for line in
+                            Path(__file__).with_name(f"visit{stock}.txt").read_text().splitlines()
+                            if line.startswith("price "))
     with TemporaryDirectory(prefix="tree-addresses-") as directory:
-        replay(Path(directory), args.eleven, args.price, args.price12)
+        replay(Path(directory), args.eleven, args.price, args.price12,
+               ordered=args.ordered_prices)
