@@ -1231,9 +1231,31 @@ python3 checked/check_addresses.py --eleven "$d/rows11"
 ```
 
 For a selected eleven-place price table append `--price D999` to
-the final command. That requests the graph inequalities and ordered
-price comparisons for the schedule 9, 9, 9. Running without this
-option checks the addresses only.
+the final command. That requests the graph inequalities, ordered
+price comparisons and both endpoints for the schedule 9, 9, 9.
+Its requested lower bound is the **price** row 197 in
+[the menu](checked/visit11.txt). The **offer** row 185 for the
+same schedule is a separate entry. Running without this option
+checks the addresses only.
+
+[FinishRows.coverage](checked/FinishCards.v) generates candidate
+finishes from the required number of occupied places. Put the lighter
+branch first. If the two branches have the same load, keep both orders.
+For the height-five tree with three occupied places and its root
+covered this gives 65 candidates before checking card addresses.
+This list may include impossible boards. The checker may discard
+a missing address only because the indexing proof covers the blank
+board and every legal successor in the stock. Induction on the walk
+then gives an address at every step.
+
+[Endpoints.certify](checked/FinishCards.v) checks a zero at the start
+in the last supply stage and a lower bound at every listed finish in
+stage zero. It combines these tests with the graph and correction
+proofs for the very same price table. The result is
+`BoardPrice.checked` for one menu entry. The proof that these checks
+suffice applies to any height. The controls include a price one too
+high, a nonzero start and a price that works only in the wrong stage.
+The full numerical replay of the menu remains open.
 
 The independent calculation uses a priority queue at each change of
 supply. It seeds the next queue with all previous distances allowed

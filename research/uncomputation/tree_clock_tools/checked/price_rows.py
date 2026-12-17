@@ -1,5 +1,6 @@
 """Produce proposed graph prices. The kernel checks the selected schedules separately."""
 from heapq import heapify, heappop, heappush
+from pathlib import Path
 
 if __package__:
     from .local_raises import stages
@@ -40,6 +41,11 @@ def render(graph, name):
     limits = [int(x, 16) for x in name[1:][::-1]]
     if not name.startswith("D") or not limits:
         raise ValueError(name)
+    tickets = [line.split() for line in Path(__file__).with_name("visit11.txt").read_text().splitlines()
+               if line.startswith("price ")]
+    matches = [int(price) for _, price, key in tickets if name == "D" + key]
+    if len(matches) != 1 or matches[0] <= 0:
+        raise ValueError("Expected one positive price for " + name)
     data = tables(graph, 11, limits)
     definitions = []
     cases = []
@@ -48,7 +54,8 @@ def render(graph, name):
         definitions.append(f"Definition price{k} : table N := {terms}.")
         cases.append(f"| {k} => price{k}")
     return f"""From Coq Require Import List NArith.
-Require Import Fold LocalRaises Sides11 Address11 CardDistances CardQuotes {name}.
+Require Import Fold LocalRaises Sides11 Address11 CardDistances CardQuotes FinishCards.
+Require Locations11 {name}.
 Import CardDistances.CardDistances.
 {chr(10).join(definitions)}
 Definition tariff : prices := fun k=>match k with
@@ -62,6 +69,14 @@ Example claims : CardQuotes.covered g5 tariff (snd {name}.task)
  (obligations {name}.task)=true.
 Proof. vm_compute. reflexivity. Qed.
 Definition quoted := CardQuotes.certify _ _ _ _ claims.
+Definition target := ({matches[0]},fst (fst {name}.task)).
+Definition extra := LocalCosts.charge (Bundle.table {name}.task).
+Example endpoints : Endpoints.ends 5 g5 code5 tariff extra target=true.
+Proof. vm_compute. reflexivity. Qed.
+Definition certificate rank := Endpoints.certify 5 11 g5 code5 tariff extra _ rank target
+ named5 endpoints graph_bound
+ (Address11.corrections {name}.task {name}.enough Locations11.location{name} _ _ _ quoted).
+Print Assumptions certificate.
 Print Assumptions graph_bound.
 Print Assumptions quoted.
 """
@@ -136,7 +151,6 @@ def replay(stock, cards, rows):
 
 if __name__ == "__main__":
     from argparse import ArgumentParser
-    from pathlib import Path
     cli = ArgumentParser(description=__doc__)
     cli.add_argument("stock", choices=(11, 12), type=int)
     cli.add_argument("cards", type=Path)

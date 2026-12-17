@@ -46,6 +46,12 @@ def test_price_proof_is_bound_to_the_requested_schedule(tmp_path):
     assert "checks g5 3%positive tariff 11 plan=true" in code
     assert "(obligations D999.task)=true" in code
     assert "Definition price1" not in code
+    assert "Definition target := (197,fst (fst D999.task))." in code
+    assert "Locations11.locationD999" in code
+    assert "named5 endpoints graph_bound" in code
+    assert "Print Assumptions certificate." in code
+    with pytest.raises(ValueError, match="positive price"):
+        price_rows.render(graph, "D1")
     with pytest.raises(ValueError, match="eleven"):
         check_addresses.replay(tmp_path, None, ["D999"])
     with pytest.raises(ValueError, match="Repeated"):

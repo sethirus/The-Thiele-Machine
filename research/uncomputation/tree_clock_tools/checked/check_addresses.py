@@ -48,10 +48,10 @@ def addresses(work, stock, names, prices=()):
         (work / "Locations11.v").write_text(proofs(names))
         compile_module(work, goal, 1, True)
     for name in prices:
-        compile_module(work, name, 2, True)
+        compile_module(work, name, 3, True)
     print("Rechecking", goal, "and dependencies", flush=True)
     run(["coqchk", "-silent", "-bytecode-compiler", "yes",
-         goal, "RejectAddress", "CardDistances", "CardQuotes", *prices],
+         goal, "RejectAddress", "CardDistances", "CardQuotes", "FinishCards", *prices],
         cwd=work, check=True)
 
 
@@ -66,6 +66,7 @@ def replay(work, rows, selected=()):
     compile_module(work, "RejectAddress", 1)
     compile_module(work, "CardDistances", 3)
     compile_module(work, "CardQuotes", 2)
+    compile_module(work, "FinishCards", 3)
     if rows is None:
         stock = 12
         names = []
