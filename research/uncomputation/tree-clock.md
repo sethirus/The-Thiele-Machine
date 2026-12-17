@@ -106,7 +106,7 @@ Both bounds are checked in Coq for any tree in which a node needs its children, 
 
 **Reach at h + 2 slots.** For heights 1 to 4, where h + 2 slots is the least room, reach takes exactly 3^h + h − 1 moves: 3, 10, 29, 84. From height 5 through height 132, reach needs h + 3 slots.
 
-**Reach splits into two parts at the least room.** Write C(h, S) for the clean clock and R(h, S, k) for the least moves to hold the root among at most k pennies. At the least reach room S for heights 2 through 132,
+**Reach splits into two parts at the least room.** Write C(h, S) for the clean clock and R(h, S, k) for the least moves to hold the root among at most k pennies. At the least reach room S for every height h ≥ 2,
 
 R(h, S) = C(h − 1, S) + R(h − 1, S − 1, S − 2) + 1.
 
@@ -118,7 +118,7 @@ That is: get the left child alone, then reach the right child in the remaining r
 
 Write M(k, a, b, c) for the least moves on a height-k tree to go from empty to a board holding the root among at most c pennies in a slots, and from there back to empty in b slots.
 
-**At least clean room S, for every height from 2 to 6,**
+**At least clean room S, for every height from 2 to 7,**
 
 C(h, S) = C(h − 1, S) + C(h − 1, S − 1) + 1 + M(h − 1, S − 1, S − 2, S − 2).
 
@@ -132,7 +132,7 @@ The proof: in a play shaped left, right, left, the right subtree is empty before
 
 **Which heights does the argument cover?** [Across.across](tree_clock_tools/checked/Across.v) gives the split at stock h + 3 for every h ≥ 7, at every deadline. That stock is the minimum through 132 by T21. [The smaller searches](../../tests/test_tree_exchange.py) handle heights 2 to 6. In particular height five jumps from six places to eight. The split costs 115 + 74 + 1 = 190, which equals the unrestricted minimum. The right child can be visited in 63 moves in seven places, but finishing with at most six occupied takes 74.
 
-The previously stated extension through 133 lacked a case. The argument below starts with S − 1 as the minimum for a child. At height 133 the two minima are 137 and 135. A full child can leave two pennies on the other branch. The argument singling out its root no longer follows. This leaves the split at 133 open. The comparison (GD) for k = 133 concerns height **134**. It does not settle the preceding height.
+At height 133 the two minima are 137 and 135. A full child can leave two pennies on the other branch. The ordinary proof stops here. [The exchange below](#exchanging-two-clean-jobs) resolves this case and every later jump.
 
 Run `python3 research/uncomputation/tree_clock_tools/checked/check_across.py`. The starting certificate excludes any visit at height five with seven places. Four columns of arrival times below the last join suffice to propose a graph. Coq checks that it covers every legal transition and contains no card with the root. With three columns the graph admits spurious root cards. [Exchange.factor](tree_clock_tools/checked/Exchange.v) lifts the obstruction to the two grandchildren at each fork. It derives both child optima from a successful visit and conversely assembles a legal play on the numbered tree. It requires neither a preselected shortest play nor advance knowledge of either optimum.
 
@@ -144,11 +144,31 @@ Let the parent need s + 2 and let a child finish clean in s + 1. Suppose every p
 
 At some point one branch occupies s + 1. Otherwise both must finish with at least s, exceeding s + 1 in total for s > 1. A branch using s + 2 must also pass back through s + 1. At the last s + 1, the opposite branch has at most one penny. If it is its root, freeze that answer. Otherwise the opposite branch must finish with at least s, leaving the first branch with its root alone. Thus one branch really does pay a clean price. We need the comparison only if it was the second branch to start.
 
-[Exchange.jump](tree_clock_tools/checked/Exchange.v) checks this reduction on actual numbered plays. Its invariant retains a weaker promise than inability to reach. With s places a branch can only reach by using at least s at the end. At parent placement the other branch must then be clean. A clean second branch requires s + 1 places at some earlier moment, when the first has one penny. The replacement described above now suffices. For height 133 use s = 135. The still unproved condition is
+[Exchange.jump](tree_clock_tools/checked/Exchange.v) checks this reduction on actual numbered plays. Its invariant retains a weaker promise than inability to reach. With s places a branch can only reach by using at least s at the end. At parent placement the other branch must then be clean. A clean second branch requires s + 1 places at some earlier moment, when the first has one penny. The replacement described above now suffices. For height 133 use s = 135. The required comparison is
 
     C(j,136) − C(j,137) ≤ C(132,136) − C(132,137)    for 0 ≤ j < 132.
 
 For height five put s = 6. The corresponding difference at height four is 155 − 115 = 40. The largest smaller difference is 45 − 43 = 2. Comparing six to seven would instead give 53 − 45 = 8, the wrong pair of stocks. The [separate search](../../tests/test_tree_exchange.py) checks those comparisons and the true optimum. That calculation alone gives no estimate at 132.
+
+### Exchanging two clean jobs
+
+[Division.minimum_visit](tree_clock_tools/checked/Divide.v) proves the split for **every height h ≥ 2** at minimum visit stock S, including 133, the next jump and all their successors. It needs no formula for the heights of the jumps. Give it any minimum in the numbered game. For every deadline the split fits if and only if some visit fits. This is an existence theorem about an optimum. Either branch can be first. A play with extra stock need not follow the rule (24 against 26 at height three with six places).
+
+The new comparison is easiest to see at 133. Give a height-132 clean walk 136 places and a smaller clean walk 137. We can exchange the loans without increasing their combined time. The **137 stays fixed** as the proof descends through the big tree. Replacing both stocks by their predecessors would lose the desired inequality.
+
+**One descent.** For a large clean job of height l in a places and a smaller one of height j < l in U > a, assume that a height-(l−2) visit cannot fit in a−4. Cut at the last placement of the large root. Ignore earlier pairs of root toggles. Read the return trip backwards in a−1 places. By the last-filling argument, one child X passes through its root alone. The other child Y uses at most a−2 throughout this reversed trip. Indeed the second branch cannot reach its root alone in a−2, since reversing such a clean walk up to the root toggle would require both grandchildren in a−3. Empty excursions can always be removed. [Routes.cut_board](tree_clock_tools/checked/Meeting.v) works on arbitrary walks and keeps both child boards.
+
+Cut the reversed X path at that singleton. Its first piece is clean in a−1. Join the forward X path to the reversal of the other piece. This gives another clean X walk in a. Two Y paths reach an identical board in a and a−2. The paths cost at most the original time less one. Exchange the a−1 walk with the little job by induction. For equal heights just exchange the two plays. Now run X clean in U, run Y out in U−1, place the parent, undo Y in U−2 and clean away X in U−1. The smaller job fits in a−1 and therefore in a. [Trade.rise](tree_clock_tools/checked/Savings.v) proves this for any lengths, without assuming an optimal order of the original moves.
+
+**Finding the obstruction.** At 133 the height-five exclusion propagates as far as needed. For the general case put k = h−1 and S−1 = k+d+2. A smaller tree that fits bodily in S−1 already has the same play in either stock. Otherwise set b = j−1. A visit in b+d would give height j clean in j+d+1. For every m ≤ 2^(b+d) it would also give a visit to height j+m in j+m+d+1. Prepare the left sibling roots down the right edge, then the clean foot at j. At each height i the sibling gets i+d+2 places by construction. A visit at i−1 gives that clean sibling by the parent construction. The given visit covers the base and strong induction covers all later calls. The m+1 held answers leave b+d+1 free. [Stair.climb](tree_clock_tools/checked/Ladder.v) crosses m links by preparing a midpoint, keeping it while climbing the rest and undoing its preparation under the final answer.
+
+For d ≥ 2, h−j ≤ 2^(b+d) follows from 2^(j+1)−1 > S−1. At d = 0 we have h ≤ 4 and at most two links. At d = 1 through height six we have at most four. In both small cases j ≥ 2. For h ≥ 7 and d = 1 use [Across](tree_clock_tools/checked/Across.v) directly. Thus in every case needing exchange the proposed visit at b would reach h in S−1, a contradiction. The obstruction at b propagates to l−2 in a−4 at every descent with a = l+d+2.
+
+**Returning to visits.** If a grandchild cannot be visited in S−3 use the ordinary last-filling proof. Otherwise the parent construction gives a clean child in S−1, and descent gives all proper subtrees clean in S−2. Apply the spare argument above. The exchange pays for rebuilding the first branch's lone penny if the second branch was the one to earn a clean finish. This proves the lower bound. Concatenating the two child jobs and placing the root gives the reverse implication. The exact clean clock for arbitrary heights remains a different question.
+
+Run `python research/uncomputation/tree_clock_tools/checked/check_across.py` for a source-only replay including the height-five obstruction, assumption checks and coqchk.
+
+### Earlier sufficient conditions
 
 The proof uses three facts about an optimal play.
 
@@ -388,10 +408,25 @@ Through height 5 these match the exhaustive search, and through height 6 an inde
 
 For reach at the least room the planner's divide-and-conquer gives 11, 29, 88, 230 and 689 at heights 2 to 6, against exact values of 10, 29, 84, 190 and 531. The construction counts are upper bounds; the exact column is optimal.
 
+### Checking the clean formula through seven
+
+Project each of the recorded optimal clean walks onto its two branches before and after the top move. [The numbered replay](../../tests/test_tree_meeting.py) checks all four paths including every child, budget and endpoint. For the last row it checks the constructed 255-site walk. For height two use the two five-move clean child walks and the three-move visits.
+
+| Height | Stock | Clean child out and back | Other child out and back | Total including parent |
+|---|---|---|---|---|
+| 2 | 5 | 5 + 5 | 3 + 3 | 17 |
+| 3 | 6 | 15 + 17 | 10 + 10 | 53 |
+| 4 | 7 | 45 + 53 | 27 + 29 | 155 |
+| 5 | 8 | 115 + 155 | 74 + 84 | 429 |
+| 6 | 10 | 295 + 339 | 176 + 190 | 1,001 |
+| 7 | 11 | 783 + 1,001 | 473 + 531 | 2,789 |
+
+Every summand has a witness. A cheaper clean child in either stock could replace just that path because the endpoint is a singleton. A cheaper meeting of the other two paths could replace both together, even at a different meeting board. [Trade.meeting_cost](tree_clock_tools/checked/Savings.v) proves this last bound by constructing the whole walk. Each saving would violate the corresponding whole-tree minimum. Thus these are equalities in the clean formula, without extrapolation to larger heights.
+
 ## What is still open
 
-These are exact values for heights up to 6 (at height 6 with 9 to 12 slots), a reach split proved from height 2 to 132, a clean formula proved to height 7, (GD) proved at heights 2 to 7, and the thresholds where the lower bounds take over, proved at every height. Three things would finish it:
+These are exact values for heights up to 6 (at height 6 with 9 to 12 slots), a reach split proved at every height from 2 on, a clean formula proved to height 7, (GD) proved at heights 2 to 7, and the thresholds where the lower bounds take over, proved at every height. Three things would finish it:
 
 1. A proof of (N1), or of (N2), at every height k ≥ 7, which makes the clean formula exact at every height, and with it the claim that some optimal clean play at least clean room switches at most twice. Just after a jump it also needs (GD) at k. The formula is proved to height 7 ((N1) and (N2) are checked to k = 5), and at every height not just after a jump it is already proved against all plays except the exceptional ones. (N1) is the leaner target: one inequality between two-segment values and clean clocks at each height. At k = 3 and 4 it is (★) iterated over the few boards reachable in the least reach room (see the two facts about (N1)), but from k = 5 on there are too many such boards to list. Of (N2), the boards listed above are proved from the formula one and two heights down, with no search, wherever the reach room doesn't jump; the single pennies are (GD) at k, and the single and separate pennies follow from (CM) in two rooms. Left are the root with a penny three or more levels down that isn't a leaf, and nested pairs set two or more levels apart below the children, where the excesses D above least room don't cancel. The two-segment values M still come from search one height down; a fully recursive form needs more segments.
-2. Resolve each jump height from 133 on, including the possibility of two pennies opposite a full branch. For the height immediately after each jump, prove (GD) at the jump or (I) one height up, or give a different argument. The split is proved from 2 to 132, and (GD) itself at heights 2 to 7. (GD) holds for j = k − 1 wherever the clean formula holds at height k, for every j whose clean threshold is at most γ(k), at every height under (CM), and at 133 under (CV) at heights 6 to 131 with the clean formula to 133. (CM) and (CV) compare clean clocks above least room, where only the floors are known in general. They are settled by the floors outside the rooms γ(i′) ≤ S ≤ θ(i) − 1 and γ(h) ≤ S ≤ θ(h) − 2, and they hold on every searched value inside those rooms. (CV) is needed only through the chain for (GD), which (CM) replaces. The solo lemma would give (CM) from SOLO in the rooms γ(m) ≤ S ≤ θ(m − 1) − 1. SOLO is false at height 6 with 11 and 12 slots, where prefix boards of at most four pennies give savings of only 4 and 6, against Δ(6, 11) = 60, so a proof of (CM) needs another source of the saving. The finite optima through C(6, 16), the seventeen-place witness and [the visit threshold argument](tree_clock_tools/slot_bound.md#one-peak-is-enough) settle (CV) at height six. The exact optimum at seventeen remains open.
+2. Settle the stronger comparisons for extra room. The minimum-stock visit formula now follows independently. (CM) and (CV) compare clean clocks above least room, where only the floors are known in general. They are settled by the floors outside the rooms γ(i′) ≤ S ≤ θ(i) − 1 and γ(h) ≤ S ≤ θ(h) − 2, and they hold on every searched value inside those rooms. (CV) is needed only through the chain for (GD), which (CM) replaces. The solo lemma would give (CM) from SOLO in the rooms γ(m) ≤ S ≤ θ(m − 1) − 1. SOLO is false at height 6 with 11 and 12 slots, where prefix boards of at most four pennies give savings of only 4 and 6, against Δ(6, 11) = 60, so a proof of (CM) needs another source of the saving. The finite optima through C(6, 16), the seventeen-place witness and [the visit threshold argument](tree_clock_tools/slot_bound.md#one-peak-is-enough) settle (CV) at height six. The [five-loan calculation](tree_clock_tools/slot_bound.md) gives 483 at seventeen.
 3. The same with marks. [Room, time and marks on trees](tree_marks/README.md) gives the exact trade-offs to height six, the exact one-mark clean for wide enough rooms, and block laws that hold on every computed row but are not proved in general.

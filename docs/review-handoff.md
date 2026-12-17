@@ -1,9 +1,9 @@
 # Review after the 78-item checkpoint
 
 The starting revision was f60d3aa. Of the 78 reviews then outstanding,
-29 now have registered checks. The register also tracks 14 additional
+31 now have registered checks. The register also tracks 14 additional
 results separately. It contains 765 obligations.
-Of these, 716 have checks and 49 remain open. These are review counts.
+Of these, 718 have checks and 47 remain open. These are review counts.
 Several reviews can depend on the same result. The current list always
 comes from `make closure-status`. The hard gate remains
 `make closure` and requires every replay.
@@ -28,6 +28,8 @@ comes from `make closure-status`. The hard gate remains
 | MARK-WIDE | [All clean budgets](../monograph/mark_savings.tex) when h ≥ 4 and s ≥ 2^(h−1)+1. Coq checks the deficits on arbitrary plays and the savings comparison. The attaining walks have paper proofs and 2,400 replays. |
 | MARK-SPLIT | [Every height at the fastest clean time](../research/uncomputation/tree_marks/cut_price.md#the-first-cut-at-full-speed). Sorting and combining cuts give the same answer as allowing any order. For a positive budget the first cut can be the entire left child. |
 | TREE-PREFIX | [All heights](../monograph/tree_handoff.tex) for the prefix in tree-poly (iii), including the exact spare test. For every numbered clean parent play there is a shorter visit with two fewer places. Every visit gives a clean parent in less than six times its length. Smallest stocks differ by two. |
+| TREE-REACH | [The exchange](../research/uncomputation/tree-clock.md#exchanging-two-clean-jobs) proves the split at every height h ≥ 2 in minimum room, without locating the jumps. |
+| T35-ROOM | Both room recursions, numerical thresholds through nine, the height-seven clocks and [the clean formula through seven](../research/uncomputation/tree-clock.md#checking-the-clean-formula-through-seven). |
 | TREE-MEETING | [The clean finish in 2,789](../research/uncomputation/tree-clock.md#why-the-two-paths-must-meet) uses paths of 531 and 473 to exactly the same board. The separate checks for the smaller clocks, including the 429-move case, remain mandatory. |
 | TREE-ACROSS | [Deadline equivalence](../research/uncomputation/tree_clock_tools/checked/Across.v) at stock h + 3 for every h ≥ 7. T21 identifies this as the least stock through 132. TREE-SEVEN already proves 1,534 moves in ten places. |
 | last-penny-reading | [The complete search](../research/uncomputation/tree_marks/census.md) gives no visit at height seven with nine places and one mark. At height six the check separates eight places for the visit from nine for the clean finish. It depends on the formal price theorem and the printed play checks. |
@@ -62,7 +64,7 @@ California code transcription. It includes the remedy for an unstamped
 deed and the limits and exemptions on the page charge.
 
 
-## Open proof checks (23)
+## Open proof checks (21)
 
 | IDs | What prevents acceptance |
 |---|---|
@@ -71,10 +73,8 @@ deed and the limits and exemptions on the page charge.
 | RESERVOIR-READ | Complete both ceilings, including the cancellation correction, zero exponent, mixed inputs and age sum. Match the 64-wire example and the independent comparison. |
 | BREAKTHROUGH | Demonstrate the required use of SYNTHESIS and a strict matched advance with independent support under ADVANCE. |
 | T35-DIST | Complete the lower certificates for height-six first visits with 11 and 12 slots. The clean times 783 and 723 and visit witnesses 369 and 344 answer different questions. Coq checks the split and both final comparisons. [VisitBranch](../research/uncomputation/tree_clock_tools/checked/VisitBranch.v) isolates the remaining three premises. [CheckedPrices](../research/uncomputation/tree_clock_tools/checked/CheckedPrices.v) reduces all listed branch prices to local potential tests, including walks that return to empty. [BoardPrice.route](../research/uncomputation/tree_clock_tools/checked/Raised.v) now permits different corrections at the same card. The two graph replays check functional indexing. Verify the large drawers, label inequalities and actual board corrections. The C++ replay covers these inputs separately. |
-| T35-ROOM | [Converse.decides_both](../research/uncomputation/tree_clock_tools/checked/Converse.v) checks the recursion for both endpoints at every positive height. The two largest threshold rows now have kernel checks. TREE-MEETING covers the clean endpoint at seven. Finish the split at 133. At 133 the other branch can hold two pennies. [Exchange.jump](../research/uncomputation/tree-clock.md#a-visit-that-cannot-leave-a-spare) reduces this to comparing the savings from 136 to 137 at every smaller height with that at 132. The comparison at 133 concerns 134. |
-| L-T35, tree-floors | Use the checked thresholds and the height-seven time together with the outstanding split and clean comparisons in each source. |
+| L-T35, tree-floors | Complete T35-DIST and replay the combined dependencies against the updated statements. |
 | TREE-SLOT | The [finite searches](../research/uncomputation/tree_clock_tools/slot_bound.md) match the height-six witnesses at stocks 13 through 16. [The visit threshold](../research/uncomputation/tree_clock_tools/slot_bound.md#one-peak-is-enough) gives at least 477 at stock 17 and an exact 473 at stock 18, settling CV at 17. The [third search at 17](../research/uncomputation/tree_clock_tools/slot_bound.md#the-clock-at-seventeen) reaches 483, matching the five-loan schedule. This gives successive savings of 46, 28, 10 and 4. Certify the finite numerical floors and resolve the remaining CM and CV inequalities. |
-| TREE-REACH | Prove or refute the all-height split at the jumps starting with 133 and g(5). |
 | TREE-CLEAN | Establish the optimum in minimum space, the two-switch alternatives on exceptional boards and the resulting exponent. |
 | MARK-BLOCK | [The visit criterion and three failures](../research/uncomputation/tree_marks/turns.md) are checked. MARK-SPLIT proves the clean decomposition at 2N−1 moves. MARK-WIDE covers all budgets with s ≥ 2^(h−1)+1 and h ≥ 4, plus equality s = 2^(h−1) from height five. Settle the remaining cases requiring repeated placements. |
 | MARK-SPEED | The two exact stock predictions fail and the order of growth is proved. Prove or refute diminishing marginal time savings on the remaining clean stocks and on visits. |

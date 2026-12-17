@@ -106,7 +106,7 @@ III    The workbench                                      287
                G    Which paths cross Norton’s dome?                            571
                H    The count for a sealed quantum memory                       579
                I    Working out the strip, the tree and the registers           675
-               Sources                                                          883
+               Sources                                                          885
 Before you start
 
 Make a pencil dot on a sheet of paper and set it at the far end of the table. From
@@ -19436,10 +19436,10 @@ complexity
                 through 35, h − 4 for 36 through 66, and h − 3 for
                 67 through 133. Try the first jump: height 35 costs
                 30 marks and height 36 costs 32
-                                                                                         The claim ledger   491
+                                                                                        The claim ledger   491
 
 
-Claim                                                 Kind                      Chapter
+Claim                                                Kind                      Chapter
 T27. Suppose a play reaches the root of an N-node shown for the wall and 22
 tree in exactly 2N − S ticks with S pennies and M every stated minimum,
 marks. Then N ≤ S(S + 1)/2 + (S − 1) M. With           by checked plays and
@@ -19468,13 +19468,12 @@ the floor for the root alone from 3, 5, 7, 9, 13, 19, reach rooms through
 takes exactly 1,534 ticks                              the ten-penny minimum
                                                        at height 7. Coq checks
                                                        the general room
-                                                       recursion and the split
-                                                       in height plus three
-                                                       places from height
-                                                       seven on. I have no
-                                                       proof of the split in 137
-                                                       places at height 133
-109. Look at the square under the head of a Turing shown                         0, 23
+                                                       recursion and the visit
+                                                       split at minimum stock
+                                                       for every height from
+                                                       two on, including the
+                                                       jump at 133
+109. Look at the square under the head of a Turing shown                        0, 23
 machine. Its table can tell it to print a symbol there
 or erase the one there now. The move rule itself
 gives no particular ink mark a promise that it will
@@ -32393,19 +32392,19 @@ root and to leave it alone, each in the least room for that job.
                at heights seven through nine. Both plays at each of the nine heights have been
                checked move by move.
                    In the least room there’s one more pattern. To reach the root, clean the left child
-               alone, then reach the right child’s root and finish that job with a penny to spare.
-               Put it on the root. For heights two through six the search says nothing is faster.
-               From seven through 132 we can prove it by watching the last time a branch fills
-               all but one place. At 133 I’d need another argument. The room goes up by two
-               there. So a reach at height seven, in its least room of ten pennies, takes exactly
-               1,001 + 532 + 1 = 1,534 ticks. That’s the height-six clean clock in ten pennies, then
+               alone, then reach the right child’s root and finish that job with a penny to spare. Put
+               it on the root. From height two on, nothing is faster. We’ll stop the film when a
+               branch fills all but one place. At height 133 the room goes up by two and we need a
+               second trick. We’ll trade the pennies lent to two jobs. So a reach at height seven, in
+               its least room of ten pennies, takes exactly 1,001 + 532 + 1 = 1,534 ticks. That’s
+               the height-six clean clock in ten pennies, then 532 ticks to reach the right child’s
                                                                              I.26 Where the toll comes from the job   805
 
 
-532 ticks to reach the right child’s root using all nine left over but leaving only eight
-down, then the root. We’ll prove the ten-penny case here, including why nine won’t
-do. The research notes give the general room recursion and the proof with a penny
-to spare. For tall trees I still don’t know the exact clock.
+root using all nine left over but leaving only eight down, then the root. We’ll prove
+the ten-penny case here, including why nine won’t do. The research notes give the
+general room recursion and the proof with a penny to spare. For tall trees I still
+don’t know the exact clock.
 
 
 I.26 Where the toll comes from the job
@@ -34837,8 +34836,8 @@ started that earned the lone answer. We can freeze it there and give the rest of
 job to the second branch.
     There’s a catch in those numbers. Through height 132 we have exactly the stock
 in the argument. At height 133 we have 137 pennies. All we can insist on for the
-second branch is 135. That leaves two on the first. Which one do I point to? I don’t
-know whether a fastest play can still be split that way.
+second branch is 135. That leaves two on the first. Which one do I point to? We
+need a different argument here.
 
 What the spare tells us. Try a smaller job. Visit a height-132 branch with 135
 pennies and leave just one free. If you can, I can visit the whole tree with 136. First
@@ -34860,8 +34859,82 @@ branch has made a clean finish with 136. At some point it needed all 136. The
 
                branch we started first had one penny then. Could I rebuild that penny with 136
                instead of 137, without spending more extra time than the clean finish cost by
-               working with 136 instead of 137? If so, I get the same lower bound. That’s the
-               comparison I still need.
+               working with 136 instead of 137? If so, I get the same lower bound. Let’s try doing
+               both jobs at once.
+
+               The two loans. Give me two jobs. On a height-132 tree I have to leave just the
+               answer, with 136 pennies. On a smaller tree I have to leave just the answer, with
+               137. Let me exchange the loans. I can do the two jobs in at most the same total
+               time.
+                   Here’s the trick. Take the big job and find the last time we put down the top
+               penny. Read the cleanup backwards, leaving that penny alone. We’re watching two
+               height-131 branches start empty and end with both answers in sight, in 135 places.
+               The last full branch argument applies. One branch passed through a picture with its
+               answer alone. It had all 135 places available. The other made its trip with 134.
+                   Call the branch that passed through its answer alone the left. Cut there. I can
+               take the left moves on the way up to the big top, then the left moves after it down
+               to the cut, and put them together. That gives me a clean left answer in 136. From
+               the cut to the end, read backwards, I have a second clean left answer in 135. On the
+               right I’ve kept two trips from empty to exactly the same picture, one in at most 136
+               and one in 134. I’ve counted the moves once each, apart from the one on the big
+               top.
+                   Now exchange the second clean left job, the one in 135, with the little job in 137.
+               If the heights are equal just swap the plays. Otherwise ask me to do the same trick
+               one storey down. I’ll come back with a clean left answer in 137 and the little answer
+               in 135, which is even better than the 136 I promised.
+                   Watch how the pieces fit. Start with that new left answer in 137. Keep it and run
+               the outward right trip in 136. Put down the big top. The two pennies we’re keeping
+               leave 135 for the return trip on the right, which needed only 134. Now lift the left
+               answer and clear its branch by running the other clean left job backwards in 136.
+               Every penny fits. We’ve borrowed no time.
+                   Each time we go down a storey the smaller loan drops by one. The 137 stays
+               put. The argument about the last full branch works all the way down to a parent of
+               height seven. If the little tree has height six or less we needn’t descend at all. It has
+               at most 127 places in the whole tree. Its play already fits in 136.
+                   So the saving on any smaller tree is at most the saving on the height-132 tree.
+               That’s exactly what we needed to rebuild the lone penny. The split works at height
+               133.
+
+                How to tell when to stop descending. Here is the general rule. Take any height
+                h ≥ 2 and the least stock S that lets you visit. You can always get the fastest time by
+                                              I.28 You can have the answer. I want my pennies back.   865
+
+
+doing one branch clean with all S, visiting the other with S − 1 and leaving at least
+one of those free, then spending one move on the parent. The claim is that some
+fastest play works this way. Give me more than the minimum and I can lose the rule.
+At height three with six pennies it predicts 26 against a visit in 24.
+    Why won’t we run out of proof at a later jump? If a grandchild can’t be visited in
+S − 3, the last full branch argument works directly. Otherwise a visit there gives a
+clean child in S − 1. Use the visit on one side, with an extra place to keep its answer
+and undo the work below it. Hold that answer while you visit the other side, place
+the parent and run both sides back in reverse order. Smaller trees can leave their
+answer alone in S − 2 by the same argument one storey down. So the spare and
+lone penny argument applies again.
+    Write k = h − 1 and S − 1 = k + d + 2. Take a smaller tree of height j that
+won’t fit bodily in S − 1. Put b = j − 1. To exchange the loans we need a starting
+obstruction like height five in seven places. Here it is. Height b cannot be visited in
+b + d places.
+    Suppose it could. We could leave height j clean in j + d + 1. Now go up m = h − j
+storeys. Leave the answer of each left branch alone, starting at the top and going
+down the right edge. At height j leave the clean answer we just got. That’s m + 1
+answers, with b + d + 1 places free out of h + d + 1 = S − 1. The right edge is now
+a strip. Those free places can leave its last answer alone above the prepared answers
+for m ≤ 2b+d . Each left branch of height i has i + d + 2 places when we prepare it.
+Its clean answer follows from the visit one storey lower, so this construction is an
+induction on m starting with the given visit at b.
+    For d ≥ 2 the inequality follows because 2 j+1 − 1 > S − 1 and S ≥ h + 2. For
+h ≥ 7 the case S = h + 3 was already settled by the last full branch. Through height
+four we need at most two steps if d = 0, since j ≥ 2. Through height six we need at
+most four if d = 1. In both cases the strip fits. We would have visited the whole tree
+one place below its minimum.
+    That proves the obstruction. It travels up one storey for each extra penny. At each
+exchange above height j, this is exactly what prevents the second branch on the
+reversed trip from earning its answer alone. So the loans can always be exchanged
+until the heights agree. We have decided the order we can afford. We still have to
+find what the two jobs cost.
+866   I Working out the strip, the tree and the registers
+
 
                 Put the numbers back on the pennies. Before we go any higher, would you do
                 me a favour? Get seven pieces of paper and put a number on each.
@@ -34896,14 +34969,14 @@ branch has made a clean finish with 136. At some point it needed all 136. The
                     So the children required at each turn are there. And if the total on the timetable
                 never exceeds our supply, there’s always a penny for a placement. Look one column
                 ahead. The new total will be one higher, so we have at least one left now. A lift
-                                                  I.28 You can have the answer. I want my pennies back.   865
+                needs no spare penny. That proves we can carry out every such timetable, right
+                down to the last spot occupied on each side.
+                    It works the other way round too. Start with any legal play on the two branches.
+                Read just your moves. All your children were on your side and you had at least as
+                many pennies available playing alone. So your list is legal. Mine is too. The original
+                                                  I.28 You can have the answer. I want my pennies back.   867
 
 
-needs no spare penny. That proves we can carry out every such timetable, right
-down to the last spot occupied on each side.
-   It works the other way round too. Start with any legal play on the two branches.
-Read just your moves. All your children were on your side and you had at least as
-many pennies available playing alone. So your list is legal. Mine is too. The original
 play tells our friend whose turn it was at every step. He can add our counts to get
 the whole last row.
    This gives the order we found with the hills some teeth. Give it the two lists
@@ -34919,7 +34992,6 @@ own. Where am I going to get the 1? That’s why we stopped just short of the to
 When can I have my penny back?            Here’s another play. This time go all the way.
 
                                    3, 4, 1, 5, 6, 2, 0, 3.
-
 I have a small complaint. Why did you hang on to that penny on 3 all afternoon?
 You were through with it the moment you put down 1. Give it back then. Same
 eight moves, same finish. Try the two ways with six pennies.
@@ -34938,14 +35010,15 @@ Each exchange knocks at least one off the total. The placements stay in order an
 the finish never changes.
     Try allowing a second placement. Play 3, 4, 1, 3, 5, 6, 2, 0, 3, 1. Just after 0, can I
 lift 1 a move early? Its child 3 is missing. I have to put it back first.
-866   I Working out the strip, the tree and the registers
+
+Stop just before the next placement. If there isn’t one, stop at the end. Use the
+edited film. Look at any child we’ve already put down. We still owe its lift exactly
+when both of these are true.
+• It won’t be on the board at the finish.
+• Its parent still has a move to make.
+868   I Working out the strip, the tree and the registers
 
 
-               Stop just before the next placement. If there isn’t one, stop at the end. Use the
-               edited film. Look at any child we’ve already put down. We still owe its lift exactly
-               when both of these are true.
-                • It won’t be on the board at the finish.
-                • Its parent still has a move to make.
                If a lift is coming, of course the penny will be gone at the finish. If the parent were
                through with it, we could bring the lift forward past that next placement. Nobody
                else can need it. We’ve done all that editing. Conversely, if the parent still needs it,
@@ -34976,18 +35049,19 @@ lift 1 a move early? Its child 3 is missing. I have to put it back first.
                on the same branch and has a larger number, so we haven’t lifted it yet. Everything
                missing was already gone for good. Nothing outside moves. Try lifting 4 before 1
                when you owe both. You’ll have a rather long wait for lunch to be over.
-                                                I.28 You can have the answer. I want my pennies back.   867
+
+                Why am I trying to get rid of my last penny? I’ve been pestering you to give me
+                pennies back. Here I am with seven in my hand, and look what I do.
+                                                       3, 4, 1, 3, 5, 6, 2, 0.
+
+               There sit six pennies on seven pieces of paper. I have one left in my hand and a
+               perfectly good answer on 0. What was the fourth move for? Cross it out. I could
+               have left the penny on 3. The job now takes seven moves instead of eight. I do need
+               all seven pennies now. With six I’d have been glad of that fourth move.
+                                             I.28 You can have the answer. I want my pennies back.   869
 
 
-Why am I trying to get rid of my last penny? I’ve been pestering you to give me
-pennies back. Here I am with seven in my hand, and look what I do.
-                                 3, 4, 1, 3, 5, 6, 2, 0.
-
-There sit six pennies on seven pieces of paper. I have one left in my hand and a
-perfectly good answer on 0. What was the fourth move for? Cross it out. I could
-have left the penny on 3. The job now takes seven moves instead of eight. I do need
-all seven pennies now. With six I’d have been glad of that fourth move.
-    I’d like to know exactly when I can get away with the fewest moves the count
+   I’d like to know exactly when I can get away with the fewest moves the count
 allows. No paid lifts. We’ve got N spots and S pennies, at least one and at most N.
 We start with the paper bare.
 
@@ -35019,16 +35093,16 @@ uses the very same boards in reverse with one extra penny on top. The cost is
    Could a quicker way out and a completely different way home do better? Stop
 just before the last placement on 0. We’ve visited every spot below it and left room
 for one penny. Even if we’ve been on 0 before, we owe at least 2( N − 1) − (S − 1)
-868   I Working out the strip, the tree and the registers
+moves so far. Put the penny down. Now read the remaining moves backwards with
+the penny on 0 hidden. We start empty and end with both children covered, in S − 1
+places all the way. We owe at least the very same number again.
+   To tie the total, that backwards trip has to tie its own count. So it places each
+penny below 0 just once. There’s the very play I asked you for with a penny in your
+pocket. If the whole tree is a single spot, the pocket test takes no moves and both
+jobs take one.
+870   I Working out the strip, the tree and the registers
 
 
-                moves so far. Put the penny down. Now read the remaining moves backwards with
-                the penny on 0 hidden. We start empty and end with both children covered, in S − 1
-                places all the way. We owe at least the very same number again.
-                   To tie the total, that backwards trip has to tie its own count. So it places each
-                penny below 0 just once. There’s the very play I asked you for with a penny in your
-                pocket. If the whole tree is a single spot, the pocket test takes no moves and both
-                jobs take one.
                    We’ve changed the question. To find where either count first comes true, we can
                 now set aside every play that puts a penny on the same spot twice. If we have fewer
                 pennies than that, we’ll want those plays back.
@@ -35051,27 +35125,27 @@ for one penny. Even if we’ve been on 0 before, we owe at least 2( N − 1) −
                Otherwise put it in and strike out any it replaces. I can even miss a saving. I’ll just
                have more paper to carry.
 
-                What about a list I never got to write? Here’s the nerve of it. If I strike a slip out
-                before I put the next storey on the tree, there’ll be whole families of slips I never
-                even see.
+               What about a list I never got to write? Here’s the nerve of it. If I strike a slip out
+               before I put the next storey on the tree, there’ll be whole families of slips I never
+               even see.
                    Make two piles at each height, if you have the kitchen to spare. In the first, try
-                every pair from the preceding first pile, both ways of treating the new penny on
-                top, and throw nothing away. In the second, use only the preceding second pile and
-                make the savings I described. Fix a limit on room. In the second pile you can also
-                throw out any slip whose highest count exceeds it.
+               every pair from the preceding first pile, both ways of treating the new penny on
+               top, and throw nothing away. In the second, use only the preceding second pile and
+               make the savings I described. Fix a limit on room. In the second pile you can also
+               throw out any slip whose highest count exceeds it.
                    Take a slip in the first pile that fits. I say there’s a slip at least as good in the
-                second pile. For a leaf we just saw why. For a larger tree first look at the two slips
-                                               I.28 You can have the answer. I want my pennies back.   869
+               second pile. For a leaf we just saw why. For a larger tree first look at the two slips
+               we used to make ours. They must both fit. Even if we give pennies back later, a high
+               above floor zero on either side is still there on the combined list.
+                   One storey down we can therefore find replacements for both. Put them together
+               in the order we found with the hills. Any report from one side alone was already
+               there. A report that takes two sides uses two witnesses we had before, so the old
+               pair had to pay for it too.
+                   Make the same choice about the new top penny. The count at placement is one
+               plus the two present counts. It can’t go up. If the penny stays, the two counts after
+                                               I.28 You can have the answer. I want my pennies back.   871
 
 
-we used to make ours. They must both fit. Even if we give pennies back later, a high
-above floor zero on either side is still there on the combined list.
-    One storey down we can therefore find replacements for both. Put them together
-in the order we found with the hills. Any report from one side alone was already
-there. A report that takes two sides uses two witnesses we had before, so the old
-pair had to pay for it too.
-    Make the same choice about the new top penny. The count at placement is one
-plus the two present counts. It can’t go up. If the penny stays, the two counts after
 the lifts are both one plus the numbers kept on the two sides added together. If it
 comes off later, the present count stays at the placement count and the number kept
 is just the sum of the two kept counts. Neither can go up.
@@ -35104,16 +35178,16 @@ out the last lift as often as necessary to finish with one place free. For the c
 reserve that place throughout. Put the root down. To clean up, run the shortened
 film backwards with the root there. Try that with a child missing and the very next
 check at the root will catch you.
-870   I Working out the strip, the tree and the registers
+    Here are the two longest rows. Each time I started over with an empty board and
+checked both children at every move, even on the way back. A leaf has no children
+to check.
+                                       first visit        root alone
+                  height places pennies moves pennies moves
+                     8        511        36       986       37 1,969
+                     9      1,023        52 1,994           53 3,985
+872   I Working out the strip, the tree and the registers
 
 
-                   Here are the two longest rows. Each time I started over with an empty board and
-                checked both children at every move, even on the way back. A leaf has no children
-                to check.
-                                                    first visit        root alone
-                               height places pennies moves pennies moves
-                                  8       511         36       986       37 1,969
-                                  9     1,023         52 1,994           53 3,985
                 For instance, the last film has 1,992 moves before the root, one at the root and 1,992
                 after it. Check the two floors above. There isn’t a move to spare in either job at the
                 stock shown. Could 51 pennies reach the big root in 1,995 moves? That’s a different
@@ -35145,16 +35219,16 @@ check at the root will catch you.
                pennies, so throw out any second slip that asks for eleven. Shorten both triples the
                way we just tried, subtracting eight on the way out and seven on the way home,
                stopping at zero. Write down the two triples, the number down and the sum of the
-                                               I.28 You can have the answer. I want my pennies back.   871
+               two times. Do that for every pair on every such card. Now we can take the cheapest
+               price for each pair of triples and count. If we’d sorted the trips separately, we might
+               be coming home from the wrong house again.
+                   For column n take a line with n down and one with any number from n through
+               10 − n. Use the allowance slip twice. The other line must fit beside ours going out
+               and it must fit beside ours coming home. Add the two prices and one for 0. Keep
+               the least total in each column.
+                                               I.28 You can have the answer. I want my pennies back.   873
 
 
-two times. Do that for every pair on every such card. Now we can take the cheapest
-price for each pair of triples and count. If we’d sorted the trips separately, we might
-be coming home from the wrong house again.
-   For column n take a line with n down and one with any number from n through
-10 − n. Use the allowance slip twice. The other line must fit beside ours going out
-and it must fit beside ours coming home. Add the two prices and one for 0. Keep
-the least total in each column.
    Try the actual walk. In the branch under 1 we spent 101 + 71 + 1 = 173
 going out and 103 + 75 + 1 = 179 coming home. In the branch under 2 we spent
 103 + 105 + 1 = 209 and 105 + 115 + 1 = 221. That leaves seven pennies on one
@@ -35186,28 +35260,28 @@ two extra questions before grouping the rows at their respective heights.
    row with at most three down, start with its time from empty using nine. From
    there follow the arrows with six. Keep the least total time, including the part
    with nine.
-872   I Working out the strip, the tree and the registers
+Leave a dash wherever there’s no way in. I haven’t given anybody a free move in
+the actual game. Two rows that used to get the same card may now get different
+cards. We still carry over every arrow. Nothing requires the real player to start with
+a penny or to hand three back.
+   I get 17,614,861 ordered rows at height five and 111,788 cards. Keep the first
+four highs on each slip, discounting the rest to the number down after each move. I
+get 3,987,054 slips. Pair the two trips on the same card with the branch top covered.
+Allow twelve going out and eleven coming back. Shorten the four highs by eight
+874   I Working out the strip, the tree and the registers
 
 
-               Leave a dash wherever there’s no way in. I haven’t given anybody a free move in
-               the actual game. Two rows that used to get the same card may now get different
-               cards. We still carry over every arrow. Nothing requires the real player to start with
-               a penny or to hand three back.
-                  I get 17,614,861 ordered rows at height five and 111,788 cards. Keep the first
-               four highs on each slip, discounting the rest to the number down after each move. I
-               get 3,987,054 slips. Pair the two trips on the same card with the branch top covered.
-               Allow twelve going out and eleven coming back. Shorten the four highs by eight
-               and seven respectively, stopping at zero and filling missing places with zeros. For
-               n down on the less crowded side, try n through 11 − n down opposite. Check the
-               allowance in both directions of travel. Add one for the top.
-                                             n      1   2   3   4   5
-                                            moves 777 727 723 723 723
+                and seven respectively, stopping at zero and filling missing places with zeros. For
+                n down on the less crowded side, try n through 11 − n down opposite. Check the
+                allowance in both directions of travel. Add one for the top.
+                                              n      1   2   3   4   5
+                                             moves 777 727 723 723 723
                    Three bargains at the same price. Which can I actually take home? I can vouch
                 for the one under three. Here are the shortened highs on the walk we made, with
                 the moves in parentheses.
-                                                  eight down      three down
-                                            out 4, 4, 2, 2 (146) 2, 2, 0, 0 (209)
-                                           back 4, 2, 2, 2 (158) 3, 3, 0, 0 (209)
+                                                   eight down      three down
+                                             out 4, 4, 2, 2 (146) 2, 2, 0, 0 (209)
+                                            back 4, 2, 2, 2 (158) 3, 3, 0, 0 (209)
                On each trip the three side uses the full allowance from the eight side. Count
                146 + 209 + 1 + 158 + 209 = 723. Cut any cheaper walk at its last placement on
                0 as before. We’d have to find a price at least as cheap in one of the five columns,
@@ -35225,20 +35299,20 @@ two extra questions before grouping the rows at their respective heights.
                crossing one across and seven up. It’s in the shade. One across and nine up is in the
                sunshine. Every crossing in the shade is a report we get to make on the strength of
                that one dot.
-                                               I.28 You can have the answer. I want my pennies back.   873
+                                       10              One and nine. I’d be guessing.
+                                        9
+                                        8              Two and eight. What you told me.
+                                        7
+                                        6              One and seven. Safe to say.
+                                        5
+                                        4
+                                        3
+                                        2
+                                        1
+                                            0 1 2 3
+                                               I.28 You can have the answer. I want my pennies back.   875
 
 
-                    10             One and nine. I’d be guessing.
-                     9
-                     8             Two and eight. What you told me.
-                     7
-                     6             One and seven. Safe to say.
-                     5
-                     4
-                     3
-                     2
-                     1
-                         0 1 2 3
 Do that for all the reports on one slip. If a new dot lands in the shade, save the ink.
 If it lands outside, shade its rectangle and rub out any old dots in that rectangle.
 Leave the shading. We can do that with a perfectly clear conscience. Cover a dot
@@ -35251,7 +35325,8 @@ What happens when we put two sheets together? Start a leaf with one dot, one
 across and one up. The film shows zero and then one. We make a slip for each
 choice about keeping it. When we join two branches, copy both sets of dots. Now
 take a dot (i, u) on one and ( j, v) on the other. Add one at
-                               (i + j, min(u + j, i + v)).
+
+                              (i + j, min(u + j, i + v)).
 For instance with (2, 8) and (1, 5) we go three across and take the lesser of nine and
 seven. That’s the price the two hills together insist on. Try a crossing in the shade of
 either dot instead. Neither coordinate of the answer can increase. So trying just the
@@ -35268,18 +35343,19 @@ it a storey down, the two drawing rules give precisely the reports for each pair
 each choice about the parent. That proves it all the way up. If we save paper as we
 go, every comparison in the shopping list proof is exact on the dots. So that proof
 applies with the very same limit on room.
-874   I Working out the strip, the tree and the registers
+
+Can I have the counts back? Imagine I lend you two films. In each you see a
+number of pennies, starting at zero. You can run one frame of either film while the
+other waits. Write the sum after each frame, including the opening zero. When both
+films end, put down the parent and give the pennies due back one by one. The two
+counts on the slips tell you how many. For a leaf just show zero and one. This is the
+sort of film I want back.
+    Start with any such film, however often you changed sides. Some slip in the full
+pile has the same two counts at the end and asks for no more than we saw. That’s
+true at a leaf. Take such slips for the two child films. Every report they insist on,
+876   I Working out the strip, the tree and the registers
 
 
-               Can I have the counts back? Imagine I lend you two films. In each you see a
-               number of pennies, starting at zero. You can run one frame of either film while the
-               other waits. Write the sum after each frame, including the opening zero. When both
-               films end, put down the parent and give the pennies due back one by one. The two
-               counts on the slips tell you how many. For a leaf just show zero and one. This is the
-               sort of film I want back.
-                   Start with any such film, however often you changed sides. Some slip in the full
-               pile has the same two counts at the end and asks for no more than we saw. That’s
-               true at a leaf. Take such slips for the two child films. Every report they insist on,
                singly or together, had to appear on the joined film by the two hills argument. The
                placement and the lifts have exactly the counts we used on the slip. Clipping at the
                finish therefore preserves the comparison.
@@ -35295,33 +35371,33 @@ applies with the very same limit on room.
                no one place lower. Anyone managing with still fewer could leave the difference in
                his pocket.
 
-                Put a number on every penny. The film shows a three. Which three spots are
-                covered? If we can’t answer that, a film that fits in the box might still describe an
-                impossible play.
-                    Go back to the particular two films we joined. I’ll make you a slightly stronger
-                promise. At the end of each film I can point to the pennies we mean to keep. I can
-                lift all the others, one by one, without putting down another penny. The film ends
-                before I carry out that promise.
-                    On a leaf I can promise either way. One storey up, run the actual moves of the
-                two branches in the order on the film. Neither branch touches anything the other
-                needs. Both child roots finish covered. Put down the parent. If we’re keeping it,
-                collect on both promises now. Each lift takes one off the count, just as the film says.
-                If we owe the parent back, leave everything where it is. When asked to pay up we
-                can lift the parent first, while both children are still there, then collect on the two
-                promises. That’s the promise we needed for the next storey.
-                    There’s a check on this construction. Count moves so far and add the number
-                still down. Every placement adds two to that sum. Every lift leaves it alone. Each
-                                               I.28 You can have the answer. I want my pennies back.   875
+               Put a number on every penny. The film shows a three. Which three spots are
+               covered? If we can’t answer that, a film that fits in the box might still describe an
+               impossible play.
+                   Go back to the particular two films we joined. I’ll make you a slightly stronger
+               promise. At the end of each film I can point to the pennies we mean to keep. I can
+               lift all the others, one by one, without putting down another penny. The film ends
+               before I carry out that promise.
+                   On a leaf I can promise either way. One storey up, run the actual moves of the
+               two branches in the order on the film. Neither branch touches anything the other
+               needs. Both child roots finish covered. Put down the parent. If we’re keeping it,
+               collect on both promises now. Each lift takes one off the count, just as the film says.
+               If we owe the parent back, leave everything where it is. When asked to pay up we
+               can lift the parent first, while both children are still there, then collect on the two
+               promises. That’s the promise we needed for the next storey.
+                   There’s a check on this construction. Count moves so far and add the number
+               still down. Every placement adds two to that sum. Every lift leaves it alone. Each
+               child film contributes twice its number of spots. The new placement adds two. So
+               when the two films just below the root end, the sum is twice the number of spots
+               below the root. All those spots had to be used to get the two children. There’s no
+               second placement hiding in the film.
+
+                Can a play escape the films? Take a play with one placement per spot and stop
+                just before placing the root. For the clean test we start with the corresponding play
+                on the two branches, keeping a penny in our pocket. Bring the lifts forward as
+                                               I.28 You can have the answer. I want my pennies back.   877
 
 
-child film contributes twice its number of spots. The new placement adds two. So
-when the two films just below the root end, the sum is twice the number of spots
-below the root. All those spots had to be used to get the two children. There’s no
-second placement hiding in the film.
-
-Can a play escape the films? Take a play with one placement per spot and stop
-just before placing the root. For the clean test we start with the corresponding play
-on the two branches, keeping a penny in our pocket. Bring the lifts forward as
 before. Cut just before each placement and at the end. A stretch starts with one
 placement and takes in all the lifts up to the next cut.
    Suppose the placement is on the left and there’s a lift on the right in that stretch.
@@ -35342,7 +35418,7 @@ ever asking for more pennies than the play used.
 pass the test, including the place in our pocket when required. That gives us both
 directions. A yes buys a play. A no excludes every play attaining that clock, however
 often the two branches would have traded turns.
-876   I Working out the strip, the tree and the registers
+878   I Working out the strip, the tree and the registers
 
 
                Which ticket can I throw away? Let’s go back to those first visits with eleven and
@@ -35384,7 +35460,7 @@ often the two branches would have traded turns.
                pennies down there.
                   The empty tree scores zero. One move changes the score by at most one. Below
                an occupied top we’re just counting pennies backwards. Below an empty one use
-                                               I.28 You can have the answer. I want my pennies back.   877
+                                               I.28 You can have the answer. I want my pennies back.   879
 
 
 the same argument on the child. To change the top itself both child tops have to be
@@ -35414,7 +35490,7 @@ side has to come down. The checked comparison of these lists gives 369 and 344
 respectively provided the offers cover the walks and the prices are lower bounds.
 Checking the lists against each other cannot catch a missing walk in the original
 drawer. That’s a separate check.
-878   I Working out the strip, the tree and the registers
+880   I Working out the strip, the tree and the registers
 
 
                 I.29 Whose penny is it on the way home?
@@ -35457,7 +35533,7 @@ drawer. That’s a separate check.
                            ′
                           d ( X, Y; a) = min d( X, Y; a), min {d( X, Z; i ) + d( Z, Y; j)} .
                                                             i+ j≤ a
-                                                           I.29 Whose penny is it on the way home?   879
+                                                           I.29 Whose penny is it on the way home?   881
 
 
 Use the old pages on the right. Now Z too can be an intermediate picture. Why
@@ -35501,7 +35577,7 @@ For C add the two outward times to the same picture, with S pennies and with S �
 Choosing a different picture for each is like buying a return ticket from a town you
 never got to. To get the clock in minimum room take the first finite answer for that
 job as S goes from one to the number of nodes. At that last stock we can leave every
-880   I Working out the strip, the tree and the registers
+882   I Working out the strip, the tree and the registers
 
 
                 penny down, then lift from the top down without a mark. For a clean finish leave
@@ -35544,7 +35620,7 @@ job as S goes from one to the number of nodes. At that last stock we can leave e
                and no erasures they can get equally far. Give both sides M ≥ 1 marks and the
                registers reach as far as the pennies would with one extra mark. That counts distance.
                For time there’s the five-register race below. On a one-pass row the question itself
-                                                                 I.30 Found, chosen, and what’s left   881
+                                                                 I.30 Found, chosen, and what’s left   883
 
 
 matters. With S binary digits of memory you can read at most 2S − 1 inputs plus
@@ -35587,7 +35663,7 @@ like to do it for every height. There’s a separate obstacle if you’re allowe
 any dependency graph with at most two inputs to a place and one final answer. Ask
 only whether you can leave that answer alone in a given stock with no paid lifts.
 Take any yes-or-no question solvable with scratch space bounded by a fixed power
-882   I Working out the strip, the tree and the registers
+884   I Working out the strip, the tree and the registers
 
 
                of its input length. The reduction we just used can turn it, in polynomial time, into
@@ -35646,8 +35722,8 @@ Allen and Unwin, 1969. Marxists Internet Archive, Hegel-by-HyperText, Being.
 Being, nothing and becoming open the first book; “Pure Being and pure nothing are,
 therefore, the same” is the site’s paragraph 134.
 
-                                                  883
-884   Sources
+                                                  885
+886   Sources
 
 
                 G. Spencer-Brown (1969). Laws of Form. London: George Allen and Unwin. The
@@ -35688,7 +35764,7 @@ therefore, the same” is the site’s paragraph 134.
                 10.1145/359810.359826. A test may have supplied neither a true nor a false result
                 yet. Scott gives a place to that possibility, “an extra element called ‘the undefined’,”
                 with a partial ordering read as “the information” a value carries.
-                                                                                         Sources   885
+                                                                                         Sources   887
 
 
 Francis Heylighen (1989). Causality as Distinction Conservation: a theory of
@@ -35729,7 +35805,7 @@ volume 42, pp. 230–265. DOI: 10.1112/plms/s2-42.1.230. The clerk keeps only a
 tape, a reading head, a current state and a card of rules. The appendix compares
 this way of specifying a calculation with Church’s. Section 1 has the figures of the
 answer and the rough notes, “It will only be these rough notes which will be liable
-886   Sources
+888   Sources
 
 
                 to erasure.” Section 2 defines the sequence computed as the figures the machine
@@ -35770,7 +35846,7 @@ answer and the rough notes, “It will only be these rough notes which will be l
                 in the Small Magellanic Cloud. Harvard College Observatory Circular 173, pp.
                 1–3. Leavitt compared how bright these stars appeared with the time each took to
                 brighten and fade. Once calibrated, that relation lets you estimate a star’s intrinsic
-                                                                                        Sources   887
+                                                                                        Sources   889
 
 
 brightness from its period and compare it with how bright it looks from here to
@@ -35811,7 +35887,7 @@ can do by shuffling its states on each letter. Allow a measurement after each le
 and it can also tell whether it has seen a b.
 Richard Dedekind (1888). Was sind und was sollen die Zahlen? Braunschweig:
 Vieweg. Dedekind calls a collection infinite when it matches one-to-one with a part
-888   Sources
+890   Sources
 
 
                 of itself that leaves something out. Move each hotel guest up one room and see
@@ -35850,7 +35926,7 @@ Vieweg. Dedekind calls a collection infinite when it matches one-to-one with a p
                 pointed him to Hilbert’s lecture notes.
                 Yves Lecerf (1963). Machines de Turing réversibles. Récursive insolubilité en n ∈ N
                 de l’équation u = θ n u, où θ est un “isomorphisme de codes.” Comptes Rendus
-                                                                                        Sources   889
+                                                                                        Sources   891
 
 
 de l’Académie des Sciences de Paris 257, pp. 2597–2600. English translation at
@@ -35890,7 +35966,7 @@ Jean-Éric Pin (1992). On reversible automata. In LATIN ’92, 1st Latin America
 Symposium on Theoretical Informatics, Lecture Notes in Computer Science 583,
 Springer, pp. 401–416. DOI: 10.1007/BFb0023844. What automata whose letters
 never land two states on one can recognize. Cited through Pin’s 1987 paper, On
-890   Sources
+892   Sources
 
 
                 the languages accepted by finite reversible automata, in Automata, Languages and
@@ -35931,7 +36007,7 @@ never land two states on one can recognize. Cited through Pin’s 1987 paper, On
                 is the number of states (p. 3).
                 Tommaso Toffoli (1980). Reversible computing. In Automata, Languages and
                 Programming (ICALP 1980), Lecture Notes in Computer Science 85, Springer, pp.
-                                                                                        Sources   891
+                                                                                        Sources   893
 
 
 632–644. DOI: 10.1007/3-540-10003-2_104. Give the gates extra wires initial-
@@ -35972,7 +36048,7 @@ DOI: 10.1038/ncomms8669; arXiv: 1211.1037. For an AND gate, three different
 input pairs can give the same zero. When all four inputs are possible and the gate
 must always give the right answer, their ideal work bound is k B T ln 3, or about 1.6
 times the work unit k B T ln 2 at temperature T.
-892   Sources
+894   Sources
 
 
                 G. H. Hardy (1940). A Mathematician’s Apology. Cambridge University Press. Hardy
@@ -36012,7 +36088,7 @@ times the work unit k B T ln 2 at temperature T.
                 ings of the Third Annual ACM Symposium on Theory of Computing (STOC ’71), pp.
                 151–158. DOI: 10.1145/800157.805047. For a formula built out of true-or-false
                 variables, try handing me a choice of values. I can check whether it makes the
-                                                                                          Sources   893
+                                                                                          Sources   895
 
 
 formula true just by following the formula. Cook shows how to turn a whole class
@@ -36051,7 +36127,7 @@ this paper.
 Dean P. Foster and Robert A. Stine (2008). α-investing: a procedure for sequential
 control of expected false discoveries. Journal of the Royal Statistical Society, Series
 B 70(2), pp. 429–444. DOI: 10.1111/j.1467-9868.2007.00643.x. Each test spends
-894   Sources
+896   Sources
 
 
                 some of an allowance. A result that passes the test earns some back. You can keep
@@ -36090,7 +36166,7 @@ B 70(2), pp. 429–444. DOI: 10.1111/j.1467-9868.2007.00643.x. Each test spends
                 the older mock sale.
                 Alvaro Martinelli (1983). The Ledger of Cristianus Lomellinus and Dominicus De
                 Garibaldo, Stewards of the City of Genoa (1340–41). Abacus 19(2), pp. 83–118.
-                                                                                          Sources   895
+                                                                                          Sources   897
 
 
 DOI: 10.1111/j.1467-6281.1983.tb00242.x. The Genoa treasurers’ ledger for 1340,
@@ -36129,7 +36205,7 @@ Supreme Court of the United States (2005). Arthur Andersen LLP v. United States,
 544 U.S. 696. The conviction reversed over the jury instructions.
 The Royal Society. History of the Royal Society. Web page at royalsociety.org, history.
 First meeting 28 November 1660, and the motto Nullius in verba.
-896   Sources
+898   Sources
 
 
                 Lorenzo Valla (c. 1440). De falso credita et ementita Constantini donatione decla-
@@ -36171,7 +36247,7 @@ First meeting 28 November 1660, and the motto Nullius in verba.
                 and Brillouin, which puts an entropy cost of at least k ln 2 per bit at the measurement.
                 Compare Bennett’s account above, where the demon still owes a blank memory for
                 the next round.
-                                                                                              Sources   897
+                                                                                              Sources   899
 
 
 Arthur S. Eddington (1928). The Nature of the Physical World. Cambridge University
@@ -36212,7 +36288,7 @@ factor.”
 Edwin T. Jaynes (1965). Gibbs vs Boltzmann entropies. American Journal of Physics
 33(5), pp. 391–398. DOI: 10.1119/1.1971557. Entropy as “an anthropomorphic
 concept,” a phrase he credits to Wigner (p. 398).
-898   Sources
+900   Sources
 
 
                 Edwin T. Jaynes (1989). Clearing up Mysteries: The Original Goal. In John
@@ -36253,7 +36329,7 @@ concept,” a phrase he credits to Wigner (p. 398).
                 vanish.
                 Hans Reichenbach (1956). The Direction of Time. University of California Press,
                 Berkeley. Rovelli credits him as the first to notice that any measurement dissipates.
-                                                                                       Sources   899
+                                                                                       Sources   901
 
 
 Richard Rhodes (1986). The Making of the Atomic Bomb. Simon and Schuster, New
@@ -36290,7 +36366,7 @@ validation of the generalized Jarzynski equality. Nature Physics 6(12), pp. 988�
 DOI: 10.1038/nphys1821. A particle jiggled upward by chance. When the camera
 saw it had climbed, the apparatus changed the forces so that it could keep some of
 that gain.
-900   Sources
+902   Sources
 
 
                 Chapter 7. Looking through a window
@@ -36329,7 +36405,7 @@ that gain.
                 10.1145/77648.77649. One inference in their logic starts with two beliefs. I trust
                 you to decide a particular question, and I believe you accept a particular answer to
                 it. On those premises I may accept that answer too.
-                                                                                        Sources   901
+                                                                                        Sources   903
 
 
 Alessandro Chiesa and Eran Tromer (2010). Proof-carrying data and hearsay ar-
@@ -36368,7 +36444,7 @@ Sanford C. Goldberg (2010). Relying on Others: An Essay in Epistemology. Oxford
 University Press. The weight put on the process behind the speaker’s word.
 Shafi Goldwasser, Silvio Micali and Charles Rackoff (1985). The Knowledge
 Complexity of Interactive Proof-Systems. Proceedings of the 17th Annual
-902   Sources
+904   Sources
 
 
                 ACM Symposium on Theory of Computing (STOC ’85), pp. 291–304. DOI:
@@ -36408,7 +36484,7 @@ Complexity of Interactive Proof-Systems. Proceedings of the 17th Annual
                 Problems. Journal of Basic Engineering 82(1), pp. 35–45. DOI: 10.1115/1.3662552.
                 The filter combines a prediction from a model of motion with a noisy reading to
                 estimate where a moving object is.
-                                                                                          Sources   903
+                                                                                          Sources   905
 
 
 Rudolf E. Kalman (1960). On the general theory of control systems. Proceedings
@@ -36449,7 +36525,7 @@ section 23. Modernized text of Book I. Locke asks how much you know for yourself
 when your entire reason for believing something is that someone else said so.
 Leonard A. McGee and Stanley F. Schmidt (1985). Discovery of the Kalman Filter as
 a Practical Tool for Aerospace and Industry. NASA Technical Memorandum 86847,
-904   Sources
+906   Sources
 
 
                 Ames Research Center. NTRS at ntrs.nasa.gov, 19860003843. Kalman’s visit to Ames
@@ -36488,7 +36564,7 @@ a Practical Tool for Aerospace and Industry. NASA Technical Memorandum 86847,
                 Demosthenis Teneketzis (1995). Diagnosability of discrete-event systems. IEEE
                 Transactions on Automatic Control 40(9), pp. 1555–1575. DOI: 10.1109/9.412626.
                 After a hidden fault, can a bounded number of further events always bring enough
-                                                                                        Sources   905
+                                                                                        Sources   907
 
 
 evidence to tell that it happened? The bound must work on every continuing run
@@ -36529,7 +36605,7 @@ policies: formally verified, tag-based security monitors. Proceedings of the 201
 IEEE Symposium on Security and Privacy, pp. 813–830. DOI: 10.1109/SP.2015.55.
 At each instruction a monitor checks tags attached to the machine’s data. The
 authors prove the guarantees of the policies they implement.
-906   Sources
+908   Sources
 
 
                 James P. Anderson (1972). Computer Security Technology Planning Study, Volume
@@ -36569,7 +36645,7 @@ authors prove the guarantees of the policies they implement.
                 Eric Budish (2025). Trust at Scale: The Economic Limits of Cryptocurrencies
                 and Blockchains. The Quarterly Journal of Economics 140(1), pp. 1–62. DOI:
                 10.1093/qje/qjae033. Budish compares the recurring cost of honest participation
-                                                                                            Sources   907
+                                                                                            Sources   909
 
 
 with the one-time gain someone might obtain by undermining the system. The
@@ -36609,7 +36685,7 @@ Stanford Encyclopedia of Philosophy entry on epistemic logic, Stanford Encyclope
 of Philosophy, entry logic-epistemic.
 Andrei N. Kolmogorov (1965). Three approaches to the quantitative definition of
 information. Problems of Information Transmission 1(1), pp. 1–7; reprinted in
-908   Sources
+910   Sources
 
 
                 International Journal of Computer Mathematics 2 (1968), pp. 157–168. DOI of the
@@ -36648,7 +36724,7 @@ information. Problems of Information Transmission 1(1), pp. 1–7; reprinted in
                 you used the same way of deciding, would you still believe it?
                 Daniel Oberhaus (2018). The World’s Oldest Blockchain Has Been Hiding in the New
                 York Times Since 1995. Vice (Motherboard), 27 August 2018. Article at vice.com,
-                                                                                         Sources   909
+                                                                                         Sources   911
 
 
 what was the first blockchain. Surety’s weekly hash under “Notices & Lost and
@@ -36690,7 +36766,7 @@ theory, the reading “by stage n the Creating Subject has made A evident,” an
 subject who can’t simply accept a proof from outside.
 L. E. J. Brouwer (1948). Essentieel-negatieve eigenschappen. Proceedings of the
 Koninklijke Nederlandse Akademie van Wetenschappen 51, pp. 963–964; also
-910   Sources
+912   Sources
 
 
                 Indagationes Mathematicae 10. English translation, Essentially negative properties,
@@ -36729,7 +36805,7 @@ Koninklijke Nederlandse Akademie van Wetenschappen 51, pp. 963–964; also
                 proof,” as quoted in secondary accounts; I haven’t seen the original.
                 MacTutor History of Mathematics. Percy John Heawood (J. J. O’Connor and E. F.
                 Robertson). University of St Andrews. MacTutor biography, Heawood. Lecturer
-                                                                                       Sources   911
+                                                                                       Sources   913
 
 
 at Durham from 1887, and, in G. A. Dirac’s words, “often accompanied by a dog,
@@ -36769,7 +36845,7 @@ dations of Mathematics 47, North-Holland, Amsterdam, pp. 138–186. DOI:
 at stage n. Kreisel’s own page not seen; his three axioms are taken here from the
 Stanford Encyclopedia’s entry and from Dean and Kurokawa, who differ on the
 never-forgetting rule.
-912   Sources
+914   Sources
 
 
                 Jeffrey C. Lagarias (ed.) (2011). The Kepler Conjecture: The Hales–Ferguson Proof.
@@ -36808,7 +36884,7 @@ never-forgetting rule.
                 World Health Organization and UNICEF (2007). WHO and UNICEF urge donors and
                 member states to fund and expand use of vaccine vial monitors to ensure effective
                 immunization. Joint press release, Geneva, 3 May 2007. Release at gavi.org. The
-                                                                                           Sources   913
+                                                                                           Sources   915
 
 
 first monitors on oral polio vaccine in 1996, with an inner square that darkens with
@@ -36847,7 +36923,7 @@ MacTutor History of Mathematics. The four colour theorem (J. J. O’Connor and E
 F. Robertson). University of St Andrews. MacTutor history topic, The four colour
 theorem. De Morgan’s letter to Hamilton of 23 October 1852, asking for “a reason
 for a fact which I did not know was a fact.”
-914   Sources
+916   Sources
 
 
                 László Fejes Tóth (1953). Lagerungen in der Ebene, auf der Kugel und im Raum.
@@ -36887,7 +36963,7 @@ for a fact which I did not know was a fact.”
                 Bolyai and Lobachevsky.
                 George Boole (1847). The Mathematical Analysis of Logic, Being an Essay towards
                 a Calculus of Deductive Reasoning. Macmillan, Barclay and Macmillan, Cambridge.
-                                                                                         Sources   915
+                                                                                         Sources   917
 
 
 George Boole (1854). An Investigation of the Laws of Thought. Walton and Maberly,
@@ -36926,7 +37002,7 @@ Gottlob Frege (1903). Grundgesetze der Arithmetik, vol. II. Hermann Pohle, Jena.
 The appendix answering Russell, which opens on how unwelcome it is for a scientific
 writer to have a foundation shaken after the work is finished. MacTutor extract,
 Frege10.
-916   Sources
+918   Sources
 
 
                 Peter D. Grünwald (2005). A tutorial introduction to the minimum description
@@ -36966,7 +37042,7 @@ Frege10.
                 they can do their work (MIT Classics, Book VII).
                 Iamblichus (c. AD 300). On the Pythagorean Life. Translated by Thomas Taylor
                 as Iamblichus’ Life of Pythagoras, A. J. Valpy, London, 1818. Project Gutenberg
-                                                                                      Sources   917
+                                                                                      Sources   919
 
 
 63300. Chapter XVIII tells a drowning story about Hippasus and a solid with twelve
@@ -37006,7 +37082,7 @@ qualification called a habilitation and could finally lecture in her own name.
 MacTutor History of Mathematics. Farkas Wolfgang Bolyai. University of St Andrews.
 MacTutor biography, Bolyai Farkas. His letter of 4 April 1820 begging his son to
 leave the parallels alone.
-918   Sources
+920   Sources
 
 
                 Michael Makkai (1998). Towards a categorical foundation of mathematics. In J. A.
@@ -37045,7 +37121,7 @@ leave the parallels alone.
                 Plato. Timaeus 50c–56b. Translated by W. R. M. Lamb. Perseus Digital Library text,
                 Perseus:text:1999.01.0180. The receptacle that takes impressions, the two right
                 triangles, and the four elements as regular solids.
-                                                                                          Sources   919
+                                                                                          Sources   921
 
 
 Proclus. A Commentary on the First Book of Euclid’s Elements. Translated by Glenn
@@ -37084,7 +37160,7 @@ Oxford University Press, New York. DOI: 10.1093/0195139305.001.0001.
 Theodore Sider (2011). Writing the Book of the World. Oxford University Press,
 Oxford. DOI: 10.1093/acprof:oso/9780199697908.001.0001. “The world has a
 distinguished structure, a privileged description” is in the preface, and “structure is
-920   Sources
+922   Sources
 
 
                 a worldly, not conceptual or linguistic, matter” in chapter 1, as read in the author’s
@@ -37126,7 +37202,7 @@ distinguished structure, a privileged description” is in the preface, and “s
                 Maurice Clint (1973). Program proving: Coroutines. Acta Informatica 2(1), pp.
                 50–63. DOI: 10.1007/BF00571463. The earliest use of auxiliary variables Owicki
                 and Gries had found.
-                                                                                     Sources   921
+                                                                                     Sources   923
 
 
 Bob Coecke, Tobias Fritz and Robert W. Spekkens (2016). A mathematical
@@ -37164,7 +37240,7 @@ Languages and Systems 34(3), 2012, article 14, DOI: 10.1145/2362389.2362393.
 Martin Hofmann and Steffen Jost (2003). Static prediction of heap space usage
 for first-order functional programs. Proceedings of POPL 2003, pp. 185–197. DOI:
 10.1145/604131.604148. The checker assigns credit to the data a program holds.
-922   Sources
+924   Sources
 
 
                 As the program works on those data, that credit helps bound how much heap space
@@ -37203,7 +37279,7 @@ for first-order functional programs. Proceedings of POPL 2003, pp. 185–197. DO
                 Richard fitz Nigel (c. 1180). The Dialogue Concerning the Exchequer (Dialogus
                 de Scaccario). Translated in Ernest F. Henderson, Select Historical Documents
                 of the Middle Ages, George Bell and Sons, London, 1896. Avalon Project text
-                                                                                       Sources   923
+                                                                                       Sources   925
 
 
 at avalon.law.yale.edu, excheq. Modern edition and translation by Emilie Amt,
@@ -37242,7 +37318,7 @@ living heritage, the great fire. Two cart-loads of tally sticks, unused since 18
 burned in the stoves under the House of Lords.
 Gavin Wood (2014). Ethereum: A Secure Decentralised Generalised Transaction
 Ledger (the yellow paper). Current version at ethereum.github.io, paper. The
-924   Sources
+926   Sources
 
 
                 appendix gives the gas schedule used to account for work during an Ethereum
@@ -37283,7 +37359,7 @@ Ledger (the yellow paper). Current version at ethereum.github.io, paper. The
                 Julien Dutant (2015). The Legend of the Justified True Belief Analysis. Philosophical
                 Perspectives 29(1), pp. 95–145. DOI: 10.1111/phpe.12061. Known here only from
                 its abstract and summaries.
-                                                                                        Sources   925
+                                                                                        Sources   927
 
 
 Euclid. Elements, Book X. D. E. Joyce’s online edition. The book on lengths that
@@ -37322,7 +37398,7 @@ and the Men Who Flew Them. Doubleday, Garden City, New York. The talk after the
 crash that the airplane was “too much airplane for one pilot to handle.”
 Lester R. Ford Jr.   and Selmer M. Johnson (1959).                  A Tournament
 Problem.   American Mathematical Monthly 66(5), pp.               387–389.  DOI:
-926   Sources
+928   Sources
 
 
                 10.1080/00029890.1959.11989306. Their sorting plan starts by comparing
@@ -37360,7 +37436,7 @@ Problem.   American Mathematical Monthly 66(5), pp.               387–389.  DO
                 Bertrand Russell (1948). Human Knowledge: Its Scope and Limits. George Allen
                 and Unwin, London. A stopped clock can tell you the right time if you happen to
                 look at the right moment. What grounds did you have for trusting it?
-                                                                                        Sources   927
+                                                                                        Sources   929
 
 
 Krister Segerberg (1998). Irrevocable Belief Revision in Dynamic Doxastic Logic.
@@ -37400,7 +37476,7 @@ Trench, Trubner, London, 1925. Sultan and the two sticks.
 Dennis V. Lindley (1956). On a Measure of the Information Provided by an
 Experiment. Annals of Mathematical Statistics 27(4), pp. 986–1005. DOI:
 10.1214/aoms/1177728069.
-928   Sources
+930   Sources
 
 
                 Janet Metcalfe (1986). Premonitions of insight predict impending error. Journal of
@@ -37440,7 +37516,7 @@ Experiment. Annals of Mathematical Statistics 27(4), pp. 986–1005. DOI:
                 Mechanics, Cambridge University Press, chapter page at cambridge.org. Bell asks
                 what a measurement in this model has actually recorded after a finite wait. Agree-
                 ment in the infinite-time limit alone gives no exact collapse at a particular tick.
-                                                                                      Sources   929
+                                                                                      Sources   931
 
 
 Thomas Blanchard (2024). Causation and the Time-Asymmetry of Knowl-
@@ -37480,7 +37556,7 @@ in Radio Review 1(3), pp. 143–146.
 W. H. Eccles and F. W. Jordan (1920). Improvements in ionic relays. British
 patent GB 148,582, filed 21 June 1918, published 5 August 1920. Google Patents,
 GB148582A. The two-valve circuit that became the flip-flop.
-930   Sources
+932   Sources
 
 
                 Yu. L. Ershov (1968). A hierarchy of sets. I. Algebra and Logic 7, pp. 25–43;
@@ -37520,7 +37596,7 @@ GB148582A. The two-valve circuit that became the flip-flop.
                 Klaus Hepp (1972). Quantum theory of measurement and macroscopic observables.
                 Helvetica Physica Acta 45, p. 237. The Coleman-Hepp model. Cited through Bell’s
                 1975 paper, not read in the original.
-                                                                                        Sources   931
+                                                                                        Sources   933
 
 
 Erik C. W. Krabbe (2001). The problem of retraction in critical discussion. Synthese
@@ -37560,7 +37636,7 @@ square and never erase one.
 Wikipedia. Programmable ROM, History section. Wikipedia, Programmable ROM.
 Chow’s invention at Arma in 1956, at the Air Force’s request, to hold the targeting
 constants of the Atlas computer, and “burn” as the patent’s word.
-932   Sources
+934   Sources
 
 
                 David H. Wolpert (1992). Memory systems, computation, and the second law of
@@ -37601,7 +37677,7 @@ constants of the Atlas computer, and “burn” as the patent’s word.
                 A. P. Ershov (1958). On programming of arithmetic operations. Communications
                 of the ACM 1(8), pp. 3–6. DOI: 10.1145/368892.368907. Translated by Morris D.
                 Friedman from Doklady Akademii Nauk SSSR 118(3), 1958, pp. 427–430. Never
-                                                                                           Sources   933
+                                                                                           Sources   935
 
 
 working out the same expression twice, in time that grows with the number of
@@ -37641,7 +37717,7 @@ Ronald L. Rivest and Adi Shamir (1982). How to reuse a “write-once” memory.
 Information and Control 55, pp. 1–19. Author’s copy at people.csail.mit.edu. Bit
 positions that start at 0 and may later be “irreversibly overwritten” with a 1 (p. 1); a
 one-bit value written t times takes t of them (p. 6).
-934   Sources
+936   Sources
 
 
                 R. Kent Treiber (1986). Systems Programming: Coping with Parallelism. Research
@@ -37683,7 +37759,7 @@ one-bit value written t times takes t of them (p. 6).
                 November 2006. Author’s text at math.stanford.edu, Godel-IAS. The announcement
                 at Königsberg met with general incomprehension except from von Neumann, and
                 von Neumann’s letter of 20 November 1930.
-                                                                                        Sources   935
+                                                                                        Sources   937
 
 
 Kurt Gödel (1951). Some basic theorems on the foundations of mathematics and
@@ -37722,7 +37798,7 @@ Bulletin of Symbolic Logic 16(2), pp. 189–239. DOI: 10.2178/bsl/1286889124.
 Extended abstract in Computer Science Logic 2009, Lecture Notes in Computer
 Science 5771, pp. 24–39. “This little gem is stated unbilled and proved (completely)
 in the last two lines of §2 of the short note Kleene [1938].”
-936   Sources
+938   Sources
 
 
                 Caspar Oesterheld (2019). Robust program equilibrium. Theory and Decision 86(1),
@@ -37762,7 +37838,7 @@ in the last two lines of §2 of the short note Kleene [1938].”
                 possible number of members.” Text of §100 at fair-use.org, s100.
                 Bertrand Russell (1906). Les paradoxes de la logique. Revue de métaphysique et
                 de morale 14, pp. 627–650. The first printing of Berry’s paradox, credited to G. G.
-                                                                                      Sources   937
+                                                                                      Sources   939
 
 
 Berry; for Berry’s work as a junior librarian at the Bodleian see Wikipedia, Berry
@@ -37802,7 +37878,7 @@ Programs. Advances in Cryptology, CRYPTO 2013. arXiv: 1211.1080. Read in the
 arXiv text. One-time programs “based solely on quantum information, do not exist,
 even with computational assumptions,” apart from a class of functions for which
 running the program again gives nothing away.
-938   Sources
+940   Sources
 
 
                 Vitalik Buterin (2016). EIP-150: Gas cost changes for IO-heavy operations. Ethereum
@@ -37842,7 +37918,7 @@ running the program again gives nothing away.
                 evident logging. Proceedings of the 18th USENIX Security Symposium, Montreal.
                 Conference page at usenix.org. Logs built on hash trees at Rice University, with short
                 proofs that an entry is in and that a later version extends an earlier one.
-                                                                                            Sources   939
+                                                                                            Sources   941
 
 
 Joe DeBlasio, for the Chrome CT team (2025). Discussion: removal of one-6962-log
@@ -37882,7 +37958,7 @@ Vipul Goyal, Yuval Ishai, Amit Sahai, Ramarathnam Venkatesan and Akshay Wadia
 (2010). Founding Cryptography on Tamper-Proof Hardware Tokens. Theory of
 Cryptography Conference (TCC 2010). Read in the Cryptology ePrint Archive text,
 report 2010/153. Theorem 13: tokens that are one-time memories for single bits
-940   Sources
+942   Sources
 
 
                 are enough, with no further assumption, for a class of two-party computations that
@@ -37922,7 +37998,7 @@ report 2010/153. Theorem 13: tokens that are one-time memories for single bits
                 Devon O’Brien (2018). Certificate Transparency Enforcement in Google Chrome.
                 Certificate Transparency Policy group, 6 February 2018. Google Groups post,
                 chromium.org ct-policy, thread wHILiYf31DE. Certificates issued after 30 April
-                                                                                            Sources   941
+                                                                                            Sources   943
 
 
 2018 must comply with Chrome’s CT policy or are not trusted, with a full-page
@@ -37960,7 +38036,7 @@ and Paulo Verissimo (2013). Efficient Byzantine fault-tolerance. IEEE Transactio
 on Computers 62(1), pp. 16–30. DOI: 10.1109/TC.2011.221. In MinBFT the copies
 use a trusted counter service. With that service the system can reach agreement
 with 2 f + 1 copies when at most f are faulty.
-942   Sources
+944   Sources
 
 
                 Chapter 19. Which box is worth keeping
@@ -37999,7 +38075,7 @@ with 2 f + 1 copies when at most f are faulty.
                 Philippe Allard Guérin, Veronika Baumann, Flavio Del Santo and Časlav Brukner
                 (2021). A no-go theorem for the persistent reality of Wigner’s friend’s perception.
                 Communications Physics 4, 93. DOI: 10.1038/s42005-021-00589-1.
-                                                                                          Sources   943
+                                                                                          Sources   945
 
 
 J. J. Halliwell (1999). Somewhere in the universe: Where is the information stored
@@ -38038,7 +38114,7 @@ does the wave packet collapse? Physical Review D 24(6), pp. 1516–1525. DOI:
 10.1103/PhysRevD.24.1516.
 Wojciech H. Zurek (2009). Quantum Darwinism. Nature Physics 5(3), pp. 181–188.
 DOI: 10.1038/nphys1202; arXiv: 0903.5082v1.
-944   Sources
+946   Sources
 
 
                 Chapter 20. Heat
@@ -38078,7 +38154,7 @@ DOI: 10.1038/nphys1202; arXiv: 0903.5082v1.
                 at the start of Part II.
                 Massimiliano Esposito, Katja Lindenberg and Christian Van den Broeck (2010).
                 Entropy production as correlation between system and reservoir. New Journal of
-                                                                                         Sources   945
+                                                                                         Sources   947
 
 
 Physics 12, 013013. DOI: 10.1088/1367-2630/12/1/013013. Not read here; Reeb
@@ -38117,7 +38193,7 @@ Landauer’s principle in a feedback trap. Physical Review Letters 113, 190601. 
 and the control that squashes nothing at 0.05 ± 0.03 kT, in the same trap.
 Ryoichi Kawai, Juan M. R. Parrondo and Christian Van den Broeck (2007). Dis-
 sipation: the phase-space perspective. Physical Review Letters 98, 080602. DOI:
-946   Sources
+948   Sources
 
 
                 10.1103/PhysRevLett.98.080602. The detailed version of Jarzynski’s equality for a
@@ -38157,7 +38233,7 @@ sipation: the phase-space perspective. Physical Review Letters 98, 080602. DOI:
                 absolutely irreversible processes. Physical Review E 90, 042110. DOI: 10.1103/Phys-
                 RevE.90.042110; arXiv: 1401.4494. Absolute irreversibility, and the free expansion
                 of a gas from one part of a box split in the ratio l to 1 minus l.
-                                                                                            Sources   947
+                                                                                            Sources   949
 
 
 John D. Norton (2005). Eaters of the Lotus: Landauer’s Principle and the Return
@@ -38197,7 +38273,7 @@ explicitly.”
 David Reeb and Michael M. Wolf (2014). An improved Landauer principle with
 finite-size corrections. New Journal of Physics 16, 103011. DOI: 10.1088/1367-
 2630/16/10/103011; arXiv: 1306.4352. Their heat bound assumes a reservoir that
-948   Sources
+950   Sources
 
 
                 starts thermal and uncorrelated with the memory, and a combined motion that is
@@ -38238,7 +38314,7 @@ finite-size corrections. New Journal of Physics 16, 103011. DOI: 10.1088/1367-
                 RevLett.121.070601; arXiv: 1802.06554.
                 Kousuke Shizume (1995). Heat generation required by information erasure. Physical
                 Review E 52(4), pp. 3495–3499. DOI: 10.1103/PhysRevE.52.3495. Not read here;
-                                                                                         Sources   949
+                                                                                         Sources   951
 
 
 Reeb and Wolf name it among derivations of Landauer’s floor in which the second
@@ -38280,7 +38356,7 @@ Chapter 21. Keeping without the heat
 E. Aprile and 177 coauthors, for the XENON collaboration (2026). Challenging
 spontaneous quantum collapse with the XENONnT dark matter detector. Physical
 Review Letters 136, 120201. DOI: 10.1103/2jm3-4976; arXiv: 2506.05507. The
-950   Sources
+952   Sources
 
 
                 values first proposed for the CSL model “are experimentally excluded for the first
@@ -38321,7 +38397,7 @@ Review Letters 136, 120201. DOI: 10.1103/2jm3-4976; arXiv: 2506.05507. The
                 original.
                 Charles H. Bennett (1989). Time/Space Trade-Offs for Reversible Computation.
                 SIAM Journal on Computing 18(4), pp. 766–776. DOI: 10.1137/0218053. A
-                                                                                         Sources   951
+                                                                                         Sources   953
 
 
 reversible machine saves room by undoing and redoing its own intermediate work,
@@ -38362,7 +38438,7 @@ Mathematics (2) 47(1), pp. 1–20. DOI: 10.2307/1969031; scan in the Erdős arc
 at renyi.hu. In Theorem XI, additive has a particular meaning. For positive integers
 a, b with no common factor above one, f ( ab) = f ( a) + f (b). If moving from m to
 m + 1 never lowers the value, f must be a constant times the logarithm.
-952   Sources
+954   Sources
 
 
                 Fang-Wei Fu and A. J. Han Vinck (1999). On the capacity of generalized write-once
@@ -38402,7 +38478,7 @@ m + 1 never lowers the value, f must be a constant times the logarithm.
                 survival time.”
                 Bernhard Rauer, Sebastian Erne, Thomas Schweigler, Federica Cataldini, Moham-
                 madamin Tajik and Jörg Schmiedmayer (2018). Recurrences in an isolated quan-
-                                                                                       Sources   953
+                                                                                       Sources   955
 
 
 tum many-body system. Science 360(6386), pp. 307–310. DOI: 10.1126/sci-
@@ -38443,7 +38519,7 @@ projections satisfies the complete gradient estimate with constant 1, for every
 operator mean), Example 3.8, and Corollary 2.9 with its proof.
 To trace the hypotheses in Corollary 2.9, start with Wirth’s Theorem 7.12, through
 his Theorem 6.26 (a gradient estimate with constant K and a regular logarithmic
-954   Sources
+956   Sources
 
 
                 mean make the semigroup an evolution variational inequality gradient flow of
@@ -38486,7 +38562,7 @@ his Theorem 6.26 (a gradient estimate with constant K and a regular logarithmic
                 height h is h + g−1 (h); the introduction, for Gilbert, Lengauer and Tarjan’s theorem;
                 section 5, for Cook’s h + 2 and the remark that a pyramid is a binary tree with
                 vertices identified; and Lemma 5.5, the play down the right-hand edge of a tree
-                                                                                          Sources   955
+                                                                                          Sources   957
 
 
 that shows the pebbles are enough, which chapter twenty-two rebuilds, counts and
@@ -38527,7 +38603,7 @@ J. Srivastava (ed.), A Survey of Combinatorial Theory, North-Holland, pp. 163–
 That nineteen comparators are the fewest that sort eight inputs. Cited through
 Codish, Cruz-Filipe, Frank and Schneider-Kamp, who date the result to 1966; not
 read in the original.
-956   Sources
+958   Sources
 
 
                 Michael P. Frank and M. Josephine Ammer (2017). Relativized Separation of
@@ -38569,7 +38645,7 @@ read in the original.
                 like n log n, Theorem 3.6, that a clean run in time at most 2k n reaches a chain of ( kp)
                 with p pebbles, and Corollary 3.7, that about n1/k pebbles give a clean linear-time
                 run. His pebbles pay for the first node, which this chapter’s square 0 does not, so his
-                                                                                         Sources   957
+                                                                                         Sources   959
 
 
 p is this chapter’s S + 1. Read also for section 4 on complete binary trees: Lemma
@@ -38611,7 +38687,7 @@ with only the last node pebbled; Theorem 1 (n ≥ 2, S ≥ 2), the exact recursi
 the cheapest cost; and Theorem 2 (S ≥ 2, λ ≥ 0), that the cheapest cost of a chain
 of length n is ρn plus a bounded correction, where the density ρ depends on S and
 λ and is attained by repeating one strictly reversible block followed by one erasure.
-958   Sources
+960   Sources
 
 
                 The paper defines the fewest erasures of a winning schedule, notes it is zero up to
@@ -38654,7 +38730,7 @@ of length n is ρn plus a bounded correction, where the density ρ depends on S 
                 ence 23(5), pp. 1131–1145. DOI: 10.1142/S0129054112500153; arXiv: 1102.1612.
                 Gandy’s argument laid out from homogeneity of space and time, bounded density
                 and velocity of information, and a quiet background outside a finite region.
-                                                                                         Sources   959
+                                                                                         Sources   961
 
 
 Xavier Coiteux-Roy and Stefan Wolf (2022). Key Agreement and Oblivious Transfer
@@ -38695,7 +38771,7 @@ sense from the 1580s.
 Clay Mathematics Institute (n.d.). The Millennium Prize Problems. claymath.org,
 Millennium Problems. Announced at a meeting in Paris on 24 May 2000, a million
 dollars each; P versus NP is listed as unsolved and Navier–Stokes as active.
-960   Sources
+962   Sources
 
 
                 Ming Li and Paul Vitányi (1996). Reversibility and adiabatic computation: trading
@@ -38736,7 +38812,7 @@ dollars each; P versus NP is listed as unsolved and Navier–Stokes as active.
                 the list so no one can add to it, and now I can answer a different question: who,
                 exactly, is on it? In the authors’ words, once a cell is frozen, “it becomes possible to
                 discover the exact value of the LVar.”
-                                                                                      Sources   961
+                                                                                      Sources   963
 
 
 Robert K. Merton (1957). Priorities in Scientific Discovery: A Chapter in the

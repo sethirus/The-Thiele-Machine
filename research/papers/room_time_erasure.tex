@@ -148,7 +148,7 @@ To check completeness, read a normalized prefix up to the two ready children in 
 \end{proof}
 Through height five the table agrees with the exhaustive search, and through height six with an independent recomputation. The reach rooms through height six are also Coq-checked (T27 of \cite{thiele}). We checked attaining plays at both stocks in every row through height nine. At heights seven, eight and nine the respective visit and clean times are $(484,965)$, $(986,1969)$ and $(1994,3985)$. Each certificate gives two numbered lists of moves before the root. Append the root to each, then append the reversed second list to the second play only. Recheck each child at every toggle and compare the largest occupancy and final board with the target. This establishes exact times at these stocks independently of the search for the least stocks. The equivalence between the executable test and attainment of each floor for $1\le S\le N$ is proved in Coq for every positive height.
 
-At the least reach room $S$ there is also a split. With $R(k,a,c)$ the least ticks to hold the height-$k$ root among at most $c$ pennies in $a$ slots,
+For every $h\ge2$ there is a split at the least reach room $S$. With $R(k,a,c)$ the least ticks to hold the height-$k$ root among at most $c$ pennies in $a$ slots,
 \[
  R(h,S)=C(h-1,S)+R(h-1,S-1,S-2)+1:
 \]
@@ -215,11 +215,75 @@ For $h\ge7$ the split is exact whenever a visit fits in $S=h+3$ places (\texttt{
 
 Take a shortest visit. Once a branch starts it cannot empty, since its work up to that point could be deleted. The second branch to start must therefore fill $S-1$ places. At the last such filling by either branch the lone penny on the other must cover its root. Otherwise at least one grandchild branch there is empty. From the last such empty board until the branch root is placed, that grandchild needs $S-2$ places with its sibling occupying at least one, contradicting last filling. Nor could the second branch have obtained its root alone within $S-1$ places. Read its cleanup backwards with the root fixed. Before undoing the root this must hold both grandchildren in $S-2$ places, again impossible by the last empty board argument. Thus the first branch paid the clean price and the second paid the constrained visit price. Concatenation attains the sum plus one.
 
-This gives the least-stock result through height 132. Height 133 requires 137 places. Here is a sufficient condition for extending the proof. Write $k=132$. In 135 places a visit to either child cannot leave a spare, since otherwise a clean sibling in 136, that visit and the parent would fit in 136. This applies also from any nonroot singleton, which can be prepared in 135. Thus some branch fills 136, or both would finish with at least 135. At the last filling the opposite side has at most one penny. It either has its root alone or must finish with at least 135, leaving the first side clean. If the second branch to start is the one to finish clean, consider a moment it holds 136. The first branch then holds one penny. If below its root, project its prefix onto the height-$j$ subtree rooted at this penny and replace the prefix by a clean walk there in 136. The remaining moves still fit in 136. The extra cost is covered provided
+\paragraph{The split at every height.}
+For $h\ge2$ let $S$ be the minimum visiting stock and $k=h-1$.
+We prove the displayed split without assuming a formula for $S$.
+If a grandchild cannot be visited in $S-3$, the preceding last-filling
+proof applies. Otherwise a child can be cleaned in $S-1$. Indeed a
+visit in $s$ gives a clean parent in $s+2$. Convert the first visit
+to a clean child by retaining its root and reversing the prefix before
+first placement, then visit its sibling, place the parent, and reverse
+both jobs. Visits one level lower use one less place by the last-empty
+argument. Hence all proper subtrees of a child can be cleaned in $S-2$
+(the leaf case is immediate).
+
+In $S-2$ a child visit must finish full, or we could clean its sibling
+in $S-1$, make that visit and place the parent in $S-1$. This also
+holds starting from a nonroot singleton since we can prepare it.
+In a shortest visit one branch therefore passes through load $S-1$.
+At the last such load the opposite side has at most one penny.
+Either it holds its root alone or it must end with at least $S-2$,
+leaving the first side clean. If the branch started first paid a clean
+price, the bound follows by projection. Otherwise the second branch
+paid at least $C(k,S-1)$ and at some point used all $S-1$ places.
+The first then held a singleton. If below its root at subtree height
+$j$, its prefix cost at least $C(j,S)$. Rebuild just that singleton
+in $S-1$ and replay the rest of that branch. This pays for the
+constrained visit provided
 \[
- C(j,136)-C(j,137)\le C(k,136)-C(k,137)\qquad(0\le j<k).
+ C(j,S-1)+C(k,S)\le C(j,S)+C(k,S-1).
 \]
-Indeed the second branch has paid at least $C(k,136)$ and the replacement gives a visit by the first in 136 ending with at most 135. This implication is checked in \texttt{Exchange.v}. I have no proof of the comparison throughout this range. The notes in \cite{thiele} also derive $C(7,11)=C(6,11)+2006$. With more room the split fails, for instance $R(3,6)=24$ against 26. The exact clock for tall trees remains open.
+
+\emph{Exchange of clean walks.}
+Write $S-1=k+d+2$, $U=S$. If $2^{j+1}-1\le S-1$, the smaller job
+already fits. Otherwise put $b=j-1$. We first show that a height-$b$
+visit in $b+d$ is impossible. Such a visit gives height $j$ clean in
+$j+d+1$. For $0\le m\le2^{b+d}$ it also gives a visit to height $j+m$
+in $j+m+d+1$. Prepare left sibling roots down the right spine and the
+clean foot at $j$. Each sibling of height $i$ has $i+d+2$ places and
+uses the parent construction from a visit at $i-1$, available by strong
+induction or the original hypothesis. The $m+1$ held answers leave
+$b+d+1$ free. The chain construction reaches the top in $m$ links.
+But $h-j\le2^{b+d}$ for $d\ge2$ by the size inequality. For $h\ge7$
+the only smaller relevant stock $h+3$ was handled above. Height five
+already excludes $h+2$ from there on. For $d=0,h\le4$ we have
+$h-j\le2$, and for $d=1,h\le6$ we have $h-j\le4$, since $j\ge2$.
+Thus we contradict minimality in all remaining cases.
+
+The obstruction propagates, excluding visits at height $i$ in $i+d$
+for $i\ge b$. Exchange a clean height-$l$ walk in $a=l+d+2$ with a
+clean height-$j$ walk in $U$, for $j\le l\le k$. Equal heights are
+immediate. Otherwise cut the larger walk at its last root placement.
+Delete earlier root toggles in pairs. Read the cleanup backwards in
+$a-1$, omitting the root. Since height $l-2$ cannot be visited in
+$a-4$, the last-filling argument gives a child passing through its
+root alone. Call it left. The right path uses at most $a-2$. Empty
+excursions may be deleted independently in each half.
+Cut the left path at that singleton. We obtain a clean left walk in
+$a-1$ and, by joining the remaining reversed portion in the opposite
+direction to the forward left path, another in $a$. The two right paths
+end at the same board and use at most $a$ and $a-2$.
+
+Exchange the $a-1$ walk with the smaller tree by induction, keeping
+$U$ fixed. Run the resulting clean left walk in $U$, the forward
+right path in $U-1$, place the parent, reverse the other right path
+in $U-2$, then reverse the remaining clean left walk in $U-1$.
+The smaller tree fits in $a-1$. The total time has not increased.
+This proves the inequality and the split, including height 133 and
+all later jumps. The Coq theorem \texttt{Division.minimum\_visit} uses
+the numbered move rules. The formula concerns a visit at minimum stock.
+For example $R(3,6)=24$ against 26. The optimal clean clock at
+arbitrary heights remains open.
 
 \section{An input table with an intrinsic merge price}
 At position $i$ a deterministic program on $W\ge1$ states has two total maps. Its per-position price is $\log_2 k_i$, where $k_i$ is the largest preimage size under either map. Say it computes OR if the all-zero input has a finish different from that of every input containing a one. Let $A_i$ be the set of finishes after $i$ bits containing a one. The all-zero prefix finish $z_i$ lies outside $A_i$, since appending zeros preserves the correct distinction. Applying the 1-map to $A_{i-1}\cup\{z_{i-1}\}$ gives at least $(|A_{i-1}|+1)/k_i$ distinct members of $A_i$. The integer inequality $1-1/k\le\tfrac12\log_2k$ holds at 1 and 2 with equality, at 3 since $16<27$, and for $k\ge4$ since its right-hand side is at least one. Therefore

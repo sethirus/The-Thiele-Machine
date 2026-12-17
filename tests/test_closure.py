@@ -2539,3 +2539,23 @@ def test_common_board_reduction_needs_every_earlier_clock():
         trimmed = replace(review, requires=tuple(k for k in review.requires if k != name))
         with pytest.raises(ValueError, match="missing research dependency"):
             gate.validate(gate.ROOT, items, {key: trimmed})
+
+
+def test_all_heights_and_clean_terms_have_separate_evidence():
+    items = gate.inventory(gate.ROOT)
+    for key, names in [
+        ("TREE-REACH", ("Savings.v", "Divide.v", "Ladder.v")),
+        ("T35-ROOM", ("Formula.v", "formula_rows.py")),
+    ]:
+        review = gate.REVIEWS[key]
+        for name in names:
+            assert "research/uncomputation/tree_clock_tools/checked/" + name in review.files
+        for dependency in gate.RESEARCH_DEPENDENCIES[key]:
+            trimmed = replace(review, requires=tuple(k for k in review.requires if k != dependency))
+            with pytest.raises(ValueError, match="missing research dependency"):
+                gate.validate(gate.ROOT, items, {key: trimmed})
+    # A successful run for the old stock alone cannot certify either extension.
+    for key in ("TREE-REACH", "T35-ROOM"):
+        replay = gate.REVIEWS[key].replay
+        with pytest.raises(ValueError):
+            replay(gate.ROOT, {replay.script: {"TREE-ACROSS"}})

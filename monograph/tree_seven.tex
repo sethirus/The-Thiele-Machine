@@ -47,7 +47,7 @@ There's a catch in those numbers. Through height 132 we have
 exactly the stock in the argument. At height 133 we have 137
 pennies. All we can insist on for the second branch is 135.
 That leaves \emph{two} on the first. Which one do I point to?
-I don't know whether a fastest play can still be split that way.
+We need a different argument here.
 
 \paragraph{What the spare tells us.}
 Try a smaller job. Visit a height-132 branch with 135 pennies
@@ -75,4 +75,106 @@ At some point it needed all 136. The branch we started first
 had one penny then. Could I rebuild that penny with 136 instead
 of 137, without spending more extra time than the clean finish
 cost by working with 136 instead of 137? If so, I get the same
-lower bound. That's the comparison I still need.
+lower bound. Let's try doing both jobs at once.
+
+\paragraph{The two loans.}
+Give me two jobs. On a height-132 tree I have to leave just
+the answer, with 136 pennies. On a smaller tree I have to leave
+just the answer, with 137. Let me exchange the loans.
+I can do the two jobs in at most the same total time.
+
+Here's the trick. Take the big job and find the last time we
+put down the top penny. Read the cleanup backwards, leaving
+that penny alone. We're watching two height-131 branches
+start empty and end with both answers in sight, in 135 places.
+The last full branch argument applies. One branch passed
+through a picture with its answer alone. It had all 135 places
+available. The other made its trip with 134.
+
+Call the branch that passed through its answer alone the left.
+Cut there. I can take the left moves on the way up to the
+big top, then the left moves after it down to the cut, and
+put them together. That gives me a clean left answer in 136.
+From the cut to the end, read backwards, I have a second clean
+left answer in 135. On the right I've kept two trips from empty
+to \emph{exactly the same picture}, one in at most 136 and
+one in 134. I've counted the moves once each, apart from the
+one on the big top.
+
+Now exchange the second clean left job, the one in 135, with
+the little job in 137. If the heights are equal just swap the
+plays. Otherwise ask me to do the same trick one storey down.
+I'll come back with a clean left answer in 137 and the little
+answer in 135, which is even better than the 136 I promised.
+
+Watch how the pieces fit. Start with that new left answer in
+137. Keep it and run the outward right trip in 136. Put down
+the big top. The two pennies we're keeping leave 135 for
+the return trip on the right, which needed only 134. Now lift
+the left answer and clear its branch by running the other
+clean left job backwards in 136. Every penny fits. We've
+borrowed no time.
+
+Each time we go down a storey the smaller loan drops by one.
+The 137 stays put. The argument about the last full branch
+works all the way down to a parent of height seven. If the
+little tree has height six or less we needn't descend at all.
+It has at most 127 places in the whole tree. Its play already
+fits in 136.
+
+So the saving on any smaller tree is at most the saving on
+the height-132 tree. That's exactly what we needed to rebuild
+the lone penny. The split works at height 133.
+
+\paragraph{How to tell when to stop descending.}
+Here is the general rule. Take any height $h\ge2$ and the least
+stock $S$ that lets you visit. You can always get the fastest
+time by doing one branch clean with all $S$, visiting the other
+with $S-1$ and leaving at least one of those free, then spending
+one move on the parent. The claim is that some fastest play
+works this way. Give me more than the minimum and I can lose
+the rule. At height three with six pennies it predicts 26
+against a visit in 24.
+
+Why won't we run out of proof at a later jump? If a grandchild
+can't be visited in $S-3$, the last full branch argument works
+directly. Otherwise a visit there gives a clean child in $S-1$.
+Use the visit on one side, with an extra place to keep its
+answer and undo the work below it. Hold that answer while you
+visit the other side, place the parent and run both sides back
+in reverse order. Smaller trees can leave their answer alone
+in $S-2$ by the same argument one storey down. So the spare
+and lone penny argument applies again.
+
+Write $k=h-1$ and $S-1=k+d+2$. Take a smaller tree of height
+$j$ that won't fit bodily in $S-1$. Put $b=j-1$. To exchange
+the loans we need a starting obstruction like height five
+in seven places. Here it is. Height $b$ cannot be visited in
+$b+d$ places.
+
+Suppose it could. We could leave height $j$ clean in $j+d+1$.
+Now go up $m=h-j$ storeys. Leave the answer of each left
+branch alone, starting at the top and going down the right
+edge. At height $j$ leave the clean answer we just got.
+That's $m+1$ answers, with $b+d+1$ places free out of
+$h+d+1=S-1$. The right edge is now a strip. Those free
+places can leave its last answer alone above the prepared
+answers for $m\le2^{b+d}$. Each left branch of height $i$
+has $i+d+2$ places when we prepare it. Its clean answer
+follows from the visit one storey lower, so this construction
+is an induction on $m$ starting with the given visit at $b$.
+
+For $d\ge2$ the inequality follows because $2^{j+1}-1>S-1$
+and $S\ge h+2$. For $h\ge7$ the case $S=h+3$ was already
+settled by the last full branch. Through height four we
+need at most two steps if $d=0$, since $j\ge2$.
+Through height six we need at most four if $d=1$.
+In both cases the strip fits. We would have visited the whole
+tree one place below its minimum.
+
+That proves the obstruction. It travels up one storey for
+each extra penny. At each exchange above height $j$, this is
+exactly what prevents the second branch on the reversed trip
+from earning its answer alone. So the loans can always be
+exchanged until the heights agree. We have decided the order
+we can afford. We still have to find what the two jobs cost.

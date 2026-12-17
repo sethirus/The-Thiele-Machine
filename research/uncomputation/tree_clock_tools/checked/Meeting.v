@@ -135,15 +135,23 @@ Qed.
 
 End AtRoot.
 
-Theorem cut (same:share (S r)) n z : came (S h) (S (S r)) n z -> top z=true -> load z=1 ->
- S demand<=n.
+Definition crossing n := exists x y f t,top x=true /\ top y=true /\
+ load x+load y<=S r /\ F x y f /\ R x y t /\ S (f+t)<=n.
+
+Lemma more_crossing n m : crossing n -> n<=m -> crossing m.
+Proof.
+ intros (x&y&f&t&A&B&K&U&J&H) L. exists x,y,f,t. repeat split;try assumption;lia.
+Qed.
+
+Lemma cut_board n z : came (S h) (S (S r)) n z -> top z=true -> load z=1 ->
+ crossing n.
 Proof.
  pose proof (slide h r True (fun _=>hard)) as shrink.
  pose proof (slide h (S r) False (fun E=>False_rect _ E)) as grow.
  assert (step:forall m c x y t,level h x -> level h y ->
    load (fork c x y)<=S (S r) -> F x y t ->
    trip (S (S r)) (fork c x y) m z -> top z=true -> load z=1 ->
-   S demand<=t+m \/ (c=true /\ R x y m)).
+   crossing (t+m) \/ (c=true /\ R x y m)).
  { induction m as [|m IH];intros c x y t X Y K U P A B;
    inversion P as [ |i j d w T W V];subst.
    - right. cbn [top] in A;subst c. split;[reflexivity|].
@@ -151,20 +159,20 @@ Proof.
      rewrite (cleared _ _ X ltac:(lia)), (cleared _ _ Y ltac:(lia)).
      exact (first _ _ _ (fun _=>hard)).
    - inversion T;subst;cbn [load one] in W.
-     + destruct (IH _ _ _ t X Y W U V A B) as [H|[H J]];[left;lia|].
+     + destruct (IH _ _ _ t X Y W U V A B) as [H|[H J]];[left; eapply more_crossing;[exact H|lia]|].
        left. destruct c;[discriminate|]. cbn [negb one] in W.
-       pose proof (meet_pair (S r) same x y t m ltac:(assumption) ltac:(assumption) ltac:(lia) U J);lia.
+       exists x,y,t,m. repeat split;try assumption;lia.
      + match goal with Q:tick x ?x' |- _ =>
        destruct (IH _ _ _ (S t) (same_level _ _ _ Q X) Y W
           (grow _ _ _ _ U Q ltac:(lia)) V A B) as [H|[H J]];
-       [left;lia|right;subst c;split;[auto|]];
+       [left;eapply more_crossing;[exact H|lia]|right;subst c;split;[auto|]];
        cbn [load one] in K;exact (shrink _ _ _ _ J (reverse_tick _ _ Q) ltac:(lia))
        end.
      + match goal with Q:tick y ?y' |- _ =>
        destruct (IH _ _ _ (S t) X (same_level _ _ _ Q Y) W
           (swap _ _ _ _ _ _ (grow _ _ _ _ (swap _ _ _ _ _ _ U) Q ltac:(lia))) V A B)
            as [H|[H J]];
-       [left;lia|right;subst c;split;[auto|]];
+       [left;eapply more_crossing;[exact H|lia]|right;subst c;split;[auto|]];
        cbn [load one] in K; exact (swap _ _ _ _ _ _
          (shrink _ _ _ _ (swap _ _ _ _ _ _ J) (reverse_tick _ _ Q) ltac:(lia)))
        end. }
@@ -172,6 +180,13 @@ Proof.
  destruct (initial h) as [X E].
  destruct (step n false _ _ 0 X X ltac:(cbn [load one];lia)
       (first h (S r) False (fun E=>False_rect _ E)) P A B) as [H|[H J]];[exact H|discriminate].
+Qed.
+
+Theorem cut (same:share (S r)) n z : came (S h) (S (S r)) n z -> top z=true -> load z=1 ->
+ S demand<=n.
+Proof.
+ intros P A B. destruct (cut_board _ _ P A B) as (x&y&f&t&X&Y&K&U&J&H).
+ pose proof (meet_pair (S r) same x y f t X Y K U J);lia.
 Qed.
 
 (* Pull a pair of route labels backwards across a walk, dropping

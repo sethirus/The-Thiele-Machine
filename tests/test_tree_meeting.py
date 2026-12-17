@@ -60,3 +60,35 @@ def test_spare_control_rejects_a_shortcut():
     graph[184] = (7, True, [185])
     with pytest.raises(ValueError, match="spare-slot"):
         labels(graph)
+
+
+@pytest.mark.parametrize("h,s,left_out,left_back,right_out,right_back,total", [
+    (2, 5, 5, 5, 3, 3, 17),
+    (3, 6, 15, 17, 10, 10, 53),
+    (4, 7, 45, 53, 27, 29, 155),
+    (5, 8, 115, 155, 74, 84, 429),
+    (6, 10, 295, 339, 176, 190, 1001),
+])
+def test_clean_decomposition(h, s, left_out, left_back, right_out, right_back, total):
+    # Recover both paths on each branch directly from an optimal complete
+    # play. The mapping checks all four room limits and every vertex.
+    if h == 2:
+        half = under(0, [1, 2, 0, 2, 1]) + under(1, [1, 2, 0])
+        walk = half + [0] + half[::-1]
+    else:
+        walk = moves(f"clean{h}_{s}", "Both.v" if h == 6 else "Small.v")
+    assert len(walk) == total and walk.count(0) == 1
+    n = 2**h - 1
+    assert play(2*n+1, s, walk) == {0}
+    cut = walk.index(0)
+    for side, costs in enumerate(((left_out, left_back), (right_out, right_back))):
+        inverse = {x: i for i, x in enumerate(under(side, range(n)))}
+        out, back = ([inverse[x] for x in path if x in inverse]
+                     for path in (walk[:cut], walk[:cut:-1]))
+        assert (len(out), len(back)) == costs
+        joint = play(n, s-side, out)
+        assert joint == play(n, s-side-1, back)
+        assert 0 in joint and len(joint) <= s-2
+        if side == 0:
+            assert joint == {0}
+    assert right_out + right_back == total - left_out - left_back - 1

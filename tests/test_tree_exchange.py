@@ -43,3 +43,22 @@ def test_filling_a_branch_and_the_jump(tmp_path):
     # One extra place at height three actually defeats the split.
     assert search(3, 6)[-1] == 24
     assert search(2, 6)[0] + search(2, 5)[-2] + 1 == 26
+
+
+def test_ladder_and_exchange_boundaries():
+    # At a minimum stock S=h+d+2 outside the h+3 proof, any tree
+    # too large to fit bodily permits the required ladder length.
+    for h in [*range(2, 145), 133 + 2**136]:
+        for d in range(0 if h < 5 else 1 if h < 7 else 2, 7):
+            stock = h + d + 2
+            for j in range(1, min(h, stock.bit_length()+2)):
+                if 2**(j+1)-1 <= stock-1:
+                    continue
+                b, links = j-1, h-j
+                free = stock-1-(links+1)
+                assert free == b+d+1
+                assert links <= 2**(free-1)
+                assert j+d+1 + links == stock-1
+    # Without the separate h+3 argument, a clean chain may be too long.
+    h, d, j = 120, 1, 6
+    assert 2**(j+1)-1 > h+d+1 and h-j > 2**(j-1+d)
