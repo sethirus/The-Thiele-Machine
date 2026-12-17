@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "0acad69089c32d9ca3162bf9c84bd8a3a9616bb57173ae01627a7ed00c5f223d"
+INVENTORY_DIGEST = "c343f50e3276fbbf43ca93c07c6a7231bbe037eb81d01357894c8c691051f917"
 
 
 @dataclass(frozen=True)
@@ -1471,8 +1471,8 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "faee74de596656eb7e27206ee9d9eb84801729363015b9bb4ed6c744c673c338",
-    SPEC: "efa195fedc30b572f87364ea1898583ef0afce3795ac15d3667e3c240a73f149",
+    BOOK: "f5310dcbc9207eb64f66292a791d82f5e3060264aba5dd43cf6402767143457d",
+    SPEC: "5c1c6c5cf87d7d5188284832c84f39f532eb1077ea950593ab68213fe812377f",
     MAP: "5f00d6ac8912ec863530562faebc5b2b52b4c672674fd33f38b05524ae749b18",
 }
 
@@ -5880,6 +5880,19 @@ REVIEWS = {
         "4d7b49e72a6a03acffc104c0e61267589a2a557e4e9e3322edaaa5991d01ffdc",
         OUTCOME_EVIDENCE, BatchReplay(OUTCOME_CHECK, "L-85"),
         requires=("L-84b", OUTCOME_LABEL),
+    ),
+    "X:thiele_machine_math_spec:spec:cooling-test": Review(
+        "310c29ad4b8dbb920e40c73695eff3a1c5071fea92e4d94ac328a7d4dd328ca4",
+        {
+            **WRITTEN,
+            "research/frame/Cooling.lean": "222cddf8009904a9db5712e737fbb8e3ab4778ca965f55db57645eee8fcff20a",
+            "research/frame/cooling.md": "22bb994861909fdfc80e540f865570ce3b33accab0726bd7b7d56ca8d86fb2d5",
+            "research/frame/check_cooling.py": "d6091969e951f197c27e999c3b949c7814829365b24e7ee7a3d6f57dd684033d",
+            "monograph/checks/lean/lean-toolchain": "26df5f74b79af0cd9e298b6583993699a54938d047ba1919428da80d3ae80c6e",
+            "monograph/checks/lean/lake-manifest.json": "aaa8b340faf0af37e64120294bf217d7b83751b213ecf5fd92af4821ede788c6",
+        },
+        BatchReplay("research/frame/check_cooling.py", "X:thiele_machine_math_spec:spec:cooling-test"),
+        requires=(OUTCOME_LABEL,),
     ),
     "L-103": Review(
         "b44e58f803c30f4a554015206387b8eab5b93e796601837e3784badd9161479f",

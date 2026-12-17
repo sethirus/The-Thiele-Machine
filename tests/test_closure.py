@@ -2656,3 +2656,16 @@ def test_outcome_fails_if_original_lean_reports_are_lost(monkeypatch):
     monkeypatch.setattr(outcome, "check_output", lambda *a, **kw: "Outcome.hidden")
     with pytest.raises(ValueError, match="Unexpected outcome assumptions"):
         outcome.proof()
+
+
+def test_cooling_does_not_settle_the_experiments(monkeypatch):
+    from research.frame import check_cooling as cooling
+
+    replay = gate.REVIEWS[cooling.KEY]
+    assert "research/frame/Cooling.lean" in replay.files
+    assert replay.requires == (gate.OUTCOME_LABEL,)
+    cooling.drift()
+    cooling.tight(11)
+    monkeypatch.setattr(cooling, "check_output", lambda *a, **kw: "Cooling.normal")
+    with pytest.raises(ValueError, match="Unexpected cooling assumptions"):
+        cooling.proof()

@@ -3628,6 +3628,42 @@ and with no NO directions there is no such input.
 
 \argued{sec:keeping}
 
+\begin{proposition}[Testing the average step]\label{spec:cooling-test} \kind{shown}
+Write $u=I/d$ in dimension $1\le d<\infty$. A channel with finitely
+many normal Kraus operators fixes $u$. For a generator
+\[
+ G(X)=[H,X]+\sum_j\left(A_jXA_j^*
+   -\tfrac12(A_j^*A_jX+XA_j^*A_j)\right)
+\]
+with finitely many terms, $G(I)=\sum_j[A_j,A_j^*]$. Thus normal
+jumps suffice to keep the identity fixed. For any fixed step $F$,
+if $F^n(u)$ tends to $v\ne u$ in a metric $D$, then $F(u)\ne u$.
+If $F$ is also nonexpansive for $D$, at every deadline
+\[
+ D(u,v)\le nD(F(u),u)+D(F^n(u),v).
+\]
+\end{proposition}
+\begin{proof}
+At the identity the channel gives $\sum_j A_j A_j^*$, which by
+normality equals $\sum_j A_j^*A_j=I$. Substitute $I$ in the generator.
+A fixed point would give a constant sequence. For the bound insert
+the $n$ successive states in the triangle inequality. No successive
+distance exceeds the first one.
+
+For two levels with upward and downward rates $0\le a<b$, the
+excited population $p$ changes at rate $a(1-p)-bp$. This is negative
+at $1/2$ and zero exactly at $a/(a+b)$. Cooling a particular initial
+state alone would prove less. Swapping an occupied upper level with an
+empty lower one lowers its energy and preserves the even mixture.
+Even convergence to a thermal state need not violate the test if the
+thermal state itself is uniform, as for equal energies. In infinite
+dimension $I$ has no normalization as a density operator. A common
+positive weight $c$ on orthogonal unit vectors would require $nc\le1$
+for every $n$. Applying an equation to $I$ there requires an operator
+domain on which that expression is defined.
+\end{proof}
+\argued{sec:keeping}
+
 \begin{theorem}[A quantum memory with no fresh paper]\label{spec:dephasing} \kind{shown, and checked in Lean given the single-site matrix entropy estimate, which is checked in Coq}
 Let $R$ be a reference system of dimension $d_R$ that is never touched and $A$ a computer of $n$ qubits. Let
 $\rho_0$ be any state on $R\otimes A$, with von Neumann entropy $S_0$ in bits. Fix $0<p<1$ and write
@@ -6462,8 +6498,12 @@ finish is fixed, Proposition~\ref{spec:outside-room} counts the outside finishes
 Where the room is
 taken from a heat bath under the conditions of Theorem~\ref{spec:thermal-floor}, it costs at least $k_BT$ per
 natural unit of the memory's entropy lost, on average. What would contradict the thesis is a closed system
-whose step concentrates the even spread; collapse models that thermalize toward a temperature of their own are
-of that kind, and collapse models whose averaged equation takes the evenly mixed state to itself are not.
+whose step concentrates the even spread. For the proposed thermalizing
+collapse laws the test is whether the averaged dynamics changes the identity.
+In finite dimension convergence from the even mixture to a different thermal
+state suffices. A preferred temperature alone does not, by
+Proposition~\ref{spec:cooling-test}. An averaged equation fixing the evenly
+mixed state passes this particular test.
 \end{remark}
 
 \begin{remark}[The physical Church--Turing thesis for final answers]\label{spec:physical-ct} \kind{assumed once, as the hypothesis of Proposition~\ref{spec:listing}(c)}

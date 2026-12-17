@@ -571,3 +571,5 @@ Run `python -m pytest -q tests/test_book_ledger.py tests/test_chapter22_closing.
 - DESK-GROWTH after ddf8099. [One table chosen before the deadline](monograph/desk_play.tex) controls even changing choices. [StationaryPlay.sameTime](research/frame/StationaryPlay.lean) includes unequal ticket counts and the first deadline. [The four-place test](tests/test_stationary_play.py) exhausts all 81 fixed choices. [Comparison with matrix multiplication games](research/frame/growth/row_play.md) leaves the original-source review open.
 
 - [Claim 85 and the label on a measurement](research/frame/record_sources/outcome.md). A strictly positive weight at a fixed label keeps distinct rays distinct. Hiding the label can lose that property. The new proof gives an exact condition and its input-class assumption. The four archived sources include Hawking’s 2005 account of his earlier argument.
+
+- [Testing the average step](research/frame/cooling.md). A temperature alone does not imply a change in the even mixture. Chapter 21 and the specification check the identity directly and give a finite deadline bound. The named physical equations and experimental comparisons remain open.

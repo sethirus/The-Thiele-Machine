@@ -1,9 +1,9 @@
 # Review after the 78-item checkpoint
 
 The starting revision was f60d3aa. Of the 78 reviews then outstanding,
-37 now have registered checks. The register also tracks 17 additional
-results separately. It contains 768 obligations.
-Of these, 727 have checks and 41 remain open. These are review counts.
+37 now have registered checks. The register also tracks 18 additional
+results separately. It contains 769 obligations.
+Of these, 728 have checks and 41 remain open. These are review counts.
 Several reviews can depend on the same result. The current list always
 comes from `make closure-status`. The hard gate remains
 `make closure` and requires every replay.
@@ -31,6 +31,7 @@ comes from `make closure-status`. The hard gate remains
 | TREE-PREFIX | [All heights](../monograph/tree_handoff.tex) for the prefix in tree-poly (iii), including the exact spare test. For every numbered clean parent play there is a shorter visit with two fewer places. Every visit gives a clean parent in less than six times its length. Smallest stocks differ by two. |
 | TREE-REACH | [The exchange](../research/uncomputation/tree-clock.md#exchanging-two-clean-jobs) proves the split at every height h ≥ 2 in minimum room, without locating the jumps. |
 | T35-ROOM | Both room recursions, numerical thresholds through nine, the height-seven clocks and [the clean formula through seven](../research/uncomputation/tree-clock.md#checking-the-clean-formula-through-seven). |
+| cooling-test | [Which step changes the even mixture?](../research/frame/cooling.md) The identity test, temperature counterexample and finite distance estimate are separate from observations of collapse. |
 | L-85, outcome-label | [Motion, measurement and evaporation](../research/frame/record_sources/outcome.md). Lean checks how losing the label can lose the incoming state. The historical comparison uses Hawking’s retrospective. SOURCES still covers the original editions. |
 | L-103 | [Escape-rate assumptions and sign](../research/frame/record_sources/escape.md). Lean checks the integral and high-friction expression. SOURCES still needs the Kramers quotation and original page and equation numbers. |
 | L-56b | [Four cache decisions](../research/frame/record_sources/cache.md) in CPython 3.10 and 3.12. Version invalidation and value reuse observed on 3.12.14. The two exhaustion branches were read in source. Historical page checks for IBM, ABA, Michie and monocopy remain in SOURCES. |
