@@ -44,3 +44,19 @@ the arXiv HTML and export PDF for 2305.19104, ECCC's 2015 archive,
 the KTH, Lauria, UCSB and Princeton publication pages, OpenAlex and
 SIAM. No bibliographic details or theorem statements were inferred
 from those failed requests.
+
+The [conference paper](tree_stocks.md) recovered after 70b5c73 gives
+a direct check of both decision statements. In the author copy, §II.C
+on PDF page 5 fixes the empty start and singleton goal. Theorem 3 on
+page 8 gives a polynomial construction with one sink and at most two
+parents per vertex. Its reversible cost is the threshold for a true
+formula and one more for a false formula. On page 12 Theorem 5 covers
+both games with any fixed positive additive gap. Set the gap to one.
+Every integral price is then on one of the two sides of the promise.
+In the standard game a visit can be cleaned by unrestricted removals
+at the same stock. Thus this theorem also supports the ordinary-game
+statement in spec:hard. The reversible transfer to T24 still needs the
+new sink and the projection argument above. The citation of the
+1980 result in the introduction is secondary evidence. Checking the
+original reduction and the omitted details of the extended abstract
+remains open.

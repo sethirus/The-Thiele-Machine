@@ -3904,6 +3904,28 @@ PLAN_INPUTS = {
 }
 
 
+TREE_SPACE = "X:thiele_machine_math_spec:spec:wide-room"
+TREE_TIME = "X:thiele_machine_math_spec:spec:tree-poly"
+STOCK_REPLAY = "research/frame/check_tree_stocks.py"
+STOCK_EVIDENCE = {
+    **WRITTEN,
+    "coq/kernel/nfi/UniversalCertificationCost.v": "77e044962562770fe1c5dbc417aacd21d810962c05c468d859d7148a014889cf",
+    "monograph/checks/ch22_tree_floors.v": "2599d58d7119f8b8617035878b4546a8ea46205315a6cb69a474b27666e7a09a",
+    "research/uncomputation/tree_clock_tools/checked/TreeView.v": "6c5e680d6776a137ea74c59969a451b4dc570964945634dfe5014cd13563d15f",
+    "research/uncomputation/tree_clock_tools/checked/Fold.v": "aa67bb1c26ee22d9e76d8983118bd0c5dc05950879500c91123576be264cbaac",
+    "research/uncomputation/tree_clock_tools/checked/Crossing.v": "a419bb4f3c381ba0585548893f90b47454117137fad9f2c6ca97db33c93988cf",
+    "research/uncomputation/tree_clock_tools/checked/Recover.v": "eb1b384862bba956bbc4cafcfb9cd4030dc80d9487579bcf79519593d98c9b0a",
+    "research/uncomputation/tree_clock_tools/checked/Watch.v": "341f3dd305bcbf530f49d15062020c755851252076b06ea51dd755400443abf3",
+    "research/uncomputation/tree_clock_tools/checked/Exchange.v": "b94245b180748ea749657b8dc64491732215c23d99187602cd2469f876e4a378",
+    "research/uncomputation/tree_clock_tools/checked/ParentVisit.v": "c45d1b9b7b572b348e86e9e700bbe39ed492c627eedc7a83fd9c2370324d07db",
+    "monograph/checks/ch22_tree_walk.v": "a08d36aad81046af0aca35dbbf0d80ea423d37f6024d1a71bd9c31003ad71926",
+    "research/uncomputation/tree_clock_tools/checked/TimedVisit.v": "fa4f19af2576ddc3628f9fac38165c05276da4b26ce0127dc5c650fed121b77f",
+    "research/frame/TreeStocks.v": "b3fb13361e1926872c0f2c6f5a74cfc56277f45cf8bab5bd4156d50a37121772",
+    "research/frame/TreeTimes.v": "0fb10eac7ee5aa72e5d7b5c924dde10fd7575fd518bb065919be75b0297ac8e5",
+    "research/frame/check_tree_stocks.py": "51c1007fec91c5890e9b4a2023b4fdd98ffac081528fe4ec3f43cd0b6c490763",
+    "research/frame/tree_stocks.md": "f3fb556ec5a1b9f900853522e07f27b04563ed916163085eb2b85b3f4348e786",
+}
+
 REVIEWS = {
     # Check this independent route before the long certificate searches.
     "PHASE-CODE": Review(
@@ -6024,6 +6046,18 @@ REVIEWS = {
         BatchReplay("research/uncomputation/tree_clock_tools/checked/check_across.py", "T35-ROOM"),
         requires=("TREE-REACH", "TREE-MEETING", "TREE-SEVEN", "TREE-ACROSS", "TREE-MERGE", "TREE-FILL", "TREE-CARDS", "TREE-PLAN", "X:room_time_erasure:thm:thresholds",),
     ),
+    TREE_SPACE: Review(
+        "9b8bb66c873f67e79a71e12b4c179c7035a44618bac2d79e6a9cc9a1821f8bff",
+        {k: v for k, v in STOCK_EVIDENCE.items() if k != "research/frame/TreeTimes.v"},
+        BatchReplay(STOCK_REPLAY, TREE_SPACE),
+        requires=("L-T20", "L-T21", "TREE-PREFIX"),
+    ),
+    TREE_TIME: Review(
+        "e11d1ad7f2f2ceb29d217443e4ee549b23feac6fab457f9a3d1476b55d7273a5",
+        STOCK_EVIDENCE,
+        BatchReplay(STOCK_REPLAY, TREE_TIME),
+        requires=(TREE_SPACE, "L-T25", "L-T25b", "TREE-PREFIX"),
+    ),
 }
 
 
@@ -6117,6 +6151,15 @@ def validate(root: Path, items: dict[str, Obligation], reviews: dict[str, Review
                 separate = {name for name in separate if name.endswith((".v", ".lean"))}
             if not separate:
                 raise ValueError(f"{key}: need distinct supporting evidence")
+        if key in (TREE_SPACE, TREE_TIME):
+            deps = {"L-T20", "L-T21"} if key == TREE_SPACE else {TREE_SPACE, "L-T25", "L-T25b"}
+            if not deps.issubset(review.requires):
+                raise ValueError(f"{key}: missing tree floor or clock")
+            evidence = set(STOCK_EVIDENCE)
+            if key == TREE_SPACE:
+                evidence.remove("research/frame/TreeTimes.v")
+            if not evidence.issubset(review.files):
+                raise ValueError(f"{key}: missing stock comparison")
         if not validated.issuperset(review.requires):
             raise ValueError(f"{key}: prerequisite missing or out of order")
         if key not in items or review.scope_digest != digest(items[key].scope):

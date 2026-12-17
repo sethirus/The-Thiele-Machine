@@ -1,9 +1,9 @@
 # Review after the 78-item checkpoint
 
 The starting revision was f60d3aa. Of the 78 reviews then outstanding,
-37 now have registered checks. The register also tracks 18 additional
+39 now have registered checks. The register also tracks 18 additional
 results separately. It contains 769 obligations.
-Of these, 728 have checks and 41 remain open. These are review counts.
+Of these, 730 have checks and 39 remain open. These are review counts.
 Several reviews can depend on the same result. The current list always
 comes from `make closure-status`. The hard gate remains
 `make closure` and requires every replay.
@@ -16,6 +16,7 @@ comes from `make closure-status`. The hard gate remains
 
 | IDs | What was checked |
 |---|---|
+| wide-room, tree-poly | [The published space theorem](../research/frame/tree_stocks.md) covers both persistent endpoints. Coq identifies the walk's stock with the cited minimum, converts parent cleanup to a visit and checks the timed walks at those stocks. The all-height persistent minimum itself remains a cited input. |
 | desk-play | [One fixed table](../research/frame/growth/row_play.md) estimates rounded width within a machine-dependent factor at every deadline. Exhausting all fixed choices shows why equality fails. The secondary source comparison leaves priority open. |
 | L-73, L-73e, L-73f, L-78, landauer, floor-conditions, ldb | Applied assumptions, physical entropy, zero-energy counterexamples, sign reversal and path odds. The checks distinguish actual laboratory claims below. |
 | L-82, L-84 | Uniqueness of existing solutions, a separate volume argument for position-only forces, and the limits of the discrete controls. |
@@ -75,7 +76,7 @@ California code transcription. It includes the remedy for an unstamped
 deed and the limits and exemptions on the page charge.
 
 
-## Open proof checks (21)
+## Open proof checks (19)
 
 | IDs | What prevents acceptance |
 |---|---|
@@ -91,8 +92,7 @@ deed and the limits and exemptions on the page charge.
 | MARK-SPEED | The two exact stock predictions fail and the order of growth is proved. Prove or refute diminishing marginal time savings on the remaining clean stocks and on visits. |
 | MIX | The bounded reach and distance replays leave the zero-erasure asymptotic clean clock unresolved. |
 | HEAT | The conditional results and dome replay do not verify each experimental premise. Reconcile L-73g at original precision, including work versus heat and feedback. |
-| wide-room | Validate the unrestricted persistent-space citation for both the tree and triangle at all heights. TREE-PREFIX supplies the conversion to visit space. |
-| tree-poly, tree-poly-reading | Check that least-space identification and the source's exact question, including the year and model. TREE-PREFIX checks the timed prefix and spare. |
+| tree-poly-reading | [The 2016 manuscript](../research/frame/tree_stocks.md) verifies the recurrence, endpoint and first open question. It counts the starting board and counts height in nodes. Complete the printed clock comparisons through height six with T35-DIST and check the estimates through 300. |
 | wide-numbers | [Fifty labelled grid searches](../research/uncomputation/decomposition/graphs/grid_clock.md) now cover both endpoints through height or side six. Reconcile the tree and least-space dependencies with the full printed remark. |
 | hard | [Visit reduction](../research/frame/visit_reduction.md) transfers persistent hardness to unrestricted visiting. Check the original two-input, one-sink reductions and their endpoints. |
 | thesis-consequences | Follow the conditional product, shift and heat claims through their hypotheses and verify the named collapse equations under the same notion of a closed system. |
@@ -117,7 +117,7 @@ This review does not establish reliance on a particular entry.
 | L-3a | [The three-model equivalence](../research/frame/record_sources/machines.md) passed Coq and coqchk at library revision 8880e19. The program uses closed terms. The Turing scan gives the 1936 outline. Compare Church (1936), Turing (1937) and Shepherdson–Sturgis (1963) with the original texts. Limiting output attribution still needs original page checks under SOURCES. |
 | L-73g | [Lean excludes rounding alone](../research/frame/printed-precision.md) for the magnetic comparison. Recheck the original estimators, units, reported uncertainty and effective temperature. |
 | L-108a, L-108b | Inspect each named averaged collapse model and its experimental claims. Check preservation of the uniform state separately from energy exchange. |
-| L-T24 | The endpoint reduction and polynomial-space test are in both editions. Verify both cited hardness sources alongside hard. |
+| L-T24 | The endpoint reduction and polynomial-space test are in both editions. Theorem 3 on page 8 of the [2015 conference paper](../research/frame/tree_stocks.md) confirms the reversible statement. Finish the reduction checks alongside hard, including the original Gilbert–Lengauer–Tarjan source. |
 | L-116b | The wipe and swap proofs are in [ch23_wiping](../monograph/checks/ch23_wiping.v). Verify the source-specific claims and single-bath comparison. See the access record below. |
 
 ## Open release checks (5)

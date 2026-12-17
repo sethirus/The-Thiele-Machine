@@ -2669,3 +2669,27 @@ def test_cooling_does_not_settle_the_experiments(monkeypatch):
     monkeypatch.setattr(cooling, "check_output", lambda *a, **kw: "Cooling.normal")
     with pytest.raises(ValueError, match="Unexpected cooling assumptions"):
         cooling.proof()
+
+
+@pytest.mark.parametrize("key", [gate.TREE_SPACE, gate.TREE_TIME])
+def test_tree_stocks_need_citation_and_independent_checks(key):
+    assert gate.REVIEWS[key].replay == gate.BatchReplay(gate.STOCK_REPLAY, key)
+    items = gate.inventory(gate.ROOT)
+    current = gate.REVIEWS[key]
+    for name in ("research/frame/tree_stocks.md", "research/frame/TreeStocks.v",
+                 "research/frame/check_tree_stocks.py"):
+        files = dict(current.files)
+        del files[name]
+        with pytest.raises(ValueError, match="stock comparison|distinct supporting evidence"):
+            gate.validate(gate.ROOT, items, {**gate.REVIEWS, key: replace(current, files=files)})
+    dependency = "L-T21" if key == gate.TREE_SPACE else gate.TREE_SPACE
+    short = replace(current, requires=tuple(d for d in current.requires if d != dependency))
+    with pytest.raises(ValueError, match="missing tree floor or clock"):
+        gate.validate(gate.ROOT, items, {**gate.REVIEWS, key: short})
+
+
+def test_tree_source_rejects_a_substituted_edition():
+    from research.frame.check_tree_stocks import scan, SOURCES
+    for _, _, _, digest, anchors in SOURCES:
+        with pytest.raises(ValueError, match="Wrong edition"):
+            scan(b"unverified page", digest, anchors)
