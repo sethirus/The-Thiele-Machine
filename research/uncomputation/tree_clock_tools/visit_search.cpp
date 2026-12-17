@@ -320,7 +320,8 @@ void check_finishes() {
             throw runtime_error("incomplete finishing classes");
     }
 }
-uint64_t proofs=0, raised=0, predecessors=0;
+bool full_supply=false;
+uint64_t absent=0, proofs=0, raised=0, predecessors=0;
 
 struct Reverse {
     vector<int> caps, level;
@@ -430,10 +431,15 @@ struct Reverse {
         auto it=visited[a].find(code[0]);
         return it==visited[a].end() ? d : max(d,it->second+1);
     }
-    void reset_board(Word board) {
+    bool reset_board(Word board,bool finish=false) {
         for (int x=places-1; x>=0; --x) refresh(board,x);
+        // Finish enumeration includes shapes with no address. A separate
+        // reachability proof is required to rule them out. Never allow
+        // an unaddressed entry inside the sparse predecessor check.
+        if (full_supply && finish && !label[0]) { ++absent; return false; }
         if (!label[0] || cards.at(label[0]).load!=__builtin_popcountll(board))
             throw runtime_error("board disagrees with card");
+        return true;
     }
     void check_sparse() {
         reset_board(0);
@@ -469,14 +475,14 @@ struct Reverse {
         int last=int(caps.size())-1;
         for (Word sh:generate(top,n)) {
             Word board=expand(sh);
-            reset_board(board);
+            if (!reset_board(board,true)) continue;
             if (can_return(board,last,bound-1))
                 throw runtime_error("shorter route in lower-bound replay");
         }
         check_sparse();
         ++proofs;
         for (Word sh:generate(top,n)) {
-            reset_board(expand(sh));
+            if (!reset_board(expand(sh),true)) continue;
             if (lower(last)<bound) throw runtime_error("uncovered finish");
         }
     }
@@ -561,12 +567,31 @@ bool check_bound(const vector<Offer> &offers) {
 int main(int argc,char **argv) {
     ios::sync_with_stdio(false);
     bool tables=argc==3 && string(argv[2])=="--tables";
-    if ((!tables && argc!=2) || (string(argv[1])!="11" && string(argv[1])!="12")) return 2;
+    full_supply=argc==3 && string(argv[2])=="--full-supply";
+    if ((!tables && !full_supply && argc!=2) || (string(argv[1])!="11" && string(argv[1])!="12")) return 2;
     stock=stoi(argv[1]);
     const int visit=stock==11 ? 369 : 344;
     read_cards();
     check_grids();
     check_finishes();
+    if (full_supply) {
+        target=visit;
+        auto full=[](int n) {
+            Word p=0;
+            while (n--) p=16*p+stock;
+            return p;
+        };
+        // Stop at the first root move. The two branches finish nonempty,
+        // with at most stock-1 places between them. Compare both at full
+        // supply, splitting on conflicts instead of generating drawers.
+        for (int n=1; 2*n<stock; ++n) for (int m=n; n+m<stock; ++m)
+            if (!exclude(full(n),full(m),126-n,126-m)) return 1;
+        cout<<prices.size()<<" cap lists, "<<splits<<" splits, "<<proofs
+            <<" sparse tables, "<<raised<<" raised boards, "<<absent
+            <<" unaddressed finish lookups (both sweeps)."<<endl;
+        for (auto [p,b]:prices) cout<<"price "<<b.price<<" "<<hex<<p<<dec<<"\n";
+        return 0;
+    }
     target=visit+1;  // include the known walk in the second comparison
     // All 63 nodes are placed. At most stock-2 remain on the other
     // side, so that side already needs 126-(stock-2) moves.

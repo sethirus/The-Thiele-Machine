@@ -114,3 +114,40 @@ copy or omit both options for the mathematical calculation alone.
 Run `python research/frame/check_read.py` for the 91s and 91t proofs
 and their two successive limits. Use
 `python -m pytest -q tests/test_weak_rate.py` for the comparison checks. No historical claim is made for the series estimate.
+
+## What does this change for five incoming wires?
+
+On [S9 of the same draft](https://github.com/eybmits/fresh-qubits-memory/blob/13d9a4507259b29a0e23c5a598910e5831e6f4f0/paper/memory_limits_prl_2026-12-12-v2.pdf#page=15)
+the authors report an upper bound of about 2^245 steps at k = 5,
+q = 0.9 and ε = 0.01. Here is a finite comparison at exactly those
+values. It uses no limit in the number of incoming wires.
+
+[FiveWires.device](FiveWires.lean) gives **W ≤ 2^95** for every
+finite working width. If two histories agree on their last 2^95
+inputs, the half trace distance between the resulting echo states
+is at most 0.01. This bounds what *any* reader could still distinguish.
+The draft also describes a device lasting at least 1.1 million steps.
+A large gap remains between the example and the new ceiling.
+
+To see the arithmetic, suppose a difference above 0.01 survives
+2^95 common inputs. Divide those inputs into J = 2^91 blocks of 16.
+Take a = 81/100, p = 1/18 and bⱼ = aʲ/(1−p−aʲ) for j from 1 to 16.
+The bound on the past at each block start in bits is
+5·2a/(1−a) = 810/19. This costs something even in the first block.
+The [block estimate](backwards_read.md#paying-once-per-delivery)
+with the improved starting bound in ReadWindow gives
+
+    log₂ J ≤ log₂ 100 + 18 + 5 Σ bⱼ + b₁₆ (810/19 + 2 log₂ 200).
+
+Since 100³ < 2²⁰, the first two terms sum to at most 20/3 + 18.
+The last two together come to less than 66 even after replacing
+2 log₂ 200 by 46/3. The total is strictly below 91, a contradiction.
+[The arithmetic test](../../tests/test_weak_rate.py) uses fractions
+and checks that this calculation alone would allow J = 2^90.
+
+The Lean replay follows the proof from the device through the
+two actual histories, ReadWindow.total and BackwardsRead.blocks to
+TwoBudgets.logarithmic. Run `python research/frame/check_read.py`
+to rebuild that chain. The draft supplies the earlier estimate.
+This calculation supplies a stricter upper bound, leaving the exact
+five-wire optimum and independent comparison open.

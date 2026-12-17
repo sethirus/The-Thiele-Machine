@@ -273,3 +273,27 @@ def test_eleven_ordered_quotes():
         big.render("b", lines[:-1] + [lines[-1].replace("17 1", "17 0")])
     with pytest.raises(KeyError):
         big.render("b", lines[:-1])
+
+
+def test_full_supply_prices(tmp_path, monkeypatch):
+    import pytest
+    from research.uncomputation.tree_clock_tools.checked import visit_tables as tables
+
+    for stock, goal, cap in [(11, 369, 251), (12, 344, 227)]:
+        path = tmp_path / f"full{stock}.txt"
+        rows = (TOOLS / 'checked' / path.name).read_text()
+        path.write_text(rows)
+        monkeypatch.setattr(tables, "HERE", tmp_path)
+        tables.check_output(stock, rows, True)
+        proof = tables.direct_source(stock)
+        assert f"all_pairs 5 {stock} {goal} menu 30=true" in proof
+        assert f"all_pairs 5 {stock} {goal+1} menu 30=false" in proof
+        assert f"lower 5 {stock} {cap} menu ->" in proof
+        with pytest.raises(ValueError, match="disagrees"):
+            tables.check_output(stock, rows.replace("price ", "price 0", 1), True)
+        first, rest = rows.split("\n", 1)
+        for bad in ["", rest.splitlines()[0], "price 1 97", "price 2 d",
+                    "price 5 " + "7" * (stock-1), first + " extra"]:
+            path.write_text((bad + "\n" if bad else "") + rest)
+            with pytest.raises(ValueError):
+                tables.direct_source(stock)

@@ -1053,6 +1053,47 @@ three facts for each stock size.
 3. Each listed price is a lower bound on every branch walk meeting
    its limits, finishing load and time cutoff.
 
+There is a second way to do this comparison. Give both branches
+the whole stock to begin with. Stop just before the first root move.
+If the branches then hold n and m pennies, both numbers are positive
+and n+m is less than the stock. Exchange the branches if necessary
+to put n first. There are 25 possible pairs with eleven pennies and
+30 with twelve. A branch ending with n pennies costs at least 126−n
+moves. Each of its 63 nodes had to be filled, and all but n had to
+be emptied at least once.
+
+Whenever two of the proposed allowances cannot coexist, try both
+possible restrictions. [FullSupply.direct](checked/VisitBranch.v)
+proves that every play goes down at least one of these paths.
+Each split keeps both time bounds. Running out of splits before the
+prices suffice makes the check fail. The two comparisons below trade
+the drawer premise for many more individual prices.
+
+| Stock | Final pairs | Splits in search | Required prices | First visit floor if all prices hold |
+| ---: | ---: | ---: | ---: | ---: |
+| 11 | 25 | 286 | [285](checked/full11.txt) | 369 |
+| 12 | 30 | 721 | [751](checked/full12.txt) | 344 |
+
+Run these from the tree_clock_tools directory.
+
+```sh
+python3 visit_search.py 11 --full-supply
+python3 visit_search.py 12 --full-supply
+python3 checked/check_supply.py
+```
+
+The first two commands regenerate and compare the price lists.
+The third constructs the comparisons in Coq, checks the two
+conditional bounds on numbered moves and tests that raising either
+target by one fails. The eleven-place search counts 60 lookups without
+a grid address across two sweeps of candidate finishes. These are
+lookups, possibly repeating the same shape. Only the finish enumeration
+allows this. [Endpoints.listed_reachable](checked/FinishCards.v)
+proves that a valid index gives every reachable board an address.
+The price proofs still have to supply that index and check the
+addressed finishes. Neither a successful search nor a conditional
+comparison by itself establishes the visit floor.
+
 [CheckedPrices.priced11 and priced12](checked/CheckedPrices.v)
 reduce the third premise to local inequalities on a potential for
 each ticket. Coq checks the ordering of all 84 and 72 lists and
@@ -1243,6 +1284,22 @@ Its requested lower bound is the **price** row 197 in
 [the menu](checked/visit11.txt). The **offer** row 185 for the
 same schedule is a separate entry. Running without this option
 checks the addresses only.
+
+To check several individual branch bounds against the original
+menus, use the following commands. They include schedules with and
+without corrections. They are expensive and should run separately.
+
+```sh
+python3 checked/check_addresses.py --price12 D69aaa --price12 D7aaaa --price12 D6aaaa
+python3 checked/check_addresses.py --eleven "$d/rows11" --price D7bbb --price D999
+```
+
+The requested prices in command order are 177, 173, 175, 172 and 197.
+[The generator](checked/price_rows.py) shares equal parts of the
+binary price tables. Each generated `walk_bound` takes the checked
+price back to a legal branch walk from the empty board, through
+[the encoder](checked/IndexCards.v). Each applies only at the stated
+final count and under the stated supply limits.
 
 [FinishRows.coverage](checked/FinishCards.v) generates candidate
 finishes from the required number of occupied places. Put the lighter

@@ -18,6 +18,9 @@ def check_question(data):
     page = " ".join(raw.decode().split())
     if not page.startswith("S9 ") or "Whether the optimal rate equals Λ(q2 ) is open." not in page:
         raise ValueError("Check the exact rate question on S9")
+    # pdftotext -raw places the superscript directly after the base.
+    if "At q = 0.9 and ε = 0.01, the bound at k = 5 is about 2245 time steps" not in page:
+        raise ValueError("Check the five-wire comparison on S9")
 
 
 def check_proof(report):
@@ -42,7 +45,7 @@ def main():
         else:
             data = args.pdf.read_bytes()
         check_question(data)
-        print("Matched December draft, Theorem 1 passages and the open question on S9.", flush=True)
+        print("Matched December draft, Theorem 1 passages and the question and five-wire comparison on S9.", flush=True)
     here = Path(__file__).resolve().parent
     lean = here.parents[1] / "monograph/checks/lean"
     proof = subprocess.run(["lake", "env", "lean", str(here / "WeakRate.lean")],

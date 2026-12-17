@@ -87,3 +87,72 @@ Theorem first12 g bound drawers :
 Proof. intros V C L. apply conditional12. eapply branch;eauto. Qed.
 Print Assumptions first11.
 Print Assumptions first12.
+
+(* Start each side at full supply. Split only at conflicting floors.
+   This alternative to the drawer test uses more price schedules. *)
+Module FullSupply.
+Definition cost h n := 2*tree_size h-n.
+Definition pair h s goal prices fuel n m :=
+ let p := repeat s n in let q := repeat s m in
+ let t := cost h n in let u := cost h m in
+ test s (VisitPairs.lookup prices) goal (plan s prices goal t u fuel p q) p q t u.
+Definition all_pairs h s goal prices fuel :=
+ forallb (fun n => forallb (fun m =>
+   if (n<=?m) && (n+m<?s) then pair h s goal prices fuel n m else true)
+   (seq 1 s)) (seq 1 s).
+
+Lemma supply s xs ys n : Weave.weave s xs ys -> obey xs (repeat s n).
+Proof.
+ intros W i I. rewrite nth_indep with (d':=s) by exact I.
+ rewrite nth_repeat. exact (side s _ _ W i).
+Qed.
+
+Lemma compare_loads h s goal prices fuel n m xs ys t u :
+ all_pairs h s goal prices fuel=true ->
+ 1<=n -> n<=m -> n+m<s -> Weave.weave s xs ys ->
+ priced (VisitPairs.lookup prices) xs n t ->
+ priced (VisitPairs.lookup prices) ys m u ->
+ cost h n<=t -> cost h m<=u -> goal<=t+u+1.
+Proof.
+ intros P N O R W X Y H K.
+ unfold all_pairs in P.
+ apply forallb_forall with (x:=n) in P;[|apply in_seq;lia].
+ apply forallb_forall with (x:=m) in P;[|apply in_seq;lia].
+ rewrite (proj2 (Nat.leb_le _ _) O),(proj2 (Nat.ltb_lt _ _) R) in P.
+ exact (split_sound s _ goal xs ys t u n m _ W X Y _ _ _ _
+   (repeat_length s n) (repeat_length s m) (supply _ _ _ n W)
+   (supply _ _ _ m (Weave.swap W)) H K P).
+Qed.
+
+Theorem direct h s goal prices fuel cap :
+ all_pairs h s goal prices fuel=true -> lower h s cap prices ->
+ goal+s<=cap+2*tree_size h+4 ->
+ forall ms,legal (tree_size (S h)) (heap_kids (tree_size (S h))) s empty ms ->
+   run empty ms 0=true -> goal<=length ms.
+Proof.
+ intros P paid cutoff ms legal_moves hit.
+ destruct (le_dec goal (length ms));[assumption|].
+ destruct (picture_path _ _ _ _ legal_moves ltac:(unfold held;rewrite filter_empty;lia))
+   as [w path].
+ rewrite <-(roots (S h) 0) in hit.
+ destruct (split_at_root s (view h 1 empty) (view h 2 empty) _ _ _ path hit)
+   as (l&r&t&u&xs&ys&lx&ry&left&right&room&clock&inter).
+ pose proof (branch_floor _ _ _ _ _ _ lx left) as L.
+ pose proof (branch_floor _ _ _ _ _ _ ry right) as R.
+ pose proof (nonempty _ left). pose proof (nonempty _ right).
+ assert (X:priced (VisitPairs.lookup prices) xs (load l) t).
+ { intros p I O. destruct (listed prices p) as [E|J];[lia|].
+   exact (paid _ _ _ _ lx left ltac:(lia) ltac:(lia) _ _ J I O). }
+ assert (Y:priced (VisitPairs.lookup prices) ys (load r) u).
+ { intros p I O. destruct (listed prices p) as [E|J];[lia|].
+   exact (paid _ _ _ _ ry right ltac:(lia) ltac:(lia) _ _ J I O). }
+ destruct (le_dec (load l) (load r)).
+ - apply Nat.le_trans with (m:=t+u+1);[|assumption].
+   eapply (compare_loads h s goal prices fuel (load l) (load r) xs ys t u P
+    ltac:(lia) ltac:(lia) ltac:(lia) inter X Y);unfold cost;lia.
+ - apply Nat.le_trans with (m:=u+t+1);[|lia].
+   eapply (compare_loads h s goal prices fuel (load r) (load l) ys xs u t P
+    ltac:(lia) ltac:(lia) ltac:(lia) (Weave.swap inter) Y X);unfold cost;lia.
+Qed.
+End FullSupply.
+Print Assumptions FullSupply.direct.

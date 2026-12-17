@@ -98,3 +98,30 @@ def test_device_limits_in_full_replay():
                 report.replace("both", "weak"), report.replace("Quot.sound", "sorryAx")):
         with pytest.raises(ValueError):
             replay.verify("EchoLimits", bad)
+
+
+def test_five_wires_finite_ceiling():
+    from research.frame import check_read as replay
+
+    # Sixteen consecutive deliveries. Include the starting cost and
+    # use a rational *upper* bound on both tolerance logarithms.
+    a, p = Fraction(81, 100), Fraction(1, 18)
+    assert 0 < p < 1 - a
+    weights = [a**i / (1-p-a**i) for i in range(1, 17)]
+    assert 2**19 < 100**3 < 2**20
+    log100 = Fraction(20, 3)
+    theta = 2*a/(1+a)
+    past = 5*theta/(1-theta)
+    assert past == Fraction(810, 19)
+    bill = 5*sum(weights) + weights[-1]*(past + 2*(log100+1))
+    assert Fraction(65998, 1000) < bill < 66
+    assert 90 < log100 + 1/p + bill < 91
+    assert 16*2**91 == 2**95
+    assert "W ≤ 2^95" in Path("research/frame/weak_rate.md").read_text()
+    report = "\n".join(f"'FiveWires.{lemma}' depends on axioms: [propext, Classical.choice, Quot.sound]"
+                       for lemma in ("tolerance", "limit", "histories", "device"))
+    replay.verify("FiveWires", report)
+    with pytest.raises(ValueError):
+        replay.verify("FiveWires", report.replace("Quot.sound", "sorryAx"))
+    with pytest.raises(ValueError):
+        replay.verify("FiveWires", "\n".join(report.splitlines()[:-1]))

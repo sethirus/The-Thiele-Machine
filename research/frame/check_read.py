@@ -86,6 +86,7 @@ COLLECTIVE = {
 }
 # The weak-noise result uses both device rates, never conversely.
 LIMITS = {
+    "FiveWires": ("tolerance", "limit", "histories", "device"),
     "WeakRate": ("bounds", "weak"),
     "EchoLimits": ("both", "strict", "unbounded"),
 }

@@ -40,6 +40,8 @@ def write_cards(out, stock):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('stock', type=int, choices=(11, 12))
+    p.add_argument("--full-supply", action="store_true",
+                   help="Start both branches at full supply and check all final counts.")
     args = p.parse_args()
     with TemporaryDirectory(prefix="first-visit-") as folder:
         binary = Path(folder) / "search"
@@ -49,9 +51,10 @@ def main():
         with (Path(folder) / "cards").open("w+b") as out:
             write_cards(out, args.stock)
             out.seek(0)
-            result = run([binary, str(args.stock), "--tables"], stdin=out,
+            mode = "--full-supply" if args.full_supply else "--tables"
+            result = run([binary, str(args.stock), mode], stdin=out,
                          stdout=PIPE, check=True, text=True)
-            check_output(args.stock, result.stdout)
+            check_output(args.stock, result.stdout, args.full_supply)
             for line in result.stdout.splitlines():
                 if not line.startswith(("offer ", "price ")):
                     print(line)

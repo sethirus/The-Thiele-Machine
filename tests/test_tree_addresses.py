@@ -50,6 +50,15 @@ def test_price_proof_is_bound_to_the_requested_schedule(tmp_path):
     assert "Locations11.locationD999" in code
     assert "named5 endpoints graph_bound" in code
     assert "Print Assumptions certificate." in code
+    assert "Print Assumptions walk_bound." in code
+    assert "fst (fst D999.task) = [9;9;9]" in code
+    plain = price_rows.render(graph, "D7bbb", plain=True)
+    assert "Definition task : Bundle.row := ([11;11;11;7],[],[])." in plain
+    assert "Packed.fast task=true" in plain
+    assert "Address11.correct task=true" in plain
+    assert "D7bbb.enough D7bbb.located" in plain
+    assert "Definition target := (172,fst (fst D7bbb.task))." in plain
+    assert "BoardPrice.price" in plain
     with pytest.raises(ValueError, match="positive price"):
         price_rows.render(graph, "D1")
     with pytest.raises(ValueError, match="eleven"):
@@ -103,3 +112,64 @@ def test_finish_needs_the_right_board_even_at_one_address():
     for missing in ([], [("left", 0)]):
         with pytest.raises(ValueError, match="Missing finish"):
             endpoint(missing, {2: 10}, {}, 10)
+
+
+def test_twelve_prices_keep_actual_schedule_and_corrections(tmp_path):
+    import pytest
+    from research.uncomputation.tree_clock_tools.checked import check_addresses, price_rows
+
+    graph = {1: (0, False, [2]), 2: (1, True, [1])}
+    for name, cost, plan, row in [
+        ("D69aaa", 177, "10;10;10;9;6", "nth 0 Cert12.cases"),
+        ("D6aaaa", 175, "10;10;10;10;6", "nth 6 Cert12.cases"),
+        ("D7aaaa", 173, "10;10;10;10;7", "([10;10;10;10;7],[],[])"),
+    ]:
+        code = price_rows.render_twelve(graph, name)
+        assert f"Definition target := ({cost},[{plan}])." in code
+        assert "Definition task : Bundle.row := " + row in code
+        assert "fst (fst task) = snd target" in code
+        assert "checks g5 3%positive tariff 12 plan=true" in code
+        assert "Bundle.pass task=true" in code
+        assert "Address12.correct task=true" in code
+        assert "CardQuotes.covered g5 tariff (snd task)" in code
+        assert "Endpoints.ends 5 g5 code5 tariff extra target=true" in code
+        assert "BoardPrice.price" in code and "Print Assumptions walk_bound." in code
+
+    with pytest.raises(ValueError, match="positive price"):
+        check_addresses.replay(tmp_path, None, dozen=["D1"])
+    with pytest.raises(ValueError, match="Repeated"):
+        check_addresses.replay(tmp_path, None, dozen=["D7aaaa"]*2)
+    with pytest.raises(ValueError, match="twelve"):
+        check_addresses.replay(tmp_path, tmp_path / "rows", dozen=["D7aaaa"])
+
+
+def test_quoted_tree_in_address_order():
+    import re
+    import pytest
+    from research.uncomputation.tree_clock_tools.checked.price_rows import packed_column
+
+    # Reconstruct all addresses from the generated Coq, independently
+    # of the recursion used to generate the table. Include an uneven last level.
+    data = {i: i % 13 if i % 3 else 1000 for i in range(1, 612)}
+    names = {"End": None}
+    for line in packed_column(data, 3).splitlines():
+        lhs, rhs = line[:-1].split(" := ")
+        name = lhs.split()[1]
+        if name.startswith("b"):
+            names[name] = int(re.search(r"(\d+)%N", rhs)[1])
+            continue
+        stack = []
+        for token in reversed(rhs.replace("(", " ").replace(")", " ").split()):
+            value = names[token]
+            stack.append((value, stack.pop(), stack.pop()) if isinstance(value, int) else value)
+        assert len(stack) == 1
+        names[name] = stack[0]
+    for key in range(1, 1224):
+        i = key
+        node = names["price3"]
+        while i > 1 and node is not None:
+            node = node[1 + i%2]
+            i //= 2
+        assert (None if node is None else node[0]) == data.get(key)
+    with pytest.raises(ValueError, match="consecutive"):
+        packed_column({1: 0, 3: 1}, 0)
