@@ -89,3 +89,48 @@ asks about the common denominator of a stationary distribution.
 show the limit of inferring the whole reserve from that statistic.
 The original theorem statements, hypotheses and extremal examples
 still need direct inspection.
+
+## Which rate does the December draft ask about?
+
+The exact question on [supplement page S9](../frame/weak_rate.md)
+concerns the maximum over all working widths of the first common suffix
+length that defeats **every** trace-distance test. The authors' draft
+brackets its limiting log rate by 10.4 and 22.4 at q = 0.9. The book
+proposes the lower endpoint as the optimum. A claim about the capacity
+of one readout can sound similar without addressing that question.
+
+On December 17 a check of the authors' main and v2 branches found that the v2 head
+was still 13d9a450. The PDF, including the statement on S9, passed
+`python research/frame/check_weak_rate.py --online`. Attempts to check
+arXiv, OpenAlex and Semantic Scholar for 2610.26228 returned HTTP 403
+at the network proxy. The following narrower check is reproducible
+using the December 16 revision of the monthly archive above.
+
+```sh
+dir=$(mktemp -d)
+python -m scripts.check_echo_sources --cache "$dir" --fetch
+python -m scripts.check_echo_sources --cache "$dir" --abstracts
+```
+
+The [search](../../scripts/check_echo_sources.py) checked 81,526
+distinct identifiers from 2610.26228 through 2612.23689 in eleven
+files. It searches titles and abstracts and verifies the file digests
+and the exact 29 selected identifiers. These include the October paper
+itself. Of the other 28, the following comparisons help avoid confusing
+a change of task with an improved bound.
+
+| arXiv identifier | What the abstract describes | Difference from the S9 question |
+|---|---|---|
+| 2611.07187 | Inputs encoded in a bath temperature | Thermally driven readout response |
+| 2611.26762 | Echo and fading memory under pure dephasing | Different noise model |
+| 2611.38598 | Temporal feature visibility and finite measurement resources | Restricted access to the signal |
+| 2612.06309 | A truncated tensor network with width-dependent memory capacity | The truncation changes the dynamics |
+| 2612.15267 | Measurement back-action and tilted resets | Performance with finite measurement budgets |
+| 2612.16542 | Graded information processing capacities under independent inputs | Distribution-dependent prediction |
+| 2612.17507 | Linear recall versus lag under delayed feedback | Specific observable and reservoir |
+
+No abstract in that set appeared to announce the same optimum. This
+search misses earlier identifiers revised later, papers with different
+terminology, results stated only in full text and unindexed work.
+ADVANCE still needs a current primary-source comparison and independent
+verification of the two directions of the proposed equality.
