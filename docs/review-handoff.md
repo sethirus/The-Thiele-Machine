@@ -145,7 +145,7 @@ checked together at 2fa4c7f. The rest of PRINT remains open.
 | hard | [Visit reduction](../research/frame/visit_reduction.md) transfers persistent hardness to unrestricted visiting. Check the original two-input, one-sink reductions and their endpoints. |
 | thesis-consequences | Follow the conditional product, shift and heat claims through their hypotheses and verify the named collapse equations under the same notion of a closed system. |
 | JOINT-TEST | Check the several-pair binary divergence at the exact product threshold and the final reserve, including the zero-layer case for the printed bound. |
-| PAPERS | Check every paper result against the [crosswalk](../research/papers/review-map.md), including JOINT-TEST. The weaker several-pair formula in the specification cannot justify the sharper one in the paper. |
+| PAPERS | The [crosswalk](../research/papers/review-map.md) has 21 passages. Run `python -m scripts.paper_scope` to identify unregistered dependencies. JOINT-TEST is still outstanding. The weaker several-pair formula in the specification cannot justify the sharper one in the paper. |
 | COVERAGE | Check ordinary prose, notes, assumptions, tables and executable invariants against the complete set of IDs. The TeX environment inventory cannot find all of these. |
 
 [Claim 60d](../research/frame/record_sources/README.md) now links the
