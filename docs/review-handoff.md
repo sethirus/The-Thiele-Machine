@@ -115,11 +115,11 @@ one desk can promise ten presses and the other three. On pages 359–361
 the reader must follow a pole calculation before returning to the
 examples. Consider moving that derivation to the technical companion
 with a direct link in both directions. Preserve the hypotheses, claim
-numbers, proofs and replays in any rearrangement. Check the front
-matter on page 4 against the author's preference for a brief account
-of methods. The current page still contains an extended personal
-disclosure. No rearrangement or change of authorial voice is included
-in this check.
+numbers, proofs and replays in any rearrangement. The new build retains 969 and 335 pages.
+I checked the one-sentence methods note on page 4, the shorter abstract
+and contents on pages 1–6 of the specification, and the new two-input
+argument across pages 804–805 and 249–250 respectively. The two paper
+builds have unchanged text. These spot checks leave PRINT open.
 
 T30c in the ledger on page 489 uses the clean endpoint. The printed
 sequence on page 724 and in the specification on page 211 agrees with
@@ -143,9 +143,9 @@ checked together at 2fa4c7f. The rest of PRINT remains open.
 | MARK-SPEED | The two exact stock predictions fail and the order of growth is proved. [The endpoint comparison](../research/uncomputation/tree_marks/marginal.md) only needs split optima at the outer budgets. The time-ordered searches reach both counting floors at all 46 measured stocks. The independent budget-ordered replay agrees on all nine height-five rows at stock 12. Complete the height-six replay at stock 9. Prove or refute diminishing savings for arbitrary stock and height, including comparisons starting at zero and first visits. |
 | MIX | [Label counts and time](../research/frame/overlap.md) give the ordinary clean exponent for sublinear excess support, an unconditional superlinear floor and exact clocks for five registers cleaning 16. Determine the unrestricted exponent when a linear excess of labels can live at once. |
 | HEAT | The conditional results and dome replay do not verify each experimental premise. Reconcile L-73g at original precision, including work versus heat and feedback. |
-| tree-poly-reading | [The 2016 manuscript](../research/frame/tree_stocks.md) verifies the recurrence, endpoint and first open question. It counts the starting board and counts height in nodes. Complete the printed clock comparisons through height six with T35-DIST and check the estimates through 300. |
+| tree-poly-reading | [The 2016 manuscript](../research/frame/tree_stocks.md) verifies the recurrence, endpoint and first open question. It counts the starting board and counts height in nodes. At 052c5e7 the check stopped at 299 and omitted the final subtraction of two. The [corrected calculation](../monograph/checks/ch22_wide.py) compares the sum and difference recursions at all 301 heights and tests the full inequality. Complete the printed clock comparisons through height six with T35-DIST. |
 | wide-numbers | [Fifty labelled grid searches](../research/uncomputation/decomposition/graphs/grid_clock.md) now cover both endpoints through height or side six. Reconcile the tree and least-space dependencies with the full printed remark. |
-| hard | [Visit reduction](../research/frame/visit_reduction.md) transfers persistent hardness to unrestricted visiting. Check the original two-input, one-sink reductions and their endpoints. |
+| hard | [Visit reduction](../research/frame/visit_reduction.md) transfers persistent hardness to unrestricted visiting. The two-unit promise and the reversible product each preserve fan-in two. Lean checks the endpoint transfers. Check the original reductions behind those premises. |
 | thesis-consequences | Follow the conditional product, shift and heat claims through their hypotheses and verify the named collapse equations under the same notion of a closed system. |
 | JOINT-TEST | Check the several-pair binary divergence at the exact product threshold and the final reserve, including the zero-layer case for the printed bound. |
 | PAPERS | The [crosswalk](../research/papers/review-map.md) has 21 passages. Run `python -m scripts.paper_scope` to identify unregistered dependencies. JOINT-TEST is still outstanding. The weaker several-pair formula in the specification cannot justify the sharper one in the paper. |

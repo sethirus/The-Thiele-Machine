@@ -22,10 +22,8 @@ BY-SA 4.0).
 The source files and companion checks are public at github.com/sethirus/The-Thiele-Machine. Publica-
 tion archive: doi.org/10.5281/zenodo.17316437.
 The typeface is Charter. The program that arranged these pages is called pdfTeX.
-Large language models were my hands the whole way through: the symbols, the code, the formal
-derivations and the drafting of the prose under my rules. The ideas, the direction and the demand that
-the thing be true are mine. I read and pushed back on every statement, and the companion checks let
-you test the argument without taking my word or a model’s.
+I used large language models throughout to draft and revise the prose, mathematical notation, formal
+proofs and checking programs.
 
 The illustrations draw on the work of the French illustrator Gustave Doré. Look closely at a shadow in
 one of his engravings and you can see the little lines that make it dark.
@@ -32361,27 +32359,29 @@ for the first right quarter, lift the other quarter free, pay for the waiting ei
                graph you can always keep a list of reachable boards and marks spent, one tick at a
                time, and decide whether your particular deadline can be met.
 
-                Just visit, or leave it alone? These are two different questions. With two pennies
-                I can walk three places down a line and leave pennies on places two and three. To
-                lift the second I’d need the first back. In fact, consider the last placement on three in
-                any clean play. Two must be there, and with three staying put there’s no way to get
-                one back before lifting two.
-                     Here’s why the clean problem gives the difficulty of a visit on arbitrary graphs.
-                Say the stock is S ≥ 2. Add S − 2 new starting places with no inputs. Give a new
-                final place all of them and the old answer as inputs. If I can leave the old answer
-                alone, I can fill those starting places and put down the last penny. Conversely, look
-                just before the first visit to the new answer. Its S − 1 inputs must be present and
-                there’s room for nothing else. Ignore every move on the new places. What’s left is a
-                legal old play ending with the old answer alone.
-                     The new answer can have more than two inputs. The reduction uses that freedom.
-                It adds at most a linear number of places since a stock larger than the whole original
-                board can be cut to its size. Zero pennies never suffice. One suffices exactly when
-                the old answer has no inputs. In the ordinary game, free lifts clear everything else
-                after a visit.
+               Just visit, or leave it alone? Two pennies reach the third place on a line. To leave
+               it alone I’d have to lift the second after putting the third down for the last time. For
+               that I need a penny on the first place. I’m one short.
+                   One extra penny always suffices. Stop at the first visit. Keep the answer and undo
+               every earlier move. The answer wasn’t there before, so none of those moves needs
+               to touch it.
+                   How hard can a visit be? Chan and his coauthors give us a choice between two
+               cases. Either S pennies can leave the answer alone or even S + 1 can’t. Telling those
+               cases apart is PSPACE-hard even with one sink and at most two inputs per place
+               (Theorem 5 of their 2015 conference paper, with gap two). Ask whether S can visit.
+               In the first case they can. In the second case a visit would let me finish clean with
+               the extra penny.
+                   Without the two-input restriction there’s a direct reduction from any clean
+               question. For S ≥ 2 add S − 2 sources and a new target requiring them and
+               the old answer. After a clean finish I can fill the sources and place the target.
+               Conversely, just before its first placement those S − 1 inputs leave room for nothing
+               else. Ignore moves on the new places and I’ve left the old answer alone. Cap S
                                                     I.26 What has to stay down to run at full speed?   805
 
 
-   Why does polynomial memory suffice? On n places a shortest play never repeats
+at the original board size before adding sources. Zero never suffices. One suffices
+exactly for a target with no inputs. In the ordinary game free lifts clean up any visit.
+    Why does polynomial memory suffice? On n places a shortest play never repeats
 a board, so 2n moves suffice whenever any play works. To test a trip of at most 2 j
 moves, try each legal middle board in turn and test the two trips of at most 2 j−1
 moves. At j = 0 test equality or one move. Allowing equality lets a short trip wait.
@@ -32403,7 +32403,6 @@ Let’s put a number s(m) on the clock for a clean climb of m squares. One squar
 takes one placement. For a longer climb, let a be the largest power of two strictly
 below m. Climb a squares clean, keep that endpoint and climb the remaining m − a
 clean. Undo the first climb while holding the target. The clock reads
-
                  s(1) = 1,      s(m) = 2s( a) + s(m − a)     ( m > 1).
 Two squares take three ticks. Three take 2 · 3 + 1 = 7. Four take 2 · 3 + 3 = 9. At
 a power of two above one there are three equal half-climbs, so s(2q ) = 3q . Up to
@@ -32418,12 +32417,12 @@ heights two and one, and the foot has height one. Double the two branch times,
 double the foot time and add the two-square climb. That’s 2(21 + 5) + 10 + 3 = 65.
 Heights four and five give 199 and 599. At six the stopping place changes. One
 height-five branch, one height-five foot and one placement give 4 · 599 + 1 = 2,397.
-   Now put the clocks of two successive trees side by side. If their feet have the
-same height, the taller tree does all the branch and foot work the shorter one did. It
-also prepares and clears a new left branch the size of that entire shorter tree. The
 806   I Working out the strip, the tree and the registers
 
 
+                   Now put the clocks of two successive trees side by side. If their feet have the
+                same height, the taller tree does all the branch and foot work the shorter one did. It
+                also prepares and clears a new left branch the size of that entire shorter tree. The
                 edge grows from m − 1 to m squares. Its extra ticks are the only adjustment to three
                 times the shorter tree’s clock.
                                             t(h) = 3t(h − 1) + s(m) − s(m − 1).
@@ -32459,11 +32458,12 @@ also prepares and clears a new left branch the size of that entire shorter tree.
                The earlier heights through five obey the same upper bound by their six small counts.
                The exact ratio at 133 rounds to 3.2899. It rises at every step from height six to
                height 133.
-                  A tree with N places has N + 1 = 2h+1 . Since 21.585 > 3, raising N + 1 to
-               that power gives more than 3h+1 . Our bound of 3.29 · 3h therefore fits below
-               1.1( N + 1)1.585 ticks, in minimum clean room, at every height through 133.
-                                                     I.26 What has to stay down to run at full speed?   807
+                                                    I.26 What has to stay down to run at full speed?   807
 
+
+   A tree with N places has N + 1 = 2h+1 . Since 21.585 > 3, raising N + 1 to
+that power gives more than 3h+1 . Our bound of 3.29 · 3h therefore fits below
+1.1( N + 1)1.585 ticks, in minimum clean room, at every height through 133.
 
 A bound that holds at every height. At 134 the foot moves to height 133 and the
 minimum stock becomes h + 5 until the next room threshold. The two clock rules
@@ -32499,14 +32499,14 @@ climbing. How much of the clock comes from those occasional fourth copies? Start
 a second clock at one. Triple it at each ordinary height and quadruple it at each
 change of foot. Call its reading Ph . If the foot has changed J times from height one
 through height h, then
-                              Ph = 3h− J 4 J = 3h (4/3) J .
-Both clocks start at one. The real walk does at least those copies at every step, so
-Ph ≤ t(h). In particular, the ratio to 3h never falls. At height six it is 2397/729. At
-height 134 the fourth copy multiplies that ratio by at least 4/3, taking it above four.
-The bound of 3.29 times 3h really does end at 133 for this walk. The foot changes
+                             Ph = 3h− J 4 J = 3h (4/3) J .
 808   I Working out the strip, the tree and the registers
 
 
+               Both clocks start at one. The real walk does at least those copies at every step, so
+               Ph ≤ t(h). In particular, the ratio to 3h never falls. At height six it is 2397/729. At
+               height 134 the fourth copy multiplies that ratio by at least 4/3, taking it above four.
+               The bound of 3.29 times 3h really does end at 133 for this walk. The foot changes
                again at each new room threshold, and every one of those thresholds is finite. Hence
                no fixed multiple of 3h covers this walk forever.
                    Could the climbing cost bury our little second clock? Here is a bound that keeps
@@ -32535,21 +32535,21 @@ The bound of 3.29 times 3h really does end at 133 for this walk. The foot change
                 stop there. We can leave pennies anywhere else on the board. Try heights 131, 132
                 and 133. For the walk below, the numbers of pennies left in your hand are one, zero
                 and 136. How can the last jump be so large?
-                     Use the foot the clean walk would choose for a tree one storey taller. Call its
+                    Use the foot the clean walk would choose for a tree one storey taller. Call its
                 height k. Write d = ∆(h + 1) − 1 for the number of changes of foot through that
                 taller height. We have h + d pennies. Follow the right edge down n = h − k links,
                 leaving one clean left root beside each link. Finish the foot cleanly too. This leaves
                 n + 1 down. Each left job at depth i has i − 1 pennies tied up above it and needs at
                 most h − i + d + 1 of its own. The foot needs k + d, since its own change count is
                 d − 1.
-                     Now climb the n links back up. Take the largest power of two that fits in the
-                distance left. Climb that stretch cleanly, keep its last penny and repeat. A stretch of
-                2 j costs 3 j ticks and uses j + 1 places. Each new exponent is smaller, so each penny
-                you keep can come from the places just released. Set q = ⌈log2 (n + 1)⌉. The climb
-                needs at most q places and takes at most (3q − 1)/2 ticks. Even for n = 0 this works.
-                                                    I.26 What has to stay down to run at full speed?   809
+                                                   I.26 What has to stay down to run at full speed?   809
 
 
+     Now climb the n links back up. Take the largest power of two that fits in the
+distance left. Climb that stretch cleanly, keep its last penny and repeat. A stretch of
+2 j costs 3 j ticks and uses j + 1 places. Each new exponent is smaller, so each penny
+you keep can come from the places just released. Set q = ⌈log2 (n + 1)⌉. The climb
+needs at most q places and takes at most (3q − 1)/2 ticks. Even for n = 0 this works.
 Since q ≤ h, the climb costs less than the t(h) ticks for the one left job we omitted
 from the taller walk. We reach the root in less than half the time of that walk.
      Each one in the binary expansion of n leaves one penny on the climb. There were
@@ -32584,10 +32584,11 @@ two in the least stocks. It does not identify the fastest walk.
 The exact clock on small trees. On a small tree we needn’t stop at bounds. With
 no marks we can search one move at a time, keeping a board only on its first
 appearance. Count two boards as one when a fork turned round takes one to the
-other, as we did for the height-five distances. Here are the fewest ticks to reach the
-root and to leave it alone, each in the least room for that job.
 810   I Working out the strip, the tree and the registers
 
+
+                other, as we did for the height-five distances. Here are the fewest ticks to reach the
+                root and to leave it alone, each in the least room for that job.
                                    height                   1    2    3     4     5       6
                                    reach: pennies           3    4    5     6     8       9
                                    reach: ticks             3   10   29    84   190     531
@@ -32627,11 +32628,11 @@ root and to leave it alone, each in the least room for that job.
                it on the root. From height two on, nothing is faster. We’ll stop the film when a
                branch fills all but one place. At height 133 the room goes up by two and we need a
                second trick. We’ll trade the pennies lent to two jobs. So a reach at height seven, in
-               its least room of ten pennies, takes exactly 1,001 + 532 + 1 = 1,534 ticks. That’s
-               the height-six clean clock in ten pennies, then 532 ticks to reach the right child’s
                                                                              I.27 Where the toll comes from the job   811
 
 
+its least room of ten pennies, takes exactly 1,001 + 532 + 1 = 1,534 ticks. That’s
+the height-six clean clock in ten pennies, then 532 ticks to reach the right child’s
 root using all nine left over but leaving only eight down, then the root. We’ll prove
 the ten-penny case here, including why nine won’t do. The research notes give the
 general room recursion and the proof with a penny to spare. For tall trees I still
@@ -32639,7 +32640,6 @@ don’t know the exact clock.
 
 
 I.27 Where the toll comes from the job
-
 Demaine and his coauthors asked about jobs where the work fans out. Take eight
 readings of a sound wave at equally spaced instants. A fast Fourier transform uses
 those readings to work out how much of each frequency is present. A sorting
@@ -32667,11 +32667,11 @@ when the two are first held together. That’s four places at once. Paying for a
 still leaves you one penny short. With four you can make the first child, take its
 two leaves back, make the second and take its leaves back. Put down the output.
 Reverse your moves to clear the board and reach any other output the same way.
-    Now try holding all eight outputs at once. Look at the moment you first have
-all eight. The last one went down beside the other seven and its own two children.
 812   I Working out the strip, the tree and the registers
 
 
+                    Now try holding all eight outputs at once. Look at the moment you first have
+               all eight. The last one went down beside the other seven and its own two children.
                That’s ten pennies. See if ten really do it. The first and fifth outputs in the drawing
                have the same two children. Build both children as before, put both outputs down,
                then take the children back off by rebuilding their supports. Keep the outputs. Do
@@ -32712,11 +32712,11 @@ all eight. The last one went down beside the other seven and its own two childre
                That’s eight registers, twelve steps and zero merges for this graph. Eight is the room
                to hold the eight separate answers. Twelve counts the butterflies in this design. If
                you change what a step can do, you have to count the steps again.
-                   Now change the arithmetic. For the rest of this count set every weight to one.
-               The wires still pair the same registers, but the answers have changed: this sum-and-
                                                                         I.27 Where the toll comes from the job   813
 
 
+    Now change the arithmetic. For the rest of this count set every weight to one.
+The wires still pair the same registers, but the answers have changed: this sum-and-
 difference calculation is called the Walsh–Hadamard transform. Last time, adding
 the two answers and halving the result gave us our first input back. On a clock with
 seven positions, halving works too: twice 5 goes to 3, so half of 3 is 5 there. On a
@@ -32758,12 +32758,12 @@ separate groups of four. We can bring each layer of the second run beside its tw
 in the first. Two identical butterflies in succession give ( a + b) + ( a − b) = 2a and
 ( a + b) − ( a − b) = 2b. Each register therefore doubles once per layer. After log2 N
 layers doubled up, its original number has been multiplied by N.
-    On an eight-position clock, multiplying by four gives zero from 0, 2, 4 and 6.
-In general multiplying by N drops the top log2 N bits of a register. The other bits
-are recoverable, so there are exactly N choices per register for an answer that’s
 814   I Working out the strip, the tree and the registers
 
 
+                   On an eight-position clock, multiplying by four gives zero from 0, 2, 4 and 6.
+               In general multiplying by N drops the top log2 N bits of a register. The other bits
+               are recoverable, so there are exactly N choices per register for an answer that’s
                reached. Over the whole board the double run has N N ways into the all-zero answer.
                If one√run has at most K ways into any answer, two runs have at most K2 . Hence
                K ≥ N N = 2( N/2) log2 N . There are ( N/2) log2 N butterflies and each merges at
@@ -32801,18 +32801,18 @@ are recoverable, so there are exactly N choices per register for an answer that�
                    Now keep the usual 53 leading digits and put the two positive inputs far apart in
                size. Think of the large number between its two neighbouring floats on a ruler. Once
                the small number’s leading digit is at least 55 binary places below the large one’s,
-               the whole small number is less than a quarter of the gap above. The gap below is
-               at least half as wide as the gap above, even where the spacing changes. Adding or
-               subtracting the small number leaves you closer to the original mark than to either
                                                                           I.27 Where the toll comes from the job   815
 
 
+the whole small number is less than a quarter of the gap above. The gap below is
+at least half as wide as the gap above, even where the spacing changes. Adding or
+subtracting the small number leaves you closer to the original mark than to either
 neighbour. Both answers round to the large number. At the smaller number’s fixed
 size, its leading 1 is known, but all 252 choices for the remaining digits give you
 the same pair. With p leading digits the same argument takes a separation of p + 2
 places and loses p − 1 bits. We’re counting rounding here, with enough exponent
 range to keep every result in play.
-   We already have one digit we could leave off a slip: the low bit of an exact
+    We already have one digit we could leave off a slip: the low bit of an exact
 integer sum is right there in the difference. Here’s another calculation that looks
 as though it ought to forget something. Try two whole-number registers holding 5
 and 3. Halve the 3, rounding down to 1. Add that 1 to the 5. Now give me just the
@@ -32823,7 +32823,7 @@ back on the same wraparound clock. A. R. Calderbank, Ingrid Daubechies, Wim
 Sweldens and Boon-Lock Yeo used steps like this to build whole-number wavelet
 transforms in 1998. Their transform takes numbers apart in stages and lets you put
 them back together, every digit accounted for.
-   Put down a 3 and a 5. Run them through a comparator, a step that puts the
+    Put down a 3 and a 5. Run them through a comparator, a step that puts the
 smaller number first. Now reverse the two starting cards and try again. Both times
 you get 3, 5. If that’s the whole finish, which way did the cards come in? For these
 two starts the step loses one bit. Farther along in a sorting network one of those
@@ -32846,11 +32846,11 @@ next, and so on down to one. That’s 8! = 40,320 ways in and one sorted row out
 Fifteen comparators could bring at most 215 = 32,768 orders together. So you need
 at least sixteen. Can sixteen do it? Robert Floyd and Donald Knuth found that when
 the pairs to compare are fixed in advance, the fewest for eight cards is nineteen.
-One design called a bitonic sorter uses twenty-four. It builds runs of cards that rise
-and then fall before it puts them in order.
 816   I Working out the strip, the tree and the registers
 
 
+               One design called a bitonic sorter uses twenty-four. It builds runs of cards that rise
+               and then fall before it puts them in order.
                   For N different cards the same count gives at least log2 ( N!) comparisons. With
                twelve cards that’s more than 28, which is where the twenty-nine questions in the
                card game came from. For the toll, ask what you get to take home. Given the sorted
@@ -32888,11 +32888,11 @@ and then fall before it puts them in order.
                containing a 1 might have reached. Put a cross on the state reached by all zeros. It
                can’t be circled. If it were, feeding both rows zeros the rest of the way would give
                the same final state for two different answers. So at most W − 1 places are circled.
-                   Suppose there are a circles. Feed a 1 to their a states and to the crossed state as
-               well. All a + 1 starts must land inside the next set of circles. If the largest pile on
                                                             I.27 Where the toll comes from the job   817
 
 
+    Suppose there are a circles. Feed a 1 to their a states and to the crossed state as
+well. All a + 1 starts must land inside the next set of circles. If the largest pile on
 either card is k, at least ( a + 1)/k destinations are needed. Compared with keeping
 all a + 1 separate, we’ve saved at most ( a + 1)(1 − 1/k) places, at most W (1 − 1/k).
     How many places can a bit of price save? A pile of one saves none. A pile of two

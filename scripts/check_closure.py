@@ -1493,9 +1493,9 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "3efe2b5ae4461007b617b251ece3d09dbff90ec7f810cf9ef0c7c47660cdddac",
-    SPEC: "cf1672df61f50c5dca8ddd35db048c7aca21243fc4eec4a34ab432465cb921fc",
-    MAP: "17b985deb9a561d4485358aeabd7c7d31cfe4a3beaf904e1cc836ecb1679c6fc",
+    BOOK: "18663deacc2e00d26f10d94c6ec4c1cabe763ffcc2a070baa5878eb442009a23",
+    SPEC: "adcee7e77ff9099ed00269add8db48309a62ae130315d9a2e918102ccae28121",
+    MAP: "105046aaf6bf47188138d3f78b5e53d594beeda931e40dd00e49d865cefee64e",
 }
 
 OUTCOME_LABEL = "X:thiele_machine_math_spec:spec:outcome-label"
@@ -1957,7 +1957,7 @@ TREE_EVIDENCE = {
     "monograph/tree_home.tex": "720b23385ded5b4b5a68041125da854d1d006b542ccdd172f9cf88ec73772711",
     "monograph/tree_room.tex": "377cd589caa5cbfd674e951782476c547a4f08f22477f64ec2972de716ae344d",
     "tests/test_tree_home.py": "9e6ea96be5e8a7d0a3f9b16ed109fcb4a3a928a89b5059866cd90b6aff003793",
-    "monograph/checks/ch22_wide.py": "c71625ed0166eeb89a00315d7e73343595da03ab983de0309dca256ed230e745",
+    "monograph/checks/ch22_wide.py": "0b37504719c0f28d474f3bf87f0cc9d33df4b6c0ffdfae00cb6bdeab7bd71e7f",
     "monograph/checks/certificates/stem_31.rows.xz": "ec9b132baf6a7b2761783961e95da20a89352954fa05d7e83a95e8aebf589826",
     "monograph/checks/certificates/stem_47.rows.xz": "42cb2ac01d69b53a8ca28ed8d81cfc26e123db7f578f09ddfcdf12ad6bdcd1c4",
     "research/uncomputation/decomposition/stem/BackCut.v": "fae95be501dc83303f24ac07f758b4c8182b6f813b5c9f50df76a164f7d13d76",
@@ -2685,7 +2685,7 @@ STRIP_EVIDENCE = {
     "monograph/checks/ch22_mixexact.py": "0e859bd46677c87265ba4c563be837c570ee935096a33a1012b0a56f26220f7d",
     "monograph/checks/ch22_mixmarks.py": "6959769b296bbd61088d59e1187e87a1c072077004e8b5301f6cc6d999da78da",
     "monograph/checks/ch22_xor.py": "92ba3e33ea4c5021de3aa3a548d421ef4800507b80f88e09de119778adf150a9",
-    "monograph/checks/ch22_wide.py": "c71625ed0166eeb89a00315d7e73343595da03ab983de0309dca256ed230e745",
+    "monograph/checks/ch22_wide.py": "0b37504719c0f28d474f3bf87f0cc9d33df4b6c0ffdfae00cb6bdeab7bd71e7f",
     "monograph/checks/ch22_mixwall.py": "0cf81b2888a72c8d6025e95bbec24830c990f8511d217712495582d06ee94169",
     "monograph/million_links.tex": "a651cbf8393d5703bee9b9819dfe0901068317810d494dc0ec8e02d6d9d6352b",
     "monograph/why_three.tex": "2014a91cbe01dd57b29bcafa54463af2e8767dfa0117edebcf5ffc62acd1a990",
@@ -3516,7 +3516,7 @@ COPY_EVIDENCE = {
 
 OBSERVATION_FILES = {
     **WRITTEN,
-    "README.md": "82bfdbceda81ca1b031e99790e2677245fc4ca10b255f548c52a14663d92ffff",
+    "README.md": "4f4051cf89ba70f24c2b5a23b69021f58d568fb103731b922980371acedaacff",
     "TECHNICAL_DISCLOSURE.md": "6c56de0b350c3baf115fad0238367eb424c27dee46b671c44ed04bc977003fd5",
     "monograph/checks/ch19_worth_keeping.py": "4b2dce6546142b8bb8230791815f588d080f5cac96514a62f7eabee0d9a64dbf",
     "research/pointer/amendment-1.md": "56c83381c65a8e26eac6d37fb23e9604511db2c928e946406e5ef251c72f3cd3",
@@ -3722,7 +3722,7 @@ COMPLETION_EVIDENCE = {
     "monograph/checks/ch20_newton.v": "21d47ecb5cd8b32fb9742df6ee4c3350c61b63cbaeae3a4c81e1216ffcf35edc",
     "monograph/checks/ch22_rounding.v": "22915cee069892e3b21972a3e1c2bc06dc20c37a84317b1d861b2bd7dca48813",
     "monograph/checks/ch22_toll.v": "1cc6f52480bac27bd7d6f16cf398731f2333a18b2dc06b3027ea23a3ebc94e2f",
-    "monograph/checks/ch22_wide.py": "c71625ed0166eeb89a00315d7e73343595da03ab983de0309dca256ed230e745",
+    "monograph/checks/ch22_wide.py": "0b37504719c0f28d474f3bf87f0cc9d33df4b6c0ffdfae00cb6bdeab7bd71e7f",
     "research/frame/turing_source.md": "567b112bff52e62b2ec1ddd93b5ffa918e0c761c0df558965652b377b4c147a9",
     "research/frame/check_turing_source.py": "1d273c06a815ff58d3d1dbc635aef524a879ac23932aaa07637f805b56ac0313",
 }
@@ -3864,7 +3864,7 @@ PACE_AUDIT_EVIDENCE = {
     "coq/kernel/nfi/UniversalCertificationCost.v": "77e044962562770fe1c5dbc417aacd21d810962c05c468d859d7148a014889cf",
     "monograph/tree_pace.tex": "2dd38398af641da1854cf84c7df149c5cbde7060b29f3073ea99cb5783f08f37",
     "monograph/checks/ch22_toll.v": "1cc6f52480bac27bd7d6f16cf398731f2333a18b2dc06b3027ea23a3ebc94e2f",
-    "monograph/checks/ch22_wide.py": "c71625ed0166eeb89a00315d7e73343595da03ab983de0309dca256ed230e745",
+    "monograph/checks/ch22_wide.py": "0b37504719c0f28d474f3bf87f0cc9d33df4b6c0ffdfae00cb6bdeab7bd71e7f",
 }
 PACE_AUDIT_SCOPES = {
     "X:thiele_machine_math_spec:spec:tree-pace-reading": (

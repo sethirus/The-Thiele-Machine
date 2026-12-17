@@ -41,3 +41,23 @@ def test_every_ordered_graph_through_five_places():
                 assert (root in simple) == any(x & root for x in simple)
                 cases += 1
     assert cases == 4306
+
+
+def test_one_spare_and_two_price_gap():
+    # Every ordered DAG, every target (including sources), all stocks.
+    cases = tight = 0
+    for n in range(1, 6):
+        for graph in product(*(range(1 << i) for i in range(n))):
+            rows = [boards(graph, stock) for stock in range(n+1)]
+            for target in range(n):
+                bit = 1 << target
+                visit = next(s for s, row in enumerate(rows) if any(x & bit for x in row))
+                clean = next(s for s, row in enumerate(rows) if bit in row)
+                assert visit <= clean <= visit + 1
+                for s in range(n+1):
+                    if clean <= s or clean >= s + 2:
+                        assert (visit <= s) == (clean <= s)
+                tight += clean == visit + 1
+                cases += 1
+    assert cases == 1 + 4 + 24 + 256 + 5120
+    assert tight > 0

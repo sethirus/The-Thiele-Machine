@@ -131,3 +131,66 @@ end VisitReduction
 #print axioms VisitReduction.keep
 #print axioms VisitReduction.fill
 #print axioms VisitReduction.reduction
+
+namespace VisitReduction
+open Finset
+variable {A : Type} [DecidableEq A] {G : A → Finset A} {s : ℕ} {x : Finset A}
+
+-- Reverse any reachable prefix while holding r. Skip toggles of r itself.
+theorem undo (r : A) (h : Play G s x) :
+    Play G (s+1) (insert r x) → Play G (s+1) {r} := by
+  induction h with
+  | start => simp
+  | @put x a p e c l ih =>
+    intro h
+    by_cases eq : a = r
+    · subst a
+      exact ih (by simpa using h)
+    rw [insert_comm] at h
+    exact ih (.lift h (by simp [eq, e]) (c.trans (subset_insert _ _)))
+  | @lift x a p e c ih =>
+    intro h
+    apply ih
+    by_cases eq : a = r
+    · subst a
+      simpa using h
+    rw [insert_comm]
+    have le := bound p
+    rw [card_insert_of_notMem e] at le
+    exact .put h (by simp [eq, e]) (c.trans (subset_insert _ _))
+      (by have := card_insert_le r x; omega)
+
+theorem extra {r : A} (h : visit G s r) : Play G (s+1) {r} := by
+  obtain ⟨x,p,a⟩ := h
+  apply undo r p
+  rw [insert_eq_of_mem a]
+  clear a
+  induction p with
+  | start => exact .start
+  | put _ e c l ih => exact .put ih e c (by omega)
+  | lift _ e c ih => exact .lift ih e c
+
+-- A promise with a gap of two in the persistent price suffices.
+theorem gap {r : A} (h : Play G s {r} ∨ ¬Play G (s+1) {r}) :
+    visit G s r ↔ Play G s {r} := by
+  exact ⟨fun v => h.resolve_right (not_not.mpr (extra v)), fun p => ⟨_,p,by simp⟩⟩
+
+-- Use the published product price as an explicit premise.
+theorem productPrice {B : Type} [DecidableEq B] {H : B → Finset B}
+    {r : A} {t : B} {p : ℕ}
+    (price : ∀ k, Play G k {r} ↔ p ≤ k)
+    (square : ∀ k, Play H k {t} ↔ 2*p+1 ≤ k) :
+    visit H (2*s+1) t ↔ Play G s {r} := by
+  rw [price]
+  constructor
+  · intro v
+    have := (square _).mp (extra v)
+    omega
+  · exact fun h => ⟨_, (square _).mpr (by omega), by simp⟩
+
+end VisitReduction
+
+#print axioms VisitReduction.undo
+#print axioms VisitReduction.extra
+#print axioms VisitReduction.gap
+#print axioms VisitReduction.productPrice

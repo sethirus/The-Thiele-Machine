@@ -335,20 +335,48 @@ for h in range(1, 10):
         fails.append(f"the play that reaches the root of the tree of height {h} with no marks")
 # its length for every height: under 3^(h+1) (4/3)^(ginv(h)-1), and under 3.29 times 3^h as far as height 133,
 # which is under 1.1 (N + 1)^(log2 3) for a tree of N nodes
-for h in range(0, 300):
+# Check both endpoints of the printed range. If m-1 has leading bit
+# 2^j, the clean strip recurrence adds twice 3^j. Reading the same
+# binary digits in base three therefore gives (s(m)-1)/2.
+by_difference = [1]
+for h in range(301):
     jumps = ginv(h) - 1
     copy_clock = 3 ** (h - jumps) * 4 ** jumps
     if not copy_clock <= clean_ticks(h) <= 7 * copy_clock - (2*h*h + 6*h + 6):
         fails.append(f"threshold clock sandwich at height {h}")
     if h >= 134 and clean_ticks(h) <= 4 * 3 ** h:
         fails.append(f"four times three to the height after the 134 threshold, height {h}")
-    if clean_ticks(h) * 3 ** (ginv(h) - 1) > 3 ** (h + 1) * 4 ** (ginv(h) - 1): fails.append(f"the bound on the play at height {h}")
+    if h:
+        m = h - g(jumps)
+        climb = 1 + 2 * int(format(m-1, "b"), 3)
+        if m == 1:
+            by_difference.append(4 * by_difference[-1] + 1)
+        else:
+            previous = 1 + 2 * int(format(m-2, "b"), 3)
+            by_difference.append(3 * by_difference[-1] + climb - previous)
+        if 2**ginv(h) >= 8*h:
+            fails.append(f"delta below three plus log base two of height {h}")
+    if by_difference[h] != clean_ticks(h):
+        fails.append(f"difference and sum clocks disagree at height {h}")
+    if (clean_ticks(h) + 2) * 3**jumps > 3**(h+1) * 4**jumps:
+        fails.append(f"the bound on the play at height {h}")
     if h >= 1 and clean_ticks(h) < 3 * clean_ticks(h - 1): fails.append(f"the play grows threefold a level, height {h}")
     if clean_ticks(h) > (2 ** (h + 1) - 1) ** 2: fails.append(f"the play is longer than the square of the tree's size, height {h}")
+if len(by_difference) != 301 or by_difference[-1] != clean_ticks(300):
+    fails.append("the last printed height must be included")
+if 3**200 >= 2**317:
+    fails.append("log base two of three is below 1.585")
 if any(100 * clean_ticks(h) >= 329 * 3 ** h for h in range(134)): fails.append("3.29 times three to the height, to height 133")
 if not (clean_ticks(134) == 4 * clean_ticks(133) + 1 and clean_ticks(6) == 4 * clean_ticks(5) + 1): fails.append("the step where the room grows")
 # the series used in the proof: the sum over i >= 2 of 3^(ceil(log2 i) - i) is under 1
 from fractions import Fraction
+# For 2^j < i <= 2^(j+1), the first term is 3^(j-2^j). The block
+# costs at most 3/2 times this, and successive block bounds have ratio
+# 3^(1-2^j) <= 3^-7 from j=3 on.
+prefix = sum(Fraction(3 ** (i-1).bit_length(), 3**i) for i in range(2, 9))
+tail = Fraction(3, 2*3**5) / (1 - Fraction(1, 3**7))
+if prefix != Fraction(229, 243) or tail >= Fraction(1, 100) or prefix + tail >= Fraction(95, 100):
+    fails.append("the first seven terms and infinite tail in the tree estimate")
 if not sum(Fraction(3 ** (i - 1).bit_length(), 3 ** i) for i in range(2, 200)) < Fraction(95, 100): fails.append("the series in the proof")
 
 # the fewest ticks there are for the root left alone in the least room with no marks, by search, heights one to four

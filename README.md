@@ -28,9 +28,17 @@ The results below are stated with their conditions in the exact statements, and 
 
 The proofs carry no axioms of their own. Where a check uses Coq's standard real numbers, the proof map says so.
 
+## What connects the results?
+
+Take two machines with four places each. Try every sequence of buttons. From matching starts their lids always agree, and so do their bills. Give each machine a wheel with 21 settings. Fix its wiring once. After every press it must show the correct internal state and let you undo the press given the button. One can promise ten presses. The other can promise only three. [Claim 92d](monograph/button_room.tex) counts where the old states can go and gives a wiring that attains the count. You can reproduce the comparison with `python research/frame/button_room.py`.
+
+The [Thiele reading](research/frame/ButtonLaw.v) explains why room must grow. Once the reading rises, every later step preserves that distinction from the starting point. A finite lossless machine whose reachable states stopped growing could run the same sequence around a cycle and get back to the start. The [exact count](research/frame/OutsideRoom.lean) uses the full transition table to work out how quickly the room runs out.
+
+A noisy memory poses a different question. How much of the distinction can survive? [One inequality](research/frame/TwoBudgets.lean) relates two quantities on every step, the signal that is lost and the room spent to protect it. For fixed independent sign noise and a fixed margin above chance, the [card experiment and sealed quantum memory](research/frame/synthesis.md#the-bell-and-the-box) both give lifetimes of order n/ln n. The reader sees only the card. The quantum controls must preserve the uniform mixture. Each needs its own proof of the loss per step. The four defining rules alone supply no noise law.
+
 ## A result under review
 
-Give two noisy machines different letters on Monday and identical mail from Tuesday on. How many days before even the best reader can no longer tell them apart? [Compare the limit on any reader](monograph/collective_rate.tex) with the collective memory of Baumann, Stein and Linnhoff-Popien. Each morning the same number of fresh wires arrives. Every wire gets washed independently, including the new ones. The two calculations give the same proposed limiting rate at each fixed retention and tolerance. An additional calculation specifies a sufficient box size. [The matched assumptions and outstanding checks](research/frame/collective_rate.md) include the authors' December draft and the proof steps still awaiting verification. The sealed memory problem above asks for an entangled pair to survive a different noise process.
+Give two noisy machines different letters on Monday and identical mail from Tuesday on. How many days before even the best reader can no longer tell them apart? [Compare the limit on any reader](monograph/collective_rate.tex) with the collective memory of Baumann, Stein and Linnhoff-Popien. Each morning the same number of fresh wires arrives. Every wire gets washed independently, including the new ones. The two calculations give the same proposed limiting rate at each fixed retention and tolerance. An additional calculation specifies a sufficient box size. [The matched assumptions and outstanding checks](research/frame/collective_rate.md) include the authors' December draft and the proof steps still awaiting verification. [Follow the same inequality through the proof](research/frame/collective_rate.md#which-shared-theorem-is-doing-the-work). Here the distinction is how well a reader can tell two pasts apart. [The limit calculation](research/frame/EchoLimits.lean) first increases the daily supply at fixed noise, then lets the noise decrease.
 
 ## The picture
 
@@ -127,7 +135,7 @@ The theses are labeled as theses, among them the pointer thesis and the Thiele t
 Devon Thiele (2026). To cite this repository, use [`CITATION.cff`](CITATION.cff).
 [Publication record](https://doi.org/10.5281/zenodo.17316437) · [Tagged releases](https://github.com/sethirus/The-Thiele-Machine/releases)
 
-Large language models did the typing for this project: the symbols, the code, the formal derivations and the drafting under my rules. The ideas, the direction and the demand that it be true are mine, and every commit here is mine to answer for. The checks in this repository are there so that nobody has to take my word, or a model's, for any of it.
+I used large language models throughout to draft and revise the prose, mathematical notation, formal proofs and checking programs.
 
 This checkout is source version **5.1.0**, dated December 11, 2026. Cite its Git revision to identify the exact files. Published editions are available under [Releases](https://github.com/sethirus/The-Thiele-Machine/releases).
 

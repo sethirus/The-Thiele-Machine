@@ -21,7 +21,39 @@ dependencies and compares both questions on all 4,306 ordered DAG and
 stock pairs of size at most five with stock between two and the graph
 size. The target is the last vertex. The reduction preserves acyclicity
 and the single sink of a single-sink input. It can increase the fan-in
-to S−1. It proves no hardness statement for a two-input visiting target.
+to S−1. The padding argument alone leaves the two-input question undecided.
+
+## A reduction that keeps the two-input limit
+
+Let V be the smallest visiting stock and P the smallest stock leaving
+the target alone. Then V ≤ P ≤ V+1. To see the upper bound, stop
+at the first visit. Keep the target and reverse everything before
+placing it. All the old inputs are still available in reverse order.
+[VisitReduction.undo and extra](VisitReduction.lean) also handle a
+prefix that touched the target earlier. Skip any toggle on that
+target and keep it present on both sides of the step.
+
+On page 12 of the [author copy](tree_stocks.md), Theorem 5 gives
+hardness of distinguishing P ≤ S from P ≥ S+K for every fixed
+positive K. Put K=2. In the first case V ≤ S. In the second V ≥ S+1.
+The same graph and stock therefore work for a visit. A one-unit gap
+would fail on the three-vertex example above.
+
+There is also a direct transfer from any persistent decision on a
+two-input graph with one sink. Theorem 6 on the same page gives a
+polynomial construction R(G,G) with the same restrictions and
+persistent price 2P+1. Its visiting price lies in [2P, 2P+1].
+It can be visited with 2S+1 precisely when P ≤ S. The plus one
+in this argument belongs to the reversible product. The standard
+product has a minus one.
+
+The Lean theorems `gap` and `productPrice` take the price promises as
+explicit hypotheses. The replay also tests the one-spare inequality
+on all 5,405 pairs of an ordered DAG of size one through five and a
+target vertex, including sources. Supply `--pdf PATH` to the replay
+to check the author PDF digest and the exact statements of both
+external premises. The conference paper refers readers to the full
+version for missing proof details on page 7.
 
 ## Source review
 
@@ -55,8 +87,7 @@ both games with any fixed positive additive gap. Set the gap to one.
 Every integral price is then on one of the two sides of the promise.
 In the standard game a visit can be cleaned by unrestricted removals
 at the same stock. Thus this theorem also supports the ordinary-game
-statement in spec:hard. The reversible transfer to T24 still needs the
-new sink and the projection argument above. The citation of the
+statement in spec:hard. The two-unit gap gives the reversible transfer directly. The citation of the
 1980 result in the introduction is secondary evidence. Checking the
 original reduction and the omitted details of the extended abstract
 remains open.

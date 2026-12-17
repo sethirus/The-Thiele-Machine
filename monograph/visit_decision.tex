@@ -1,27 +1,29 @@
 \paragraph{Just visit, or leave it alone?}
-These are two different questions. With two pennies I can walk
-three places down a line and leave pennies on places two and
-three. To lift the second I'd need the first back.
-In fact, consider the last placement on three in any clean play.
-Two must be there, and with three staying put there's no way to
-get one back before lifting two.
+Two pennies reach the third place on a line. To leave it alone
+I'd have to lift the second after putting the third down for the
+last time. For that I need a penny on the first place. I'm one short.
 
-Here's why the clean problem gives the difficulty of a visit on
-\emph{arbitrary} graphs. Say the stock is $S\ge2$. Add $S-2$
-new starting places with no inputs. Give a new final place all
-of them and the old answer as inputs. If I can leave the old
-answer alone, I can fill those starting places and put down the
-last penny. Conversely, look just before the first visit to the
-new answer. Its $S-1$ inputs must be present and there's room for
-nothing else. Ignore every move on the new places. What's left
-is a legal old play ending with the old answer alone.
+One extra penny \emph{always} suffices. Stop at the first visit.
+Keep the answer and undo every earlier move. The answer wasn't
+there before, so none of those moves needs to touch it.
 
-The new answer can have more than two inputs. The reduction uses
-that freedom. It adds at most a linear number of places since a
-stock larger than the whole original board can be cut to its size.
-Zero pennies never suffice. One suffices exactly when the old
-answer has no inputs. In the ordinary game, free lifts clear
-everything else after a visit.
+How hard can a visit be? Chan and his coauthors give us a choice
+between two cases. Either $S$ pennies can leave the answer alone
+or even $S+1$ can't. Telling those cases apart is PSPACE-hard
+even with one sink and at most two inputs per place (Theorem~5
+of their 2015 conference paper, with gap two). Ask whether $S$
+can visit. In the first case they can. In the second case a visit
+would let me finish clean with the extra penny.
+
+Without the two-input restriction there's a direct reduction from
+\emph{any} clean question. For $S\ge2$ add $S-2$ sources and a
+new target requiring them and the old answer. After a clean finish
+I can fill the sources and place the target. Conversely, just before
+its first placement those $S-1$ inputs leave room for nothing else.
+Ignore moves on the new places and I've left the old answer alone.
+Cap $S$ at the original board size before adding sources. Zero never
+suffices. One suffices exactly for a target with no inputs.
+In the ordinary game free lifts clean up any visit.
 
 Why does polynomial memory suffice? On $n$ places a shortest play
 never repeats a board, so $2^n$ moves suffice whenever any play
