@@ -291,15 +291,15 @@ def walk(v, m):
     spine = [v]
     for _ in range(m): spine.append(2 * spine[-1] + 1)
     return spine
-def clean_play(v, h):
+def clean_play(v, h, climb=strip_alone):
     """From nothing at or below v to a penny on v alone; v is the root of a tree of height h."""
     if h == 0: return [v]
     k = g(ginv(h) - 1); m = h - k
     spine = walk(v, m)
     down = []
-    for i in range(m): down += clean_play(2 * spine[i], h - 1 - i)
-    down += clean_play(spine[m], k)
-    return down + strip_alone(spine[m - 1::-1]) + [-x for x in reversed(down)]
+    for i in range(m): down += clean_play(2 * spine[i], h - 1 - i, climb)
+    down += clean_play(spine[m], k, climb)
+    return down + climb(spine[m - 1::-1]) + [-x for x in reversed(down)]
 def reach_play(v, h):
     """From nothing at or below v to a board with a penny on v, in two pennies fewer than the tree one taller."""
     k = g(ginv(h + 1) - 1); m = h + 1 - k
@@ -329,6 +329,20 @@ for h in range(10):
     done = referee(h, clean_play(1, h))
     if done is None or done != (CLEAN_TICKS[h], h + ginv(h), {1}): fails.append(f"the play of the tree of height {h} with no marks, root left alone")
     if clean_ticks(h) != CLEAN_TICKS[h]: fails.append(f"the count of that play at height {h}")
+
+# In ch22_toll.v, chainable_three takes the first node, then the
+# last two, then lifts the first. The book's other walk splits 2+1.
+def early_climb(nodes):
+    if len(nodes) == 3:
+        a, b, c = nodes
+        return [a, b, c, -b, -a]
+    return strip_alone(nodes)
+
+
+for h, duration in enumerate((1, 5, 21, 65, 197, 595)):
+    if referee(h, clean_play(1, h, early_climb)) != (duration, h + ginv(h), {1}):
+        fails.append(f"the Coq three-link split at height {h}")
+
 for h in range(1, 10):
     done = referee(h, reach_play(1, h))
     if done is None or done[1] != h - 1 + ginv(h + 1) or 1 not in done[2] or 2 * done[0] >= clean_ticks(h + 1):

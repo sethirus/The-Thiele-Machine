@@ -80,3 +80,47 @@ def test_proof_files_are_bound_to_the_replay():
     for module, owner in PROOFS.items():
         assert str(CHECKED / (module + ".v")) in gate.REVIEWS[owner].files
         assert owner == "PAPER-CLOCKS" or owner in review.requires
+
+
+def minimum_room_rows(book, spec, paper):
+    """The smallest visiting stock need not suffice for a clean finish."""
+    exact = printed(paper)
+    check_rows(paper, modules())
+    expected = []
+    for h in range(1, 7):
+        # The minimum stocks follow from the independent threshold theorem.
+        clean_stock = h + next(i for i, g in enumerate((0, 0, 1, 5, 133)) if g >= h)
+        visit_stock = h - 1 + next(i for i, g in enumerate((0, 0, 1, 5, 133)) if g >= h + 1)
+        times = {s: (r, c) for height, s, r, c in exact if height == h}
+        clean = times[clean_stock][1]
+        assert clean is not None
+        expected.append((h, visit_stock, times[visit_stock][0], clean_stock, clean))
+
+    block = book.split(r"\label{tree-exact-clocks}")[1].split(r"\end{tabular}")[0]
+    fields = []
+    for label in ("height", "reach: pennies", "reach: ticks", "root alone: pennies", "root alone: ticks"):
+        line, = (row for row in block.splitlines() if row.startswith(label + " &"))
+        fields.append([int(x) for x in line.replace("{,}", "").rstrip("\\").split("&")[1:]])
+    assert list(zip(*fields, strict=True)) == expected
+    floors = spec.split(r"\label{spec:tree-floors}")[1].split(r"\end{enumerate}")[0]
+    visit, visit_stock, clean, clean_stock = re.search(
+        r"a reach takes \$([\d,]+)\$ ticks in \$([\d,]+)\$\s+"
+        r"pennies and the root alone takes \$([\d,]+)\$ ticks in \$([\d,]+)\$ pennies", floors
+    ).groups()
+    for column, line in enumerate((visit_stock, visit, clean_stock, clean), start=1):
+        assert list(map(int, line.split(","))) == [row[column] for row in expected]
+    note = spec.split(r"\label{spec:tree-poly-reading}")[1].split(r"\end{remark}")[0]
+    times = note.split("finds ")[1].split(" for $h=")[0]
+    assert [int(x) for x in re.findall(r"\$(\d+)\$", times)] == fields[4][:4]
+
+
+def test_least_space_rows_in_book_and_spec():
+    book = (gate.ROOT / gate.BOOK).read_text()
+    spec = (gate.ROOT / gate.SPEC).read_text()
+    paper = SOURCE.read_text()
+    minimum_room_rows(book, spec, paper)
+    # 402 is a legal visit one place above the minimum. It cannot replace 531.
+    with pytest.raises(AssertionError):
+        minimum_room_rows(book.replace("190 & 531", "190 & 402"), spec, paper)
+    with pytest.raises(AssertionError):
+        minimum_room_rows(book, spec.replace("155,429,1001", "155,429,783"), paper)

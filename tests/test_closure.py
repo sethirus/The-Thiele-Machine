@@ -2714,7 +2714,7 @@ def test_tree_stocks_need_citation_and_independent_checks(key):
     items = gate.inventory(gate.ROOT)
     current = gate.REVIEWS[key]
     for name in ("research/frame/tree_stocks.md", "research/frame/TreeStocks.v",
-                 "research/frame/check_tree_stocks.py"):
+                 "research/frame/check_tree_stocks.py", "research/frame/EarlierTree.v"):
         files = dict(current.files)
         del files[name]
         with pytest.raises(ValueError, match="stock comparison|distinct supporting evidence"):

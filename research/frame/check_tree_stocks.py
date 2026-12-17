@@ -15,6 +15,7 @@ MODULES = (
     ("TreeView", 2), ("Fold", 2), ("Crossing", 1), ("Recover", 1),
     ("Watch", 1), ("Exchange", 10), ("ParentVisit", 3),
     ("ch22_tree_walk", 6), ("TimedVisit", 3), ("TreeStocks", 2), ("TreeTimes", 3),
+    ("EarlierTree", 4),
 )
 # Physical PDF page numbers. Hash the bytes before extracting passages.
 SOURCES = [
@@ -35,7 +36,8 @@ SOURCES = [
      [(1, "April 19, 2016"), (4, "The number m is called the time"),
       (5, "maximum number of nodes in any root to leaf path"),
       (10, "Theorem 17 There exists an optimal pebbling"),
-      (10, "t(h) ≤ 2 [t(h − 1) + t(h − 2)"), (14, "We conclude with the following open problems"),
+      (10, "t(h) ≤ 2 [t(h − 1) + t(h − 2) + . . . + t(log(h) + 1)]"
+           " + (2h − log(h) + 1)3 log(h) ≤ 2ht(h − 1) + (2h − log(h) + 1)3 log(h)"), (14, "We conclude with the following open problems"),
       (14, "an optimal pebbling for complete binary trees"), (14, "steps for a fixed k")]),
 ]
 
@@ -61,7 +63,7 @@ def source(name):
         folder = ROOT / "coq/kernel/nfi"
     elif name.startswith("ch22_"):
         folder = ROOT / "monograph/checks"
-    elif name in {"TreeStocks", "TreeTimes"}:
+    elif name in {"TreeStocks", "TreeTimes", "EarlierTree"}:
         folder = Path(__file__).resolve().parent
     else:
         folder = CHECKED
@@ -77,7 +79,7 @@ def replay():
                                              cwd=path, text=True)
             if output.splitlines() != ["Closed under the global context"] * count:
                 raise ValueError((name, output))
-        subprocess.run(["coqchk", "-silent", "TreeTimes"], cwd=path, check=True)
+        subprocess.run(["coqchk", "-silent", "TreeTimes", "EarlierTree"], cwd=path, check=True)
     for key in ("wide-room", "tree-poly"):
         print("X:thiele_machine_math_spec:spec:" + key)
 

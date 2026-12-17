@@ -82,3 +82,73 @@ Run `python research/frame/check_tree_stocks.py --online` to verify
 all three PDF digests and page anchors and rebuild the Coq proof.
 Omit the flag for the offline kernel replay. The hashes and page
 checks identify the editions used for this reading.
+
+## What the earlier recurrence already gives
+
+The question on page 14 concerns a *fixed power*. Theorem 17 on
+page 10 supplies more information than its final estimate uses. We
+can keep that information without adopting any new game rules.
+Here is the calculation in the authors' height H. Keep their clock
+throughout, including the empty board.
+
+Let U(H) be the sum of the times at heights strictly below H. In the
+bracket on page 10 each of the indicated heights occurs once. Extending
+it down to zero only increases the sum. A terminal cost that covers
+the displayed term is
+
+    B(H) = C + (2H+1)^(3L),       L = ceiling(log₂ H).
+
+Use L = 0 at H = 0. For the first few heights choose C equal to the
+sum of their times. The inequality t(i) ≤ 2U(i) + B(H) now holds
+for every i ≤ H. Freeze B at this H. Going up one level gives
+
+    2U(i+1) + B ≤ 3 (2U(i) + B).
+
+Starting with U(0) = 0 gives t(H) ≤ 3^H B(H). In contrast, charging
+every entry in the bracket at the largest time would introduce a
+factor depending on the height at every level.
+
+[EarlierTree.v](EarlierTree.v) checks this implication. It also proves
+an integer version of the subpolynomial factor. For each positive
+integer d, eventually
+
+    t(H)^d ≤ (3^d · 2)^H.
+
+Indeed B(H) ≤ 2^(C + 3L(L+2)). Write m = L−1. As soon as
+m ≥ 10 + d(C+24), the exponent multiplied by d is at most
+d(C+24)m² ≤ m³ ≤ 2^m < H. The cube estimate starts at ten and
+propagates by doubling. Thus at d = 4 the base 162 is below 4^4,
+and eventually t(H) ≤ 4^H ≤ 4N² for N = 2^H−1 vertices.
+Finitely many initial heights do not affect the fixed-power answer.
+
+The premise here is the displayed recurrence. It matters that the
+underlying construction actually works at the minimum stock.
+[TreeTimes](TreeTimes.v) checks the legal walk against the room index.
+The book gives an explicit bound of N² **moves at every height**.
+Converting that bound to the earlier convention adds one configuration.
+The original source supplies the question, the walk comes from Chan
+and colleagues, and summing the displayed recurrence already suffices
+for the asymptotic implication. This does not establish historical priority.
+
+## Why two lists of times differ
+
+On three consecutive links a split after two costs seven moves.
+Splitting after one costs five. Place the three pennies in order,
+then lift the middle penny and the first. This works with three
+places. At height four the change saves two moves. At height five
+the height-four work is performed and undone, saving four.
+[The move checker](../../monograph/checks/ch22_wide.py) replays
+both choices at the same stock and checks the last board.
+
+| Height in edges | Slots | Book walk | Earlier Coq walk | Minimum clean time |
+|---|---:|---:|---:|---:|
+| 4 | 7 | 199 | 197 | 155 |
+| 5 | 8 | 599 | 595 | 429 |
+
+[The comparison](../../tests/test_paper_clocks.py) reads the book,
+the specification and the paper. For each height through six it
+selects separate rows for the least visiting stock and the least
+clean stock, then checks the endpoints against the Coq statements.
+At height six the 402-move visit uses ten places. It cannot replace
+the 531-move minimum at nine places. The wider search at eleven and
+twelve remains under T35-DIST.

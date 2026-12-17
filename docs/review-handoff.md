@@ -25,9 +25,9 @@ the layout on book pages 801–802 and specification pages 262–263.
 Text reflows through 851 and 290 respectively. The book's reference
 on page 398 now points to 810. Both paper layouts are unchanged.
 
-[COVERAGE](ASSURANCE.md#proof-files-beside-the-book) now maps 742
+[COVERAGE](ASSURANCE.md#proof-files-beside-the-book) now maps 743
 Coq and Lean sources in the book and research directories. At this
-revision 724 occur in review file lists. The remaining 18 have explicit
+revision 725 occur in review file lists. The remaining 18 have explicit
 links to related reviews. A separate rebuild and coqchk verified the six
 companion files beside the book with 146 closed assumption reports.
 This identifies files to inspect. It cannot establish complete
@@ -183,7 +183,7 @@ checked together at 2fa4c7f. The rest of PRINT remains open.
 | MARK-SPEED | The two exact stock predictions fail and the order of growth is proved. [The endpoint comparison](../research/uncomputation/tree_marks/marginal.md) only needs split optima at the outer budgets. The time-ordered searches reach both counting floors at all 46 measured stocks. The independent budget-ordered replay agrees byte for byte on all nine height-five rows at stock 12 and all 27 height-six rows at stock 9. Prove or refute diminishing savings for arbitrary stock and height, including comparisons starting at zero and first visits. |
 | MIX | [Label counts and time](../research/frame/overlap.md) give the ordinary clean exponent for sublinear excess support, an unconditional superlinear floor and exact clocks for five registers cleaning 16. Determine the unrestricted exponent when a linear excess of labels can live at once. |
 | HEAT | The conditional results and dome replay do not verify each experimental premise. Reconcile L-73g at original precision, including work versus heat and feedback. |
-| tree-poly-reading | [The 2016 manuscript](../research/frame/tree_stocks.md) verifies the recurrence, endpoint and first open question. It counts the starting board and counts height in nodes. At 052c5e7 the check stopped at 299 and omitted the final subtraction of two. The [corrected calculation](../monograph/checks/ch22_wide.py) compares the sum and difference recursions at all 301 heights and tests the full inequality. Complete the printed clock comparisons through height six with T35-DIST. |
+| tree-poly-reading | [The 2016 manuscript](../research/frame/tree_stocks.md) verifies the recurrence, endpoint and first open question. It counts the starting board and counts height in nodes. At 052c5e7 the check stopped at 299 and omitted the final subtraction of two. The [corrected calculation](../monograph/checks/ch22_wide.py) compares the sum and difference recursions at all 301 heights and tests the full inequality. [EarlierTree](../research/frame/EarlierTree.v) proves the fixed-power implication from the source recurrence. Both three-link splits and the six minimum-stock rows now have a [direct comparison](../research/frame/tree_stocks.md#why-two-lists-of-times-differ). Complete T35-DIST before the joint review of the printed distances. |
 | wide-numbers | [Fifty labelled grid searches](../research/uncomputation/decomposition/graphs/grid_clock.md) now cover both endpoints through height or side six. Reconcile the tree and least-space dependencies with the full printed remark. |
 | hard | [Visit reduction](../research/frame/visit_reduction.md) transfers persistent hardness to unrestricted visiting. The two-unit promise and the reversible product each preserve fan-in two. Lean checks the endpoint transfers. Check the original reductions behind those premises. |
 | thesis-consequences | Follow the conditional product, shift and heat claims through their hypotheses and verify the named collapse equations under the same notion of a closed system. |
