@@ -1,9 +1,9 @@
 # Review after the 78-item checkpoint
 
 The starting revision was f60d3aa. Of the 78 reviews then outstanding,
-41 now have registered checks. The register also tracks 23 additional
-results separately. It contains 775 obligations.
-Of these, 738 have checks and 37 remain open. These are review counts.
+41 now have registered checks. The register also tracks 24 additional
+results separately. It contains 776 obligations.
+Of these, 739 have checks and 37 remain open. These are review counts.
 Several reviews can depend on the same result. The current list always
 comes from `make closure-status`. The hard gate remains
 `make closure` and requires every replay.
@@ -235,7 +235,7 @@ checked together at 2fa4c7f. The rest of PRINT remains open.
 | TREE-CLEAN | Establish the optimum in minimum space, the two-switch alternatives on exceptional boards and the resulting exponent. |
 | MARK-BLOCK | [The visit criterion and three failures](../research/uncomputation/tree_marks/turns.md) are checked. MARK-SPLIT proves the clean decomposition at 2N−1 moves. MARK-WIDE covers all budgets with s ≥ 2^(h−1)+1 and h ≥ 4, plus equality s = 2^(h−1) from height five. MARK-ONE bounds the extra cost by one at any deadline. Settle equality when repeated placements are needed and the minimum bill is positive. |
 | MARK-SPEED | The two exact stock predictions fail and the order of growth is proved. [The endpoint comparison](../research/uncomputation/tree_marks/marginal.md) only needs split optima at the outer budgets. The time-ordered searches reach both counting floors at all 46 measured stocks. The independent budget-ordered replay agrees byte for byte on all nine height-five rows at stock 12 and all 27 height-six rows at stock 9. Prove or refute diminishing savings for arbitrary stock and height, including comparisons starting at zero and first visits. |
-| MIX | [Label counts and time](../research/frame/overlap.md) give the ordinary clean exponent for sublinear excess support, an unconditional superlinear floor and exact clocks for five registers cleaning 16. Determine the unrestricted exponent when a linear excess of labels can live at once. |
+| MIX | [Label counts and time](../research/frame/overlap.md) give the ordinary clean exponent for sublinear excess support, an unconditional superlinear floor and exact clocks for five registers cleaning 16. [MIX-RANGE](../research/frame/bins.md) allows moving intervals. Any fixed exponent gain requires a linear excess of widely separated labels at once. Determine the unrestricted exponent. |
 | HEAT | The conditional results and dome replay do not verify each experimental premise. Reconcile L-73g at original precision, including work versus heat and feedback. |
 | tree-poly-reading | [The 2016 manuscript](../research/frame/tree_stocks.md) verifies the recurrence, endpoint and first open question. It counts the starting board and counts height in nodes. At 052c5e7 the check stopped at 299 and omitted the final subtraction of two. The [corrected calculation](../monograph/checks/ch22_wide.py) compares the sum and difference recursions at all 301 heights and tests the full inequality. [EarlierTree](../research/frame/EarlierTree.v) proves the fixed-power implication from the source recurrence. Both three-link splits and the six minimum-stock rows now have a [direct comparison](../research/frame/tree_stocks.md#why-two-lists-of-times-differ). Complete T35-DIST before the joint review of the printed distances. |
 | wide-numbers | [Fifty labelled grid searches](../research/uncomputation/decomposition/graphs/grid_clock.md) now cover both endpoints through height or side six. Reconcile the tree and least-space dependencies with the full printed remark. |

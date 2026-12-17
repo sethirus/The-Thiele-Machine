@@ -136,7 +136,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "0d371cbf41400b9fb431c311480d78773632c2da97dfd1d3a884ad6e3c854281"
+INVENTORY_DIGEST = "7c4ea429b3cbc5f40a13b8fece3c2e32125a9cff6852be91b5a1952668e3a8ec"
 
 
 @dataclass(frozen=True)
@@ -651,6 +651,18 @@ def replay_paper_scope(root: Path) -> str:
                "tests/test_threshold_reports.py", "tests/test_sealed_paper.py",
                "tests/test_paper_clocks.py", "tests/test_joint_floor.py")
     return "PAPERS"
+
+
+def replay_bin_range(root: Path) -> str:
+    room_cases(root, "tests/test_bin_cuts.py")
+    run = subprocess.run([sys.executable, "research/frame/check_bins.py"], cwd=root,
+                         text=True, stdout=subprocess.PIPE, check=True)
+    if run.stdout.splitlines() != [
+        "Coq checked the fixed cuts, legal walk and clean price.",
+        "Lean checked the loss of levels and the conditional limit.",
+    ]:
+        raise ValueError("Need both the moving cover and price proofs")
+    return "MIX-RANGE"
 
 
 def replay_paper_clocks(root: Path) -> str:
@@ -6325,11 +6337,31 @@ REVIEWS = {
             "X:thiele_machine_math_spec:spec:wide-room",
         ),
     ),
+    "MIX-RANGE": Review(
+        "bc83cf03652e5cba8ee7b536139edbbabfd00744f927feb64ebcd938d33fb8af",
+        {
+            **WRITTEN,
+            "coq/kernel/nfi/UniversalCertificationCost.v": "77e044962562770fe1c5dbc417aacd21d810962c05c468d859d7148a014889cf",
+            "monograph/checks/ch22_mixexact.v": "744f9a3e591809c552a918905b52fa6bb8336f34956e4a61d2ca52d6f0d2e151",
+            "monograph/checks/ch22_toll.v": "1cc6f52480bac27bd7d6f16cf398731f2333a18b2dc06b3027ea23a3ebc94e2f",
+            "research/frame/BinRate.lean": "3452cbcc62b5d52db21ba50728488672ed0ce9f90435285b0ebd2d7e41840d04",
+            "research/frame/Bins.v": "289c32443e43cdf6b109c4f68545819a5665470840c480f68c575de42ec974d8",
+            "research/frame/Overlap.v": "e114f6168990a5f8b7034719a83e02e8738c57721a0525458910ed581ce2f39d",
+            "research/frame/OverlapRate.lean": "0a594c3a885d1b52a41bc8bfe6d44ebed59b840c04cd02128b5cc266868da364",
+            "research/frame/bins.md": "81956fb869989ae1a15269a85130ac7c6ac7551c2a79859197f55de5496dbe42",
+            "research/frame/check_bins.py": "b98bbe87d09c6c6d029ce43990d9a7c093ad2d1b2ac3a9688e902db7578f0d6d",
+            "research/frame/check_overlap.py": "389c7f7fca6d7e54e7e5c1e96deb8d62c7af73122e82264cacb7e0599dbf402d",
+            "research/frame/overlap.md": "afbd84f62b8bb85a94295ea6ea44464b75f5eb9be239b927c87246e71d1938a0",
+            "tests/test_bin_cuts.py": "e19bf7480bcebc332c080aea815f242d61fd94c2509fecbb31e0cbb2a3916cd7",
+        },
+        replay_bin_range, requires=("L-T30c",),
+    ),
 }
 
 
 # These obligations require distinct evidence in addition to the common reserve.
 RESEARCH_DEPENDENCIES = {
+    "MIX-RANGE": {"L-T30c",},
     "PAPERS": {
         "JOINT-TEST",
         "L-91b",
