@@ -14928,27 +14928,35 @@ evidence would have to travel with that claim.
               rule out that way of silently taking the record back.
                   Forever is a long time to ask of a seal. In a device kept warm, a bit can sit behind
               an energy barrier for a very long time and still have a chance of getting over it. In
-              1940 the physicist Hendrik Kramers calculated escape rates for a particle jostled
-              in a well. There’s a different reason to be careful in our paper machine. A single
-              one-to-one instruction on a finite set is a shuffle. Follow it from NO and eventually
-              that very card comes round again. That’s the finite-card version of the recurrence
-              argument Ernst Zermelo used in Chapter 2. A long wait at YES on our bench doesn’t
-              tell us the flag stays up on every permitted start forever. Our finite count with all
-              the YES cards needs exactly that rule about those cards. Our earlier loop argument
-              asks less: the flag must stay up eventually on the one endless run we’re actually
-              following.
-                  Who’s choosing the instructions? Suppose there are just two, swap and wait.
-              Start at NO. I call swap once, then wait forever. NO goes to YES on my first call, YES
-              goes to YES on my next. Those two arrows in my notebook meet, but look at their
-              labels. Swap on its own is reversible. So is wait. Neither instruction has two starts
-              that land together. If you put me and my instructions inside the box and specify one
-              fixed next step for the whole arrangement, we’re back to the first paragraph. Unless
+              1940 the physicist Hendrik Kramers calculated escape rates for a particle jostled in a
+              well.
+                  Try a deep, smooth well in strong friction. Keep the temperature above zero and
+              call the height of the barrier, in units of k B T, q. In the high-barrier approximation
+              the rate is a positive factor times e−q . The factor depends on the friction and on
+              how sharply the well and the crest curve. Keep those fixed, with both curvatures
+              nonzero. Raising the barrier by another k B T divides the estimated rate by e. Do that
+              a hundred times. How small is the rate now? Have you ever divided it down to
+              zero? That calculation gives us a reason to ask how long a physical seal will last. It
+              can’t tell us the lifetime of a particular seal without a model of the device.
+                  There’s a different reason to be careful in our paper machine. A single one-to-one
+              instruction on a finite set is a shuffle. Follow it from NO and eventually that very
+              card comes round again. That’s the finite-card version of the recurrence argument
+              Ernst Zermelo used in Chapter 2. A long wait at YES on our bench doesn’t tell us
+              the flag stays up on every permitted start forever. Our finite count with all the YES
                                                                21.20 The shape of the second law   381
 
 
+cards needs exactly that rule about those cards. Our earlier loop argument asks less:
+the flag must stay up eventually on the one endless run we’re actually following.
+    Who’s choosing the instructions? Suppose there are just two, swap and wait.
+Start at NO. I call swap once, then wait forever. NO goes to YES on my first call, YES
+goes to YES on my next. Those two arrows in my notebook meet, but look at their
+labels. Swap on its own is reversible. So is wait. Neither instruction has two starts
+that land together. If you put me and my instructions inside the box and specify one
+fixed next step for the whole arrangement, we’re back to the first paragraph. Unless
 two arrows of the whole run meet, the whole arrangement must go somewhere new
 each tick.
-   Now try reading the calls from a repeating phrase. Suppose the run shows NO at
+    Now try reading the calls from a repeating phrase. Suppose the run shows NO at
 some tick after the repetition has begun and eventually shows only YES. Start your
 pencil at that NO. From here to the same beat of the next repetition is one whole
 phrase, even if you started halfway through the printed line. Take a snapshot on
@@ -14979,21 +14987,21 @@ somewhere. Charge it for every halving in its biggest pile and you can bound the
 of uncertainty removed over a run by the bill, for any given starting spread and fixed
 list of instructions. Apply the one-step bound to the spread that each instruction
 receives and add: the uncertainty left after one step is just the uncertainty we start
-with on the next. Even if we allow chance in the move, a finite update that preserves
-an even spread can’t send any positive chance into a YES set that lets none back out.
-Start with the even spread and the YES share would grow.
-    Here’s what keeps catching my eye. The second law of thermodynamics says
-that the entropy of an isolated system doesn’t decrease in a thermodynamic process.
-Physics groups microscopic arrangements into descriptions we can actually measure.
-My machine groups states too, and the record has a direction you can draw with an
-arrow. I suspect the toll and the second law are telling us something about the same
 382   21 Keeping without the heat
 
 
-               business of keeping a result. That’s my guess. There’s no temperature on a playing
-               card, and nothing in the staircase says how much energy went where. Even the
-               tallies are there because I chose a price rule. Chapter 20 needed Landauer’s physical
-               assumptions to get from lost uncertainty to heat.
+              with on the next. Even if we allow chance in the move, a finite update that preserves
+              an even spread can’t send any positive chance into a YES set that lets none back out.
+              Start with the even spread and the YES share would grow.
+                  Here’s what keeps catching my eye. The second law of thermodynamics says
+              that the entropy of an isolated system doesn’t decrease in a thermodynamic process.
+              Physics groups microscopic arrangements into descriptions we can actually measure.
+              My machine groups states too, and the record has a direction you can draw with an
+              arrow. I suspect the toll and the second law are telling us something about the same
+              business of keeping a result. That’s my guess. There’s no temperature on a playing
+              card, and nothing in the staircase says how much energy went where. Even the
+              tallies are there because I chose a price rule. Chapter 20 needed Landauer’s physical
+              assumptions to get from lost uncertainty to heat.
                            THE MODEL                                                           T H E C O M PA R I S O N
 
                           the picture a                                                        a coarse description:
@@ -15028,17 +15036,17 @@ arrow. I suspect the toll and the second law are telling us something about the 
                operations may increase the reading. And if we place two independently specified
                packs side by side, every possible card in one can pair with every possible card in
                the other. We want the readings to add.
-                   First try a pack of known size whose card is already completely identified. Call
-               its reading G (n) for a pack of n cards. Two known packs of sizes n and m make one
-               known card out of nm, so G (nm) = G (n) + G (m). Also a known card out of a bigger
-               pack is worth at least as much as one out of a smaller pack. Here’s the little trick
-               that shows it. Start with one known card in a pack of eight and add a completely
-               unknown pack of three. There are three possible pairs among twenty-four. Reshuffle
-               the twenty-four labels into a rectangle with three rows and eight columns so the
-               three possible pairs lie in the first row. Cover up the columns. We now have a known
                                                                21.20 The shape of the second law   383
 
 
+    First try a pack of known size whose card is already completely identified. Call
+its reading G (n) for a pack of n cards. Two known packs of sizes n and m make one
+known card out of nm, so G (nm) = G (n) + G (m). Also a known card out of a bigger
+pack is worth at least as much as one out of a smaller pack. Here’s the little trick
+that shows it. Start with one known card in a pack of eight and add a completely
+unknown pack of three. There are three possible pairs among twenty-four. Reshuffle
+the twenty-four labels into a rectangle with three rows and eight columns so the
+three possible pairs lie in the first row. Cover up the columns. We now have a known
 row out of three, all by free moves. Replace eight and three by any bigger and
 smaller sizes; the smaller number of possible pairs always fits across that first row.
     Pick the unit so a known card out of two reads one. Then a known card out of
@@ -15071,21 +15079,21 @@ log a measures the entropy up to units and an additive constant. Our ruler measu
 how far that count sits below the full pack.
     There’s a whole-bit bill we can try on the same table. Keep the pack size fixed
 and ask to cut the number of possible cards from five to two without losing any
-distinction in the whole arrangement. For help you get extra bits all prepared
-at zero. After the move the two allowed cards with one extra bit offer just four
-different finishes. Where would the fifth start go? With two extra bits there are
-eight finishes to choose from. Give each of the five starts its own finish, using both
-allowed cards. Then match the remaining starts and finishes of the whole box in any
-order; we’ve made a reversible shuffle. In general, to go from a possible cards to b
-with 1 ≤ b < a, double b until it reaches or passes a. That’s the exact number of
-prepared bits needed: fewer can’t hold all the starts, and once they fit the matching
 384   21 Keeping without the heat
 
 
+              distinction in the whole arrangement. For help you get extra bits all prepared
+              at zero. After the move the two allowed cards with one extra bit offer just four
+              different finishes. Where would the fifth start go? With two extra bits there are
+              eight finishes to choose from. Give each of the five starts its own finish, using both
+              allowed cards. Then match the remaining starts and finishes of the whole box in any
+              order; we’ve made a reversible shuffle. In general, to go from a possible cards to b
+              with 1 ≤ b < a, double b until it reaches or passes a. That’s the exact number of
+              prepared bits needed: fewer can’t hold all the starts, and once they fit the matching
               constructs the move. Even five down to four needs one whole bit. If there’s only one
               possible card already, there’s no further narrowing to buy. A posted toll may still
               charge us for pressing the button.
-                 Austin Hulse, Benjamin Schumacher and Michael Westmoreland studied rules
+                  Austin Hulse, Benjamin Schumacher and Michael Westmoreland studied rules
               under which a measure of information is fixed up to its unit. Gilad Gour and
               his coauthors studied what can be done with states carrying different amounts of
               information, including the case of evenly spread chances. The doubling argument
@@ -15104,7 +15112,7 @@ prepared bits needed: fewer can’t hold all the starts, and once they fit the m
               board. Wait for it to land: heads. Our chalk keeper draws a head. Someone near
               the back sees it and tells the person beside them. Now wipe the board. Have you
               taken the result away from everybody who was there?
-                  When I first read about measurement in physics I kept running together five
+                 When I first read about measurement in physics I kept running together five
               different things that happened in that room. There was the question, the landing,
               the chalk mark, the copies and the people who could compare what they saw. Put
               them in a row and the people I’ve been reading have different places to stand. Carlo
@@ -15113,18 +15121,18 @@ prepared bits needed: fewer can’t hold all the starts, and once they fit the m
               we followed in Chapter 19, asks how many different parts of the surroundings can
               carry a readable copy. Two people can find out which face is showing from different
               bits of the light. Give him the copies.
-                  Niels Bohr, the Danish physicist whose institute in Copenhagen was where quan-
+                 Niels Bohr, the Danish physicist whose institute in Copenhagen was where quan-
               tum mechanics got argued into shape, leans on the mark. In a talk at Columbia
-              University’s bicentennial in October 1954, printed in his 1958 book Atomic Physics
-              and Human Knowledge, he said “every atomic phenomenon is closed in the sense
-              that its observation is based on registrations obtained by means of suitable amplifi-
-              cation devices with irreversible functioning such as, for example, permanent marks
-              on a photographic plate.” The mark on the plate remains there when the exposure is
-              over. We can take the plate away and show somebody. A door that swings one way.
-              I first found that line quoted in a 2026 paper by Mauro Dorato and Jan Faye, and
                                                          21.21 At the bottom: what I suspect and can’t prove   385
 
 
+University’s bicentennial in October 1954, printed in his 1958 book Atomic Physics
+and Human Knowledge, he said “every atomic phenomenon is closed in the sense
+that its observation is based on registrations obtained by means of suitable amplifi-
+cation devices with irreversible functioning such as, for example, permanent marks
+on a photographic plate.” The mark on the plate remains there when the exposure is
+over. We can take the plate away and show somebody. A door that swings one way.
+I first found that line quoted in a 2026 paper by Mauro Dorato and Jan Faye, and
 their quotation runs on into a clause about water drops forming in a cloud chamber
 that isn’t on Bohr’s page. The page is worth reading yourself.
     John Wheeler, the Princeton physicist who made the name “black hole” stick,
@@ -15157,16 +15165,16 @@ permanent reading to a merge or a supply of fresh places was our own counting
 argument, with its own assumptions.
    Try my suspicion against the light. Give each new piece of light two distinguish-
 able finishes, one for heads and one for tails. After copying we still have the coin
-and a piece of light that tells us what the coin showed. We could keep the two
-preparations apart all the way through. Copies need somewhere fresh to go, but
-that example gives no heat floor for the act of looking. And the coin landing? I’d
-put that with the chalk. Then I tried tossing it again. Coming to rest long enough
-for someone to find out the answer is a different promise from preserving it through
-every permitted later move. That’s where the comparison with Rovelli came apart in
-Chapter 6. Two pieces already stick out, and I’ll leave them sticking out.
 386   21 Keeping without the heat
 
 
+              and a piece of light that tells us what the coin showed. We could keep the two
+              preparations apart all the way through. Copies need somewhere fresh to go, but
+              that example gives no heat floor for the act of looking. And the coin landing? I’d
+              put that with the chalk. Then I tried tossing it again. Coming to rest long enough
+              for someone to find out the answer is a different promise from preserving it through
+              every permitted later move. That’s where the comparison with Rovelli came apart in
+              Chapter 6. Two pieces already stick out, and I’ll leave them sticking out.
                   John Bell asks for precision in those words. He was a Northern Irish physicist
               working at CERN, the particle-physics laboratory near Geneva, and in 1990 he wrote
               a short, furious essay called “Against ‘measurement’,” with a list of words he said
@@ -38517,20 +38525,25 @@ found at the level the version with no adjustable settings predicts.
                 surrounding medium at temperature T, escapes over the barrier with “the chance
                 in unit time” proportional to e−Q/T , which is never zero, in eq. (17) on p. 293 and
                 eq. (25) on p. 295. His T has Boltzmann’s constant set to 1 (p. 286), he takes Q
-                large compared with T (p. 291), and he leaves quantum effects out (p. 292).
+                large compared with T (p. 291), and he leaves quantum effects out (p. 292). For the
+                limit of strong friction used in Chapter 21, see Benjamin M. Friedrich and Benjamin
+                Wolba, Lecture Notes on Stochastic Processes, section on the Kramers escape rate.
+                                                                                            √
+                Use the reciprocal of their estimated waiting time, keeping its factor of 2π τa τb in
+                the denominator.
                 Haojian Li, Marius Junge and Nicholas LaRacuente (2020). Graph Hörmander
                 systems. arXiv: 2006.14578. Cited by Wirth and Zhang for their Corollary 2.9
                 (Lemma 2.15); not read.
                 Göran Lindblad (1975). Completely positive maps and entropy inequalities. Com-
                 munications in Mathematical Physics 40, pp. 147–151. DOI: 10.1007/BF01609396.
-                Send either of two quantum states through the same quantum channel. Their rela-
-                tive entropy, the measure of distinguishability used here, cannot increase. The title,
-                the journal and the abstract were checked; the body wasn’t read.
-                Matteo Muratori and Giuseppe Savaré (2020). Gradient flows and evolution varia-
-                tional inequalities in metric spaces. I: Structural properties. Journal of Functional
                                                                                          Sources   957
 
 
+Send either of two quantum states through the same quantum channel. Their rela-
+tive entropy, the measure of distinguishability used here, cannot increase. The title,
+the journal and the abstract were checked; the body wasn’t read.
+Matteo Muratori and Giuseppe Savaré (2020). Gradient flows and evolution varia-
+tional inequalities in metric spaces. I: Structural properties. Journal of Functional
 Analysis 278(4), 108347. DOI: 10.1016/j.jfa.2019.108347. Cited by Wirth and
 Zhang for their Corollary 2.9 (Theorem 3.5); not read.
 Fernando Pastawski, Alastair Kay, Norbert Schuch and Ignacio Cirac (2009). How
@@ -38563,14 +38576,14 @@ informationquantumphysics. Also printed in Wojciech H. Zurek (ed.), Complexity,
 Entropy and the Physics of Information, Addison-Wesley, 1990. It from bit.
 Melchior Wirth (2018). A noncommutative transport metric and symmetric quantum
 Markov semigroups as gradient flows of the entropy. arXiv: 1808.05419. Why a
-result about time enters here: if a noise rule acts for one interval and then for a
-second, its combined action is the rule for the sum of the intervals. A family of
-updates that fits together in that way is called a semigroup. Read in the arXiv text
-(version 2) for Theorem 7.12 and Theorem 6.26, which carry a gradient estimate
-over to an evolution variational inequality for the entropy, and Proposition 6.12,
 958   Sources
 
 
+                result about time enters here: if a noise rule acts for one interval and then for a
+                second, its combined action is the rule for the sum of the intervals. A family of
+                updates that fits together in that way is called a semigroup. Read in the arXiv text
+                (version 2) for Theorem 7.12 and Theorem 6.26, which carry a gradient estimate
+                over to an evolution variational inequality for the entropy, and Proposition 6.12,
                 which makes the logarithmic mean regular once the estimate holds for the arithmetic
                 mean too.
                 Melchior Wirth and Haonan Zhang (2021). Complete gradient estimates of quantum
@@ -38596,6 +38609,7 @@ over to an evolution variational inequality for the entropy, and Proposition 6.1
 
 
                 Chapter 22. Time, space and the toll
+
                 Harry Buhrman, John Tromp and Paul Vitányi (2001). Time and space bounds for
                 reversible simulation. Journal of Physics A: Mathematical and General 34, pp. 6821–
                 6830. DOI: 10.1088/0305-4470/34/35/308; arXiv: quant-ph/0101133. Known
@@ -38605,14 +38619,14 @@ over to an evolution variational inequality for the entropy, and Proposition 6.1
                 A. R. Calderbank, Ingrid Daubechies, Wim Sweldens and Boon-Lock Yeo (1998).
                 Wavelet transforms that map integers to integers. Applied and Computational
                 Harmonic Analysis 5(3), pp. 332–369. DOI: 10.1006/acha.1997.0238. Read in the
-                authors’ text of August 1996, PDF at 9p.io, for section 3. Try 7 and 2. Their sum is 9
-                and their difference is 5. Both are odd because the sum exceeds the difference by
-                twice the second number. Keep the difference and it tells you the missing last bit
-                of the sum. The section develops reversible whole-number transforms using lifting
-                steps.
                                                                                           Sources   959
 
 
+authors’ text of August 1996, PDF at 9p.io, for section 3. Try 7 and 2. Their sum is 9
+and their difference is 5. Both are odd because the sum exceeds the difference by
+twice the second number. Keep the difference and it tells you the missing last bit
+of the sum. The section develops reversible whole-number transforms using lifting
+steps.
 Siu Man Chan, Massimo Lauria, Jakob Nordström and Marc Vinyals (2015). Hard-
 ness of approximation in PSPACE and separation results for pebble games. Pro-
 ceedings of the 56th IEEE Symposium on Foundations of Computer Science (FOCS
@@ -38647,13 +38661,13 @@ matrix factorization. SIAM Journal on Algebraic and Discrete Methods 8(3), pp.
 Each node of a tree carries a weight, and an ordering of the nodes gives a sequence
 of pebble costs. Algorithm 6.1 (p. 387) cuts each subtree’s ordering into segments
 between its valleys and arranges the segments of all the subtrees in descending
-order of hill value minus valley value. Theorem 6.4 (p. 388) shows the resulting
-ordering minimizes the sequence of pebble costs, and so the largest one, among all
-orderings of the tree. The weights are fixed in advance, so which places stay down
-to the end is not a choice there.
 960   Sources
 
 
+                order of hill value minus valley value. Theorem 6.4 (p. 388) shows the resulting
+                ordering minimizes the sequence of pebble costs, and so the largest one, among all
+                orderings of the tree. The weights are fixed in advance, so which places stay down
+                to the end is not a choice there.
                 Stephen A. Cook (1974). An observation on time-storage trade off. Journal of
                 Computer and System Sciences 9(3), pp. 308–316. Earlier at STOC 1973. That a
                 pyramid of height h takes h + 2 pebbles. Cited through Chan, Lauria, Nordström
@@ -38688,13 +38702,13 @@ to the end is not a choice there.
                 coloring: reversible pebble game on trees. Journal of Computer and System Sciences
                 91, pp. 33–41. DOI: 10.1016/j.jcss.2017.07.009; arXiv: 1604.05510. Read in
                 the arXiv text (version 1, 2016) for Theorem 17, that a complete binary tree of n
-                nodes can be played in the fewest possible slots in at most nO(log log n) steps. The
-                abstract gives polynomial time if a factor 1 + ϵ more room is allowed. Their first
-                open problem asks whether a fixed power of n steps will also suffice in the minimum
-                room. The recursion in the proof of Theorem 17 was read line by line; chapter
                                                                                             Sources   961
 
 
+nodes can be played in the fewest possible slots in at most nO(log log n) steps. The
+abstract gives polynomial time if a factor 1 + ϵ more room is allowed. Their first
+open problem asks whether a fixed power of n steps will also suffice in the minimum
+room. The recursion in the proof of Theorem 17 was read line by line; chapter
 twenty-two adds it up. arXiv lists the one version; the journal’s page would not
 open, so the published text was not compared.
 Richard Král’ovič (2004). Time and space complexity of reversible pebbling.
@@ -38730,13 +38744,13 @@ thermodynamics. PRX Quantum 6, 010346. DOI: 10.1103/PRXQuantum.6.010346;
 arXiv: 2403.04828. Read in the arXiv text (version 2). Theorems II to IV bound
 the least work of resetting n quantum bits to all zeros, by a process allowed at most
 r gates, by the state’s complexity entropy or complexity relative entropy, up to a
-term set by the allowed error. The example on p. 9: resetting all ones with r < n/2
-two-qubit gates costs (n − 2r )kT ln 2.
-Jakob Nordström (2015). New wine into old wineskins: a survey of some pebbling
-classics with supplemental results. Manuscript dated 25 March 2015. PDF at
 962   Sources
 
 
+                term set by the allowed error. The example on p. 9: resetting all ones with r < n/2
+                two-qubit gates costs (n − 2r )kT ln 2.
+                Jakob Nordström (2015). New wine into old wineskins: a survey of some pebbling
+                classics with supplemental results. Manuscript dated 25 March 2015. PDF at
                 jakobnordstrom.se. Read for Theorem 4.1, that a complete binary tree of height h
                 takes h + 2 black pebbles, with the induction left as an exercise, and Theorem 4.2,
                 the same for a pyramid with the lower bound credited to Cook.
@@ -38771,12 +38785,15 @@ classics with supplemental results. Manuscript dated 25 March 2015. PDF at
                 when learning is efficient. Under the conjecture that one-way functions resist sub-
                 exponential quantum attack, no polynomial-time quantum algorithm erases certain
                 pseudorandom states at that cost. Classically N copies of an n-bit string can always
-                be erased for at most nkT ln 2, so a cost that grows with the number of copies is “a
-                genuine quantum feature.”
                                                                                           Sources   963
 
 
+be erased for at most nkT ln 2, so a cost that grows with the number of copies is “a
+genuine quantum feature.”
+
+
 Chapter 23. What’s shown, what’s chosen, what’s argued
+
 Elie M. Adam (2019). Generativity and Interactional Effects: an Overview. arXiv:
 1911.10406. Read in the arXiv text. Definition 3 (p. 6) calls an order-preserving
 observation map a veil. Definition 4 gives you two orders in which to try things. First
@@ -38810,13 +38827,13 @@ the bits an instruction destroys. Read in the ACM text for section 2, the models
 section 6, the sorting and graph algorithms with their energy counts, and section
 7, which names lower bounds as the major open direction and lists the fast Fourier
 transform among the algorithms still to study.
-Brendan Fong and David I. Spivak (2019). An Invitation to Applied Category Theory:
-Seven Sketches in Compositionality. Cambridge University Press. arXiv: 1803.05316.
-Read in the arXiv text, whose page numbers are the ones used here. Definition 1.93
-(p. 26) is the generative effect of a monotone map, with the example on pp. 3–4;
 964   Sources
 
 
+                Brendan Fong and David I. Spivak (2019). An Invitation to Applied Category Theory:
+                Seven Sketches in Compositionality. Cambridge University Press. arXiv: 1803.05316.
+                Read in the arXiv text, whose page numbers are the ones used here. Definition 1.93
+                (p. 26) is the generative effect of a monotone map, with the example on pp. 3–4;
                 the rule that an order kept by each of two parts is kept by the pair is condition (a)
                 of Definition 2.2, pp. 41–42.
                 Robin Gandy (1980). Church’s Thesis and Principles for Mechanisms. In The Kleene
@@ -38851,14 +38868,12 @@ Read in the arXiv text, whose page numbers are the ones used here. Definition 1.
                 Meta (2021). Introducing Meta: A Social Technology Company. Meta Newsroom,
                 28 October 2021. Announcement at about.fb.com, facebook-company-is-now-meta.
                 Facebook’s parent company takes the name Meta.
-
-
-                What’s mine, and what isn’t
-                Danel Ahman, Cédric Fournet, Cătălin Hriţcu, Kenji Maillard, Aseem Rastogi and
-                Nikhil Swamy (2018). Recalling a Witness: Foundations and Applications of Mono-
                                                                                            Sources   965
 
 
+What’s mine, and what isn’t
+Danel Ahman, Cédric Fournet, Cătălin Hriţcu, Kenji Maillard, Aseem Rastogi and
+Nikhil Swamy (2018). Recalling a Witness: Foundations and Applications of Mono-
 tonic State. POPL 2018. arXiv: 1707.02466. Read in the arXiv text. State that
 moves only along an order, and properties that stay true as it moves; the word cost
 isn’t in the paper.

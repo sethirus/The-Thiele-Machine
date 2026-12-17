@@ -1471,9 +1471,9 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "09814c52278bb317a1913eccc85337dece47d645802df1fd66cb5a2320bf22a6",
+    BOOK: "5291e86334c4be628b7eee4f84445f4a5e9e5bcdecc337aff5111b54bb580a72",
     SPEC: "dd2924ecb796e01381237ebac75d881beddf8602b4898e1d582acd71d99f7836",
-    MAP: "1c5dfa60a0102b0253b7cf103c86f3ef391f0aa9fcf3d27352caff235e6d3799",
+    MAP: "cf518cd7b3aad7c0c070c97a0a79ccfc6d7c660fba1e5111f5d371b810aa01d2",
 }
 
 BOUNDED_LADDER = "X:thiele_machine_math_spec:spec:bounded-ladder"
@@ -5848,6 +5848,20 @@ REVIEWS = {
         },
         replay_record_sources,
         requires=("L-64", "L-65", "X:thiele_machine_math_spec:spec:fee-bond-budget"),
+    ),
+    "L-103": Review(
+        "b44e58f803c30f4a554015206387b8eab5b93e796601837e3784badd9161479f",
+        {
+            **WRITTEN,
+            "research/frame/Escape.lean": "d2215c7055a40230b1762943954cafb78a70ad56056638c7b396e782bcfac10d",
+            "research/frame/record_sources/escape.md": "ac27e24618d55cb1aa730a654195ea216a47dad0defcad8f2721351b04e016e4",
+            "research/frame/record_sources/escape.py": "5ab0022a6858f86b0c5820b8a9b0e8547fe66609256f9e6b9c366b835e3baea5",
+            "research/frame/record_sources/escape.json": "8d68dad1905d4d88ae39439dbc286501509ac98b46a0143b90d198145bb958c4",
+            "research/frame/record_sources/verify.py": "ab371d3e0b2306b53cf81d9ff6a54fc0bb5caac9e0564d850284d065cc9248b2",
+            "monograph/checks/lean/lean-toolchain": "26df5f74b79af0cd9e298b6583993699a54938d047ba1919428da80d3ae80c6e",
+            "monograph/checks/lean/lake-manifest.json": "aaa8b340faf0af37e64120294bf217d7b83751b213ecf5fd92af4821ede788c6",
+        },
+        BatchReplay("research/frame/record_sources/escape.py", "L-103"),
     ),
     "L-56b": Review(
         "56b96ec7b75cf23272b541d90ad23c10b5d1834e8d5208790de475153f13b163",

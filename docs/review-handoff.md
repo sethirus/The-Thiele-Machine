@@ -1,9 +1,9 @@
 # Review after the 78-item checkpoint
 
 The starting revision was f60d3aa. Of the 78 reviews then outstanding,
-35 now have registered checks. The register also tracks 15 additional
+36 now have registered checks. The register also tracks 15 additional
 results separately. It contains 766 obligations.
-Of these, 723 have checks and 43 remain open. These are review counts.
+Of these, 724 have checks and 42 remain open. These are review counts.
 Several reviews can depend on the same result. The current list always
 comes from `make closure-status`. The hard gate remains
 `make closure` and requires every replay.
@@ -30,6 +30,7 @@ comes from `make closure-status`. The hard gate remains
 | TREE-PREFIX | [All heights](../monograph/tree_handoff.tex) for the prefix in tree-poly (iii), including the exact spare test. For every numbered clean parent play there is a shorter visit with two fewer places. Every visit gives a clean parent in less than six times its length. Smallest stocks differ by two. |
 | TREE-REACH | [The exchange](../research/uncomputation/tree-clock.md#exchanging-two-clean-jobs) proves the split at every height h ≥ 2 in minimum room, without locating the jumps. |
 | T35-ROOM | Both room recursions, numerical thresholds through nine, the height-seven clocks and [the clean formula through seven](../research/uncomputation/tree-clock.md#checking-the-clean-formula-through-seven). |
+| L-103 | [Escape-rate assumptions and sign](../research/frame/record_sources/escape.md). Lean checks the integral and high-friction expression. SOURCES still needs the Kramers quotation and original page and equation numbers. |
 | L-56b | [Four cache decisions](../research/frame/record_sources/cache.md) in CPython 3.10 and 3.12. Version invalidation and value reuse observed on 3.12.14. The two exhaustion branches were read in source. Historical page checks for IBM, ABA, Michie and monocopy remain in SOURCES. |
 | L-63b | [Limit and oracle conventions](../research/frame/record_sources/revisions.md), a Lean equivalence for the strip order and a separate proof for ordinal notations. Page verification of the Putnam extract and the exact citation through Bazhenov et al. remain under SOURCES. |
 | L-63c, bounded-ladder | [Cook’s definitions and conditional result](../research/frame/record_sources/hierarchy.md), historical attribution through Fortnow, and a Lean induction on fixed levels. The underlying P versus NP question remains open. |
@@ -97,7 +98,7 @@ work, admission and deposit rules to versioned source lines. All nine
 files matched the online check. The two RFC copies contain the same text.
 This review does not establish reliance on a particular entry.
 
-## Open evidence checks (17)
+## Open evidence checks (16)
 
 | IDs | Evidence required |
 |---|---|
@@ -109,7 +110,7 @@ This review does not establish reliance on a particular entry.
 | L-P27, pt-every | Check the primary passages behind the historical origins, flat order, distinction conservation and history constructions. |
 | L-3a | [The three-model equivalence](../research/frame/record_sources/machines.md) passed Coq and coqchk at library revision 8880e19. The program uses closed terms. The Turing scan gives the 1936 outline. Compare Church (1936), Turing (1937) and Shepherdson–Sturgis (1963) with the original texts. Limiting output attribution still needs original page checks under SOURCES. |
 | L-73g | [Lean excludes rounding alone](../research/frame/printed-precision.md) for the magnetic comparison. Recheck the original estimators, units, reported uncertainty and effective temperature. |
-| L-85, L-103 | Check the cited historical claims about the dome, measurement and black holes, and the assumptions of the barrier-crossing calculation. |
+| L-85 | Check the cited historical claims about the dome, measurement and black holes. |
 | L-108a, L-108b | Inspect each named averaged collapse model and its experimental claims. Check preservation of the uniform state separately from energy exchange. |
 | L-T24 | The endpoint reduction and polynomial-space test are in both editions. Verify both cited hardness sources alongside hard. |
 | L-116b | The wipe and swap proofs are in [ch23_wiping](../monograph/checks/ch23_wiping.v). Verify the source-specific claims and single-bath comparison. See the access record below. |

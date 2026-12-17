@@ -2614,3 +2614,13 @@ def test_cache_version_evidence_is_release_specific(monkeypatch):
     with pytest.raises(ValueError, match="Source evidence differs for type"):
         cache.sources()
     assert gate.REVIEWS["L-56b"].requires == ("L-55", "L-56", "L-57")
+
+
+def test_escape_rate_is_a_conditional_model_result(monkeypatch):
+    from research.frame.record_sources import escape
+
+    escape.sources()
+    assert "research/frame/Escape.lean" in gate.REVIEWS["L-103"].files
+    monkeypatch.setitem(escape.SOURCES["integral"][-1], 1639, "zero temperature")
+    with pytest.raises(ValueError, match="Source evidence differs for integral"):
+        escape.sources()

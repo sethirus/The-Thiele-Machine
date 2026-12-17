@@ -1,0 +1,47 @@
+{
+  "bibliography": {
+    "link": "https://github.com/cboettig/noise-phenomena/blob/81353ba0c69ecf40f7a5201542352cf1c5e61614/paper/refs.bib",
+    "sha256": "afb3456b4b12669430e42302804314ffe273a66715c683da16fd29909d327484",
+    "lines": {
+      "1018": "title = {Brownian motion in a field of force and the diffusion model of chemical reactions},",
+      "1019": "volume = {7},",
+      "1022": "doi = {10.1016/S0031-8914(40)90098-2},",
+      "1023": "number = {4},",
+      "1025": "journal = {Physica},",
+      "1026": "author = {Kramers, H. A.},",
+      "1028": "year = {1940},",
+      "1029": "pages = {284--304}"
+    }
+  },
+  "integral": {
+    "link": "https://github.com/benjaminwolba/stochastic-processes/blob/18b0afd208551167c0491d9a59f231714df4f9d9/Lectures_Notes_Stochastic_Processes.tex",
+    "sha256": "2b378c0ec2988055762a777493c04c8bd35104ef20ae012afb2ae51a3ade8603",
+    "lines": {
+      "28": "\\author{Benjamin M. Friedrich, Benjamin Wolba}",
+      "1613": "-1 = D v' - \\frac{U'}{\\gamma}v",
+      "1619": "-\\frac{1}{D}\\exp(-\\beta U) = v'\\exp(-\\beta U) - \\beta v \\exp(-\\beta U) = \\dv{x_1}[v \\exp(-\\beta U)]",
+      "1631": "\\tau(x_2,x_1) = \\frac{1}{D} \\int_{x_1}^{x_2} \\exp(\\beta U(x')) \\left[ \\int_{-\\infty}^{x'} \\dd{x''} \\exp(-\\beta U(x'')) \\right]",
+      "1636": "\\section{Kramers Escape Rate Theory}",
+      "1639": "We consider the escape of particles over an energy barrier $\\Delta E$ and assume $\\beta \\Delta E \\gg 1$ to calculate $\\tau(x_2|x_1)$. $\\int \\dd{x''}$ is sizeable only nearby $x_a$, $\\int \\dd{x'}$ is sizeable only nearby $x_b$. We do a standard trick: quadratic expansion around $x_a$ and $x_b$",
+      "1645": "with $U''(x_a) = k_a = \\gamma/\\tau_a$, which introduces a time-scale. Similarly",
+      "1651": "with $U''(x_b) = -k_b = -\\gamma/\\tau_b$. So lets evaluate our integrals",
+      "1669": "\\tau(x_2 | x_1) = \\frac{1}{D} \\frac{2 \\pi \\sqrt{\\tau_a \\tau_b}}{\\beta \\gamma} \\exp(\\beta \\Delta E) = 2 \\pi \\sqrt{\\tau_a \\tau_b} \\exp(\\beta \\Delta E)",
+      "1675": "r = \\frac{1}{\\tau(x_2 | x_1)} \\sim \\underbrace{\\exp(-\\beta \\Delta E)}_{\\mathrm{Arrhenius factor}}"
+    }
+  },
+  "cubic": {
+    "link": "https://github.com/papadeiv/Research/blob/7c01465f2c151f4521d41d30c4b7073a8855bfe9/proc_r_soc_a/doc/main.tex",
+    "sha256": "8d1f3fd7f1ed7f879cb83e54404b4b9d2c810b106ddb2f725a7d166fa1732bcd",
+    "lines": {
+      "33": "\\author{Davide Papapicco$^{1}$, Lauren Smith$^{1}$ and Graham Donovan$^{1}$}",
+      "178": "\\dd X_t=-V'\\bigl(X_t,\\mu\\bigr)\\,\\dd t+\\sqrt{2D}\\,\\dd W_t,",
+      "180": "V(x,\\mu):=\\mu x + \\frac{x^3}{3},",
+      "188": "\\Delta V\\coloneqq V\\bigl(x_-(\\mu)\\bigr)-V\\bigl(x_+(\\mu)\\bigr) = \\frac43(-\\mu)^{3/2} > 0.",
+      "192": "For fixed values of $\\mu<0$ such that $\\Delta V\\gg D$, these escapes are rare events described by Freidlin--Wentzell theory \\cite{Freidlin2012} which has been widely applied in many disciplines (see \\cite{Santolin2025} and references therein).",
+      "197": "\\tau_{\\mathrm{exit}} \\coloneqq \\inf\\{t\\ge0\\;:\\;X_t\\le x_-(\\mu)\\},",
+      "206": "where $\\overset{d}{\\to}$ denotes convergence in distribution of a random variable and the rate parameter $k(\\mu)$ is given by Kramers formula",
+      "209": "k(\\mu)=\\frac{\\sqrt{V''\\bigl(x_+(\\mu)\\bigr)\\,|V''\\bigl(x_-(\\mu)\\bigr)|}}{2\\pi}\\,\\exp\\biggl(-\\frac{\\Delta V}{D}\\biggr)",
+      "210": "=\\frac{\\sqrt{-\\mu}}{\\pi}\\exp\\biggl(-\\frac{4(-\\mu)^{3/2}}{3D}\\biggr)."
+    }
+  }
+}
