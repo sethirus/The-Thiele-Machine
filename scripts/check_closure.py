@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "920627c1d6e59e6b8f2d01b23b513019564f84b271e78926d2f028bf6b5e29b7"
+INVENTORY_DIGEST = "a578c50d0c5b9194428a4a58d18407aaae256ce76d3a61510574d2ce6c1c8397"
 
 
 @dataclass(frozen=True)
@@ -616,6 +616,11 @@ def replay_paper_site(root: Path) -> str:
                    cwd=root, check=True)
     room_cases(root, "tests/test_sealed_paper.py::test_whole_dial_with_a_three_dimensional_reference")
     return PAPER_SITE
+
+
+def replay_paid_messages(root: Path) -> str:
+    room_cases(root, "tests/test_paid_messages.py")
+    return "PRICE"
 
 
 def replay_paper_clocks(root: Path) -> str:
@@ -1493,9 +1498,9 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "18663deacc2e00d26f10d94c6ec4c1cabe763ffcc2a070baa5878eb442009a23",
-    SPEC: "adcee7e77ff9099ed00269add8db48309a62ae130315d9a2e918102ccae28121",
-    MAP: "105046aaf6bf47188138d3f78b5e53d594beeda931e40dd00e49d865cefee64e",
+    BOOK: "d80f8cbfc74d3a6090ab00dfaac176866515c2fa4490acadedde1451165ee453",
+    SPEC: "6a4134c71842b3485813c3a9cbed0678aea9a81bd493cbf1e830031009fcce67",
+    MAP: "9a37a5b55e25a7a04935b80b5a8de427825f074a66409e31bce5a2d0e1d269ae",
 }
 
 OUTCOME_LABEL = "X:thiele_machine_math_spec:spec:outcome-label"
@@ -3516,8 +3521,8 @@ COPY_EVIDENCE = {
 
 OBSERVATION_FILES = {
     **WRITTEN,
-    "README.md": "4f4051cf89ba70f24c2b5a23b69021f58d568fb103731b922980371acedaacff",
-    "TECHNICAL_DISCLOSURE.md": "6c56de0b350c3baf115fad0238367eb424c27dee46b671c44ed04bc977003fd5",
+    "README.md": "63f78f3075b0de5698e41e4a354aa45ce2d416e978dee520fca878118054b27e",
+    "TECHNICAL_DISCLOSURE.md": "4fcc8a71ee6abc9d038c36edf556306d55f193b11d4835c19e10d2c456224d3c",
     "monograph/checks/ch19_worth_keeping.py": "4b2dce6546142b8bb8230791815f588d080f5cac96514a62f7eabee0d9a64dbf",
     "research/pointer/amendment-1.md": "56c83381c65a8e26eac6d37fb23e9604511db2c928e946406e5ef251c72f3cd3",
     "research/pointer/amendment-2.md": "1a31c314f4640d7c482364b5897446aab519df66898af79084fe7572e4baf8df",
@@ -3560,7 +3565,7 @@ OBSERVATION_ROWS = {
     "RELIANCE": "60b313ff775aa1f5d44f0a1f81df9a0642277d9b2a57bbdd95873f94cccae70a",
     "L-69b": "ec96f01ba581af068081f1ad834753d1333d0ad9389e6a476285d9062a399ccf",
     "L-71": "b499bb107a0f8d2bfe0e7928bc72b1b0e5dbb07c6b51d9a81ea03075149db642",
-    "L-71c": "22884de8ecbd340149f8ce4387ad1327d2d0220a50e88bbab3735bca0d43ac59",
+    "L-71c": "0b86362c9ea919bd3060f60feb61dc5cfada2e9115d5465809bf74809b08fe13",
     "X:thiele_machine_math_spec:spec:pointer-thesis": "5a2b8584a1d282034f79221dc72b89e59293731a8068f8de5ae1656357b18721",
     "X:thiele_machine_math_spec:spec:pointer-revised": "df37ba082e84e94d4e34d43d231b39674b66e8426e1db38e0ff95d338fa4f270",
 }
@@ -5624,11 +5629,37 @@ REVIEWS = {
     **{key: Review(scope, COPY_EVIDENCE,
                    BatchReplay("research/frame/check_copies.py", key), requires=deps)
        for key, (scope, deps) in EVENT_ROWS.items()},
+    "RELIANCE": Review(
+        OBSERVATION_ROWS["RELIANCE"], OBSERVATION_FILES,
+        BatchReplay("research/pointer/replay_observations.py", "RELIANCE"),
+        requires=("X:thiele_machine_math_spec:spec:base-fee", "L-65"),
+    ),
+    "PRICE": Review(
+        "c03b2979b32177b1c97c6f84e688400b4996c757b8332ff9b4faef5acced2f2b",
+        {
+            **WRITTEN,
+            "research/pointer/amendment-1.md": "56c83381c65a8e26eac6d37fb23e9604511db2c928e946406e5ef251c72f3cd3",
+            "research/pointer/amendment-2.md": "1a31c314f4640d7c482364b5897446aab519df66898af79084fe7572e4baf8df",
+            "research/pointer/amendment-3.md": "8c4fa8d99e392d1bedc69dccc089d392a5f8a700561be5558811cf02f0bc2a25",
+            "research/pointer/amendment-4.md": "fb198ec580ebf464a1f9dc90e9edbf5065e55e3cdcf1da7c16fccb25ef32b343",
+            "research/pointer/amendment-5.md": "ff9b3674eee70535cc9d32b046194f71a26742c6a1354a17726a1c3c1a885902",
+            "research/pointer/paid/README.md": "5b74e7fdd1314bfb40c24deccc36f61d9eb4f8ee999ef20b5e7653bee5db8c4d",
+            "research/pointer/paid/ReceiptTrace.java": "5c739ea02c47a67a96cad24b9fb6347c87e1dbba3034fe9001e418cb5ab8e3b7",
+            "research/pointer/paid/collect.py": "8e5e4e2b7ecb85b2e32f4555cc51170d1a1ffec9894070abcba6565f49af1ad6",
+            "research/pointer/paid/fetch.py": "ec17d9fdf05beede5a3ca6b95eb9f6625e51c157bc1a181357334ced4c763475",
+            "research/pointer/paid/instrument.py": "6b9fa0d2ed07398ef0838b968187dafd5b1860f7b1f2c7227fb93432dbae81fb",
+            "research/pointer/paid/jars.sha256": "2981553627bb2712db7b4fa63a4af45afc21b8a027152ee8d4697ba9481c7bca",
+            "research/pointer/paid/observations.json.gz": "a8ba05bfe73faf151eff8e75a28904873e5a4903980d710e79fc5178c5eb9d61",
+            "research/pointer/paid/replay.py": "d4bf3137fa79c2a1330db156c4d88a9b52f723901a170778edd9f42ed31c1cf4",
+            "research/pointer/protocol.md": "e51ebc1152933a0d14d189c214626c53e5bac48368e2fb0138027fdf1fe06477",
+            "tests/test_paid_messages.py": "115e0096b07d9a1b51a810e608069503346e5bb9245f34616b79695c2a416115",
+        },
+        replay_paid_messages, requires=("RELIANCE",),
+    ),
     **{key: Review(scope, OBSERVATION_FILES,
                    BatchReplay("research/pointer/replay_observations.py", key),
-                   requires=("X:thiele_machine_math_spec:spec:base-fee", "L-65")
-                   if key == "RELIANCE" else ("RELIANCE",))
-       for key, scope in OBSERVATION_ROWS.items()},
+                   requires=("RELIANCE", "PRICE") if key == "L-71c" else ("RELIANCE",))
+       for key, scope in OBSERVATION_ROWS.items() if key != "RELIANCE"},
     "POLICIES": Review(
         "fc64974fa4fadf6605af06c001fc71e00b72074abd9e27f0d2e9bc9d220f88a6",
         {
@@ -6138,6 +6169,7 @@ REVIEWS = {
 
 # These obligations require distinct evidence in addition to the common reserve.
 RESEARCH_DEPENDENCIES = {
+    "PRICE": {"RELIANCE"},
     "RATE-LIMIT": {"L-91s", "L-91t"},
     "PAPER-CLOCKS": {"TREE-CARDS", "TREE-PHOTO", "TREE-NINE", "TREE-TEN"},
     "JOINT-TEST": {"MEMORY", PAPER_SITE, PAPER_RESERVE},
@@ -6218,6 +6250,8 @@ def validate(root: Path, items: dict[str, Obligation], reviews: dict[str, Review
             raise ValueError("ODD-CLOCK: missing short-run proof replay")
         if key in {"L-91k", "L-91l"} and "TWO-AGES" not in review.requires:
             raise ValueError(f"{key}: missing voting proof replay")
+        if key == "L-71c" and not {"RELIANCE", "PRICE"}.issubset(review.requires):
+            raise ValueError("L-71c: need both the chain and controlled message tests")
         if key in RESEARCH_DEPENDENCIES:
             if not RESEARCH_DEPENDENCIES[key].issubset(review.requires):
                 raise ValueError(f"{key}: missing research dependency")

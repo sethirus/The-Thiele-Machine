@@ -1,9 +1,9 @@
 # Review after the 78-item checkpoint
 
 The starting revision was f60d3aa. Of the 78 reviews then outstanding,
-39 now have registered checks. The register also tracks 22 additional
+40 now have registered checks. The register also tracks 22 additional
 results separately. It contains 773 obligations.
-Of these, 733 have checks and 40 remain open. These are review counts.
+Of these, 734 have checks and 39 remain open. These are review counts.
 Several reviews can depend on the same result. The current list always
 comes from `make closure-status`. The hard gate remains
 `make closure` and requires every replay.
@@ -13,6 +13,18 @@ comes from `make closure-status`. The hard gate remains
 [Original requirements](../PROJECT_INDEX.md#tier-1)
 
 ## Newly registered
+
+[PRICE](../research/pointer/paid/README.md) tested the revised second
+prediction in two controlled matches under the prior registration at
+5bb0c46. It failed with zero passes in sixteen payments. Both teams
+received every message. Two altered readings per message changed no
+opposing command. The conservative alternative leaves all sixteen open.
+Rebuilding from a fresh fetch reproduced all 36 logs and traces. The
+earlier 13/14 Ethereum result stands for that separate registered sample.
+I checked the new comparison on pages 283–284, the ledger on page 472 and
+the specification on pages 68–69. The new passages fit at the existing
+page counts. Reflow continues through page 97 in the specification.
+The replay for 71c now needs both experiments.
 
 [RATE-LIMIT](../research/frame/weak_rate.md) gives two bounds and a
 limit for the series in 91s and 91t. With x = 1−q², its leading term
@@ -156,13 +168,12 @@ work, admission and deposit rules to versioned source lines. All nine
 files matched the online check. The two RFC copies contain the same text.
 This review does not establish reliance on a particular entry.
 
-## Open evidence checks (15)
+## Open evidence checks (14)
 
 | IDs | Evidence required |
 |---|---|
 | ADVANCE | [Compare the same echo depth and order of limits](../research/frame/weak_rate.md). Independent evaluation against dated comparable results, or preregistered measurements and replication under the alternative route. |
 | MONITOR | A registered independent monitor action tied to the exact entry and signed head, or the protocol's decisive negative. |
-| PRICE | An eligible independently priced system, preregistration and observable comparisons. Empty samples give no result. |
 | BATH | Actual memory measurements with controls for preparation, temperature, correlations, uncertainty and reset. |
 | WORLD, L-114, thiele-thesis | A discriminating prediction, the declared closed-system boundary, competing predictions and measurements. The finite models establish conditional statements. |
 | L-P27, pt-every | Check the primary passages behind the historical origins, flat order, distinction conservation and history constructions. |

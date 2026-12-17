@@ -10853,7 +10853,7 @@ block used more gas than its target.” Whether that event passes the independen
               to choose which way to go in a successful transaction, later in the same block or
               within the next 7,200 blocks, about a day. I can see a change of address. I can’t tell
               whether the same person owns both addresses, or who read the record in private.
-                                                               19.5 Where the argument has got to   283
+                                                          19.4 What the thesis asks of the examples   283
 
 
     All sixteen blocks were finalized, and every child’s base fee was exactly what the
@@ -10888,16 +10888,30 @@ passed, thirteen of fourteen. The first claim held again in all sixteen pairs. C
 record by record, the fresh blocks still refute the old claim that every priced record
 is relied on, since 47 of their 119 failed the test. But 72 of the 119 were relied on, a
 majority this time, where the first sample had 99 of 211.
-
-
-19.5 Where the argument has got to
-Let me try the question from the beginning once more. I want to know which box
-is worth keeping. A one-way lid will give me a perfectly good box, but so far I can
-make one for a two and one for a six. Where along the way could a reason for
-choosing between them have come in?
+    What if I pay to tell my own side something and the other side can hear me? In
+Battlecode 2020 a team pays to put a message in a pool. Either side can read it once
+it gets into a block. I picked two teams’ programs and wrote down the test before
+running them. Play twice, changing sides. Take the first eight payments in the first
+twelve rounds of each game. Count the team that paid as the maker. Watch the
+other side through round thirty.
+    Every one of the sixteen messages got through. The other side got a copy of every
+one. Now play again. Change just what the other side gets to read, one message at
 284   19 Which box is worth keeping
 
 
+              a time. Give it seven zeros in place of the message. In a separate run show a fee
+              one higher. Leave the bill alone. Did the other side issue a single different order? In
+              thirty-two trials, no. So the revised claim failed this test, zero of sixteen. I can’t tell
+              you that no other change would have mattered. If I leave those cases undecided, all
+              sixteen stay open. What the fee bought here was a place in the pool. A teammate
+              could use the message even if an opponent had no use for it.
+
+
+              19.5 Where the argument has got to
+              Let me try the question from the beginning once more. I want to know which box
+              is worth keeping. A one-way lid will give me a perfectly good box, but so far I can
+              make one for a two and one for a six. Where along the way could a reason for
+              choosing between them have come in?
                  Start with the move that closes a lid for good. If the same update keeps all the
               already shut states shut and admits another one, all those starting arrows have to
               go somewhere. With only finitely many shut states, there’s one more starting arrow
@@ -10925,21 +10939,21 @@ choosing between them have come in?
               permanent rise crossed a door that didn’t swing back. Chapter 10 gave structure
               a particular ruler; measuring it depended on the ruler I chose. Chapter 11 added
               the prices down a run and showed why allowing a refund can matter. Chapter 12
-              asked what an up cup actually gives the next reader permission to do. Chapter 13
-              used “insight” for a distinction made to stay. I might spend an afternoon finding the
-              answer and pay one penny to turn up the cup that keeps it.
-                 Chapter 14 could put a cup over another machine and let that machine’s moves
-              govern when the cup rises. That left us with two choices: what should count as the
-              event, and what should we charge? Chapter 15 asked where the lost distinction can
-              go. Keep the machine finite, let its record grow only upward, and suppose its bare
-              working state never merges two starts. When a cup rises, somewhere in that update
-              two full states must meet. Their bare working positions had to agree already, since
-              different bare positions still have different destinations. Something was lost from
-              one such pile, even though two different bare working states haven’t become the
-              same one.
                                                 19.6 Does the list of requirements pick out the toll?   285
 
 
+asked what an up cup actually gives the next reader permission to do. Chapter 13
+used “insight” for a distinction made to stay. I might spend an afternoon finding the
+answer and pay one penny to turn up the cup that keeps it.
+   Chapter 14 could put a cup over another machine and let that machine’s moves
+govern when the cup rises. That left us with two choices: what should count as the
+event, and what should we charge? Chapter 15 asked where the lost distinction can
+go. Keep the machine finite, let its record grow only upward, and suppose its bare
+working state never merges two starts. When a cup rises, somewhere in that update
+two full states must meet. Their bare working positions had to agree already, since
+different bare positions still have different destinations. Something was lost from
+one such pile, even though two different bare working states haven’t become the
+same one.
    Chapter 16 let the machine use a checked answer. We tried four ways to handle a
 change to the data. One left us trusting a result worked out for yesterday’s numbers.
 In Chapter 17 we handed the machine a tray of programs. It could record the result
@@ -10969,14 +10983,15 @@ preserves both moves. Add the step charges to get the charge for a run. On each
 step use only the starting position and the chosen move to set the price. Finally, fix
 one entry at the outset: flip from blank costs one. We have named positions and
 moves, but none of those requirements asks what the box says at a position.
-    Try the renaming rule before dismissing it as obvious. Which is the only position
-that flip changes? Blank. Under a renaming that preserves flip, blank must still
-be blank. Which is the only position smooth changes? Once. That fixes once and
-leaves only twice to be called twice. So that particular rule adds no restriction on
-our prices in this example. Both move diagrams have a meeting, so the requirement
-for a move without any meetings adds none either.
 286   19 Which box is worth keeping
 
+
+                 Try the renaming rule before dismissing it as obvious. Which is the only position
+              that flip changes? Blank. Under a renaming that preserves flip, blank must still
+              be blank. Which is the only position smooth changes? Once. That fixes once and
+              leaves only twice to be called twice. So that particular rule adds no restriction on
+              our prices in this example. Both move diagrams have a meeting, so the requirement
+              for a move without any meetings adds none either.
                                                                                THESE TWO READ YES
 
 
@@ -11016,15 +11031,15 @@ for a move without any meetings adds none either.
               is still the thesis.
                   Other people have proved uniqueness for other jobs. Suppose a machine replaces
               a detailed answer by a coarser one. Two different starting answers might now come
-              out the same. John Baez, Tobias Fritz and Tom Leinster asked how to measure the
-              information lost in this operation when we know the probabilities of the starting
-              answers. They work in category theory, which lets them ask, among other things,
-              what happens when one operation is followed by another.
-                  They required the losses to add when operations are performed in sequence.
-              Choose between two experiments with a coin and keep the label telling you which
                                                   19.6 Does the list of requirements pick out the toll?   287
 
 
+out the same. John Baez, Tobias Fritz and Tom Leinster asked how to measure the
+information lost in this operation when we know the probabilities of the starting
+answers. They work in category theory, which lets them ask, among other things,
+what happens when one operation is followed by another.
+    They required the losses to add when operations are performed in sequence.
+Choose between two experiments with a coin and keep the label telling you which
 one you chose. The loss for that mixture must be the corresponding weighted
 average. Small changes to the probabilities must give small changes to the loss. For
 the finite probability-preserving maps they studied, the result is a constant multiple
@@ -18616,7 +18631,11 @@ measures heat
                 one that somebody else relies on. On its registered
                 fresh sample, 13 of the 14 transactions that made a
                 priced record left one that another sender relied on,
-                so it passed
+                so it passed there. In two controlled Battlecode
+                games the opposing team received all 16 sampled
+                messages. No command changed under either
+                registered substitution. The revision failed that test
+                and the conservative score left all 16 undecided
                 72. Try the three-state machine with a blank, a first shown                          19
                 mark and a second mark. Going from blank to first
                 raises the chosen box. Going from first to second

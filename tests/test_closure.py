@@ -2021,6 +2021,15 @@ def test_registered_observations_replay_offline():
     assert set(observed.replay()) == set(gate.OBSERVATION_ROWS)
 
 
+def test_revised_pointer_needs_both_independently_registered_samples():
+    items = gate.inventory(gate.ROOT)
+    for key, dependency in (("L-71c", "PRICE"), ("L-71c", "RELIANCE"), ("PRICE", "RELIANCE")):
+        review = gate.REVIEWS[key]
+        trimmed = replace(review, requires=tuple(k for k in review.requires if k != dependency))
+        with pytest.raises(ValueError, match="need both the chain|missing research dependency"):
+            gate.validate(gate.ROOT, items, {key: trimmed})
+
+
 def test_inclusion_rejects_different_sibling():
     import json
     from research.pointer import replay_observations as observed
