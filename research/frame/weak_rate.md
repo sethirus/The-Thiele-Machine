@@ -122,6 +122,18 @@ the authors report an upper bound of about 2^245 steps at k = 5,
 q = 0.9 and ε = 0.01. Here is a finite comparison at exactly those
 values. It uses no limit in the number of incoming wires.
 
+We can recover their earlier number without relying on the rounding
+on S9. With b = 5 and a = q², ba ≥ 2(1−a). Equation S16 gives
+Γ = a(b/(1−a) + 2 + 2q√(2b/(1−a))). Squaring rational endpoints
+puts √Γ between 5.7890 and 5.7891. Thus
+
+    242.58 < log₂(1/δ) = (1+√Γ)²/(1−a) < 242.60.
+
+Proposition S7(c) bounds half the trace distance by exp(−δL).
+The resulting sufficient horizon ⌈ln(100)/δ⌉ lies between 2^244
+and 2^246 since 4 < ln(100) < 5. These are bounds on that *estimate*.
+They give no lower bound on how long a real device lasts.
+
 [FiveWires.device](FiveWires.lean) gives **W ≤ 2^95** for every
 finite working width. If two histories agree on their last 2^95
 inputs, the half trace distance between the resulting echo states

@@ -1,9 +1,9 @@
 # Review after the 78-item checkpoint
 
 The starting revision was f60d3aa. Of the 78 reviews then outstanding,
-40 now have registered checks. The register also tracks 23 additional
-results separately. It contains 774 obligations.
-Of these, 735 have checks and 39 remain open. These are review counts.
+41 now have registered checks. The register also tracks 23 additional
+results separately. It contains 775 obligations.
+Of these, 738 have checks and 37 remain open. These are review counts.
 Several reviews can depend on the same result. The current list always
 comes from `make closure-status`. The hard gate remains
 `make closure` and requires every replay.
@@ -13,6 +13,23 @@ comes from `make closure-status`. The hard gate remains
 [Original requirements](../PROJECT_INDEX.md#tier-1)
 
 ## Newly registered
+
+[JOINT-TEST](../research/frame/JointFloor.lean) proves the bound in
+section 5 of the sealed memory paper for the joint test of k pairs.
+Lean checks the exact binary divergence at the comparison score 2^(−k),
+the last reserve and the printed bound at zero steps. In the
+[two-pair example](../tests/test_joint_floor.py) the weaker estimate
+2F − h(F) is negative. The exact comparison gives at most 273 layers,
+or 271 with the reserve. This says nothing about joint success from
+separate marginal scores alone.
+
+[PAPERS](../research/papers/review-map.md) maps 21 passages of the two
+papers to 66 direct reviews. [Coq](../research/papers/Crosswalk.v)
+checks the required list against the actual plan including the printed
+results and eleven tables and arrays. This is a check on the mapping.
+Each underlying proof still has to pass its own replay. The additional
+height-six visit times with eleven and twelve places are absent from
+the paper's table and remain open in the book.
 
 [MARK-ONE](../monograph/separate_jobs.tex) measures what interleaving
 can save at an arbitrary deadline on a complete tree of height at least
@@ -25,9 +42,9 @@ the layout on book pages 801–802 and specification pages 262–263.
 Text reflows through 851 and 290 respectively. The book's reference
 on page 398 now points to 810. Both paper layouts are unchanged.
 
-[COVERAGE](ASSURANCE.md#proof-files-beside-the-book) now maps 744
+[COVERAGE](ASSURANCE.md#proof-files-beside-the-book) now maps 747
 Coq and Lean sources in the book and research directories. At this
-revision 726 occur in review file lists. The remaining 18 have explicit
+revision 729 occur in review file lists. The remaining 18 have explicit
 links to related reviews. A separate rebuild and coqchk verified the six
 companion files beside the book with 146 closed assumption reports.
 This identifies files to inspect. It cannot establish complete
@@ -57,8 +74,8 @@ its ratio to either optimum grows without bound as noise weakens.
 [Rational intervals](../research/frame/weak_rate.md#how-much-room-did-the-earlier-bound-leave)
 compare four choices of retention.
 
-The [finite comparison](../research/frame/weak_rate.md#what-does-this-change-for-five-incoming-wires)
-uses the same five incoming wires, retention 0.9 and tolerance 0.01
+[ECHO-FIVE](../research/frame/FiveWires.lean) makes a [finite comparison](../research/frame/weak_rate.md#what-does-this-change-for-five-incoming-wires)
+using the same five incoming wires, retention 0.9 and tolerance 0.01
 as the example on S9. The earlier estimate was about 2^245 steps.
 [FiveWires.device](../research/frame/FiveWires.lean) gives at most
 2^95, uniformly in the working width. The proof checks its dependence
@@ -140,6 +157,11 @@ deed and the limits and exemptions on the page charge.
 
 ## Page check for PRINT and PUBLIC
 
+The five-wire comparison changes extracted text on book page 674 and
+specification page 156 only. I checked both rendered pages. The counts
+remain 969 and 335. Every page of both rebuilt papers renders identically
+at 105 dpi to the tracked edition.
+
 The correction to the 1937 Turing citation changes extracted text only
 on book page 895. The rebuilt page has the reference to p. 161 and
 clear spacing before the Chapter 2 sources. The book stays at 969 pages.
@@ -176,15 +198,15 @@ the [tested moves](../research/frame/check_overlap.py). The first visit
 to 29 in T30b has a different endpoint. Both PDFs and the paper were
 checked together at 2fa4c7f. The rest of PRINT remains open.
 
-## Open proof checks (20)
+## Open proof checks (18)
 
 | IDs | What prevents acceptance |
 |---|---|
 | DESK-GROWTH | [The strict threshold](../research/frame/DeskThreshold.lean) now handles all integer allowances, arbitrary starts and rounding. [The spectral proof](../research/frame/growth/rate.md) now checks the exponential factor on reachable places. [Both bounds](../research/frame/DeskGrowth.lean) include changing rows and critical rounding. [The degree calculation](../research/frame/DeskPole.lean) also has formal replay. [The product comparison](../research/frame/growth/row_play.md#how-much-follows-from-matrix-results) checks one maximizing sequence at all deadlines and the effect of clearing denominators. Kozyakin’s bibliography reports the polynomial factor in Bui’s work. Check the full texts, corrections and prior finite automata results. |
 | DESK-RESERVE | [The anchored source comparison](../research/frame/growth/stationary.md) connects 92i to the two existing normalizations and proves the exact cutoff at two in this class. [Two seven-place walks](../research/frame/growth/stationary.md#can-the-same-probability-denominator-hide-two-different-bills) now separate equal denominators and equal fractional optima from the whole reserve in Lean. [TwoWheel](../research/frame/growth/two_wheel.md) proves both optima for the second family and reconciles the one-setting difference at 23 places. Check the original literature on extremal primitive vectors for constant outdegree and the fractional ratio before asserting priority. |
-| RESERVOIR-READ | The local Lean replay through both echo limits passed, including the correction, zero crossing, mixed deliveries and delivery ages. [The 64-wire example](../research/frame/backwards_read.md#what-changes-for-the-64-incoming-wires) and the five-wire bound have individual proofs. Check the two printed accounts together and obtain the independent comparison under ADVANCE. |
+| RESERVOIR-READ | The local Lean replay through both echo limits passed, including the correction, zero crossing, mixed deliveries and delivery ages. [The 64-wire example](../research/frame/backwards_read.md#what-changes-for-the-64-incoming-wires) and the five-wire bound have individual proofs. The [device and suffix proofs](../research/frame/backwards_read.md#which-histories-have-to-use-the-coins) distinguish a guarantee for every input from a conditional guarantee on biased deliveries. Obtain the independent comparison under ADVANCE. |
 | BREAKTHROUGH | Demonstrate the required use of SYNTHESIS and a strict matched advance with independent support under ADVANCE. |
-| T35-DIST | Complete the lower certificates for height-six first visits with 11 and 12 slots. The clean times 783 and 723 and visit witnesses 369 and 344 answer different questions. Coq checks the split and both final comparisons. [VisitBranch](../research/uncomputation/tree_clock_tools/checked/VisitBranch.v) isolates the remaining three premises. [CheckedPrices](../research/uncomputation/tree_clock_tools/checked/CheckedPrices.v) reduces all listed branch prices to local potential tests, including walks that return to empty. [BoardPrice.route](../research/uncomputation/tree_clock_tools/checked/Raised.v) now permits different corrections at the same card. The two graph replays check functional indexing. [Local correction replay](../research/uncomputation/tree_clock_tools/README.md#which-board-corrections-can-stand-alone) checks all 184 twelve-place corrections conditional on symmetric addressing and 3,106 ordered graph requests. [The indexed replay](../research/uncomputation/tree_clock_tools/README.md#which-eleven-place-prices-still-need-the-graph) checks the 313,667 eleven-place corrections with 1,073,693 ordered graph requests. The [endpoint proof and independent calculation](../research/uncomputation/tree_clock_tools/README.md#which-eleven-place-prices-still-need-the-graph) cover the enumeration rule and reproduce all 156 final prices. Locations11 passed the recursive kernel check on all 66 lists. [A second comparison](../research/uncomputation/tree_clock_tools/README.md) now checks all 25 and 30 final load pairs from full supply. This replaces the drawer premise only if all 285 and 751 new prices are proved. Finish the twelve-place address recheck and both stocks’ numerical kernel checks of prices, starting and finishing tests, label inequalities and large drawers on the original route. |
+| T35-DIST | Complete the lower certificates for height-six first visits with 11 and 12 slots. The clean times 783 and 723 and visit witnesses 369 and 344 answer different questions. Coq checks the split and both final comparisons. [VisitBranch](../research/uncomputation/tree_clock_tools/checked/VisitBranch.v) isolates the remaining three premises. [CheckedPrices](../research/uncomputation/tree_clock_tools/checked/CheckedPrices.v) reduces all listed branch prices to local potential tests, including walks that return to empty. [BoardPrice.route](../research/uncomputation/tree_clock_tools/checked/Raised.v) now permits different corrections at the same card. The two graph replays check functional indexing. [Local correction replay](../research/uncomputation/tree_clock_tools/README.md#which-board-corrections-can-stand-alone) checks all 184 twelve-place corrections conditional on symmetric addressing and 3,106 ordered graph requests. [The indexed replay](../research/uncomputation/tree_clock_tools/README.md#which-eleven-place-prices-still-need-the-graph) checks the 313,667 eleven-place corrections with 1,073,693 ordered graph requests. The [endpoint proof and independent calculation](../research/uncomputation/tree_clock_tools/README.md#which-eleven-place-prices-still-need-the-graph) cover the enumeration rule and reproduce all 156 final prices. Locations11 passed the recursive kernel check on all 66 lists. [A second comparison](../research/uncomputation/tree_clock_tools/README.md) now checks all 25 and 30 final load pairs from full supply. This replaces the drawer premise only if all 285 and 751 new prices are proved. Coq compiled the price columns D999 and D7bbb at eleven places and D69aaa, D7aaaa and D6aaaa at twelve. Their recursive kernel replays remain separate. Finish the twelve-place address recheck and both stocks’ numerical kernel checks of prices, starting and finishing tests, label inequalities and large drawers on the original route. |
 | L-T35, tree-floors | Complete T35-DIST and replay the combined dependencies against the updated statements. |
 | TREE-SLOT | The [finite searches](../research/uncomputation/tree_clock_tools/slot_bound.md) match the height-six witnesses at stocks 13 through 16. [The visit threshold](../research/uncomputation/tree_clock_tools/slot_bound.md#one-peak-is-enough) gives at least 477 at stock 17 and an exact 473 at stock 18, settling CV at 17. The [third search at 17](../research/uncomputation/tree_clock_tools/slot_bound.md#the-clock-at-seventeen) reaches 483, matching the five-loan schedule. This gives successive savings of 46, 28, 10 and 4. Certify the finite numerical floors and resolve the remaining CM and CV inequalities. |
 | TREE-CLEAN | Establish the optimum in minimum space, the two-switch alternatives on exceptional boards and the resulting exponent. |
@@ -196,8 +218,6 @@ checked together at 2fa4c7f. The rest of PRINT remains open.
 | wide-numbers | [Fifty labelled grid searches](../research/uncomputation/decomposition/graphs/grid_clock.md) now cover both endpoints through height or side six. Reconcile the tree and least-space dependencies with the full printed remark. |
 | hard | [Visit reduction](../research/frame/visit_reduction.md) transfers persistent hardness to unrestricted visiting. The two-unit promise and the reversible product each preserve fan-in two. Lean checks the endpoint transfers. Check the original reductions behind those premises. |
 | thesis-consequences | Follow the conditional product, shift and heat claims through their hypotheses and verify the named collapse equations under the same notion of a closed system. |
-| JOINT-TEST | Check the several-pair binary divergence at the exact product threshold and the final reserve, including the zero-layer case for the printed bound. |
-| PAPERS | The [crosswalk](../research/papers/review-map.md) has 21 passages. Run `python -m scripts.paper_scope` to identify unregistered dependencies. JOINT-TEST is still outstanding. The weaker several-pair formula in the specification cannot justify the sharper one in the paper. |
 | COVERAGE | Run `python -m scripts.proof_links --list` for the file links. Check ordinary prose, notes, assumptions, tables and executable invariants against the complete set of IDs. The TeX environment inventory cannot find all of these. |
 
 [Claim 60d](../research/frame/record_sources/README.md) now links the

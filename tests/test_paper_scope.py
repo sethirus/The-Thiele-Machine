@@ -49,3 +49,20 @@ def test_long_proof_requirements_are_preserved(records):
     for key in ("L-T35", scope.SPEC+"tree-floors"):
         if key in gate.REVIEWS:
             assert {"T35-DIST", "T35-ROOM"}.issubset(gate.REVIEWS[key].requires)
+
+
+def test_printed_checks_and_tables_cover_both_papers(records, monkeypatch):
+    _, inventory = records
+    assert len(scope.TABLES[scope.SEALED]) == 1
+    assert len(scope.TABLES[scope.ROOM]) == 10
+    assert "reviewed rows entries plan" in scope.instance(inventory, gate.REVIEWS)
+    monkeypatch.setitem(scope.TABLES, scope.ROOM, scope.TABLES[scope.ROOM][1:])
+    with pytest.raises(ValueError, match="Unmapped display"):
+        scope.instance(inventory, gate.REVIEWS)
+
+
+def test_named_results_cannot_disappear_from_plan(records):
+    _, inventory = records
+    phantom = gate.Obligation("Proof", scope.ROOM, "New prose result")
+    with pytest.raises(ValueError, match="Missing paper review"):
+        scope.instance({**inventory, "ADDITIONAL": phantom}, gate.REVIEWS)

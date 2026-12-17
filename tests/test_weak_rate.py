@@ -117,7 +117,14 @@ def test_five_wires_finite_ceiling():
     assert Fraction(65998, 1000) < bill < 66
     assert 90 < log100 + 1/p + bill < 91
     assert 16*2**91 == 2**95
-    assert "W ≤ 2^95" in Path("research/frame/weak_rate.md").read_text()
+    assert "W ≤ 2^95" in (HERE / "weak_rate.md").read_text()
+    printed = (HERE.parents[1] / "monograph/collective_rate.tex").read_text()
+    for phrase in (r"$2^{245}$", r"$J=2^{91}$", r"$p=1/18$", r"$W\le 2^{95}$"):
+        assert phrase in printed
+    from scripts import check_closure as gate
+    proof = gate.REVIEWS["ECHO-FIVE"]
+    assert {"L-91q", "SYNTHESIS"} <= set(proof.requires)
+    assert {"monograph/collective_rate.tex", "research/frame/FiveWires.lean"} <= proof.files.keys()
     report = "\n".join(f"'FiveWires.{lemma}' depends on axioms: [propext, Classical.choice, Quot.sound]"
                        for lemma in ("tolerance", "limit", "histories", "device"))
     replay.verify("FiveWires", report)
@@ -125,3 +132,42 @@ def test_five_wires_finite_ceiling():
         replay.verify("FiveWires", report.replace("Quot.sound", "sorryAx"))
     with pytest.raises(ValueError):
         replay.verify("FiveWires", "\n".join(report.splitlines()[:-1]))
+
+
+def test_sixty_four_device_and_suffix_are_checked_separately():
+    from research.frame import check_read as replay
+    from scripts import check_closure as gate
+
+    name = "ReadSixtyFour"
+    order = (*replay.MODULES, *replay.LIMITS)
+    for dep in ("CollectiveOptimum", "ReadBiased"):
+        assert order.index(dep) < order.index(name)
+    assert f"research/frame/{name}.lean" in gate.REVIEWS["L-91q"].files
+    lines = [f"'{name}.{lemma}' depends on axioms: [propext, Classical.choice, Quot.sound]"
+             for lemma in ("transfer", "device", "biased")]
+    replay.verify(name, "\n".join(lines))
+    for lost in lines:
+        with pytest.raises(ValueError):
+            replay.verify(name, "\n".join(line for line in lines if line != lost))
+
+
+def test_supplement_s16_and_s7c_five_wire_bound():
+    # Recompute the earlier sufficient horizon, independently of its
+    # rounding to about 2^245 on supplement page S9.
+    q, b = Fraction(9, 10), 5
+    a = q*q
+    assert b*a >= 2*(1-a)
+    x, y = Fraction(72547, 10000), Fraction(72548, 10000)
+    assert x*x < 2*b/(1-a) < y*y
+
+    def gamma(root):
+        return a*(b/(1-a) + 2 + 2*q*root)
+
+    lo, hi = Fraction(57890, 10000), Fraction(57891, 10000)
+    assert lo**2 < gamma(x) < gamma(y) < hi**2
+    assert Fraction(24258, 100) < (1+lo)**2/(1-a)
+    assert (1+hi)**2/(1-a) < Fraction(24260, 100)
+    # S7(c) gives exp(-delta L). Since 8/3 < e < 3,
+    # 4 < ln(100) < 5. Include rounding up to a whole step.
+    assert 3**4 < 100 < Fraction(8, 3)**5
+    assert 2**244 == 4*2**242 < 5*2**243 + 1 < 2**246

@@ -401,3 +401,39 @@ Run **python3 research/frame/check_read.py** for the combined replay.
 [Row 91q in both editions](../../monograph/delivery_ages.tex) gives the
 forward proof. [Row 91r](signed_reserve.md) gives the separate entropy and
 cancellation argument. RESERVOIR-READ still requires independent comparisons.
+
+## Which histories have to use the coins?
+
+[ReadSixtyFour](ReadSixtyFour.lean) checks this at the device boundary.
+It takes two pasts of the same fixed machine. Count back T inputs on both
+and start the comparison there. Feed those common inputs forward in
+chronological order. Linearity gives exactly the half difference used
+in the trace-distance test. The pasts may use different inputs before
+the common stretch.
+
+* For arbitrary allowed inputs, **device** bounds the first passing
+  length by 2^45 at every working width.
+* For the **biased** comparison, only the T common inputs need the
+  spectrum of 64 independent nine-in-ten coins. Their axes can change
+  on every step. A difference above one quarter implies T < 2^26.
+  This is a restriction on that suffix. It would be wrong to put a
+  2^26 ceiling on all inputs of a machine merely because it can accept
+  those coins.
+
+Both results use retention one half. The separate five-wire example
+changes retention and tolerance. It cannot rank five wires against 64.
+
+### Where to check the finite comparisons
+
+| Same 64-wire allowance | Proof | Book | Specification |
+| --- | --- | ---: | ---: |
+| Entropy gives 2^59 | [SignalExample.depth64](SignalExample.lean) | 665–666 | 150 |
+| Four deliveries with their ages give 2^45 | [ReadExample.wires](ReadExample.lean) | 669 | 152 |
+| Biased common deliveries give 2^26 | [ReadBiased.bound](ReadBiased.lean) | 669–670 | 152–153 |
+| Cancellation on eight places | [SignEight](SignEight.lean) | 672 | 155 |
+| Two normalized signs give 2^46 | [SignExample.ceiling](SignExample.lean) | 673–674 | 156 |
+
+The sign argument gives a weaker numerical ceiling than the age
+argument here. It checks a different way of accounting for the two
+surviving parts of a difference. It cannot justify ignoring their
+normalization.

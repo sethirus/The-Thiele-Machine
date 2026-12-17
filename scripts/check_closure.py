@@ -136,7 +136,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "b04ca1f555c609f55120bb8b08fee1e2d95dbcb794dd96e3265dfb00bdbd4b37"
+INVENTORY_DIGEST = "0d371cbf41400b9fb431c311480d78773632c2da97dfd1d3a884ad6e3c854281"
 
 
 @dataclass(frozen=True)
@@ -637,6 +637,20 @@ def replay_mark_one(root: Path) -> str:
     check_mark_proofs(root, (("FirstSplit.v", 6),))
     room_cases(root, "tests/test_one_more_mark.py")
     return "MARK-ONE"
+
+
+def replay_joint_test(root: Path) -> str:
+    subprocess.run([sys.executable, "research/frame/check_joint_floor.py"], cwd=root, check=True)
+    room_cases(root, "tests/test_joint_floor.py", "tests/test_sealed_paper.py")
+    return "JOINT-TEST"
+
+
+def replay_paper_scope(root: Path) -> str:
+    subprocess.run([sys.executable, "-m", "scripts.paper_scope"], cwd=root, check=True)
+    room_cases(root, "tests/test_paper_scope.py", "tests/test_paper_tables.py",
+               "tests/test_threshold_reports.py", "tests/test_sealed_paper.py",
+               "tests/test_paper_clocks.py", "tests/test_joint_floor.py")
+    return "PAPERS"
 
 
 def replay_paper_clocks(root: Path) -> str:
@@ -1516,7 +1530,7 @@ def replay_voting(root: Path) -> str:
 WRITTEN = {
     BOOK: "ec205d30ae895b952d706514cd9a1a4ba9e6f54bccb92b55e4b3a541989ca86c",
     SPEC: "4770b0a0a762c5893c5956c69485d6d02c3ce9153f0de56752560756276f9000",
-    MAP: "9a37a5b55e25a7a04935b80b5a8de427825f074a66409e31bce5a2d0e1d269ae",
+    MAP: "91daf15977507a64bcfe993002199078ed426c05d52654b85b7aaae8541a2d39",
 }
 
 OUTCOME_LABEL = "X:thiele_machine_math_spec:spec:outcome-label"
@@ -3261,9 +3275,9 @@ NOISE_EVIDENCE = {
     "research/frame/CollectiveRate.lean": "5a7941428e4aaa7587fda09561d9d2022086a5eea167e5536c6feee9bc431dfc",
     "research/frame/collective_rate.py": "51d3a592ff5b8c0231e1a407afbd453494228d97320c78d247894deb2104a7ca",
     "research/frame/collective_rate.md": "7ec9b2671a99cf559782684e5607a7a76465be3e2394c95e0cedcf0fc1b7a8d1",
-    "monograph/collective_rate.tex": "c7cc93301b4da8a8585eab62ec2b81170bb7fb624957808015f105f34abf39af",
+    "monograph/collective_rate.tex": "f0bafc9e6a8962f8197d3805e0ca86f6a5c212357ec08b0663b8e2c579cf91f5",
     "tests/test_collective_rate.py": "8dd1f8b7415c44bd7b00bdbadf189bfa1fd58b4f250bbcc4e58d94d28dd8bfdf",
-    "research/frame/check_read.py": "cf35407c00281312fbfa6e362b6c4dd2ea0bf42f914ed24840858c6d59b5c96a",
+    "research/frame/check_read.py": "c666990cbb65118b5c3dbcacdb00369e2a77ce2bd3fbf8b7ee53be41832dfb69",
     **WRITTEN,
     "research/frame/check_signal.py": "75a15a6e21ed97ce771ae88454de428179606d6d4fca4a21a4989021eb6b0607",
     "monograph/noisy_dial.tex": "0b240fac65b1b341388f865310ee83fce5e9d8e992a021e781a2f25a6cec97be",
@@ -3383,7 +3397,7 @@ READ_EVIDENCE = {
     "research/frame/SignBoth.lean": "da80560440ad0e4ff0b398c97273cd3be180c1e15cffd515bd612da7e80509f7",
     "research/frame/SignEight.lean": "facc33492eebd77db2fc5ea86fe33190b314730cf20cf5943511f01a5c7d44e9",
     "monograph/delivery_ages.tex": "e7c36e065ab673029c408ea6d0e27e63c10e64e26cd9d60cc9e124d8e804fe18",
-    "research/frame/backwards_read.md": "088cd3d072045fd422b8d83eb026c1278696e8b959d7d87f619f06084e66baf3",
+    "research/frame/backwards_read.md": "d37f41229cbe980817fb386390821b96fc39359afc25f93115f620cd02eb8f1d",
     "tests/test_read_blocks.py": "7cd9be4bc7323c6d207b4215ce5e924d77a29bc326a32bce9fdb673ee39a487c",
     "tests/test_mixed_delivery.py": "fb0e7a1ba0c6eb6e791ab090c4ecfc16464eb2422a89646cc07e49cb4c4634d1",
     "research/frame/check_mixed.py": "2bc8b2213d4c9a7f7bb0e3fb0119b951642514834cc51f015a56e0b22d985393",
@@ -3412,6 +3426,7 @@ READ_EVIDENCE = {
     "research/frame/ReadExample.lean": "049733bc4f00428a75376478dfa034ea2736e3e90da80be167bd9e939ffda86d",
     "research/frame/ReadDigits.lean": "95985acc0aef1ccbdded225abf84a6530313cca8e5cf83fb413d002b0a4a98ff",
     "research/frame/ReadCoins.lean": "8c24d5a221b581c8b7a497ea79f560040d634cba88891109d0e8b3dde34b8949",
+    "research/frame/ReadSixtyFour.lean": "600556ed374884d799a6b1ce31785937ef152ef64b32298f6f9d333987bf43ac",
     "research/frame/ReadBiased.lean": "e2ae98f31fad87993e9d352ca417ec30f864d84df3de67a729bace5836970fd5",
 }
 
@@ -4453,7 +4468,7 @@ REVIEWS = {
         "cbeab9b6fa9b478bdf97125158b8674f0e6845b367b83b6ae08a850750938dfc",
         {
             **MIRROR_EVIDENCE,
-            "research/frame/synthesis.md": "4028f8469fe0329bfecf15a3cce64f9c06335d2c670ea4dcc941ec094586a8cf",
+            "research/frame/synthesis.md": "0e3cac5b3e793c0788c3f0cf8375eae908a8bfeada03a6d5775e1cd4b35ac82a",
             "tests/test_alarm_schedule.py": "b9fb82342da0d0f02962490540d69b483d1302a544b4a38fd069f4765f2c28d3",
             "research/frame/Alarm.lean": "82ebeebc03f6e3f19ecaf717ae64fd0aba80eabecf09aa08b8586f823faa988a",
             "research/frame/Schedule.lean": "fbea2f74d50ccbff9e22225c271b8ff5f7530c4ddd2a2a755e72c7abcf70f6ea",
@@ -6101,7 +6116,7 @@ REVIEWS = {
             **TREE_BRANCHES,
             "monograph/tree_seven.tex": "b239dc0d41626fe8b5200d35d4951b31821b03b751c98f98918b6da90fa247aa",
             "research/uncomputation/tree-clock.md": "406726f573a5d622d4713d32d6804fe210db02b50bc889cd87e96729b2b068e7",
-            "research/papers/review-map.md": "44166d821374c6729f87b51e9cc3278f56728f967c83e69459dbe7c3cf1df1fc",
+            "research/papers/review-map.md": "08c2ef1a9514fcd6d554d531e2ba0534114452594bac1b93ebfff6921d26cdae",
             "tests/test_tree_meeting.py": "0e156f47e2004609837d15243c4792ff89c306e82f58bc91b70ee3e3a53a8518",
             "tests/test_tree_seven.py": "a97a142267e88d39a9fa99e398b26328d2e2f5bb210e38b8dd553d791537ee4c",
             "tests/test_threshold_reports.py": "dd128ac84e99ae3361e90aae830f611ac2a54fd420db05f56b1f2e228ac0b43f",
@@ -6179,10 +6194,24 @@ REVIEWS = {
             "research/frame/WeakRate.lean": "d9f39c30c540d4540702dfaf0062b11b0b1e9f3912dcd671c68093acf104d47e",
             "research/frame/check_weak_rate.py": "23eaab9a7acfd6718c47cc66fd0e801ab9768d47a3f7e4c24a5bc26683888f77",
             "research/frame/collective_rate.py": "51d3a592ff5b8c0231e1a407afbd453494228d97320c78d247894deb2104a7ca",
-            "research/frame/weak_rate.md": "c9c328f8d75d7bbbcc73e263e1826f0b420a3d5e815ae0914e24aa369bb4aa05",
-            "tests/test_weak_rate.py": "6d72c14b44d13df4b4875305d8fdb32d4878e1bd30c2af1f004bbe597887d00d",
+            "research/frame/weak_rate.md": "b9958b52058b574c0fd6bee8d1aaeab75dab980645cb528bd5f299af4ea18ad0",
+            "tests/test_weak_rate.py": "237cf37d29037caa1855eb70554abadaf775693423db5e0ebfb7c283428b350e",
         },
         BatchReplay("research/frame/check_read.py", "RATE-LIMIT"), requires=("L-91s", "L-91t"),
+    ),
+    "ECHO-FIVE": Review(
+        "c4b94adcbf0f44f1173d2d744dbb7e47b45a3df5d9b1505059ec1581d452c532",
+        {
+            **SIGN_EVIDENCE,
+            "research/frame/FiveWires.lean": "979caa97cdfc2696193767c56bdb4a8512c7856c68282be6ced15278c109d95f",
+            "research/frame/EchoLimits.lean": "03e86de5a109ff8977e21affbfbd581afe72fbf50b6addc3fdef3b1b248bb673",
+            "research/frame/WeakRate.lean": "d9f39c30c540d4540702dfaf0062b11b0b1e9f3912dcd671c68093acf104d47e",
+            "research/frame/check_weak_rate.py": "23eaab9a7acfd6718c47cc66fd0e801ab9768d47a3f7e4c24a5bc26683888f77",
+            "research/frame/collective_rate.py": "51d3a592ff5b8c0231e1a407afbd453494228d97320c78d247894deb2104a7ca",
+            "research/frame/weak_rate.md": "b9958b52058b574c0fd6bee8d1aaeab75dab980645cb528bd5f299af4ea18ad0",
+            "tests/test_weak_rate.py": "237cf37d29037caa1855eb70554abadaf775693423db5e0ebfb7c283428b350e",
+        },
+        BatchReplay("research/frame/check_read.py", "ECHO-FIVE"), requires=("L-91q", "SYNTHESIS"),
     ),
     "MARK-ONE": Review(
         "c49399c157694cb108be6da147af07e208527b1064c8bf330678ae5ae41cc18a",
@@ -6197,11 +6226,179 @@ REVIEWS = {
         },
         replay_mark_one, requires=("MARK-SPLIT",),
     ),
+    "JOINT-TEST": Review(
+        "c91df8227dadeafcc0ccabfdd286cb8ac91dfb9d88429ef7927efd8b9d8f84aa",
+        {
+            **WRITTEN,
+            "research/frame/JointFloor.lean": "a1d36eb109e1446077a63def921bc38afc2359171966c128671e3825a44ed67f",
+            "research/frame/check_joint_floor.py": "1cc026c19fffdb65022c7618810d23953896c8acc2239c08176fae0bc816d1bc",
+            "research/frame/check_two_budgets.py": "2e9511b18426cc23c257dcd50b9fc8cba2262734d39531798395b3426c98707e",
+            "research/papers/sealed_dephasing.tex": "714c13094384bc74e24eb30efb991e22fd4ca33c540ae8b07dc359e3bc0271bc",
+            "tests/test_joint_floor.py": "065af00a12ec56c22b8c79745129fd4ad02b8e0852729af58f0048befeff5ddd",
+            "tests/test_sealed_paper.py": "8d5b203d16af400092c79a181d48ef288bae8c127782455cc7a6c57ac6e58ea3",
+        },
+        replay_joint_test, requires=("MEMORY", PAPER_SITE, PAPER_RESERVE,),
+    ),
+    "PAPERS": Review(
+        "1bd382fc4d6c22ed656c2fd81391cca827ca92c7ab1b4ce5200f15179f4d5f3b",
+        {
+            **WRITTEN,
+            "research/papers/Crosswalk.v": "5f7e0b654408646c056b0ae67c837f711c83df60337f4787cf12786e97bc7080",
+            "research/papers/review-map.md": "08c2ef1a9514fcd6d554d531e2ba0534114452594bac1b93ebfff6921d26cdae",
+            "research/papers/room_time_erasure.tex": "3b3873537526e0a55494d11ba1856dfba906d499559144ff0122c413cef518d2",
+            "research/papers/sealed_dephasing.tex": "714c13094384bc74e24eb30efb991e22fd4ca33c540ae8b07dc359e3bc0271bc",
+            "research/papers/source-check.md": "cd0eeb5c7cf2bef9d4c53047f6f3fecd19a0e50a04ab89cec896ce34fcf96c0d",
+            "scripts/paper_scope.py": "a71a4504e06877f4a607d22cb6c8ebd64c4ddd06a18a3034f5ddd3c278566e00",
+            "tests/test_joint_floor.py": "065af00a12ec56c22b8c79745129fd4ad02b8e0852729af58f0048befeff5ddd",
+            "tests/test_paper_clocks.py": "562315a6b0a1129e6780050e2d7bf83562230e81f25d0db2dd0c21167007d362",
+            "tests/test_paper_scope.py": "d73397b0dd0072a55e6f3feae19001dabcc8f8d57bad3ec223ff7232b9bc7f7b",
+            "tests/test_paper_tables.py": "5a4d6abcf2b553fe2a13a39ee4183bc0b5ae20ec51cc514ac74e1435484bd58e",
+            "tests/test_sealed_paper.py": "8d5b203d16af400092c79a181d48ef288bae8c127782455cc7a6c57ac6e58ea3",
+            "tests/test_threshold_reports.py": "dd128ac84e99ae3361e90aae830f611ac2a54fd420db05f56b1f2e228ac0b43f",
+        },
+        replay_paper_scope, requires=(
+            "JOINT-TEST",
+            "L-91b",
+            "L-92b",
+            "L-92c",
+            "L-T14",
+            "L-T18",
+            "L-T22",
+            "L-T25",
+            "L-T25b",
+            "L-T26",
+            "L-T27",
+            "L-T29",
+            "L-T30",
+            "L-T30b",
+            "L-T30c",
+            "L-T31",
+            "L-T31b",
+            "L-T33",
+            "L-T34",
+            "MEMORY",
+            "PAPER-CLOCKS",
+            "RETURN-44",
+            "RETURN-69",
+            "RETURN-BASE",
+            "SCAN",
+            "T26-FULL",
+            "T35-ROOM",
+            "TREE-ACROSS",
+            "TREE-BRANCHES",
+            "TREE-CARDS",
+            "TREE-ELEVEN",
+            "TREE-FILL",
+            "TREE-MERGE",
+            "TREE-NINE",
+            "TREE-PHOTO",
+            "TREE-PLAN",
+            "TREE-RANKS",
+            "TREE-REACH",
+            "TREE-ROUTES",
+            "TREE-SEVEN",
+            "TREE-SPARE",
+            "TREE-TEN",
+            "TREE-TWELVE",
+            "X:room_time_erasure:spec:cut",
+            "X:room_time_erasure:spec:lone",
+            "X:room_time_erasure:spec:prices",
+            "X:room_time_erasure:spec:recipe",
+            "X:room_time_erasure:spec:timelaw",
+            "X:room_time_erasure:thm:floors",
+            "X:room_time_erasure:thm:thresholds",
+            "X:sealed_dephasing:last-layer",
+            "X:sealed_dephasing:one",
+            "X:sealed_dephasing:theorem",
+            "X:thiele_machine_math_spec:spec:dephasing",
+            "X:thiele_machine_math_spec:spec:dephasing-rate",
+            "X:thiele_machine_math_spec:spec:last-layer",
+            "X:thiele_machine_math_spec:spec:last-penny",
+            "X:thiele_machine_math_spec:spec:last-penny-reading",
+            "X:thiele_machine_math_spec:spec:mixing-clock",
+            "X:thiele_machine_math_spec:spec:mixing-exact",
+            "X:thiele_machine_math_spec:spec:mixing-wall",
+            "X:thiele_machine_math_spec:spec:or-stream",
+            "X:thiele_machine_math_spec:spec:or-stream-reading",
+            "X:thiele_machine_math_spec:spec:reset-wire",
+            "X:thiele_machine_math_spec:spec:tree-poly",
+            "X:thiele_machine_math_spec:spec:wide-room",
+        ),
+    ),
 }
 
 
 # These obligations require distinct evidence in addition to the common reserve.
 RESEARCH_DEPENDENCIES = {
+    "PAPERS": {
+        "JOINT-TEST",
+        "L-91b",
+        "L-92b",
+        "L-92c",
+        "L-T14",
+        "L-T18",
+        "L-T22",
+        "L-T25",
+        "L-T25b",
+        "L-T26",
+        "L-T27",
+        "L-T29",
+        "L-T30",
+        "L-T30b",
+        "L-T30c",
+        "L-T31",
+        "L-T31b",
+        "L-T33",
+        "L-T34",
+        "MEMORY",
+        "PAPER-CLOCKS",
+        "RETURN-44",
+        "RETURN-69",
+        "RETURN-BASE",
+        "SCAN",
+        "T26-FULL",
+        "T35-ROOM",
+        "TREE-ACROSS",
+        "TREE-BRANCHES",
+        "TREE-CARDS",
+        "TREE-ELEVEN",
+        "TREE-FILL",
+        "TREE-MERGE",
+        "TREE-NINE",
+        "TREE-PHOTO",
+        "TREE-PLAN",
+        "TREE-RANKS",
+        "TREE-REACH",
+        "TREE-ROUTES",
+        "TREE-SEVEN",
+        "TREE-SPARE",
+        "TREE-TEN",
+        "TREE-TWELVE",
+        "X:room_time_erasure:spec:cut",
+        "X:room_time_erasure:spec:lone",
+        "X:room_time_erasure:spec:prices",
+        "X:room_time_erasure:spec:recipe",
+        "X:room_time_erasure:spec:timelaw",
+        "X:room_time_erasure:thm:floors",
+        "X:room_time_erasure:thm:thresholds",
+        "X:sealed_dephasing:last-layer",
+        "X:sealed_dephasing:one",
+        "X:sealed_dephasing:theorem",
+        "X:thiele_machine_math_spec:spec:dephasing",
+        "X:thiele_machine_math_spec:spec:dephasing-rate",
+        "X:thiele_machine_math_spec:spec:last-layer",
+        "X:thiele_machine_math_spec:spec:last-penny",
+        "X:thiele_machine_math_spec:spec:last-penny-reading",
+        "X:thiele_machine_math_spec:spec:mixing-clock",
+        "X:thiele_machine_math_spec:spec:mixing-exact",
+        "X:thiele_machine_math_spec:spec:mixing-wall",
+        "X:thiele_machine_math_spec:spec:or-stream",
+        "X:thiele_machine_math_spec:spec:or-stream-reading",
+        "X:thiele_machine_math_spec:spec:reset-wire",
+        "X:thiele_machine_math_spec:spec:tree-poly",
+        "X:thiele_machine_math_spec:spec:wide-room",
+    },
+    "ECHO-FIVE": {"L-91q", "SYNTHESIS"},
     "MARK-ONE": {"MARK-SPLIT",},
     "PRICE": {"RELIANCE"},
     "RATE-LIMIT": {"L-91s", "L-91t"},
@@ -6379,9 +6576,9 @@ TREE_JOBS = {"tree-9": "TREE-NINE", "tree-10": "TREE-TEN",
              "tree-thresholds": PAPER_THRESHOLDS, "tree-marks": "MARK-CLOCK",
              "tree-meeting": "TREE-MEETING"}
 # Keep the entire shared Lean rebuild in one process. It reports all
-# eight obligations together and cannot grant a closure verdict.
+# nine obligations together and cannot grant a closure verdict.
 RESERVOIR_JOB = ("L-91o", "RESERVOIR-LIMIT", "L-91p", "L-91q", "L-91r",
-                 "L-91s", "L-91t", "RATE-LIMIT")
+                 "L-91s", "L-91t", "RATE-LIMIT", "ECHO-FIVE")
 PARTITIONS = ("five", "book", "reservoir", *TREE_JOBS)
 
 

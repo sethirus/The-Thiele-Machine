@@ -2052,7 +2052,8 @@ def test_reservoir_job_keeps_the_shared_proof_replay_together():
                   if isinstance(review.replay, gate.BatchReplay)
                   and review.replay.script == "research/frame/check_read.py")
     assert group == gate.RESERVOIR_JOB
-    assert len(group) == 8
+    assert len(group) == 9
+    assert "ECHO-FIVE" in group
     for missing in group:
         reviews = dict(gate.REVIEWS)
         del reviews[missing]

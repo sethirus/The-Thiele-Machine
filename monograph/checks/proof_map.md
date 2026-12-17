@@ -1,5 +1,9 @@
 # Proof map
 
+[JOINT-TEST](../../research/frame/JointFloor.lean) proves the exact joint comparison and reserve in §5 of the sealed memory paper. Row 91b supplies the single-pair setting. Separate scores for individual pairs cannot replace a joint score.
+
+[ECHO-FIVE](../collective_rate.tex) applies the block bound of 91q at five incoming wires. [FiveWires.device](../../research/frame/FiveWires.lean) checks the physical histories and all working widths. [The separate arithmetic](../../tests/test_weak_rate.py) checks the sixteen terms. [The comparison](../../research/frame/weak_rate.md#what-does-this-change-for-five-incoming-wires) identifies page S9 of the December draft and keeps the exact finite optimum open.
+
 [BINARY-CHAIN](../binary_chain.tex) uses [BinaryChain](../../research/uncomputation/algebraic/chains/BinaryChain.lean). Theorems one_impossible, computes, uniform, bits and subexp cover the obstruction, each starting pair, whole tables and individual entries. [The gate tests](../../tests/test_chain_blocks.py) check the clock and both orientations.
 
 [TREE-CALLS](../tree_calls.tex) has a separate [Lean proof](../../research/uncomputation/algebraic/Calls.lean). Theorems lower and fork apply to permutation programs on the conjunction restriction. Theorems weighted, whole and attain count complete child calls. Theorem restore handles every table and starting triple. The tests in [test_tree_calls.py](../../tests/test_tree_calls.py) compare the generator with that construction. For Boolean target updates on three bits, [the separate permutation search](../../research/uncomputation/algebraic/three_reads.md) proves the stronger lower bound 4n − 4. The unrestricted whole-tree optimum remains open.

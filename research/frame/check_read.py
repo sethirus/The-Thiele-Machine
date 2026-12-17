@@ -86,6 +86,7 @@ COLLECTIVE = {
 }
 # The weak-noise result uses both device rates, never conversely.
 LIMITS = {
+    "ReadSixtyFour": ("transfer", "device", "biased"),
     "FiveWires": ("tolerance", "limit", "histories", "device"),
     "WeakRate": ("bounds", "weak"),
     "EchoLimits": ("both", "strict", "unbounded"),
@@ -141,6 +142,7 @@ def main():
     subprocess.run([sys.executable, "-m", "pytest", "-q", "--strict-backends",
                     "--require-passes", "tests/test_weak_rate.py"], cwd=root, check=True)
     print("RATE-LIMIT")
+    print("ECHO-FIVE")
     for key in ("L-91o", "RESERVOIR-LIMIT", "L-91p", "L-91q", "L-91r", "L-91s", "L-91t"):
         print(key)
 

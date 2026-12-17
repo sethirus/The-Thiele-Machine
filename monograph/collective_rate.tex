@@ -1,3 +1,29 @@
+\paragraph{What if I can only afford five wires a day?}
+On page S9 of their December draft, Baumann, Stein and Linnhoff-Popien
+try five fresh wires, $q=9/10$ and $\varepsilon=1/100$. They put
+the ceiling at about $2^{245}$ days. How much can we take off by
+keeping track of the dates?
+
+Send the same mail to both boxes for $2^{95}$ days. Suppose you
+can still tell their earlier mail apart by more than the allowed
+amount. That's $J=2^{91}$ blocks of sixteen days. Use the dated
+sheets of 91q with $p=1/18$, $a=81/100$ and
+$b_j=a^j/(1-p-a^j)$. Allow five bits each morning and
+$5\cdot 2a/(1-a)=810/19$ bits for what the box brings into
+\emph{each} block. The two accounts give
+\[
+ 91=\log_2 J\le \log_2 100+18+5\sum_{j=1}^{16}b_j
+       +b_{16}\left(\frac{810}{19}+2\log_2 200\right).
+\]
+Now $100^3<2^{20}$. Put $20/3$ for $\log_2 100$ and $23/3$ for
+$\log_2 200$. The sum with its factor of five and the last term
+together come to less than 66. We'd need $91<20/3+18+66<91$.
+
+So $W\le 2^{95}$ however wide you make the box. There's still a
+long way from there to the example on that same page which lasts
+at least a million days. We brought down the ceiling. We haven't
+found the last day.
+
 \clearpage
 \subsection{How high can the box get?}
 

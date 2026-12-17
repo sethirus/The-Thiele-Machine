@@ -1,12 +1,45 @@
 # What would the next calculation gain?
 
-**December 16, under review.** The [collective-memory comparison](collective_rate.md)
-pairs the upper coefficient in 91q with the construction in the authors'
-December working draft. Their open question concerns the optimal rate at
-weak noise. The proposed equality holds at each fixed positive noise
-strength. The second proof specifies the size of a sufficient box. It
-requires the full comparison, independent review and verification of the
-connection to the shared theorem before it could discharge BREAKTHROUGH.
+## Where does the definition earn its keep?
+
+[The two desks](../../monograph/button_room.tex) make the same promises
+on their lids. A permitted start can reach a higher reading. If every
+press preserves distinctions and uses fixed wiring, a finite set of
+reachable whole states cannot stop growing during the promised time.
+Otherwise each button would permute that set. Running a raising word
+around its cycle would bring a strictly higher reading back down.
+This is where the Thiele machine's rising run and monotonicity enter.
+With d starts we therefore need at least d + T whole states by press T.
+
+Which desk can I afford? The reading and its price leave that question
+open. Keep the whole internal state, count the predecessors for each
+button and [wire up the matching construction](button_room.md).
+The two outside memories need 1 + 2T and 2^(T+1) − 1 settings. With
+21 settings the first desk can promise ten presses and the second
+three. Claim 92d gives both the obstruction and a way to build the desk.
+
+## What travels between problems?
+
+[The alarm and the sealed pair](#the-bell-and-the-box) use one theorem
+about two quantities. Spending more room today can reduce the risk of
+losing a distinction. Add up the room spent and the loss the final
+test can tolerate. At fixed noise and accuracy the two restrictions
+together give order n/ln n steps in both jobs. The proof also gives
+one schedule that achieves that order in both.
+
+[The fresh-wire problem](collective_rate.md#which-shared-theorem-is-doing-the-work)
+uses that theorem a third time. Each step now spans several deliveries.
+An older delivery helps less. Counting the ages separately gives
+[a ceiling of 2^95 steps](weak_rate.md#what-does-this-change-for-five-incoming-wires)
+where the December draft estimated about 2^245. The same argument at
+growing input width gives an upper rate matching the draft authors'
+construction. The [exact question and comparison](weak_rate.md) are
+under independent review requirements in ADVANCE. Each application
+must derive its own loss inequality from the allowed operations.
+The instruction toll alone specifies neither a noise channel nor a
+temperature.
+
+## What can we safely leave out?
 
 I give you a photograph of the board. You hand me a slip with just a
 few numbers. I throw the photograph away. Tomorrow someone asks whether

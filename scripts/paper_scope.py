@@ -1,4 +1,10 @@
 """Check the paper crosswalk against the live inventory, including prose and tables."""
+import re
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+
 from scripts import check_closure as gate
 
 SEALED = "research/papers/sealed_dephasing.tex"
@@ -70,8 +76,71 @@ def check(text, inventory, reviews):
     return missing
 
 
+# Zero-based passage within its paper and the review responsible for
+# each displayed table in source order. The numerical replay is separate.
+TABLES = {
+    SEALED: ((6, MEMORY+"last-layer"),),
+    ROOM: ((2, "L-T30b"), (4, "L-T22"), (6, "PAPER-CLOCKS"),
+           (8, PAPER+"thm:thresholds"), (9, "TREE-ROUTES"), (9, "TREE-TEN"),
+           (13, "SCAN"), (2, "L-T30b"), (4, "T26-FULL"), (4, "L-T26")),
+}
+
+
+def instance(inventory, reviews):
+    """Number review IDs injectively. Read the actual plan from the gate."""
+    plan = reviews["PAPERS"].requires
+    index = {key: i for i, key in enumerate(sorted(dependencies() | set(plan)))}
+
+    def ids(keys):
+        return "[" + ";".join(str(index[key]) for key in keys) + "]"
+
+    rows = []
+    entries = []
+    for source, passages in ((SEALED, SEALED_ROWS), (ROOM, PRICE_ROWS)):
+        start = len(rows)
+        anchors = [k for k, r in reviews.items() if k in index and source in r.files]
+        for keys in passages.values():
+            rows.append(f"({ids(keys)}, {ids(anchors)})")
+        for key, item in inventory.items():
+            if item.source == source:
+                hits = [n for n, keys in enumerate(passages.values()) if key in keys]
+                if not hits:
+                    raise ValueError(f"Missing paper review {key}")
+                entries.extend(f"({start+n},{index[key]})" for n in hits)
+        tables = re.findall(r"\\begin\{(?:array|tabular)\}", (gate.ROOT / source).read_text())
+        if len(tables) != len(TABLES[source]):
+            raise ValueError(f"Unmapped display in {source}")
+        for n, key in TABLES[source]:
+            if not 0 <= n < len(passages):
+                raise ValueError(f"Unknown passage {source} {n}")
+            entries.append(f"({start+n},{index[key]})")
+    return f"""From Coq Require Import List.
+Require Import Crosswalk.
+Import ListNotations.
+Definition rows : list passage := [{';'.join(rows)}].
+Definition entries : list (nat * nat) := [{';'.join(entries)}].
+Definition plan : list nat := {ids(plan)}.
+Theorem both_papers : reviewed rows entries plan.
+Proof. apply least_plan; vm_compute; reflexivity. Qed.
+Print Assumptions both_papers.
+"""
+
+
+def replay(source):
+    with tempfile.TemporaryDirectory(prefix="paper-reviews-") as tmp:
+        shutil.copyfile(gate.ROOT / "research/papers/Crosswalk.v", Path(tmp) / "Crosswalk.v")
+        (Path(tmp) / "Papers.v").write_text(source)
+        for name in ("Crosswalk", "Papers"):
+            out = subprocess.check_output(["coqc", name+".v"], cwd=tmp, text=True)
+            if out.splitlines() != ["Closed under the global context"]:
+                raise ValueError(f"Unexpected assumptions for {name}: {out}")
+        subprocess.run(["coqchk", "-silent", "-bytecode-compiler", "yes", "Crosswalk", "Papers"], cwd=tmp, check=True)
+
+
 if __name__ == "__main__":
-    gaps = check((gate.ROOT / GUIDE).read_text(), gate.inventory(gate.ROOT), gate.REVIEWS)
+    inventory = gate.inventory(gate.ROOT)
+    gaps = check((gate.ROOT / GUIDE).read_text(), inventory, gate.REVIEWS)
     if gaps:
         raise SystemExit("Awaiting reviews for " + ", ".join(sorted(gaps)))
-    print("Every crosswalk passage has registered checks. Replays are required separately.")
+    replay(instance(inventory, gate.REVIEWS))
+    print("Coq checked the direct review plan for both papers. Replay each dependency separately.")

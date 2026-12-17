@@ -6,6 +6,15 @@ The ID in each row identifies the replay in scripts/check_closure.py.
 Run the numerical cross-check with
 `python -m pytest -q tests/test_paper_tables.py tests/test_threshold_reports.py tests/test_sealed_paper.py`.
 The table tests read both TeX sources and count all eleven displayed arrays and tables.
+Run `python -m scripts.paper_scope` for the [Coq coverage proof](Crosswalk.v).
+The checker maps each named and printed paper obligation and each display
+to a passage and review. It reads the scheduled dependencies from PAPERS.
+For these 21 passages Coq checks that all 66 direct dependencies are
+scheduled, each passage has a check bound to its paper, and every plan
+meeting these same requirements includes all 66. Additional prerequisites
+are enforced separately. This proof takes the human assignments below
+as input. Read the mapped statements to judge those assignments.
+
 The table below separates the formal dependencies from the additional paper claims.
 
 ## Sealed quantum memory
@@ -16,7 +25,7 @@ The table below separates the formal dependencies from the additional paper clai
 | §3 | App. H, dephasing | L-91b. Commuting pinchings and data processing on the untouched sites. Correlated flips invalidate the product argument. |
 | §4, first theorem | App. H, dephasing | X:sealed_dephasing:theorem. The Bell score is the pass probability. Full pinching excludes positive time above 1/2. |
 | §4, last-layer | App. H, last-layer | X:sealed_dephasing:last-layer. Retain the final coherence before dividing. Requires at least one layer. |
-| §5, several pairs | App. H, dephasing | JOINT-TEST, L-91b, X:sealed_dephasing:last-layer. Across the reference cut, squared overlap of a product with the maximally entangled vector is at most 1/d by Cauchy–Schwarz. Mixtures preserve the bound. Binary relative entropy decreases in its second argument up to F. Substitute 1/d for F above 1/d, then use the staircase. The printed binary floor retains the NO term for every k. The weaker kF−h(F) estimate in the mathematical edition alone does not establish this row. |
+| §5, several pairs | App. H, dephasing | JOINT-TEST, L-91b, X:sealed_dephasing:last-layer. Across the reference cut, squared overlap of a product with the maximally entangled vector is at most 1/d by Cauchy–Schwarz. Mixtures preserve the bound. Binary relative entropy decreases in its second argument up to F. Substitute 1/d for F above 1/d, then use the staircase. [JointFloor.paper](../frame/JointFloor.lean) treats zero duration separately. [JointFloor.reserve](../frame/JointFloor.lean) carries the exact comparison through the last layer. The printed binary floor retains the NO term for every k. The weaker kF−h(F) estimate in the mathematical edition alone does not establish this row. |
 | §5, resets and added wires | Ch. 21, App. H, dephasing-rate | L-91b, reset-wire. Subadditivity limits the entropy removed by discarding one qubit to one bit. An added wire increases capacity by one. Count each supply once. |
 | §6, numerical table | App. H and last-layer | Both §4 rows. Decimal recomputation in test_paper_tables uses full precision before flooring both columns. |
 
