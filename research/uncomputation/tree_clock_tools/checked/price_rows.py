@@ -124,7 +124,7 @@ def read_graph(cards):
     return graph
 
 
-def replay(stock, cards, rows):
+def check_exports(stock, cards, rows):
     from hashlib import sha256
 
     digests = {
@@ -140,6 +140,10 @@ def replay(stock, cards, rows):
                 h.update(chunk)
         if h.hexdigest() != expected:
             raise ValueError(f"Wrong export for stock {stock} at {path}")
+
+
+def replay(stock, cards, rows):
+    check_exports(stock, cards, rows)
     with cards.open("rb") as src:
         graph = read_graph(src)
     with rows.open() as src:

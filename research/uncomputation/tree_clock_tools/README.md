@@ -1226,6 +1226,8 @@ at a time. Use the exports above, keeping the temporary directory.
 ```sh
 python3 checked/price_rows.py 11 "$d/cards11" "$d/rows11"
 python3 checked/price_rows.py 12 "$d/cards" checked/raises12.txt
+python3 checked/finish_rows.py 11 "$d/cards11" "$d/rows11"
+python3 checked/finish_rows.py 12 "$d/cards" checked/raises12.txt
 python3 checked/check_addresses.py
 python3 checked/check_addresses.py --eleven "$d/rows11"
 ```
@@ -1256,6 +1258,30 @@ proofs for the very same price table. The result is
 suffice applies to any height. The controls include a price one too
 high, a nonzero start and a price that works only in the wrong stage.
 The full numerical replay of the menu remains open.
+
+[The independent endpoint check](checked/finish_rows.py) starts
+with bare and covered leaves. At each fork it pairs the child trees
+in every possible split of the load, keeping only one order for
+equal loads. It looks up each pair in the exported grids. At height
+five it requires a covered root. All candidates used by these price
+rows have addresses. At load three there are 45 distinct shapes
+after removing repetitions from the 65 candidates above.
+
+For each schedule and shape take the larger of its graph price
+and the stage-zero correction on that particular shape. The
+minimum over finishes matched the requested price in every row.
+
+| Places | Price rows | Finishes across rows | Rows needing a correction at the finish | Finishes needing one |
+|---|---:|---:|---:|---:|
+| 11 | 84 | 315,902 | 66 | 784 |
+| 12 | 72 | 331,792 | 40 | 40 |
+
+For example, under 9, 9, 9 one of the 45 shapes has a graph price
+below 197. Omitting its correction loses the quoted bound. A price
+at the endpoint is a lower-bound certificate only after checking
+the start and every permitted move as well. Matching the minimum
+here does not supply a walk attaining it. This replay checks the
+exported data separately from the numerical kernel replay.
 
 The independent calculation uses a priority queue at each change of
 supply. It seeds the next queue with all previous distances allowed

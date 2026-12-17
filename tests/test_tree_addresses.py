@@ -56,3 +56,50 @@ def test_price_proof_is_bound_to_the_requested_schedule(tmp_path):
         check_addresses.replay(tmp_path, None, ["D999"])
     with pytest.raises(ValueError, match="Repeated"):
         check_addresses.replay(tmp_path, tmp_path / "rows", ["D999", "D999"])
+
+
+def test_finishes_match_numbered_boards_and_reject_bad_grids():
+    from io import BytesIO
+    from struct import pack
+    import pytest
+    from research.uncomputation.tree_clock_tools.checked.finish_rows import finishes
+
+    def level(rows):
+        return pack("=I", len(rows)) + b"".join(pack("=IIII", *r) for r in rows)
+
+    # Give every ordered pair its own row, sharing only under child exchange.
+    def grid(size):
+        return level([(b, i, j, 1 + b * size**2 + (min(i, j)-1)*size + max(i, j)-1)
+                      for b in (0, 1) for i in range(1, size+1) for j in range(1, size+1)])
+
+    def numbered(mask, i=0):
+        b = (mask >> i) & 1
+        if i >= 3:
+            return (b,)
+        return b, *sorted((numbered(mask, 2*i+1), numbered(mask, 2*i+2)))
+
+    groups = finishes(BytesIO(grid(2) + grid(8)), 2, 7)
+    for count, group in enumerate(groups):
+        labelled = {numbered(mask) for mask in range(1, 128, 2) if mask.bit_count() == count}
+        assert {t for t, _ in group} == labelled
+        assert len(group) == len(labelled)
+        assert all(i > 0 for _, i in group)
+    with pytest.raises(ValueError, match="Conflicting"):
+        finishes(BytesIO(level([(1, 1, 2, 4), (1, 2, 1, 5)])), 1, 3)
+    with pytest.raises(ValueError, match="Truncated"):
+        finishes(BytesIO(grid(2)[:-1]), 1, 3)
+
+
+def test_finish_needs_the_right_board_even_at_one_address():
+    import pytest
+    from research.uncomputation.tree_clock_tools.checked.finish_rows import endpoint
+
+    # A correction on just one board cannot raise another board at the same address.
+    group = [("left", 2), ("right", 2)]
+    assert endpoint(group, {2: 8}, {"left": 10, "right": 11}, 10) == 2
+    for changes in ({}, {"left": 10}, {"left": 11, "right": 12}):
+        with pytest.raises(ValueError, match="Wrong endpoint"):
+            endpoint(group, {2: 8}, changes, 10)
+    for missing in ([], [("left", 0)]):
+        with pytest.raises(ValueError, match="Missing finish"):
+            endpoint(missing, {2: 10}, {}, 10)
