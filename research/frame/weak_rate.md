@@ -65,9 +65,40 @@ a fixed tolerance strictly between zero and one. Both optima converge
 to the same series, even when working width is restricted to the
 smallest odd number at least k². Only then let x decrease to zero.
 The leading growth of each limiting coefficient is ln(1/x)/x.
-The earlier upper coefficient a/x² divided by this optimum tends to infinity. The comparison concerns the exponential
-rate in k. It gives no finite-k lifetime by itself and says nothing
-about letting q depend on k.
+What choice does the sharper ceiling rule out? Suppose q = 0.9. Could
+a different arrangement, perhaps entangling more working wires, reach
+a limiting rate of 15? Equation (3) of the December draft allows a
+rate that high. The proposed upper bound excludes it. The construction
+in that draft already gave the lower rate. The advance under review
+is ruling out **every** higher rate under the same supply rules.
+
+## How much room did the earlier bound leave?
+
+[EchoLimits.strict](EchoLimits.lean) compares the two optimal rates
+with the coefficient from equation (3) for every 0 < x < 1. For the
+j-th term replace 1−aʲ by 1−a in the denominator. This increases the
+second term strictly, decreases none and gives the geometric sum
+a/x². [EchoLimits.unbounded](EchoLimits.lean) shows why no fixed factor
+describes the difference throughout the weak noise range. With R
+either limiting rate, write
+
+    (a/x²) / R = [a / (x R / (−ln x))] · 1 / [x (−ln x)].
+
+The first bracket tends to one. The second denominator tends to zero
+from above. Both comparisons concern the exponential rate in k. They
+give no finite-k lifetime by themselves and do not let q depend on k.
+
+| Retention q | Earlier upper coefficient | Optimal coefficient | Earlier divided by optimal |
+|---|---:|---:|---:|
+| 0.50 | 0.444–0.445 | 0.421–0.422 | 1.05–1.06 |
+| 0.90 | 22.43–22.44 | 10.37–10.38 | 2.16–2.17 |
+| 0.99 | 2474–2475 | 223–224 | 11.08–11.09 |
+| 0.999 | 249749–249750 | 3389–3400 | 73.4–73.7 |
+
+The [rational checks](../../tests/test_weak_rate.py) enclose each
+column using 1,024 terms and a geometric bound on the omitted tail.
+The last column compares two ceilings on what any device can achieve.
+It gives no speedup for a particular device.
 
 The Lean replay checks that the proof uses both sides of the optimum,
 the device construction and the shared inequality

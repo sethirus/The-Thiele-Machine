@@ -108,14 +108,31 @@ def test_repinning_cannot_erase_previous_obligations():
     # the advertised size so a newline in the text cannot end a record.
     with subprocess.Popen(["git", "cat-file", "--batch"], cwd=gate.ROOT,
                           stdin=subprocess.PIPE, stdout=subprocess.PIPE) as batch:
-        def blob_text(name):
+        def read_object(name, expected):
             batch.stdin.write((name + "\n").encode())
             batch.stdin.flush()
             _, kind, size = batch.stdout.readline().split()
-            assert kind == b"blob", name
+            assert kind == expected, name
             content = batch.stdout.read(int(size))
             assert len(content) == int(size) and batch.stdout.read(1) == b"\n"
-            return content.decode()
+            return content
+
+        def blob_text(name):
+            return read_object(name, b"blob").decode()
+
+        def tex_blobs(rev, directory):
+            # Use the same batch for directory listings. Each Git tree entry
+            # is mode, space, name, NUL, raw object ID (SHA-1 or SHA-256).
+            tree = read_object(f"{rev}:{directory}", b"tree")
+            width = len(rev) // 2
+            start = 0
+            while start < len(tree):
+                end = tree.index(b"\0", start)
+                _, name = tree[start:end].split(b" ", 1)
+                start = end + 1 + width
+                assert start <= len(tree), (rev, directory)
+                if name.endswith(b".tex"):
+                    yield f"{directory}/{os.fsdecode(name)}", tree[end+1:start].hex()
 
         examined = set()
         for rev in revisions.splitlines():
@@ -140,15 +157,11 @@ def test_repinning_cannot_erase_previous_obligations():
                 if re.search(r"\b(shown|proved here|draft proof)\b", cells[4], re.I):
                     assert current[key].track == "Proof", f"Math demoted since {rev}: {key}"
             # Most statement files stay unchanged across editions. Read each blob once.
-            sources = git("ls-tree", rev, "monograph/", "research/papers/")
-            for entry in sources.splitlines():
-                meta, path = entry.split("\t", 1)
-                if not path.endswith(".tex") or path.rsplit("/", 1)[0] not in ("monograph", "research/papers"):
-                    continue
-                blob = meta.split()[-1]
-                if (path, blob) not in examined:
-                    prior.update(gate.statements(path, blob_text(blob)))
-                    examined.add((path, blob))
+            for directory in ("monograph", "research/papers"):
+                for path, blob in tex_blobs(rev, directory):
+                    if (path, blob) not in examined:
+                        prior.update(gate.statements(path, blob_text(blob)))
+                        examined.add((path, blob))
             assert prior <= current.keys(), f"Obligations lost from {rev}: {prior - current.keys()}"
     assert batch.returncode == 0
 
@@ -235,6 +248,21 @@ def test_lid_example_cannot_substitute_for_lossless_proof():
     review = gate.REVIEWS["L-92a"]
     with pytest.raises(ValueError, match="prerequisite"):
         gate.validate(gate.ROOT, gate.inventory(gate.ROOT), {"L-92a": review})
+
+
+def test_untitled_remarks_use_the_last_preceding_label():
+    sample = r"""
+    \begin{remark}Opening.\end{remark}
+    \label{old}\label{near}
+    \begin{remark}First.\end{remark}
+    \begin{theorem}\label{result}Second.\end{theorem}
+    \begin{remark}Third.\end{remark}
+    \label{later}
+    """
+    assert list(gate.statements("example.tex", sample)) == [
+        "X:example:remark-after-start", "X:example:remark-after-near",
+        "X:example:result", "X:example:remark-after-result",
+    ]
 
 
 def test_claims_in_examples_and_remarks_get_their_own_reviews():

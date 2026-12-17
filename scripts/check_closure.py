@@ -37,6 +37,11 @@ STATEMENT = re.compile(
 
 def statements(path: str, text: str) -> dict[str, Obligation]:
     blocks = {}
+    # Unnamed remarks inherit the last complete label in their prefix.
+    # Reuse the scan as the prefix grows across a long edition.
+    labels = re.finditer(r"\\label\{([^}]+)\}", text)
+    pending = next(labels, None)
+    anchor = "start"
     for match in STATEMENT.finditer(text):
         kind, body = match.groups()
         label = re.search(r"\\label\{([^}]+)\}", body)
@@ -46,8 +51,10 @@ def statements(path: str, text: str) -> dict[str, Obligation]:
         elif title:
             name = re.sub("[^a-z0-9]+", "-", title[1].lower()).strip("-")
         elif kind == "remark":
-            anchors = re.findall(r"\\label\{([^}]+)\}", text[:match.start()])
-            name = "remark-after-" + (anchors[-1] if anchors else "start")
+            while pending is not None and pending.end() <= match.start():
+                anchor = pending[1]
+                pending = next(labels, None)
+            name = "remark-after-" + anchor
         else:
             name = kind
         key = f"X:{Path(path).stem}:{name}"
@@ -3256,7 +3263,7 @@ NOISE_EVIDENCE = {
     "research/frame/collective_rate.md": "7ec9b2671a99cf559782684e5607a7a76465be3e2394c95e0cedcf0fc1b7a8d1",
     "monograph/collective_rate.tex": "c7cc93301b4da8a8585eab62ec2b81170bb7fb624957808015f105f34abf39af",
     "tests/test_collective_rate.py": "8dd1f8b7415c44bd7b00bdbadf189bfa1fd58b4f250bbcc4e58d94d28dd8bfdf",
-    "research/frame/check_read.py": "b4403b99483d631220134a456cde625754a64daa3b5e54b796f6f2bbee769187",
+    "research/frame/check_read.py": "f655b66fb83470d59e4702a465052941682b4191966cbe2b978c27565e112562",
     **WRITTEN,
     "research/frame/check_signal.py": "75a15a6e21ed97ce771ae88454de428179606d6d4fca4a21a4989021eb6b0607",
     "monograph/noisy_dial.tex": "0b240fac65b1b341388f865310ee83fce5e9d8e992a021e781a2f25a6cec97be",
@@ -6164,12 +6171,12 @@ REVIEWS = {
         "b5c1fce45740cdf5f55e7d43d0158769ba6a707ab688cc052d33cc09f328aabf",
         {
             **SIGN_EVIDENCE,
-            "research/frame/EchoLimits.lean": "ec87b8e131c59f112e52f9a2416b8f4e795f2235c8f15bb57e46a06c48ed39c8",
+            "research/frame/EchoLimits.lean": "03e86de5a109ff8977e21affbfbd581afe72fbf50b6addc3fdef3b1b248bb673",
             "research/frame/WeakRate.lean": "d9f39c30c540d4540702dfaf0062b11b0b1e9f3912dcd671c68093acf104d47e",
             "research/frame/check_weak_rate.py": "741581d14e2d34b6cb76538911ea457053a64c94cc1a5373a2a085f3fdadf474",
             "research/frame/collective_rate.py": "51d3a592ff5b8c0231e1a407afbd453494228d97320c78d247894deb2104a7ca",
-            "research/frame/weak_rate.md": "1a6016382be45eaaf4997319371e8244c2a89e4d579fefd64b39f7025dbfc16d",
-            "tests/test_weak_rate.py": "9feae7e104f8de752c54fe47ef3ed4cda3159d0925bd4d12875c0b6b4e09fc87",
+            "research/frame/weak_rate.md": "c84a9bd856709bb3fa6444a994d16668eba86c98f086242aa2b14bb5a93036fc",
+            "tests/test_weak_rate.py": "21b41075b7c6710953434f065b702bfdc429128850a20029a71d4dc2818ddfcb",
         },
         BatchReplay("research/frame/check_read.py", "RATE-LIMIT"), requires=("L-91s", "L-91t"),
     ),

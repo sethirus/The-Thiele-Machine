@@ -51,6 +51,11 @@ is ln(1/x)/x. First take the input width to infinity at fixed noise.
 [EchoLimits.both](../research/frame/EchoLimits.lean) now verifies this
 order of limits for both optimal depth functions. The proof depends
 on the shared budget inequality and the explicit encoding.
+The strict comparison with the earlier upper coefficient holds at
+every fixed retention between zero and one. Lean also checks that
+its ratio to either optimum grows without bound as noise weakens.
+[Rational intervals](../research/frame/weak_rate.md#how-much-room-did-the-earlier-bound-leave)
+compare four choices of retention. ADVANCE still needs independent review.
 The authors explicitly ask about equality with this series on supplement
 page S9 of their December draft. The question and the comparison on
 page 2 were located in the pinned PDF on December 17.
@@ -218,6 +223,18 @@ This review does not establish reliance on a particular entry.
 
 
 ## Additional checks on the remaining work
+
+* **COVERAGE.** At `30eab12` the history check ran past the 15-second
+  deadline under concurrent proof compilation. Scanning labels once
+  and reading the two source trees through the existing Git batch
+  preserved the checks for all 182 register revisions. For comparison,
+  record the sorted `prior` IDs by revision immediately before their
+  subset test and serialize with Python `json.dumps(rows, sort_keys=True)`.
+  Both scans gave SHA-256
+  `64fe566416afd40651f6217f5751333ddf1890a408b2842b7410a1f694aa9d8b`.
+  Run `python -m pytest -q tests/test_closure.py -k repinning` on later
+  editions. The history advances, so the digest will change.
+
 
 * **TREE-SLOT.** At `3b7df37` the sixteen-place lower search with ten
   peaks still gives 509 against the 511-move play. To repeat the trial

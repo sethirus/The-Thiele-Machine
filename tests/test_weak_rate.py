@@ -51,6 +51,21 @@ def test_logarithmic_bounds():
             assert x * hi.numerator / hi.denominator < (1-x) * (1-x.ln())
 
 
+def test_comparison_table():
+    # Check the actual displayed decimal endpoints without rounding to floats.
+    rows = [line.strip("|").split("|") for line in (HERE / "weak_rate.md").read_text().splitlines()
+            if line.startswith("| 0.")]
+    assert [row[0].strip() for row in rows] == ["0.50", "0.90", "0.99", "0.999"]
+    for q, old, optimal, ratio in rows:
+        a = Fraction(q) ** 2
+        previous = a / (1 - a)**2
+        lo, hi = enclosure(a, 1024)
+        for printed, lower, upper in ((old, previous, previous), (optimal, lo, hi),
+                                      (ratio, previous / hi, previous / lo)):
+            left, right = map(Fraction, printed.strip().split("–"))
+            assert left < lower <= upper < right
+
+
 def test_replay_rejects_bad_source_and_incomplete_reports():
     with pytest.raises(ValueError, match="Different December"):
         check.check_question(b"another revision")
@@ -76,8 +91,10 @@ def test_device_limits_in_full_replay():
     assert isinstance(proof.replay, BatchReplay)
     with pytest.raises(ValueError, match="RATE-LIMIT"):
         proof.replay(gate.ROOT, {"research/frame/check_read.py": {"L-91s", "L-91t"}})
-    report = "'EchoLimits.both' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    report = "\n".join(f"'{module}' depends on axioms: [propext, Classical.choice, Quot.sound]"
+                       for module in ("EchoLimits.both", "EchoLimits.strict", "EchoLimits.unbounded"))
     replay.verify("EchoLimits", report)
-    for bad in ("", report.replace("both", "weak"), report.replace("Quot.sound", "sorryAx")):
+    for bad in ("", *report.splitlines(), "\n".join(report.splitlines()[:-1]),
+                report.replace("both", "weak"), report.replace("Quot.sound", "sorryAx")):
         with pytest.raises(ValueError):
             replay.verify("EchoLimits", bad)

@@ -87,7 +87,7 @@ COLLECTIVE = {
 # The weak-noise result uses both device rates, never conversely.
 LIMITS = {
     "WeakRate": ("bounds", "weak"),
-    "EchoLimits": ("both",),
+    "EchoLimits": ("both", "strict", "unbounded"),
 }
 READ = {**AGE, **SIGNS, **COLLECTIVE, **LIMITS}
 DEPENDENCIES = (*check_noise.REPORTS, *check_signal.BASE, *check_signal.SIGNAL)
