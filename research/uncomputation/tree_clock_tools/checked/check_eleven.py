@@ -39,7 +39,7 @@ def main():
         work = Path(directory)
         tables(work)
         for name, reports in (
-            (FLOORS.stem, 8), ("TreeView", 2), ("Fold", 2), ("Fast", 17),
+            (FLOORS.stem, 8), ("TreeView", 2), ("Fold", 2), ("GridCode", 1), ("Fast", 17),
             ("Crossing", 1), ("Quick", 1), ("Join", 1), ("Fork", 1), ("Eleven", 1),
         ):
             compile_module(work, name, reports)
@@ -48,7 +48,7 @@ def main():
                     for i in range(PARTS[11])]
             for job in jobs:
                 job.result()
-            compile_module(work, "Sides11", 1, True)
+            compile_module(work, "Sides11", 3, True)
             compile_module(work, "Slips11", 0, True)
             jobs = [pool.submit(compile_module, work, name, 1)
                     for name in ("Ready11", "Meet11")]

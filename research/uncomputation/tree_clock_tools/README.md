@@ -1063,6 +1063,43 @@ that prefix run at full stock before taking the first limit at
 load zero. The price starts at zero there. Telescoping the checks
 along the walk bounds the quoted price by its length.
 
+### When one price per card is too weak
+
+On the three-site tree a lone leaf costs one move and the lone root
+costs five. If a table remembers only how many places are occupied,
+both have the same address. Raising the price at that address to five
+would immediately give the wrong answer for the leaf.
+
+[BoardPrice.route](checked/Raised.v) takes the larger of two lower
+bounds, one at the card and one at the actual board. The second may
+vary even at the same address. It has to meet the following tests.
+
+* At each stage the combined price must agree under child exchanges.
+  For a positive correction choose a representative and check every
+  legal incoming move. Its predecessor's combined price plus one must
+  cover the correction. The graph check already covers the base price.
+* When a supply limit changes, the price on the new side cannot exceed
+  the old price at the same board. This step has no move to pay with.
+* Start at zero. Check the advertised price at every ordered finish of
+  the requested size. The proof moves these tests to arbitrary finishes
+  by swapping whole branches. It allows preparation to return to empty.
+
+The three-site control gives every count card every possible exit and
+charges just one move for a nonempty card. The board correction recovers
+five for the lone root. Increasing that price to six violates the two
+incoming inequalities.
+
+[GridCodeProof.combine](checked/GridCode.v) reads one card at each fork
+using the ordered grids already supplied to the clock check. It checks
+the same join inequalities and yields both an explicit function and
+the earlier representation theorem. [Encoder.to_board](checked/IndexCards.v)
+uses a binary check on card indices and proves that exchanging children
+preserves reachability, including when the exchanged play starts on
+a different side. The eleven- and twelve-place scripts request the
+indexed result and the range certificate from each generated table.
+The quick supply replay also tries a grid missing the leaf exits and a
+table whose last index is excluded. Both tests must fail on these inputs.
+
 The C++ replay reconstructs the child grids, checks the local drawers,
 and counts distinct sorted finishes against an independent shape count.
 For prices it checks every projected edge and supply change, then
@@ -1077,8 +1114,10 @@ search. The two runs gave the following counts.
 
 [Distances.v](checked/Distances.v) proves why checking the stronger
 bound only at raised destinations suffices. [BoardSwap.v](checked/BoardSwap.v)
-handles child order. Applying the proofs to the large inputs still
-requires kernel certificates for all three premises. The C++ run
+handles child order. The two graph replays supply the indexed joins. The drawer contents,
+the price tables and the individual board corrections still need
+numerical kernel checks. BoardPrice.eleven and BoardPrice.twelve
+are conditional on those inputs. The C++ run
 alone cannot close T35-DIST.
 
 ### Which tickets does the visit search need?

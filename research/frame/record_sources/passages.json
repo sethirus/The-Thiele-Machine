@@ -1,0 +1,94 @@
+{
+  "pow.cpp": {
+    "link": "https://github.com/bitcoin/bitcoin/blob/110183746150428e6385880c79f8c5733b1361ba/src/pow.cpp",
+    "sha256": "0431aede1a788821e9f67660b2928ed8408b5098d1300ef2a5c3204bcc0be7a8",
+    "lines": {
+      "137": "bool CheckProofOfWork(uint256 hash, unsigned int nBits, const Consensus::Params& params)",
+      "146": "if (fNegative || bnTarget == 0 || fOverflow || bnTarget > UintToArith256(params.powLimit))",
+      "150": "if (UintToArith256(hash) > bnTarget)",
+      "151": "return false;",
+      "153": "return true;"
+    }
+  },
+  "chain.cpp": {
+    "link": "https://github.com/bitcoin/bitcoin/blob/110183746150428e6385880c79f8c5733b1361ba/src/chain.cpp",
+    "sha256": "bbc1aa18b580d8a36ce7c416ee6cadee2c89686905912fc9a1edf6b3873992a5",
+    "lines": {
+      "131": "arith_uint256 GetBlockProof(const CBlockIndex& block)",
+      "143": "return (~bnTarget / (bnTarget + 1)) + 1;"
+    }
+  },
+  "blockstorage.cpp": {
+    "link": "https://github.com/bitcoin/bitcoin/blob/110183746150428e6385880c79f8c5733b1361ba/src/node/blockstorage.cpp",
+    "sha256": "893e1bd15c403fabcf54e8b46bfdfc853f2cac788c92e50b1abc0017a273dff9",
+    "lines": {
+      "158": "if (pa->nChainWork > pb->nChainWork) return false;",
+      "159": "if (pa->nChainWork < pb->nChainWork) return true;",
+      "227": "pindexNew->nChainWork = (pindexNew->pprev ? pindexNew->pprev->nChainWork : 0) + GetBlockProof(*pindexNew);"
+    }
+  },
+  "validation.cpp": {
+    "link": "https://github.com/bitcoin/bitcoin/blob/110183746150428e6385880c79f8c5733b1361ba/src/validation.cpp",
+    "sha256": "cd62a42980f56311f9de661a531e996ca264b8c7800b71dffb3f3dc1173625ee",
+    "lines": {
+      "3240": "CBlockIndex* Chainstate::FindMostWorkChain()",
+      "3248": "std::set<CBlockIndex*, CBlockIndexWorkComparator>::reverse_iterator it = setBlockIndexCandidates.rbegin();",
+      "3912": "if (fCheckPOW && !CheckProofOfWork(block.GetHash(), block.nBits, consensusParams))",
+      "4167": "if (block.nBits != GetNextWorkRequired(pindexPrev, &block, consensusParams))"
+    }
+  },
+  "handlers.go": {
+    "link": "https://github.com/google/certificate-transparency-go/blob/6b2be7508011bf6c81c13a9ec532754e77c9bc79/trillian/ctfe/handlers.go",
+    "sha256": "b1f34b3dc22ea03aac55dcf96a5ae0f4eb67ef061ccd7161d8d8dfad09a09628",
+    "lines": {
+      "466": "chain, err := verifyAddChain(li, addChainReq, isPrecert)",
+      "468": "return http.StatusBadRequest, fmt.Errorf(\"failed to verify add-chain contents: %s\", err)",
+      "501": "rsp, err := li.rpcClient.QueueLeaf(ctx, &req)",
+      "936": "validPath, err := ValidateChain(req.Chain, li.validationOpts)"
+    }
+  },
+  "cert_checker.go": {
+    "link": "https://github.com/google/certificate-transparency-go/blob/6b2be7508011bf6c81c13a9ec532754e77c9bc79/trillian/ctfe/cert_checker.go",
+    "sha256": "c438b00b03ab156a1022ec61b05221a14577d95467cb37f6c7f65a069f46be85",
+    "lines": {
+      "139": "Roots:             validationOpts.trustedRoots.CertPool(),",
+      "161": "verifiedChains, err := cert.Verify(verifyOpts)",
+      "167": "return nil, errors.New(\"no path to root found when trying to validate chains\")",
+      "184": "// root (RFC 6962 s4.1/ s4.2 \"the last [certificate] is either the root certificate"
+    }
+  },
+  "identity.rs": {
+    "link": "https://github.com/paritytech/substrate/blob/033d4e86cc7eff0066cd376b9375f815761d653c/frame/identity/src/lib.rs",
+    "sha256": "ea6629152a5e39dda2962941baad11af909baec00d5c7247425bd74168c618dd",
+    "lines": {
+      "330": "pub fn set_identity(",
+      "337": "let fd = <BalanceOf<T>>::from(extra_fields) * T::FieldDeposit::get();",
+      "354": "id.deposit = T::BasicDeposit::get() + fd;",
+      "356": "T::Currency::reserve(&sender, id.deposit - old_deposit)?;",
+      "359": "let err_amount = T::Currency::unreserve(&sender, old_deposit - id.deposit);",
+      "364": "<IdentityOf<T>>::insert(&sender, id);",
+      "468": "pub fn clear_identity(origin: OriginFor<T>) -> DispatchResultWithPostInfo {",
+      "478": "let err_amount = T::Currency::unreserve(&sender, deposit);",
+      "820": "pub fn kill_identity(",
+      "836": "T::Slashed::on_unbalanced(T::Currency::slash_reserved(&target, deposit).0);"
+    }
+  },
+  "rfc9162.1": {
+    "link": "https://github.com/Mosaic-Software-SpA/rfc-mirror/blob/2a83102ea9261f3165775b4a9fd465448a2cf09a/mirror/rfc9162.txt",
+    "sha256": "a0e432ce7580c99fcc8faf0cf3f6191f9ce6b4864f949158e020d4ecb295081f",
+    "lines": {
+      "875": "4.2.1.  Minimum Acceptance Criteria",
+      "880": "overloaded by invalid submissions, the log MUST reject a submission",
+      "884": "Section 5.1.  The log MUST NOT accommodate misordered CA",
+      "2590": "within the MMD; presenting different, conflicting views of the Merkle",
+      "2603": "can be detected by multiple clients comparing their instances of the"
+    }
+  },
+  "rfc9162.2": {
+    "link": "https://github.com/AlexMelanFromRingo/rfc-library/blob/4a9672c79e71f0816cffb4968f50da279d7bf910/rfc/09000-09499/rfc9162.txt",
+    "sha256": "a0e432ce7580c99fcc8faf0cf3f6191f9ce6b4864f949158e020d4ecb295081f",
+    "lines": {
+      "875": "4.2.1.  Minimum Acceptance Criteria"
+    }
+  }
+}

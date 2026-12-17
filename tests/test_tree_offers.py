@@ -168,3 +168,27 @@ def test_comparison_replay():
             for replacement in ['', f'{kind} {int(time)+1} {packed}', f'{kind} {time} {packed}1']:
                 with pytest.raises(ValueError, match="visit search disagrees"):
                     check_output(stock, rows.replace(record, replacement, 1))
+
+
+def test_same_count_different_board_prices():
+    # Root 0, leaves 1 and 2. The count card alone has at most a one-step
+    # bound on a singleton. All legal incoming moves must respect the raise.
+    def price(x):
+        return 6 - x.bit_count() if x & 1 else x.bit_count()
+
+    distance = {0: 0}
+    queue = [0]
+    for x in queue:
+        for bit in (1, 2, 4):
+            if bit == 1 and x & 6 != 6:
+                continue
+            y = x ^ bit
+            if y not in distance:
+                distance[y] = distance[x] + 1
+                queue.append(y)
+            assert price(y) <= price(x) + 1
+    assert len(distance) == 8
+    assert all(price(x) == distance[x] for x in distance)
+    assert [distance[i] for i in (1, 2, 4)] == [5, 1, 1]
+    # Raising the lone-root price by a move breaks both incoming inequalities.
+    assert {x for x in distance if (x ^ 1) in (2, 4) and 6 > price(x) + 1} == {3, 5}

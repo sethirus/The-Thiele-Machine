@@ -47,7 +47,7 @@ def main():
         work = Path(directory)
         tables(work)
         for name, reports in (
-            (FLOORS.stem, 8), ("TreeView", 2), ("Fold", 2), ("Fast", 17),
+            (FLOORS.stem, 8), ("TreeView", 2), ("Fold", 2), ("GridCode", 1), ("Fast", 17),
             ("Crossing", 1), ("Quick", 1), ("Join", 1), ("Fork", 1), ("Twelve", 1),
         ):
             compile_module(work, name, reports)
@@ -55,7 +55,7 @@ def main():
         pieces(work, "Offers", OFFER_MODULES)
         compile_module(work, "Split12", 0, True)
         pieces(work, "G", GRID_MODULES)
-        compile_module(work, "Sides12", 1, True)
+        compile_module(work, "Sides12", 3, True)
         for name in ("ReadySplit12", "Compact12", "Final12"):
             compile_module(work, name, 1)
         print("Checking Final12 and dependencies", flush=True)

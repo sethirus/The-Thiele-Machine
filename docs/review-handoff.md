@@ -1,9 +1,9 @@
 # Review after the 78-item checkpoint
 
 The starting revision was f60d3aa. Of the 78 reviews then outstanding,
-27 now have registered checks. The register also tracks 14 additional
+29 now have registered checks. The register also tracks 14 additional
 results separately. It contains 765 obligations.
-Of these, 714 have checks and 51 remain open. These are review counts.
+Of these, 716 have checks and 49 remain open. These are review counts.
 Several reviews can depend on the same result. The current list always
 comes from `make closure-status`. The hard gate remains
 `make closure` and requires every replay.
@@ -55,17 +55,12 @@ Cornell, Chalmers, UPC and Toronto also failed. The identifiers are
 search leads. Verify the actual texts, theorem assumptions, integer
 normalizations and relevance before making any priority claim.
 
-On December 17 the proxy refused the cited texts for L-22 with
-HTTP 403 even after retrying outside the sandbox. The specific
-[1694 Act](https://www.british-history.ac.uk/statutes-realm/vol6/pp495-502)
-checks are clauses I, VII and IX, including exceptions to exclusion
-from evidence. Compare the reproduced California text with
-[section 27320](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=27320.)
-for the time of reception and
-[section 27361](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=27361.)
-for the first page, later pages and exemptions. Neither the two
-official links nor the two California Public Law copies returned text.
-The earlier bibliography records the author's reading.
+The direct links for L-22 returned HTTP 403 on December 17. The
+[deed review](../research/frame/record_sources/deeds.md) now checks the
+British History Online XML in the UK legislation project and a versioned
+California code transcription. It includes the remedy for an unstamped
+deed and the limits and exemptions on the page charge.
+
 
 ## Open proof checks (23)
 
@@ -75,7 +70,7 @@ The earlier bibliography records the author's reading.
 | DESK-RESERVE | Claim 92i already checks the family and both optima. Compare prior bounds on integer stationary vectors and the fractional maximum with the start constraints imposed. |
 | RESERVOIR-READ | Complete both ceilings, including the cancellation correction, zero exponent, mixed inputs and age sum. Match the 64-wire example and the independent comparison. |
 | BREAKTHROUGH | Demonstrate the required use of SYNTHESIS and a strict matched advance with independent support under ADVANCE. |
-| T35-DIST | Complete the lower certificates for height-six first visits with 11 and 12 slots. The clean times 783 and 723 and visit witnesses 369 and 344 answer different questions. Coq checks the split and both final comparisons. [VisitBranch](../research/uncomputation/tree_clock_tools/checked/VisitBranch.v) isolates the remaining three premises. [CheckedPrices](../research/uncomputation/tree_clock_tools/checked/CheckedPrices.v) reduces all listed branch prices to local potential tests, including walks that return to empty. Certify graph validity, local drawer coverage and the numerical inequalities including the sparse improvements. The C++ replay covers these inputs separately. |
+| T35-DIST | Complete the lower certificates for height-six first visits with 11 and 12 slots. The clean times 783 and 723 and visit witnesses 369 and 344 answer different questions. Coq checks the split and both final comparisons. [VisitBranch](../research/uncomputation/tree_clock_tools/checked/VisitBranch.v) isolates the remaining three premises. [CheckedPrices](../research/uncomputation/tree_clock_tools/checked/CheckedPrices.v) reduces all listed branch prices to local potential tests, including walks that return to empty. [BoardPrice.route](../research/uncomputation/tree_clock_tools/checked/Raised.v) now permits different corrections at the same card. The two graph replays check functional indexing. Verify the large drawers, label inequalities and actual board corrections. The C++ replay covers these inputs separately. |
 | T35-ROOM | [Converse.decides_both](../research/uncomputation/tree_clock_tools/checked/Converse.v) checks the recursion for both endpoints at every positive height. The two largest threshold rows now have kernel checks. TREE-MEETING covers the clean endpoint at seven. Finish the split at 133. At 133 the other branch can hold two pennies. [Exchange.jump](../research/uncomputation/tree-clock.md#a-visit-that-cannot-leave-a-spare) reduces this to comparing the savings from 136 to 137 at every smaller height with that at 132. The comparison at 133 concerns 134. |
 | L-T35, tree-floors | Use the checked thresholds and the height-seven time together with the outstanding split and clean comparisons in each source. |
 | TREE-SLOT | The [finite searches](../research/uncomputation/tree_clock_tools/slot_bound.md) match the height-six witnesses at stocks 13 through 16. [The visit threshold](../research/uncomputation/tree_clock_tools/slot_bound.md#one-peak-is-enough) gives at least 477 at stock 17 and an exact 473 at stock 18, settling CV at 17. The [third search at 17](../research/uncomputation/tree_clock_tools/slot_bound.md#the-clock-at-seventeen) reaches 483, matching the five-loan schedule. This gives successive savings of 46, 28, 10 and 4. Certify the finite numerical floors and resolve the remaining CM and CV inequalities. |
@@ -93,7 +88,12 @@ The earlier bibliography records the author's reading.
 | PAPERS | The crosswalk and table checks now exist. The least-stock theorem, its referenced source and the remaining tree proof dependencies still require review. |
 | COVERAGE | Check ordinary prose, notes, assumptions, tables and executable invariants against the complete set of IDs. The TeX environment inventory cannot find all of these. |
 
-## Open evidence checks (23)
+[Claim 60d](../research/frame/record_sources/README.md) now links the
+work, admission and deposit rules to versioned source lines. All nine
+files matched the online check. The two RFC copies contain the same text.
+This review does not establish reliance on a particular entry.
+
+## Open evidence checks (21)
 
 | IDs | Evidence required |
 |---|---|
@@ -104,8 +104,7 @@ The earlier bibliography records the author's reading.
 | WORLD, L-114, thiele-thesis | A discriminating prediction, the declared closed-system boundary, competing predictions and measurements. The finite models establish conditional statements. |
 | L-P27, pt-every | Check the primary passages behind the historical origins, flat order, distinction conservation and history constructions. |
 | L-3a, computes-credits | Check substitution, register and tape equivalence sources and the stable-predicate and limiting-output attributions. |
-| L-22 | Match the English stamp requirement and California deed recording rule to the specified versions and charging unit. |
-| L-56b, L-60d | Verify the cited cache designs, record admission, deposits and contradiction mechanisms against their respective historical implementations. |
+| L-56b | Verify the cited cache designs against their historical implementations. |
 | L-63b, L-63c | Compare the exact limit, oracle and mind-change conventions with their sources. Verify the fixed-level hierarchy statement and separate the open equality question. |
 | L-73g | [Lean excludes rounding alone](../research/frame/printed-precision.md) for the magnetic comparison. Recheck the original estimators, units, reported uncertainty and effective temperature. |
 | L-85, L-103 | Check the cited historical claims about the dome, measurement and black holes, and the assumptions of the barrier-crossing calculation. |

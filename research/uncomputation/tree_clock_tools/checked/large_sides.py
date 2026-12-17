@@ -2,10 +2,12 @@
 from collections import defaultdict
 
 if __package__:
+    from . import grid_code
     from .make_bounds import combine, leaf_cards, pos, row, trie
     from .nine_slots import branch
     from .photographs import generate_slips
 else:
+    import grid_code
     from make_bounds import combine, leaf_cards, pos, row, trie
     from nine_slots import branch
     from photographs import generate_slips
@@ -32,7 +34,7 @@ def sides(directory, stock):
     parts = [[] for _ in range(PARTS[stock])]
     imports = "Require Import " + " ".join(f"G{i}" for i in range(PARTS[stock])) + "."
     lines = [HEADER, imports, "Definition g0 := leaves.",
-             f"Lemma l0 : valid 0 {stock} g0. Proof. apply base. Qed."]
+             grid_code.leaf(stock) if stock == 11 else f"Lemma l0 : valid 0 {stock} g0. Proof. apply base. Qed."]
     g = leaf_cards()
     for k in range(1, 6):
         g, grid, _ = combine(g, stock, stock - (3 if k < 5 else 6))
@@ -45,11 +47,16 @@ def sides(directory, stock):
                     cells[i][j] = a
             data = divide(cells, bit, parts) if k == 5 else trie(cells, lambda t: trie(t, pos))
             lines.append(f"Definition t{k}_{bit} : grid := {data}.")
-        lines.append(f"Lemma l{k} : valid {k} {stock} g{k}.")
-        lines.append(f"Proof. apply (together _ _ _ _ t{k}_0 t{k}_1 l{k-1}). vm_compute. reflexivity. Qed.")
+        if stock == 11:
+            lines.append(grid_code.level(stock, k))
+        else:
+            lines.append(f"Lemma l{k} : valid {k} {stock} g{k}.")
+            lines.append(f"Proof. apply (together _ _ _ _ t{k}_0 t{k}_1 l{k-1}). vm_compute. reflexivity. Qed.")
     for i, group in enumerate(parts):
         (directory / f"G{i}.v").write_text(HEADER + "\n".join(group) + "\n", encoding="utf-8")
     lines.append("Print Assumptions l5.")
+    if stock == 11:
+        lines.append(grid_code.card_range(len(g)))
     (directory / f"Sides{stock}.v").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return g
 
