@@ -4040,6 +4040,24 @@ def replay_machine_models(root: Path) -> str:
     return "L-3a"
 
 
+SPEC_FOLLOWS = "X:thiele_machine_math_spec:spec:thesis-consequences"
+
+
+def replay_thesis_consequences(root: Path) -> str:
+    # The collapse-model review must still match every clause of the remark, including the cited sentence.
+    result = subprocess.run([sys.executable, f"{COLLAPSE_REVIEW}/verify.py"], cwd=root, check=True,
+                            text=True, stdout=subprocess.PIPE)
+    if SPEC_FOLLOWS not in result.stdout.splitlines():
+        raise ValueError(f"{SPEC_FOLLOWS}: missing from the collapse-model review")
+    # The script compiles both proof files from source and compares each theorem's assumptions.
+    result = subprocess.run([sys.executable, "research/frame/check_thesis_consequences.py"], cwd=root,
+                            check=True, text=True, stdout=subprocess.PIPE)
+    if result.stdout.splitlines()[-1:] != [SPEC_FOLLOWS]:
+        raise ValueError(f"{SPEC_FOLLOWS}: the proof replay did not finish")
+    room_cases(root, "tests/test_thesis_consequences.py")
+    return SPEC_FOLLOWS
+
+
 WIPE_REVIEW = "research/papers/reviews/row_116b"
 
 
@@ -6511,6 +6529,23 @@ REVIEWS = {
             "tests/test_row_116b_review.py": "29434b9d9df7b9d0e0ac3f5d5a6b0029a893c425f6b49903b27e4473503b18e4",
         },
         replay_wipe_sources,
+    ),
+    SPEC_FOLLOWS: Review(
+        "35b9628a7ef64bc447402eaa2f6e71c2a40e284c7fda9675d0c329278243178d",
+        {
+            **WRITTEN,
+            "research/frame/ThesisConsequences.v": "88b35707c62a30a1fb458f25c881b342a5a9f39e42bc86680316d2964e4d28e5",
+            "research/frame/ThesisConsequences.lean": "333cb796c63d52f14bf5afe7ab5812ed3283541c78019ad40273419dd133a44d",
+            "research/frame/check_thesis_consequences.py": "a061f232a0ff1068c41822efacafa34438992df155f99309a8b2c236b3d7efce",
+            "research/frame/thesis_consequences.md": "419eaa16e85d6888502f74a3432e88a27678bf6b0c6784713c627d7eb70a7a08",
+            "tests/test_thesis_consequences.py": "72afe2f951df11cf6357ecc2862e51785af5069989af48d19dc810fb156d0928",
+            "research/papers/reviews/collapse_models/README.md": "07174f6e8c9aeaeab79b585df329ec2b7bac92c11dbef003e8d4293b578ac3b9",
+            "research/papers/reviews/collapse_models/passages.json": "0d516e338a5a0fc5163c60a1f3c9010fb5a5d131588cce7d412a359ff22a48f8",
+            "research/papers/reviews/collapse_models/verify.py": "e04bbe770545d2bf4e04f559c60935e065b05f4c3e6a4c694341e503c56d216b",
+        },
+        replay_thesis_consequences,
+        requires=tuple("X:thiele_machine_math_spec:spec:" + name for name in
+                       ("noisy", "quantum", "outside-room", "thermal-floor", "cooling-test")) + ("L-108b",),
     ),
 }
 

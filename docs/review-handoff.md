@@ -3,7 +3,7 @@
 The starting revision was f60d3aa. Of the 78 reviews then outstanding,
 41 now have registered checks. The register also tracks 24 additional
 results separately. It contains 776 obligations.
-Of these, 746 have checks and 30 remain open. These are review counts.
+Of these, 747 have checks and 29 remain open. These are review counts.
 Several reviews can depend on the same result. The current list always
 comes from `make closure-status`. The hard gate remains
 `make closure` and requires every replay.
@@ -229,7 +229,7 @@ proof. The sealed memory paper's text is unchanged. The four page
 counts remain 969, 335, 29 and 6 respectively. This is a local
 comparison. The whole-edition check still belongs to PRINT.
 
-## Open proof checks (17)
+## Open proof checks (16)
 
 | IDs | What prevents acceptance |
 |---|---|
@@ -247,7 +247,6 @@ comparison. The whole-edition check still belongs to PRINT.
 | HEAT | The conditional results and dome replay do not verify each experimental premise. Reconcile L-73g at original precision, including work versus heat and feedback. |
 | tree-poly-reading | [The 2016 manuscript](../research/frame/tree_stocks.md) verifies the recurrence, endpoint and first open question. It counts the starting board and counts height in nodes. At 052c5e7 the check stopped at 299 and omitted the final subtraction of two. The [corrected calculation](../monograph/checks/ch22_wide.py) compares the sum and difference recursions at all 301 heights and tests the full inequality. [EarlierTree](../research/frame/EarlierTree.v) proves the fixed-power implication from the source recurrence. Both three-link splits and the six minimum-stock rows now have a [direct comparison](../research/frame/tree_stocks.md#why-two-lists-of-times-differ). The [Yokoyama Lab comparison](../research/frame/tree_stocks.md#another-proof-of-polynomial-time) checks four Lean results, including another polynomial bound. Complete T35-DIST before the joint review of the printed distances. |
 | wide-numbers | [Fifty labelled grid searches](../research/uncomputation/decomposition/graphs/grid_clock.md) now cover both endpoints through height or side six. Reconcile the tree and least-space dependencies with the full printed remark. |
-| thesis-consequences | Follow the conditional product, shift and heat claims through their hypotheses and verify the named collapse equations under the same notion of a closed system. |
 | COVERAGE | Run `python -m scripts.proof_links --list` for the file links. Check ordinary prose, notes, assumptions, tables and executable invariants against the complete set of IDs. The TeX environment inventory cannot find all of these. |
 
 [Claim 60d](../research/frame/record_sources/README.md) now links the
@@ -319,8 +318,8 @@ This review does not establish reliance on a particular entry.
   Rimini and Weber proposed, and Smirne and Bassi's equation. The
   Gilbert–Lengauer–Tarjan paper returned HTTP 403 at SIAM, ACM and
   Princeton; row T24 says it is known through Chan and his coauthors.
-  The same reading supports every step of thesis-consequences, which
-  stays open until its deductions have a formal file.
+  The same reading supports every step of thesis-consequences, whose
+  deductions now have a formal file.
 * **L-108a, L-108b and SOURCES.** At `0903359` the two arXiv
   requests (2203.04231 and 2506.05507) and the Nature and APS
   article requests returned HTTP 403 even on retry. A
@@ -381,6 +380,16 @@ This review does not establish reliance on a particular entry.
   The later `6 16 10 --audit-ten` run separates more endpoints. Both
   directions give 665, 607, 553, 513, 511, 511, 511. This resolves the
   earlier 509 question by finite search.
+* **thesis-consequences.** [Two proof files](../research/frame/thesis_consequences.md)
+  state each deduction of the remark as a theorem and prove it by
+  calling the theorem already proved for the result it cites. The
+  thesis is a hypothesis throughout. The note lists the limits: the
+  quantum sentences are in the coordinates of the cited results, the
+  heat sentence is the form for plain chances, and the Coq statement
+  about basis lists and the Lean statement about tensor products are
+  joined on the page, not in one formal statement. The cited sentence
+  on collapse laws rests on the registered collapse-model review. The
+  review is registered.
 * **L-116b.** On December 17 the [sources of row 116b](../research/papers/reviews/row_116b/README.md)
   were read: Turing (1936), Bennett (1982), Wolf, Coiteux-Roy and
   Wolf, Wolpert in all three arXiv versions, Bub, and Szilard in the
