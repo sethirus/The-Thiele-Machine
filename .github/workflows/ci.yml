@@ -29,12 +29,12 @@ env:
   # behavior, e.g. upload-artifact@v5 makes artifacts immutable).
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
 
-# A newer commit on a working branch supersedes the run for an older one.
-# Every run on main completes. CI (Full) calls this workflow, and there
-# github.workflow names the caller, so the two never cancel each other.
+# Let an active proof replay finish on main and work/thesis. GitHub
+# keeps the latest pending revision in the group. Each revision must
+# pass its own checks. CI (Full) has a different workflow name.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' && github.ref != 'refs/heads/work/thesis' }}
 
 jobs:
   # Phase 0: build the Coq proof tree once (the abstract model and the

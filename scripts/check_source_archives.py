@@ -21,7 +21,7 @@ from scripts.check_sources import BOOK, entries, norm
 OLD = ("staeiou/arxiv_archive", "f043eb1d71da6ed2fb9eac63ab8707359ff606ea")
 NEW = ("guanqun-yang/ArxivDB", "c980950f9ecebf80cb972b8deb5954ed14b2e725")
 REPORT = BOOK.parents[1] / "research/papers/archive-records.json"
-EXTRA = {"math/0606047", "1506.04885", "2104.13073"}
+EXTRA = {"math/0606047", "1506.04885", "2104.13073", "0801.3306", "2109.04976"}
 
 
 def location(number):

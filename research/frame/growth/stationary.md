@@ -112,6 +112,56 @@ This comparison leaves the best constant open.
 The last example differs by one setting from the 23-place example
 in 92i. The graphs differ.
 
+## Can the same probability denominator hide two different bills?
+
+Yes. [Skomra's abstract](https://arxiv.org/abs/2109.04976) identifies the
+least common denominator of the stationary probabilities as an objective
+and the Markov chain tree formula as the tool. Write u for the primitive
+positive integer vector. The denominator is the **sum** of u. To see this,
+divide u by its sum. A common denominator must clear every entry and hence
+a Bézout combination of them with numerator one. The number of whole
+settings is the **largest** entry of u. Even together with the fractional
+answer and the sizes of the piles under each button, the sum does not
+determine that largest entry.
+
+Number the seven open places 0 through 6 and make 7 shut. In the next
+table each pair gives the two destinations of an open place. For example,
+in A place 0 appears in the arrival lists of buttons 5 and 6.
+
+| Machine | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|---|
+| A | 5,6 | 2,6 | 3,5 | 4,5 | 2,3 | 4,6 | 0,1 |
+| B | 2,5 | 2,5 | 3,5 | 4,6 | 3,6 | 4,6 | 0,1 |
+
+In each graph every place can reach 6 and 6 can reach every place.
+For both machines, the successive arrival lists have lengths 1, 1,
+2, 2, 2, 3, 3. At button i the shut pile has size two. Apart from
+the arrivals at i, each remaining nonempty pile has size one.
+So corresponding buttons match on the full multiset of pile sizes.
+
+| Machine | Primitive open weights | Sum | Fractional maximum | Whole maximum |
+|---|---|---:|---:|---:|
+| A | 5, 5, 7, 8, 9, 10, 10 | 54 | 2 | 10 |
+| B | 6, 6, 6, 7, 8, 9, 12 | 54 | 2 | 12 |
+
+Check that every incoming sum equals twice its destination weight.
+Both rows have gcd one. Place 7 can take the maximum. For a direct
+lower bound, every feasible row satisfies the seven equalities
+by summing, so u(6) = 2u(0). This forces a fractional maximum at
+least two, attained after division by u(0). In A elimination gives
+u(6) = 10(u(3) − u(2)). In B it gives u(6) = 12(u(3) − u(0)).
+The parenthesis is positive, hence at least one for an integer row.
+
+[The Lean proof](../EqualDenominator.lean) uses the actual functions
+on eight places with every start allowed. It checks the incoming
+conditions, denominator, and both directions of feasibility for
+any proposed integer or real cap under DeskForever. The
+[independent replay](../../../tests/test_stationary.py) enumerates
+rooted trees and runs the rounded recurrence. With one fewer setting
+A lasts 23 presses and B lasts 26. The examples separate two objectives.
+The [archive comparison](../../papers/archive-review.md) leaves the
+text and priority of the individual bounds open.
+
 ## Source comparison and replay
 
 * The [tree-weight theorem](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Probability/MarkovChain/OcinneidePerturbation.lean#L529-L621)

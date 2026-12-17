@@ -1648,7 +1648,7 @@ DESK_LIMIT_EVIDENCE = {
     "monograph/desk_loss.tex": "cf86fdea649dbec0304acfca73482af7c7cdc58979436a006829f761eaf8cf93",
     "monograph/desk_forever.tex": "f1b4af2fd896595fc309e4dd681793f18de3b2a4ec244f23cf230aae97ce640d",
     "monograph/desk_rate.tex": "4453d67e63e7d58e89b5b74a8a1a0fc1c547bbb8213985bfcea0720f551eeb26",
-    "research/frame/check_desk_limits.py": "50db283ad06eca19f4017130ffa7b3ef2c7b5a01d7b7a6985158921ebdc99792",
+    "research/frame/check_desk_limits.py": "ae9d31e78be8e2a29e6680688c0dc6c2f35f21f33edd2ea7bb5d08a394d5c73c",
     "research/frame/DeskCounts.v": "21db9b142952ac54f39473473811956d0ee9c56a0c8dd5d4f08918ef45e35c06",
     "research/frame/QuantumDesk.lean": "2635023cb325c6d7c901e0a0999c02a1d2787c34e3c0a59466f95e1a326f5dcc",
     "research/frame/DeskLoss.lean": "935047a151bc0e0de80786903773ff29a2a9f53f426f6781894b4f7720629aa2",
@@ -1660,12 +1660,13 @@ DESK_LIMIT_EVIDENCE = {
     "tests/test_book_ledger.py": "491d1d6dc8f10901976ea32e8388111cd4caf35bc604fe46048d2e194b8bf79c",
     "tests/test_desk_limits.py": "734fee4cf4f851c76d96055c3480bd786625616d2bb335583282daa71e78d75e",
     "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
+    "research/frame/EqualDenominator.lean": "8a8d68a901d5a4a771f2234599d3e92fe7834bda0798b6b067c19bd96755b380",
     "research/frame/TwoSettings.lean": "a88c6607d928496726df278d45ef6e891aa0cab628b78ce942f07acaa208182d",
-    "research/frame/growth/stationary.md": "ba8fcf5317e7203fb8507f67e95200aece50b37ee3d523d277cd7da3f68a356e",
+    "research/frame/growth/stationary.md": "713fafc473e38116f92c2cd05237608c4b35a3e089deeab156a58f483266ead1",
     "research/frame/growth/stationary.json": "9a40b1b8826f3b25c30b7f990ef7b14490cf5621f732aab51b7d1acb8427750a",
     "research/frame/growth/stationary.py": "0b2d637b795b21cbfd818389a525b3e0e224d9b8f5ac1e515ef97d4a03fac50f",
     "research/frame/record_sources/verify.py": "ab371d3e0b2306b53cf81d9ff6a54fc0bb5caac9e0564d850284d065cc9248b2",
-    "tests/test_stationary.py": "e41bd90702817cf4530cbffcb7a9ba98773ee06741fb320ddb2f786c30f675ac",
+    "tests/test_stationary.py": "071a3be78a64a40679a8fd138e6f3fd6891ddc7cfe6444c69cc7fb56aee398e1",
 }
 
 DESK_LIMIT_SCOPES = {

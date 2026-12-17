@@ -18,6 +18,14 @@ out and checked. After each result, commit or failed attempt, refresh
 for another prompt. Use [the handoff](../docs/review-handoff.md) for context.
 The live register takes precedence over counts in earlier reports.
 
+Batch verified local changes before pushing to work/thesis. Check the
+active run and its revision before each sync. A full tree replay can take
+hours. Let the active run finish while working on independent reviews.
+GitHub can replace an older pending run with the newest pending revision.
+A cancelled run supplies no sign-off, and checks on an earlier revision
+cannot certify the head. Report changes in the open count separately
+from partial proofs, test totals and commits.
+
 Before reporting that all available work is exhausted, inspect **every
 remaining ID**, including release work. Complete independent parts of a
 blocked review. Try another proof or falsification, another accessible

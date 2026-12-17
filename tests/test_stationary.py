@@ -83,3 +83,27 @@ def test_domain():
         trees(replace(d, buttons=((4, 1, 2, 3, 4),)+d.buttons[1:]))
     with pytest.raises(ValueError, match="arrival-list"):
         trees(replace(d, buttons=((0, 1, 2, 3, 4),)+d.buttons[1:]))
+
+
+def test_equal_denominators():
+    # Check the two actual button maps independently of the finite Lean
+    # proof, by counting rooted trees and iterating the width recurrence.
+    cases = [
+        ([(5, 6), (2, 6), (3, 5), (4, 5), (2, 3), (4, 6), (0, 1)],
+         (5, 5, 7, 8, 9, 10, 10), 23),
+        ([(2, 5), (2, 5), (3, 5), (4, 6), (3, 6), (4, 6), (0, 1)],
+         (6, 6, 6, 7, 8, 9, 12), 26)]
+    profiles = []
+    for walk, primitive, last in cases:
+        buttons = tuple(tuple(7 if x == i else i if i in walk[x] else x
+                              for x in range(7)) + (7,) for i in range(7))
+        desk = Desk(8, frozenset(range(8)), buttons, (2,)*7)
+        profiles.append([sorted(f.count(y) for y in range(8)) for f in buttons])
+        raw = tuple(count(walk, i) for i in range(7))
+        assert trees(desk) == raw
+        assert tuple(x//gcd(*raw) for x in raw) == primitive
+        assert sum(primitive) == 54
+        assert budgets(desk) == (Fraction(2), max(primitive))
+        assert desk.lifetime(max(primitive)) is None
+        assert desk.lifetime(max(primitive)-1) == last
+    assert profiles[0] == profiles[1]

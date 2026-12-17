@@ -57,13 +57,16 @@ The thresholds label belongs to the room and erasure paper. The named
 register still specifies the complete burden for each item. An open
 proof may already have partial constructions or supporting calculations.
 
-The two primary-source comparisons for DESK-GROWTH and DESK-RESERVE
-are still open. At 4ffdbf5 the public arXiv PDF endpoints for math/0606047,
-0801.3306, 1502.04645, 1412.0340, 1512.06801 and 1507.00485 returned
-HTTP 403, including the retry outside the sandbox. University pages at
-Cornell, Chalmers, UPC and Toronto also failed. The identifiers are
-search leads. Verify the actual texts, theorem assumptions, integer
-normalizations and relevance before making any priority claim.
+The [archive check](../research/papers/archive-review.md) confirms that
+math/0606047, 0801.3306 and 2109.04976 concern matrix iteration, rotor
+walks and probability denominators respectively. Discard the earlier
+search leads 1502.04645, 1412.0340, 1512.06801 and 1507.00485. Their
+archived titles concern feature models, MAP estimation, soft theorems
+and magnetic polymers. The full texts for DESK-GROWTH and DESK-RESERVE
+remain open. At 4ffdbf5 arXiv returned HTTP 403 on the two older PDFs
+including on retry. The university pages at Cornell, Chalmers, UPC and
+Toronto also failed. Verify exact hypotheses and priority before
+drawing conclusions from the abstracts.
 
 The direct links for L-22 returned HTTP 403 on December 17. The
 [deed review](../research/frame/record_sources/deeds.md) now checks the
@@ -77,7 +80,7 @@ deed and the limits and exemptions on the page charge.
 | IDs | What prevents acceptance |
 |---|---|
 | DESK-GROWTH | [The strict threshold](../research/frame/DeskThreshold.lean) now handles all integer allowances, arbitrary starts and rounding. [The spectral proof](../research/frame/growth/rate.md) now checks the exponential factor on reachable places. [Both bounds](../research/frame/DeskGrowth.lean) include changing rows and critical rounding. [The degree calculation](../research/frame/DeskPole.lean) also has formal replay. Compare with prior matrix and automata work. |
-| DESK-RESERVE | [The anchored source comparison](../research/frame/growth/stationary.md) connects 92i to the two existing normalizations and proves the exact cutoff at two in this class. The new family has a Lean check of both integer bounds. Check the original literature on extremal primitive vectors for constant outdegree and the fractional ratio before asserting priority. |
+| DESK-RESERVE | [The anchored source comparison](../research/frame/growth/stationary.md) connects 92i to the two existing normalizations and proves the exact cutoff at two in this class. [Two seven-place walks](../research/frame/growth/stationary.md#can-the-same-probability-denominator-hide-two-different-bills) now separate equal denominators and equal fractional optima from the whole reserve in Lean. Check the original literature on extremal primitive vectors for constant outdegree and the fractional ratio before asserting priority. |
 | RESERVOIR-READ | Complete both ceilings, including the cancellation correction, zero exponent, mixed inputs and age sum. Match the 64-wire example and the independent comparison. |
 | BREAKTHROUGH | Demonstrate the required use of SYNTHESIS and a strict matched advance with independent support under ADVANCE. |
 | T35-DIST | Complete the lower certificates for height-six first visits with 11 and 12 slots. The clean times 783 and 723 and visit witnesses 369 and 344 answer different questions. Coq checks the split and both final comparisons. [VisitBranch](../research/uncomputation/tree_clock_tools/checked/VisitBranch.v) isolates the remaining three premises. [CheckedPrices](../research/uncomputation/tree_clock_tools/checked/CheckedPrices.v) reduces all listed branch prices to local potential tests, including walks that return to empty. [BoardPrice.route](../research/uncomputation/tree_clock_tools/checked/Raised.v) now permits different corrections at the same card. The two graph replays check functional indexing. [Local correction replay](../research/uncomputation/tree_clock_tools/README.md#which-board-corrections-can-stand-alone) checks all 184 twelve-place corrections conditional on symmetric addressing and 3,106 ordered graph requests. [The indexed replay](../research/uncomputation/tree_clock_tools/README.md#which-eleven-place-prices-still-need-the-graph) checks the 313,667 eleven-place corrections with 1,073,693 ordered graph requests. Verify both sets of addresses and price bounds, the large drawers, all label inequalities and finish coverage. |

@@ -20,7 +20,7 @@ python -m scripts.check_source_archives --cache "$dir"
 
 The second command works offline. It checks the [saved records](archive-records.json)
 against the extracted titles, author fields, abstract digests and
-book entries. Three additional records are for the matrix comparison.
+book entries. Five additional records cover the matrix and reserve comparisons.
 For decimal identifiers before 2011 restore four digits on both sides
 of the point. For example, the older archive drops the initial zero
 of 0809.4098 and the final zero of 1004.5330. Leave category identifiers
@@ -76,3 +76,16 @@ every permitted state through a specified deadline.
 * **DESK-GROWTH.** See [the comparison of the operators](../frame/growth/row_play.md#positive-starts-and-rounding).
 
 The review of the full texts and the check of historical priority remain open.
+
+
+## Screening the reserve references
+
+The archive identifies 0801.3306 as the Holroyd, Levine, Mészáros,
+Peres, Propp and Wilson survey of chip-firing and rotor-routing on
+directed graphs. Its abstract describes the survey and open questions.
+It does not give the needed period-vector estimate. Skomra's 2109.04976
+asks about the common denominator of a stationary distribution.
+[Two explicit machines](../frame/growth/stationary.md#can-the-same-probability-denominator-hide-two-different-bills)
+show the limit of inferring the whole reserve from that statistic.
+The original theorem statements, hypotheses and extremal examples
+still need direct inspection.

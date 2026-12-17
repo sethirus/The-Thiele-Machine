@@ -45,6 +45,7 @@ REPORTS = {
     "DeskPole": ("upper", "lower", "order", "unique", "rule"),
     "ReserveGap": ("formula", "small", "attain", "minimum"),
     "TwoSettings": ("attainTwo", "minimumTwo"),
+    "EqualDenominator": ("common", "exact", "denominator", "fractional"),
     "ReserveDesk": ("reading", "machine", "lower", "construct", "fractions", "gap"),
 }
 
@@ -84,6 +85,8 @@ def replay(tmp):
         ]
         if module == "ReserveDesk":
             expected[0] = "'ReserveDesk.reading' depends on axioms: [propext, Quot.sound]"
+        if module == "EqualDenominator":
+            expected[2] = "'EqualDenominator.denominator' depends on axioms: [propext, Quot.sound]"
         if result.returncode or result.stdout.splitlines() != expected:
             raise RuntimeError(f"Unexpected proof report for {module}\n" + result.stdout)
         print(result.stdout, end="", flush=True)
