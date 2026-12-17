@@ -230,3 +230,46 @@ def test_raise_export_requires_a_graph(tmp_path):
                     TOOLS / "checked/raised_rows.cpp", "-o", exe], check=True)
     assert subprocess.run([exe, "9", TOOLS / "checked/visit12.txt"],
                           input=b"").returncode == 2
+
+
+def test_binary_raise_encoding(tmp_path):
+    from random import Random
+    import pytest
+    from research.uncomputation.tree_clock_tools.checked import check_eleven_raises as big
+    from research.uncomputation.tree_clock_tools.checked import local_raises as small
+
+    # Compare the cached subtree key to an independent recursion, including
+    # a left/right exchange and changes to the very last leaf.
+    rng = Random(27)
+    boards = [0, 1, 2, 4, 1 << 62, (1 << 63)-1] + [rng.getrandbits(63) for _ in range(80)]
+    for w in boards:
+        def compact(t):
+            return t[0] if len(t) == 1 else (t[0], compact(t[1]), compact(t[2]))
+        assert big.orbit(w) == compact(small.shape(w))
+    big.branch.cache_clear()
+    assert int(big.pack(49142, 188, 32)) == (49142 << 20) + (188 << 10) + 32
+    for args in [(0, 0, 1), (1, 1024, 1), (1, 0, 1024), (1, 0, 0)]:
+        with pytest.raises(ValueError):
+            big.pack(*args)
+    export = tmp_path / "rows"
+    export.write_text("lift 66999 1 43 189\n")
+    with pytest.raises(ValueError, match="Unexpected eleven-place export"):
+        big.generate(export, tmp_path)
+
+
+def test_eleven_ordered_quotes():
+    import pytest
+    from research.uncomputation.tree_clock_tools.checked import check_eleven_raises as big
+    from research.uncomputation.tree_clock_tools.checked import local_raises as small
+
+    # One root, no children. All thirty-two leaf moves are legal and
+    # symmetric. The first change cannot cross the occupied board.
+    lines = ["lift b 0 1 2\n"] + [
+        f"base b 0 {w:x} 17 1\n" for w in small.moves(1)]
+    text, counts = big.render("b", lines)
+    assert counts == (1, 1, 32, 0, 32, 1)
+    assert f"bills [[{big.pack(17, 1, 32)}]]" in text
+    with pytest.raises(ValueError, match="Predecessor too cheap"):
+        big.render("b", lines[:-1] + [lines[-1].replace("17 1", "17 0")])
+    with pytest.raises(KeyError):
+        big.render("b", lines[:-1])

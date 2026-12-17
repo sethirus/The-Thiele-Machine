@@ -55,16 +55,16 @@ def parse(text):
     return lifts, facts
 
 
-def stages(p):
+def stages(p, stock=12):
     # k counts remaining changes. The first free change at load zero
     # enters the first cap, as in CheckedPrices.limits.
     steps = [(i, t) for i, t in enumerate(p) if not i or t != p[i-1]]
-    return [(0, 12), *steps][::-1]
+    return [(0, stock), *steps][::-1]
 
 
-def quotes(p, rows, facts):
-    caps = stages(p)
-    costs = {(k, shape(x)): d for k, items in rows.items() for x, d in items}
+def quotes(p, rows, facts, *, stock=12, orbit=shape):
+    caps = stages(p, stock)
+    costs = {(k, orbit(x)): d for k, items in rows.items() for x, d in items}
     if len(costs) != sum(map(len, rows.values())):
         raise ValueError("Duplicated orbit")
     needed = []
@@ -75,7 +75,7 @@ def quotes(p, rows, facts):
         counts[change] += 1
         seen.add((k, w))
         label, d = facts[k, w]
-        if bound > costs.get((k, shape(w)), 0):
+        if bound > costs.get((k, orbit(w)), 0):
             if d < bound:
                 raise ValueError("Predecessor too cheap")
             needed.append((label, d))

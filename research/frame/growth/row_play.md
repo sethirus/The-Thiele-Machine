@@ -46,3 +46,49 @@ The original arXiv and Dagstuhl endpoints returned HTTP 403 including
 on retry. DESK-GROWTH still requires checking the original game paper,
 the finer growth literature and finite-horizon automata work. The
 comparison makes no priority claim.
+
+## Positive starts and rounding
+
+The [archived abstract](../../papers/archive-review.md) of Ievgen
+Bondarenko's [Dynamics of piecewise linear maps and sets of nonnegative matrices](https://arxiv.org/abs/math/0606047)
+describes exactly the coordinatewise maximum operation used in the
+unrounded problem. It reports a comparison written as
+`g^n(v) ∼ B^n v` for strictly positive v, allowing B outside the
+given family. Check the paper's definition of ∼ and construction of B
+before assigning a specific constant, entry or policy to that statement.
+
+Here is the overlap directly. Restrict to places reachable from the
+permitted starts. For each button take the pushforward matrix divided
+by that button's integer allowance. Include the identity. Taking the
+coordinatewise maximum over this small set gives g. Closing the set
+under independent row choices leaves g unchanged. Conversely, for
+any input column choose a maximizing row at each destination. One
+matrix in the enlarged set now attains g on that entire column.
+By induction and positivity every length t product is bounded by
+the t-fold iterate, and one product attains it. The product selected
+this way can depend on t and on the starting column.
+
+For the all-ones column on reachable places, let U(t) be the largest
+entry of that iterate. Put n equal to the number of states and W(t)
+equal to the actual width from 92d. The proof of
+[StationaryPlay.sameTime](../StationaryPlay.lean) gives
+
+    U(t) ≤ n^n W(t) ≤ n^n K (P^t 1)(y) ≤ n^n K U(t).
+
+The first inequality applies to the maximizing product just constructed.
+It lets every reachable place start occupied, at the cost of at most n
+extra steps and a factor of n per step. The second uses the stationary
+row table P and reachable entry y from the rounded proof. The third
+uses the fact that P itself is allowed. Thus the two widths agree up
+to fixed factors even with restricted starts and integer rounding.
+The middle inequality needs the proof that handles rounding at the
+critical rate. Merely adding one unit of error per step could turn
+a constant estimate into a linear one.
+
+The abstract of [Asarin and colleagues](https://arxiv.org/abs/1506.04885)
+states the game objective and simple optimal strategies for a subclass.
+The abstract of [Bui](https://arxiv.org/abs/2104.13073) bounds the joint
+spectral radius through products on strongly connected components.
+A bound on the exponential base by itself cannot separate the two
+critical examples. These comparisons leave the exact hypotheses in
+the full texts and the priority question open.

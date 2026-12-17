@@ -1172,6 +1172,43 @@ c++ -O3 -std=c++17 -Wall -Wextra -Werror checked/raised_rows.cpp -o "$d/export"
 cmp checked/raises12.txt "$d/rows"
 ```
 
+### Which eleven-place prices still need the graph?
+
+For eleven places there are 313,667 corrections across 66 supply
+schedules. For each incoming move, first check the price at its
+predecessor among the corrections. Looking through the whole list
+for each predecessor is expensive. [Bucket.value](checked/IndexedRaises.v)
+puts boards with the same key into one list. Exchanging children
+preserves the key. The full equivalence test still decides whether a
+board in the list applies, so a collision cannot grant a higher price.
+Bucket.same proves equality of the ordered requests with the full scan.
+
+The export includes 5,576,953 incoming moves and 101 possible
+changes of supply. After using the corrections, 1,073,693 requests
+remain. Consecutive identical pairs of address and price fit into
+119,872 runs. [The decoder](checked/BinaryRaises.v) uses binary
+naturals to read all 63 positions and expand the runs. For each
+schedule Coq checks that the resulting list covers the ordered costs,
+including repetitions. To reproduce it, use the same export program
+as above, in the tree_clock_tools directory.
+
+```sh
+python3 -c 'from visit_search import write_cards
+import sys
+with open(sys.argv[1],"wb") as out: write_cards(out,11)' "$d/cards11"
+"$d/export" 11 checked/visit11.txt < "$d/cards11" > "$d/rows11"
+python3 checked/check_eleven_raises.py "$d/rows11"
+```
+
+[The replay](checked/check_eleven_raises.py) checks the export digest,
+recomputes which requests to send, compiles all schedules and checks
+the proofs again with coqchk. The digest identifies the input.
+The proof still needs child exchanges to preserve addresses and
+Receipts.accurate to establish the address and price of each
+requested predecessor. The graph distances, coverage of possible
+finishes and the drawer tests must also be proved before the lower
+bound of 369 follows.
+
 ### Which tickets does the visit search need?
 
 The [two walks in the book](../../../monograph/tree_offers.tex) reach

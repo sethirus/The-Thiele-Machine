@@ -474,12 +474,31 @@ jobs:
           sudo rm -rf /usr/local/lib/android/sdk
           df -h .
           echo "::add-matcher::.github/ci-errors.json"
-      - uses: leanprover/lean-action@v1
+      - name: Install the Lean toolchain manager
+        uses: leanprover/lean-action@v1
         with:
           lake-package-directory: monograph/checks/lean
           auto-config: "false"
           build: "false"
-          use-mathlib-cache: "true"
+          use-mathlib-cache: "false"
+          use-github-cache: "false"
+
+      - name: Load the book's pinned Lean version
+        working-directory: monograph/checks/lean
+        run: |
+          lean --version
+          lake --version
+
+      - name: Fetch the pinned Mathlib build
+        working-directory: monograph/checks/lean
+        run: |
+          # Try the lean-action mirror, then the default from the pinned
+          # Mathlib release. Both failures must stop the proof job.
+          if ! MATHLIB_CACHE_GET_URL=https://cache.mathlib.org/mathlib4 lake exe cache get; then
+            echo "::warning::Mathlib cache command failed. Retrying with the release default."
+            df -h .
+            env -u MATHLIB_CACHE_GET_URL lake exe cache get
+          fi
 
       - name: Check the Lean book and its quantum proofs
         working-directory: monograph/checks/lean
