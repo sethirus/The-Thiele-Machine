@@ -1,0 +1,791 @@
+{
+  "read": "2026-12-17",
+  "sources": {
+    "chan-arxiv-v1": {
+      "citation": "Siu Man Chan, Massimo Lauria, Jakob Nordström and Marc Vinyals. Hardness of Approximation in PSPACE and Separation Results for Pebble Games. Full-length version of the FOCS 2015 paper.",
+      "link": "https://arxiv.org/abs/2305.19104v1",
+      "fetch": "https://arxiv.org/pdf/2305.19104v1",
+      "version": "arXiv:2305.19104, version 1, submitted 30 May 2023; title page dated May 31, 2023. It is the only version listed on the abstract page on the day of reading.",
+      "status": "read",
+      "read": "Sections 1 to 3 in full; Theorem 7.1 and the Main Lemma 7.3 with its proof; the statements of Theorems 8.1 and 9.1; Lemma 5.4; the reference list. Sections 4 to 9 were not checked line by line.",
+      "sha256": "726b55b353a1d115c24cf0a1b278ddaa7bb4c4144bc79dfc1da7c95d2aa11a49",
+      "bytes": 704988,
+      "pages": 58,
+      "passages": {
+        "version": {
+          "where": "Title page, footnote",
+          "page": 1,
+          "fragment": "This is the full-length version of the paper with the same title",
+          "says": "The text is the full version of the conference paper."
+        },
+        "scope": {
+          "where": "Section 1, first paragraph",
+          "page": 1,
+          "fragment": "always have a single sink",
+          "says": "Every graph in the paper is a DAG of bounded fan-in with one sink."
+        },
+        "glt-intro-a": {
+          "where": "Section 1",
+          "page": 2,
+          "fragment": "Gilbert et al. [GLT80] showed that given a DAG G and a",
+          "says": "Start of the sentence that reports the 1980 theorem for the standard game."
+        },
+        "glt-intro-b": {
+          "where": "Section 1",
+          "page": 3,
+          "fragment": "PSPACE-complete to determine whether space s is sufficient to pebble G",
+          "says": "End of that sentence: the input is a DAG and a positive integer s; no fan-in bound or sink count is named in it."
+        },
+        "path-two": {
+          "where": "Section 1",
+          "page": 3,
+          "fragment": "for a directed path on n vertices only 2 pebbles are needed in the standard game",
+          "says": "A path costs two pebbles in their standard game, so a pebble is not slid along an edge."
+        },
+        "result-2": {
+          "where": "Section 1.1, item 2",
+          "page": 4,
+          "fragment": "given a single-sink DAG G of fan-in 2 and a parameter s, it is PSPACE-complete to decide",
+          "says": "The reversible result as announced: one sink, fan-in 2, s part of the input."
+        },
+        "result-3": {
+          "where": "Section 1.1, item 3",
+          "page": 4,
+          "fragment": "these graph products with the PSPACE-completeness results for standard pebbling in [GLT80]",
+          "says": "The gap result for the standard game starts from the 1980 theorem, taken as given."
+        },
+        "qbf": {
+          "where": "Section 2.1",
+          "page": 5,
+          "fragment": "It was shown in [SM73] that it is PSPACE-",
+          "says": "Truth of a quantified Boolean formula is PSPACE-complete, cited to Stockmeyer and Meyer."
+        },
+        "rules": {
+          "where": "Section 2.3",
+          "page": 5,
+          "fragment": "We consider the following three rules for manipulating pebble configurations",
+          "says": "Placement needs all predecessors; a standard removal is unconditional. There is no sliding move."
+        },
+        "reversible-removal": {
+          "where": "Section 2.3, rule 3",
+          "page": 5,
+          "fragment": "(a reversible pebble removal from v)",
+          "says": "A reversible removal needs all predecessors, like a placement."
+        },
+        "space": {
+          "where": "Section 2.3",
+          "page": 6,
+          "fragment": "space(P) = max",
+          "says": "Space is the largest number of pebbles on the graph at any time."
+        },
+        "price": {
+          "where": "Section 2.3",
+          "page": 6,
+          "fragment": "RPeb (G) = RPebG ({z})",
+          "says": "The price of a one-sink graph is the least space from the empty board to the sink alone."
+        },
+        "visiting": {
+          "where": "Section 2.3",
+          "page": 6,
+          "fragment": "P is a visiting pebbling of v if v ∈ Pτ",
+          "says": "A visiting pebbling ends with a pebble on v and possibly others."
+        },
+        "persistent": {
+          "where": "Section 2.3",
+          "page": 6,
+          "fragment": "P is a persistent pebbling of v if it is a reversible pebbling of v",
+          "says": "A persistent pebbling ends with v alone. Reversible pebbling of G means this."
+        },
+        "chain": {
+          "where": "Section 2.3, inequalities (2.2) and (2.3)",
+          "page": 6,
+          "fragment": "RPebS(G) ≤ RPebV (G) ≤ RPeb (G)",
+          "says": "Standard price ≤ visiting price ≤ persistent price."
+        },
+        "thm-3.2": {
+          "where": "Theorem 3.2, Section 3.2",
+          "page": 9,
+          "fragment": "Theorem 3.2. Given a single-sink DAG G of fan-in 2 and a parameter s, it is PSPACE-complete",
+          "says": "Given a one-sink DAG of fan-in 2 and s, deciding whether G can be reversibly pebbled in space s is PSPACE-complete."
+        },
+        "thm-3.2-detail": {
+          "where": "Theorem 3.2, second sentence",
+          "page": 9,
+          "fragment": "γ(φ) + Jφ is falseK",
+          "says": "From a quantified 3-CNF a graph and a number γ are built in polynomial time; the price is γ if the formula is true and γ + 1 if false."
+        },
+        "thm-3.3": {
+          "where": "Theorem 3.3",
+          "page": 9,
+          "fragment": "Then the persistent pebbling price of a pyramid of height h",
+          "says": "Pyramids and complete binary trees of height h have persistent price h + g^{-1}(h). Used to calibrate the rules."
+        },
+        "standard-reach": {
+          "where": "Section 3.2",
+          "page": 10,
+          "fragment": "In the standard pebble game a complete pebbling is any pebbling that reaches the sink",
+          "says": "In the standard game reaching the sink is the same as leaving it alone."
+        },
+        "one-spare": {
+          "where": "Section 3.2",
+          "page": 10,
+          "fragment": "Clearly, the difference in pebbling space is at most 1",
+          "says": "Persistent price ≤ visiting price + 1."
+        },
+        "thm-3.4-a": {
+          "where": "Theorem 3.4, Section 3.3",
+          "page": 13,
+          "fragment": "Theorem 3.4. For any fixed positive integer K it is PSPACE-complete to decide whether a single-sink",
+          "says": "For each fixed K ≥ 1, on one-sink DAGs of fan-in 2,"
+        },
+        "thm-3.4-b": {
+          "where": "Theorem 3.4",
+          "page": 13,
+          "fragment": "has (standard or reversible) pebbling price at most s or at least s + K",
+          "says": "telling price ≤ s from price ≥ s + K is PSPACE-complete, in the standard game and in the reversible one."
+        },
+        "iterate": {
+          "where": "Section 3.3, after Theorem 3.4",
+          "page": 13,
+          "fragment": "applied iteratively K − 1 times",
+          "says": "The gap comes from applying a graph product K − 1 times to the graphs of the two base reductions. At K = 1 nothing is applied."
+        },
+        "thm-3.5": {
+          "where": "Theorem 3.5",
+          "page": 13,
+          "fragment": "RPeb (G1 ) + RPeb (G2 ) + 1",
+          "says": "The reversible product of two one-sink fan-in-2 graphs is one-sink, fan-in 2, polynomial in size, and its price is the sum plus one."
+        },
+        "lemma-5.4": {
+          "where": "Lemma 5.4",
+          "page": 22,
+          "fragment": "Lemma 5.4 (Path graphs [LV96])",
+          "says": "A path with h + 1 vertices has persistent price ⌊log h⌋ + 2. The three-place line costs 3."
+        },
+        "thm-7.1": {
+          "where": "Theorem 7.1, Section 7",
+          "page": 29,
+          "fragment": "Theorem 7.1. Given a quantified 3-CNF",
+          "says": "The full statement behind Theorem 3.2, proved by the Main Lemma 7.3 and the gadget lemmas of Section 7."
+        },
+        "thm-8.1": {
+          "where": "Theorem 8.1, Section 8",
+          "page": 46,
+          "fragment": "Theorem 8.1. Given two graphs G1 and G2",
+          "says": "The reversible product, with its proof."
+        },
+        "thm-9.1": {
+          "where": "Theorem 9.1, Section 9",
+          "page": 52,
+          "fragment": "Theorem 9.1. Given two graphs G1 and G2 of standard pebbling price at least 3",
+          "says": "The standard product, for prices at least 3."
+        },
+        "ref-glt": {
+          "where": "References, [GLT80]",
+          "page": 56,
+          "fragment": "SIAM Journal on Computing, 9(3):513–524, August 1980",
+          "says": "The 1980 paper as listed: SIAM J. Comput. 9(3), 513–524, with a preliminary version at STOC 1979."
+        }
+      }
+    },
+    "chan-focs-author-copy": {
+      "citation": "Siu Man Chan, Massimo Lauria, Jakob Nordström and Marc Vinyals. Hardness of Approximation in PSPACE and Separation Results for Pebble Games (Extended Abstract). Proceedings of the 56th IEEE Symposium on Foundations of Computer Science (FOCS 2015), pp. 466–485.",
+      "link": "https://github.com/jakobnordstrom/jakobnordstrom.github.io/blob/b8be2afde42d62fa19bf9f42dceb68463e06ac00/docs/publications/HardnessApproximationPSPACE_FOCS.pdf",
+      "fetch": "https://raw.githubusercontent.com/jakobnordstrom/jakobnordstrom.github.io/b8be2afde42d62fa19bf9f42dceb68463e06ac00/docs/publications/HardnessApproximationPSPACE_FOCS.pdf",
+      "version": "Author copy of the conference extended abstract, PDF created 18 August 2015, at revision b8be2afd of the author's site. The same bytes were served at jakobnordstrom.se on the day of reading. Page numbers are PDF pages; the proceedings pages 466–485 are from the publisher's record at Crossref.",
+      "status": "read",
+      "read": "Sections I to III for the definitions and Theorems 3, 5 and 6. The extended abstract has no numbered lemmas and defers the proofs.",
+      "sha256": "32db6ce0feaf5197bcc8c5972ec38e86d56e13f109a80056376279421c514334",
+      "bytes": 361947,
+      "pages": 20,
+      "passages": {
+        "scope": {
+          "where": "Section I",
+          "page": 1,
+          "fragment": "always have a single sink",
+          "says": "Same standing assumptions as the full version."
+        },
+        "rules": {
+          "where": "Section II.C",
+          "page": 5,
+          "fragment": "a reversible pebble removal",
+          "says": "Same three rules as the full version."
+        },
+        "persistent": {
+          "where": "Section II.C",
+          "page": 5,
+          "fragment": "P is a persistent pebbling of v",
+          "says": "Same endpoints as the full version."
+        },
+        "thm-3": {
+          "where": "Theorem 3",
+          "page": 8,
+          "fragment": "Theorem 3. Given a single-sink DAG G of fan-in 2 and a parameter s, it is PSPACE-complete",
+          "says": "Theorem 3.2 of the full version under its conference number."
+        },
+        "thm-5-a": {
+          "where": "Theorem 5",
+          "page": 12,
+          "fragment": "Theorem 5. For any fixed positive integer K it is PSPACE-complete to decide whether a single-sink",
+          "says": "Theorem 3.4 of the full version under its conference number."
+        },
+        "thm-5-b": {
+          "where": "Theorem 5",
+          "page": 12,
+          "fragment": "has (standard or reversible) pebbling price at most s or at least s + K",
+          "says": "Same conclusion as Theorem 3.4."
+        },
+        "thm-6": {
+          "where": "Theorem 6",
+          "page": 12,
+          "fragment": "RPeb R(G1 , G2 ) = RPeb (G1 ) + RPeb (G2 ) + 1",
+          "says": "Theorem 3.5 of the full version under its conference number."
+        },
+        "deferred": {
+          "where": "Section III, opening",
+          "page": 7,
+          "fragment": "upcoming full-length version",
+          "says": "Formal proofs are left to the full version."
+        }
+      }
+    },
+    "demaine-liu-arxiv-v1": {
+      "citation": "Erik D. Demaine and Quanquan C. Liu. Inapproximability of the Standard Pebble Game and Hard to Pebble Graphs.",
+      "link": "https://arxiv.org/abs/1707.06343v1",
+      "fetch": "https://arxiv.org/pdf/1707.06343v1",
+      "version": "arXiv:1707.06343, version 1, submitted 20 July 2017.",
+      "status": "read in part",
+      "read": "Pages 1 to 5 and the remark opening Section 4. Consulted only for the move rules under which the 1980 reduction is restated. It is not cited by the book.",
+      "sha256": "c2d6e4c70f21ce8065e1483404ff28e6d54efc033a3a93dc9dd2102a3520fe44",
+      "bytes": 1023019,
+      "pages": 36,
+      "passages": {
+        "slide": {
+          "where": "Section 1, rule 5",
+          "page": 2,
+          "fragment": "A pebble can slide from vertex v to vertex w",
+          "says": "Their standard game has a sliding move."
+        },
+        "slide-all": {
+          "where": "Section 4, opening remark",
+          "page": 23,
+          "fragment": "Here, we allow sliding in all of our games",
+          "says": "Sliding is allowed throughout that paper."
+        },
+        "restated": {
+          "where": "Theorem 3, Section 3.1",
+          "page": 5,
+          "fragment": "Theorem 3 (Standard Pebble Game is PSPACE-hard [GLT79])",
+          "says": "The 1980 reduction as that paper restates it, in its own game."
+        }
+      }
+    },
+    "glt-siam-1980": {
+      "citation": "John R. Gilbert, Thomas Lengauer and Robert Endre Tarjan. The Pebbling Problem is Complete in Polynomial Space. SIAM Journal on Computing 9(3), pp. 513–524, August 1980. Preliminary version at STOC 1979, pp. 237–248.",
+      "link": "https://doi.org/10.1137/0209038",
+      "version": "Journal version of August 1980. Bibliographic data from Crossref and from the reference list of the full version of Chan et al.",
+      "status": "not read",
+      "attempts": [
+        {
+          "url": "https://doi.org/10.1137/0209038",
+          "result": "HTTP 403 from epubs.siam.org (a browser challenge page)"
+        },
+        {
+          "url": "https://dl.acm.org/doi/10.1145/800135.804418",
+          "result": "HTTP 403 (STOC 1979 version)"
+        },
+        {
+          "url": "https://collaborate.princeton.edu/en/publications/the-pebbling-problem-is-complete-in-polynomial-space/",
+          "result": "HTTP 403"
+        },
+        {
+          "url": "https://api.openalex.org/works/doi:10.1137/0209038",
+          "result": "HTTP 200; closed access, no repository copy listed"
+        },
+        {
+          "url": "https://archive.org/advancedsearch.php",
+          "result": "HTTP 200; no item with this title"
+        },
+        {
+          "url": "https://api.core.ac.uk/v3/search/works",
+          "result": "HTTP 429"
+        }
+      ],
+      "known_through": [
+        "chan-arxiv-v1:glt-intro-a",
+        "chan-arxiv-v1:glt-intro-b",
+        "chan-arxiv-v1:result-3",
+        "chan-arxiv-v1:thm-3.4-b",
+        "chan-arxiv-v1:ref-glt",
+        "demaine-liu-arxiv-v1:restated"
+      ],
+      "passages": {}
+    }
+  },
+  "claims": {
+    "L-T24": {
+      "file": "monograph/checks/proof_map.md",
+      "clauses": [
+        {
+          "id": "row",
+          "verdict": "format",
+          "text": "| T24 | 22 |"
+        },
+        {
+          "id": "T24.1",
+          "verdict": "supported",
+          "text": "Give me a dependency graph and a penny budget S.",
+          "passages": [
+            "chan-arxiv-v1:thm-3.2",
+            "chan-arxiv-v1:space"
+          ],
+          "note": "The stock is part of the instance in Theorem 3.2 and counts the pebbles on the graph at one time."
+        },
+        {
+          "id": "T24.2",
+          "verdict": "supported with qualification",
+          "text": "Can I reach the target without a mark?",
+          "passages": [
+            "chan-arxiv-v1:visiting",
+            "chan-arxiv-v1:persistent",
+            "chan-arxiv-v1:reversible-removal",
+            "chan-arxiv-v1:lemma-5.4"
+          ],
+          "qualification": "This is the visiting question of Section 2.3. Theorem 3.2 decides the persistent one, where the sink is alone at the end. On the three-place line the two prices are 2 and 3."
+        },
+        {
+          "id": "T24.3",
+          "verdict": "supported with qualification",
+          "text": "For arbitrary graphs this decision problem is PSPACE-complete.",
+          "passages": [
+            "chan-arxiv-v1:thm-3.2",
+            "chan-arxiv-v1:thm-3.4-a",
+            "chan-arxiv-v1:thm-3.4-b",
+            "chan-arxiv-v1:one-spare",
+            "chan-arxiv-v1:chain",
+            "chan-arxiv-v1:thm-7.1",
+            "chan-arxiv-v1:thm-8.1"
+          ],
+          "argued": "monograph/visit_decision.tex; research/frame/VisitReduction.lean (reduction, extra, gap)",
+          "qualification": "Neither paper states completeness for a visit. Hardness follows from Theorem 3.4 with K = 2 and the one-penny bound, keeping fan-in two and one sink, or from Theorem 3.2 and padding, which raises the fan-in to S − 1. The hardness proofs in Sections 7 and 8 were not checked line by line."
+        },
+        {
+          "id": "T24.4",
+          "verdict": "supported with qualification",
+          "text": "That means polynomial working memory suffices, and every decision problem solvable in polynomial memory reduces to it in polynomial time.",
+          "passages": [
+            "chan-arxiv-v1:qbf",
+            "chan-arxiv-v1:thm-3.2-detail"
+          ],
+          "argued": "monograph/visit_decision.tex, last paragraph",
+          "qualification": "The paper reduces from quantified Boolean formulas and cites Stockmeyer and Meyer for their completeness. It asserts completeness and writes out no memory bound. The bound is the halving argument of the shared passage."
+        },
+        {
+          "id": "T24.5",
+          "verdict": "supported with qualification",
+          "text": "The ordinary game, in which removing a penny is always free, has the same complexity",
+          "passages": [
+            "chan-arxiv-v1:glt-intro-a",
+            "chan-arxiv-v1:glt-intro-b",
+            "chan-arxiv-v1:standard-reach",
+            "chan-arxiv-v1:thm-3.4-b",
+            "chan-arxiv-v1:iterate",
+            "chan-arxiv-v1:result-3",
+            "chan-arxiv-v1:rules",
+            "chan-arxiv-v1:path-two",
+            "demaine-liu-arxiv-v1:slide",
+            "demaine-liu-arxiv-v1:slide-all",
+            "demaine-liu-arxiv-v1:restated"
+          ],
+          "qualification": "Known through Chan et al. only. Their introduction reports the 1980 theorem for a DAG G and a positive integer s; the form with fan-in two and one sink is the standard half of their Theorem 3.4 at K = 1, where no product is applied. The 1980 paper was not read. Chan et al. have no sliding move; Demaine and Liu restate the 1980 reduction with one. Which rule the 1980 paper uses, and its own fan-in bound, were not checked."
+        },
+        {
+          "id": "T24.kind",
+          "verdict": "supported with qualification",
+          "text": "| cited (Chan, Lauria, Nordström and Vinyals, 2015; Gilbert, Lengauer and Tarjan, 1980)",
+          "proposed": [
+            "| cited hardness (Chan, Lauria, Nordström and Vinyals, 2015; Gilbert, Lengauer and Tarjan, 1980, through Chan and his coauthors); the step to a visit and the memory bound are shown"
+          ],
+          "passages": [
+            "chan-arxiv-v1:thm-3.2",
+            "chan-arxiv-v1:ref-glt"
+          ],
+          "qualification": "The row is not a statement of either paper. Its hardness is cited. The step from a clean finish to a visit and the memory bound are the repository's own."
+        },
+        {
+          "id": "T24.checks",
+          "verdict": "supported with qualification",
+          "text": "| ch22_wide.py, research/frame/check_visit_reduction.py",
+          "argued": "monograph/checks/ch22_wide.py; research/frame/check_visit_reduction.py",
+          "qualification": "Neither file tests hardness. The first searches one finite game. The second replays the reduction and needs a Lean toolchain, which was absent where this review ran."
+        },
+        {
+          "id": "links",
+          "verdict": "format",
+          "text": "| [Visit reduction](../visit_decision.tex), [Lean proof](../../research/frame/VisitReduction.lean)"
+        },
+        {
+          "id": "T24.note-1",
+          "verdict": "supported",
+          "text": "| Padding allows arbitrary fan-in.",
+          "argued": "research/frame/VisitReduction.lean (reduction); the new sink has S − 1 inputs"
+        },
+        {
+          "id": "T24.note-2",
+          "verdict": "supported",
+          "text": "The two-unit gap preserves fan-in two.",
+          "passages": [
+            "chan-arxiv-v1:thm-3.4-a",
+            "chan-arxiv-v1:thm-3.4-b",
+            "chan-arxiv-v1:thm-3.5",
+            "chan-arxiv-v1:one-spare"
+          ],
+          "argued": "research/frame/VisitReduction.lean (gap)"
+        },
+        {
+          "id": "T24.note-3",
+          "verdict": "supported with qualification",
+          "text": "[Both transfers](../../research/frame/visit_reduction.md) use cited hardness results whose full original proofs remain under review.",
+          "proposed": [
+            "[Both transfers](../../research/frame/visit_reduction.md) start from cited hardness theorems. [Their statements were matched](../../research/papers/reviews/pebbling_hardness/README.md) in the arXiv full version and the conference author copy. The proofs were not checked line by line, and the 1980 paper is known through Chan and his coauthors."
+          ],
+          "passages": [
+            "chan-arxiv-v1:version",
+            "chan-focs-author-copy:deferred"
+          ],
+          "qualification": "A status sentence. The statements are now matched. The replacement names what stays unchecked."
+        },
+        {
+          "id": "end",
+          "verdict": "format",
+          "text": "|"
+        }
+      ]
+    },
+    "X:thiele_machine_math_spec:spec:hard": {
+      "file": "monograph/thiele_machine_math_spec.tex",
+      "clauses": [
+        {
+          "id": "hard.kind",
+          "verdict": "supported with qualification",
+          "text": "\\begin{proposition}[Deciding it for every graph]\\label{spec:hard} \\kind{cited}",
+          "proposed": [
+            "\\begin{proposition}[Deciding it for every graph]\\label{spec:hard} \\kind{cited; the search and the last sentence are argued here}"
+          ],
+          "passages": [
+            "chan-arxiv-v1:thm-3.2"
+          ],
+          "qualification": "Only the first sentence is cited. The search and the consequence for a general rule are the specification's own short arguments."
+        },
+        {
+          "id": "hard.1",
+          "verdict": "supported with qualification",
+          "text": "Given a graph of fan-in two with one sink and a number $S$, it is PSPACE-complete to decide whether $S$ pennies and no marks leave the sink alone on the board (Chan, Lauria, Nordstr\\\"om and Vinyals, Theorem 3.2),",
+          "proposed": [
+            "Given a graph of fan-in two with one sink and a number $S$, it is PSPACE-complete to decide whether $S$ pennies and no marks leave the sink alone on the board (Chan, Lauria, Nordstr\\\"om and Vinyals, Theorem 3.2 of the arXiv text, Theorem 3 of the conference paper),"
+          ],
+          "passages": [
+            "chan-arxiv-v1:thm-3.2",
+            "chan-arxiv-v1:result-2",
+            "chan-arxiv-v1:price",
+            "chan-arxiv-v1:persistent",
+            "chan-arxiv-v1:space",
+            "chan-arxiv-v1:scope",
+            "chan-arxiv-v1:thm-3.3",
+            "chan-focs-author-copy:thm-3",
+            "chan-focs-author-copy:scope",
+            "chan-focs-author-copy:rules",
+            "chan-focs-author-copy:persistent"
+          ],
+          "qualification": "Hypotheses and conclusion agree with Theorem 3.2: one sink, fan-in 2, s in the input, sink alone at the end. The number 3.2 belongs to the arXiv full version; the conference paper has Theorem 3. A source of the paper is a place the specification puts just above its free row."
+        },
+        {
+          "id": "hard.2",
+          "verdict": "supported with qualification",
+          "text": "and PSPACE-complete to decide whether $S$ pennies reach the sink with no bound on the marks (Gilbert, Lengauer and Tarjan, as they cite it).",
+          "proposed": [
+            "and PSPACE-complete to decide whether $S$ pennies reach the sink with no bound on the marks (Gilbert, Lengauer and Tarjan, as Chan and his coauthors report it; for fan-in two and one sink it is their Theorem 3.4 with $K=1$)."
+          ],
+          "passages": [
+            "chan-arxiv-v1:glt-intro-a",
+            "chan-arxiv-v1:glt-intro-b",
+            "chan-arxiv-v1:thm-3.4-a",
+            "chan-arxiv-v1:thm-3.4-b",
+            "chan-arxiv-v1:iterate",
+            "chan-arxiv-v1:thm-9.1",
+            "chan-arxiv-v1:standard-reach",
+            "chan-arxiv-v1:rules",
+            "chan-arxiv-v1:path-two",
+            "demaine-liu-arxiv-v1:slide"
+          ],
+          "qualification": "Known through Chan et al. only. Their introduction reports the 1980 theorem for a DAG G and a positive integer s; the form with fan-in two and one sink is the standard half of their Theorem 3.4 at K = 1, where no product is applied. The 1980 paper was not read. Chan et al. have no sliding move; Demaine and Liu restate the 1980 reduction with one. Which rule the 1980 paper uses, and its own fan-in bound, were not checked."
+        },
+        {
+          "id": "hard.3",
+          "verdict": "supported",
+          "text": "For a given $S$, $M$ and $T$ a search of the boards, each with the marks spent so far, decides in finite time whether a play exists.",
+          "argued": "A play is a walk among at most 2^N (M + 1) pairs of a board and a count of marks. Searching to depth T decides it. verify.py runs the search on every ordered graph of at most four vertices."
+        },
+        {
+          "id": "hard.4",
+          "verdict": "supported with qualification",
+          "text": "The game with no marks is a case of the game with a budget of them, so a rule that worked out the fewest pennies for every graph and every budget in time polynomial in the size of the graph would put all of PSPACE in polynomial time.",
+          "passages": [
+            "chan-arxiv-v1:thm-3.2",
+            "chan-arxiv-v1:thm-3.2-detail",
+            "chan-arxiv-v1:qbf"
+          ],
+          "argued": "At budget zero the rule returns the reversible price, and comparing it with S decides the problem of the first sentence. Only hardness is used.",
+          "qualification": "The sentence names no endpoint. For the sink alone it is Theorem 3.2 at budget zero. For a visit it is Theorem 3.4 with K = 2 and the one-penny bound."
+        },
+        {
+          "id": "end",
+          "verdict": "format",
+          "text": "\\end{proposition}"
+        }
+      ]
+    },
+    "visit_decision": {
+      "file": "monograph/visit_decision.tex",
+      "clauses": [
+        {
+          "id": "visit.1",
+          "verdict": "supported",
+          "text": "\\paragraph{Just visit, or leave it alone?} Two pennies reach the third place on a line. To leave it alone I'd have to lift the second after putting the third down for the last time. For that I need a penny on the first place. I'm one short.",
+          "passages": [
+            "chan-arxiv-v1:lemma-5.4",
+            "chan-arxiv-v1:visiting"
+          ],
+          "argued": "verify.py, the three-place line"
+        },
+        {
+          "id": "visit.2",
+          "verdict": "supported",
+          "text": "One extra penny \\emph{always} suffices. Stop at the first visit. Keep the answer and undo every earlier move. The answer wasn't there before, so none of those moves needs to touch it.",
+          "passages": [
+            "chan-arxiv-v1:one-spare",
+            "chan-arxiv-v1:chain"
+          ],
+          "argued": "research/frame/VisitReduction.lean (undo, extra)"
+        },
+        {
+          "id": "visit.3",
+          "verdict": "supported",
+          "text": "How hard can a visit be? Chan and his coauthors give us a choice between two cases. Either $S$ pennies can leave the answer alone or even $S+1$ can't.",
+          "passages": [
+            "chan-arxiv-v1:thm-3.4-a",
+            "chan-arxiv-v1:thm-3.4-b"
+          ],
+          "note": "Theorem 3.4 with K = 2."
+        },
+        {
+          "id": "visit.4",
+          "verdict": "supported with qualification",
+          "text": "Telling those cases apart is PSPACE-hard even with one sink and at most two inputs per place (Theorem~5 of their 2015 conference paper, with gap two).",
+          "proposed": [
+            "Telling those cases apart is PSPACE-hard even with one sink and at most two inputs per place (Theorem~3.4 of the arXiv text, Theorem~5 of their 2015 conference paper, with gap two)."
+          ],
+          "passages": [
+            "chan-focs-author-copy:thm-5-a",
+            "chan-focs-author-copy:thm-5-b",
+            "chan-focs-author-copy:thm-6",
+            "chan-focs-author-copy:deferred",
+            "chan-arxiv-v1:thm-3.4-a",
+            "chan-arxiv-v1:iterate",
+            "chan-arxiv-v1:thm-3.5",
+            "chan-arxiv-v1:thm-8.1"
+          ],
+          "qualification": "Correct for the conference paper, author copy page 12. The Sources entry records the arXiv text, where this is Theorem 3.4, and the conference paper leaves the proofs to that text."
+        },
+        {
+          "id": "visit.5",
+          "verdict": "supported",
+          "text": "Ask whether $S$ can visit. In the first case they can. In the second case a visit would let me finish clean with the extra penny.",
+          "passages": [
+            "chan-arxiv-v1:one-spare"
+          ],
+          "argued": "research/frame/VisitReduction.lean (gap)"
+        },
+        {
+          "id": "visit.6",
+          "verdict": "supported",
+          "text": "Without the two-input restriction there's a direct reduction from \\emph{any} clean question.",
+          "argued": "research/frame/VisitReduction.lean (reduction)"
+        },
+        {
+          "id": "visit.7",
+          "verdict": "supported with qualification",
+          "text": "For $S\\ge2$ add $S-2$ sources and a new target requiring them and the old answer. After a clean finish I can fill the sources and place the target.",
+          "proposed": [
+            "For $S\\ge2$ add $S-2$ places with no inputs and a new target requiring them and the old answer. After a clean finish I can fill those places and place the target."
+          ],
+          "argued": "research/frame/VisitReduction.lean (fill, reduction)",
+          "qualification": "A source here takes a penny, as in the paper. In the specification a source is free and permanently held (spec:projection), so the word reads differently in that edition."
+        },
+        {
+          "id": "visit.8",
+          "verdict": "supported",
+          "text": "Conversely, just before its first placement those $S-1$ inputs leave room for nothing else. Ignore moves on the new places and I've left the old answer alone.",
+          "argued": "research/frame/VisitReduction.lean (ready, project, reduction)"
+        },
+        {
+          "id": "visit.9",
+          "verdict": "supported with qualification",
+          "text": "Cap $S$ at the original board size before adding sources.",
+          "proposed": [
+            "Cap $S$ at the original board size before adding them."
+          ],
+          "argued": "With as many pennies as places a clean finish always exists: place the ancestors of the answer in order and lift them in reverse.",
+          "qualification": "Same word as in visit.7."
+        },
+        {
+          "id": "visit.10",
+          "verdict": "supported",
+          "text": "Zero never suffices. One suffices exactly for a target with no inputs.",
+          "argued": "verify.py, stocks zero and one"
+        },
+        {
+          "id": "visit.11",
+          "verdict": "supported",
+          "text": "In the ordinary game free lifts clean up any visit.",
+          "passages": [
+            "chan-arxiv-v1:standard-reach"
+          ],
+          "argued": "verify.py"
+        },
+        {
+          "id": "visit.12",
+          "verdict": "supported",
+          "text": "Why does polynomial memory suffice? On $n$ places a shortest play never repeats a board, so $2^n$ moves suffice whenever any play works. To test a trip of at most $2^j$ moves, try each legal middle board in turn and test the two trips of at most $2^{j-1}$ moves. At $j=0$ test equality or one move. Allowing equality lets a short trip wait. Each of the $n+1$ levels stores just a few boards and a counter. For a visit, try the possible finishes one at a time.",
+          "argued": "The recursion has depth n and keeps O(n) bits a level. verify.py runs it against a direct search on every ordered graph of at most three vertices."
+        }
+      ]
+    }
+  },
+  "context": [
+    {
+      "id": "book.difficulty",
+      "file": "monograph/monograph.tex",
+      "verdict": "supported with qualification",
+      "text": "Give each place at most two inputs, give the graph one final answer, and ask whether $S$ pennies and no marks can leave just that answer on the board. In 2015 Chan, Lauria, Nordstr\\\"om and Vinyals showed how to translate any yes-or-no problem solvable with polynomial memory into this question with only polynomial work.",
+      "passages": [
+        "chan-arxiv-v1:thm-3.2",
+        "chan-arxiv-v1:thm-3.2-detail",
+        "chan-arxiv-v1:qbf"
+      ],
+      "qualification": "The paper translates quantified Boolean formulas. Every polynomial-memory problem reaches them by the Stockmeyer and Meyer theorem the paper cites."
+    },
+    {
+      "id": "book.memory",
+      "file": "monograph/monograph.tex",
+      "verdict": "supported",
+      "text": "The decision problem itself fits in polynomial memory. Together those facts are what the name \\emph{PSPACE-complete} means.",
+      "passages": [
+        "chan-arxiv-v1:thm-3.2"
+      ],
+      "argued": "monograph/visit_decision.tex, last paragraph"
+    },
+    {
+      "id": "book.formula",
+      "file": "monograph/monograph.tex",
+      "verdict": "supported with qualification",
+      "text": "A quick general formula for the minimum stock at any mark budget would work at budget zero too. If the formula could be evaluated in polynomial time, all those memory-bounded problems would have polynomial-time solutions. Whether they do is open.",
+      "passages": [
+        "chan-arxiv-v1:thm-3.2"
+      ],
+      "argued": "As for hard.4.",
+      "qualification": "That the question is open is common knowledge and is taken from neither source."
+    },
+    {
+      "id": "book.search",
+      "file": "monograph/monograph.tex",
+      "verdict": "supported",
+      "text": "On one given finite graph you can always keep a list of reachable boards and marks spent, one tick at a time, and decide whether your particular deadline can be met.",
+      "argued": "As for hard.3."
+    },
+    {
+      "id": "book.obstacle",
+      "file": "monograph/monograph.tex",
+      "verdict": "supported with qualification",
+      "text": "Ask only whether you can leave that answer alone in a given stock with no paid lifts. Take any yes-or-no question solvable with scratch space bounded by a fixed power of its input length. The reduction we just used can turn it, in polynomial time, into one of those board questions.",
+      "proposed": [
+        "Ask only whether you can leave that answer alone in a given stock with no paid lifts. Take any yes-or-no question solvable with scratch space bounded by a fixed power of its input length. Chan and his coauthors' reduction can turn it, in polynomial time, into one of those board questions."
+      ],
+      "passages": [
+        "chan-arxiv-v1:thm-3.2",
+        "chan-arxiv-v1:qbf"
+      ],
+      "qualification": "The reduction is the paper's. The book cites it and does not carry it out."
+    },
+    {
+      "id": "book.summary",
+      "file": "monograph/monograph.tex",
+      "verdict": "supported with qualification",
+      "text": "Chan, Lauria, Nordstr\\\"om and Vinyals (2015) studied the room question on arbitrary dependency graphs. Gilbert, Lengauer and Tarjan (1980) studied it when lifts are free. In both variants, asking whether the target fits in a given room is as hard as any decision problem solvable with polynomial working memory.",
+      "proposed": [
+        "Chan, Lauria, Nordstr\\\"om and Vinyals (2015) studied the room question on dependency graphs with at most two inputs to a place and one final answer. Gilbert, Lengauer and Tarjan (1980) studied it when lifts are free. In both variants, asking whether the target fits in a given room is as hard as any decision problem solvable with polynomial working memory."
+      ],
+      "passages": [
+        "chan-arxiv-v1:scope",
+        "chan-arxiv-v1:thm-3.2",
+        "chan-arxiv-v1:glt-intro-a",
+        "chan-arxiv-v1:glt-intro-b"
+      ],
+      "qualification": "The paper keeps to bounded fan-in and one sink throughout. Hardness there implies hardness on arbitrary graphs, so the sentence is true but looser than its source. The 1980 half is known through Chan et al."
+    },
+    {
+      "id": "book.credit",
+      "file": "monograph/monograph.tex",
+      "verdict": "supported with qualification",
+      "text": "Gilbert, Lengauer and Tarjan proved a hardness result for the ordinary game. Chan and his coauthors proved one for the reversible game.",
+      "passages": [
+        "chan-arxiv-v1:glt-intro-a",
+        "chan-arxiv-v1:glt-intro-b",
+        "chan-arxiv-v1:thm-3.2"
+      ],
+      "qualification": "The first sentence rests on the report in Chan et al."
+    },
+    {
+      "id": "sources.chan",
+      "file": "monograph/monograph.tex",
+      "verdict": "supported with qualification",
+      "text": "Proceedings of the 56th IEEE Symposium on Foundations of Computer Science (FOCS 2015), pp. 466--485. \\href{https://arxiv.org/abs/2305.19104}{arXiv: 2305.19104}. Read in the arXiv text for section 2.3, the game and its visiting and persistent prices; Theorem 3.2, that deciding whether $s$ pebbles are enough to reversibly pebble a graph of fan-in two is PSPACE-complete;",
+      "proposed": [
+        "Proceedings of the 56th IEEE Symposium on Foundations of Computer Science (FOCS 2015), pp. 466--485. \\href{https://arxiv.org/abs/2305.19104v1}{arXiv: 2305.19104}, version 1 of 30 May 2023, the full-length version; its theorem numbers differ from the conference paper's. Read in the arXiv text for section 2.3, the game and its visiting and persistent prices; Theorem 3.2 (Theorem 3 of the conference paper), that deciding whether $s$ pebbles are enough to reversibly pebble a graph of fan-in two with one sink is PSPACE-complete; Theorem 3.4 (Theorem 5 of the conference paper), that on the same graphs it is PSPACE-complete to tell a price of at most $s$ from one of at least $s+K$ for any fixed $K$, in the ordinary game and in the reversible one;"
+      ],
+      "passages": [
+        "chan-arxiv-v1:version",
+        "chan-arxiv-v1:thm-3.2",
+        "chan-arxiv-v1:visiting",
+        "chan-arxiv-v1:persistent",
+        "chan-arxiv-v1:thm-3.4-a",
+        "chan-focs-author-copy:thm-3",
+        "chan-focs-author-copy:thm-5-a"
+      ],
+      "qualification": "The entry names no version, omits the one-sink hypothesis and omits Theorem 3.4, on which the shared passage relies under its conference number."
+    },
+    {
+      "id": "sources.chan-glt",
+      "file": "monograph/monograph.tex",
+      "verdict": "supported",
+      "text": "the introduction, for Gilbert, Lengauer and Tarjan's theorem;",
+      "passages": [
+        "chan-arxiv-v1:glt-intro-a",
+        "chan-arxiv-v1:glt-intro-b"
+      ]
+    },
+    {
+      "id": "sources.glt",
+      "file": "monograph/monograph.tex",
+      "verdict": "supported",
+      "text": "\\noindent John R. Gilbert, Thomas Lengauer and Robert Endre Tarjan (1980). The pebbling problem is complete in polynomial space. SIAM Journal on Computing 9(3), pp. 513--524. Cited through Chan, Lauria, Nordstr\\\"om and Vinyals, not read in the original.",
+      "passages": [
+        "chan-arxiv-v1:ref-glt"
+      ]
+    }
+  ],
+  "pins": {
+    "research/frame/VisitReduction.lean": "f255e71353382694053f6e440ed2145672b835023094ce6814c35986534a6978",
+    "tests/test_visit_reduction.py": "d8efc39c3416b62e03682cbcdab2a52af5e9086732f99f9b0e16b752c8f50f43"
+  }
+}

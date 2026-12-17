@@ -10,18 +10,18 @@ there before, so none of those moves needs to touch it.
 How hard can a visit be? Chan and his coauthors give us a choice
 between two cases. Either $S$ pennies can leave the answer alone
 or even $S+1$ can't. Telling those cases apart is PSPACE-hard
-even with one sink and at most two inputs per place (Theorem~5
+even with one sink and at most two inputs per place (Theorem~3.4 of the arXiv text, Theorem~5
 of their 2015 conference paper, with gap two). Ask whether $S$
 can visit. In the first case they can. In the second case a visit
 would let me finish clean with the extra penny.
 
 Without the two-input restriction there's a direct reduction from
-\emph{any} clean question. For $S\ge2$ add $S-2$ sources and a
+\emph{any} clean question. For $S\ge2$ add $S-2$ places with no inputs and a
 new target requiring them and the old answer. After a clean finish
-I can fill the sources and place the target. Conversely, just before
+I can fill those places and place the target. Conversely, just before
 its first placement those $S-1$ inputs leave room for nothing else.
 Ignore moves on the new places and I've left the old answer alone.
-Cap $S$ at the original board size before adding sources. Zero never
+Cap $S$ at the original board size before adding them. Zero never
 suffices. One suffices exactly for a target with no inputs.
 In the ordinary game free lifts clean up any visit.
 

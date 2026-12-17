@@ -3,7 +3,7 @@
 The starting revision was f60d3aa. Of the 78 reviews then outstanding,
 41 now have registered checks. The register also tracks 24 additional
 results separately. It contains 776 obligations.
-Of these, 739 have checks and 37 remain open. These are review counts.
+Of these, 743 have checks and 33 remain open. These are review counts.
 Several reviews can depend on the same result. The current list always
 comes from `make closure-status`. The hard gate remains
 `make closure` and requires every replay.
@@ -229,7 +229,7 @@ proof. The sealed memory paper's text is unchanged. The four page
 counts remain 969, 335, 29 and 6 respectively. This is a local
 comparison. The whole-edition check still belongs to PRINT.
 
-## Open proof checks (18)
+## Open proof checks (17)
 
 | IDs | What prevents acceptance |
 |---|---|
@@ -247,7 +247,6 @@ comparison. The whole-edition check still belongs to PRINT.
 | HEAT | The conditional results and dome replay do not verify each experimental premise. Reconcile L-73g at original precision, including work versus heat and feedback. |
 | tree-poly-reading | [The 2016 manuscript](../research/frame/tree_stocks.md) verifies the recurrence, endpoint and first open question. It counts the starting board and counts height in nodes. At 052c5e7 the check stopped at 299 and omitted the final subtraction of two. The [corrected calculation](../monograph/checks/ch22_wide.py) compares the sum and difference recursions at all 301 heights and tests the full inequality. [EarlierTree](../research/frame/EarlierTree.v) proves the fixed-power implication from the source recurrence. Both three-link splits and the six minimum-stock rows now have a [direct comparison](../research/frame/tree_stocks.md#why-two-lists-of-times-differ). The [Yokoyama Lab comparison](../research/frame/tree_stocks.md#another-proof-of-polynomial-time) checks four Lean results, including another polynomial bound. Complete T35-DIST before the joint review of the printed distances. |
 | wide-numbers | [Fifty labelled grid searches](../research/uncomputation/decomposition/graphs/grid_clock.md) now cover both endpoints through height or side six. Reconcile the tree and least-space dependencies with the full printed remark. |
-| hard | [Visit reduction](../research/frame/visit_reduction.md) transfers persistent hardness to unrestricted visiting. The two-unit promise and the reversible product each preserve fan-in two. Lean checks the endpoint transfers. Check the original reductions behind those premises. |
 | thesis-consequences | Follow the conditional product, shift and heat claims through their hypotheses and verify the named collapse equations under the same notion of a closed system. |
 | COVERAGE | Run `python -m scripts.proof_links --list` for the file links. Check ordinary prose, notes, assumptions, tables and executable invariants against the complete set of IDs. The TeX environment inventory cannot find all of these. |
 
@@ -256,7 +255,7 @@ work, admission and deposit rules to versioned source lines. All nine
 files matched the online check. The two RFC copies contain the same text.
 This review does not establish reliance on a particular entry.
 
-## Open evidence checks (14)
+## Open evidence checks (11)
 
 | IDs | Evidence required |
 |---|---|
@@ -267,15 +266,13 @@ This review does not establish reliance on a particular entry.
 | L-P27, pt-every | The [opening texts](../research/frame/record_sources/machines.md#three-different-starting-points-for-p27) locate Euclid I, Abbott §20 and Hegel §134. Check the print translation, the remaining authors, flat order, distinction conservation and history constructions. |
 | L-3a | [The three-model equivalence](../research/frame/record_sources/machines.md) passed Coq and coqchk at library revision 8880e19. The program uses closed terms. The Turing scan gives the 1936 outline. Church (1936), pp. 346–348 and 355, uses a stricter formation rule and compares total functions. See [the source check](../research/frame/record_sources/machines.md#when-can-a-rule-ignore-its-argument). [Turing (1937), pp. 153–155 and 160–163](../research/frame/record_sources/machines.md#what-turing-supplies-in-1937), gives the tables and explains the informal step. Check Shepherdson–Sturgis (1963) directly. The December 17 requests for DOI 10.1145/321160.321170 through ACM, OpenAlex, Semantic Scholar and the archive returned HTTP 403. Limiting output attribution still needs original page checks under SOURCES. |
 | L-73g | [Lean excludes rounding alone](../research/frame/printed-precision.md) for the magnetic comparison. Recheck the original estimators, units, reported uncertainty and effective temperature. |
-| L-108a, L-108b | [The GRW calculation](../research/frame/cooling.md#a-location-chosen-anywhere-in-space) checks the Gaussian average for a single jump. The [momentum calculation](../research/frame/cooling.md#which-side-of-the-kick-carries-the-old-momentum) checks both orders of a kick filter for every normalized density at nonsingular scale. Match the filters to the cited CSL and dissipative equations and check the experimental claims. Check preservation of the uniform state separately from energy exchange. |
-| L-T24 | The endpoint reduction and polynomial-space test are in both editions. Theorem 3 on page 8 of the [2015 conference paper](../research/frame/tree_stocks.md) confirms the reversible statement. Finish the reduction checks alongside hard, including the original Gilbert–Lengauer–Tarjan source. |
 | L-116b | The wipe and swap proofs are in [ch23_wiping](../monograph/checks/ch23_wiping.v). The [single-bath proof and counterexample](../research/frame/one_bath.md) distinguish a restored engine from restored correlations. Verify the remaining source-specific claims. See the access record below. |
 
 ## Open release checks (5)
 
 | ID | Remaining sign-off |
 |---|---|
-| SOURCES | [All 99 arXiv identifiers](../research/papers/archive-review.md) were recovered, with nine title differences or indirect references. Complete version, page, scope and priority checks. Preserve earlier primary evidence. Requests for the external PDFs in this pass returned HTTP 403. The GitHub Lean source was accessible. |
+| SOURCES | [All 100 arXiv identifiers](../research/papers/archive-review.md) were recovered, with nine title differences or indirect references. Complete version, page, scope and priority checks. Preserve earlier primary evidence. Requests for the external PDFs in this pass returned HTTP 403. The GitHub Lean source was accessible. |
 | PUBLIC | Reconcile all public copies and descriptions on the final text, retaining the difference between proof and physical interpretation. |
 | PRINT | Reconcile the original line and page decisions and inspect every change on the final edition. This pass checks the two corrected passages. |
 | BUILD | Rebuild all four PDFs and both text editions and replay the complete proof and test suite on the same final candidate. |
@@ -293,6 +290,19 @@ This review does not establish reliance on a particular entry.
   published size, an absent root and no search hits cannot establish
   that nobody acted. Test any newly available action record against
   the signed root in [the observation](../research/pointer/observations/ct.json).
+* **L-T24, hard, L-108a and L-108b.** On December 17 the arXiv texts
+  were read and matched clause by clause: the
+  [pebbling hardness record](../research/papers/reviews/pebbling_hardness/README.md)
+  for Chan and his coauthors (arXiv version 1 and the conference author
+  copy), and the [collapse-model record](../research/papers/reviews/collapse_models/README.md)
+  for Carlesso and five coauthors, both XENON versions, Smirne and Bassi,
+  and Allori and three coauthors. The four reviews are registered. The
+  printed rows now name the white-noise condition, the pair Ghirardi,
+  Rimini and Weber proposed, and Smirne and Bassi's equation. The
+  Gilbert–Lengauer–Tarjan paper returned HTTP 403 at SIAM, ACM and
+  Princeton; row T24 says it is known through Chan and his coauthors.
+  The same reading supports every step of thesis-consequences, which
+  stays open until its deductions have a formal file.
 * **L-108a, L-108b and SOURCES.** At `0903359` the two arXiv
   requests (2203.04231 and 2506.05507) and the Nature and APS
   article requests returned HTTP 403 even on retry. A

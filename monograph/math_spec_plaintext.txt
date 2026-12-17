@@ -12986,16 +12986,17 @@ adds F (7, S) = 54, 41, 32, 29, 26 for S = 9, . . . , 13 and F (8, 10) = 103. Th
 chapter repeats the search to height 4 and tests the inequality on every one of these numbers.
 No formula for F is given here: a play that finishes one branch before it starts the next is not
 always the cheapest, and F (4, 8) = 0 is reached only by working two branches in turn.
-
-Proposition 25.52 (Deciding it for every graph). [cited] Given a graph of fan-in two with
-one sink and a number S, it is PSPACE-complete to decide whether S pennies and no marks
-leave the sink alone on the board (Chan, Lauria, Nordström and Vinyals, Theorem 3.2), and
-PSPACE-complete to decide whether S pennies reach the sink with no bound on the marks
-(Gilbert, Lengauer and Tarjan, as they cite it). For a given S, M and T a search of the boards,
-each with the marks spent so far, decides in finite time whether a play exists. The game with no
-marks is a case of the game with a budget of them, so a rule that worked out the fewest pennies
-for every graph and every budget in time polynomial in the size of the graph would put all of
-PSPACE in polynomial time.
+Proposition 25.52 (Deciding it for every graph). [cited; the search and the last sentence are
+argued here] Given a graph of fan-in two with one sink and a number S, it is PSPACE-complete
+to decide whether S pennies and no marks leave the sink alone on the board (Chan, Lauria,
+Nordström and Vinyals, Theorem 3.2 of the arXiv text, Theorem 3 of the conference paper),
+and PSPACE-complete to decide whether S pennies reach the sink with no bound on the marks
+(Gilbert, Lengauer and Tarjan, as Chan and his coauthors report it; for fan-in two and one sink
+it is their Theorem 3.4 with K = 1). For a given S, M and T a search of the boards, each with
+the marks spent so far, decides in finite time whether a play exists. The game with no marks is
+a case of the game with a budget of them, so a rule that worked out the fewest pennies for every
+graph and every budget in time polynomial in the size of the graph would put all of PSPACE in
+polynomial time.
 
 
 Just visit, or leave it alone? Two pennies reach the third place on a line. To leave it alone
@@ -13005,18 +13006,17 @@ One extra penny always suffices. Stop at the first visit. Keep the answer and un
 move. The answer wasn’t there before, so none of those moves needs to touch it.
 How hard can a visit be? Chan and his coauthors give us a choice between two cases. Either S
 pennies can leave the answer alone or even S + 1 can’t. Telling those cases apart is PSPACE-hard
-even with one sink and at most two inputs per place (Theorem 5 of their 2015 conference paper,
-
 
                                                      249
-with gap two). Ask whether S can visit. In the first case they can. In the second case a visit
-would let me finish clean with the extra penny.
+even with one sink and at most two inputs per place (Theorem 3.4 of the arXiv text, Theorem 5
+of their 2015 conference paper, with gap two). Ask whether S can visit. In the first case they
+can. In the second case a visit would let me finish clean with the extra penny.
 Without the two-input restriction there’s a direct reduction from any clean question. For S ≥ 2
-add S − 2 sources and a new target requiring them and the old answer. After a clean finish I
-can fill the sources and place the target. Conversely, just before its first placement those S − 1
-inputs leave room for nothing else. Ignore moves on the new places and I’ve left the old answer
-alone. Cap S at the original board size before adding sources. Zero never suffices. One suffices
-exactly for a target with no inputs. In the ordinary game free lifts clean up any visit.
+add S − 2 places with no inputs and a new target requiring them and the old answer. After a
+clean finish I can fill those places and place the target. Conversely, just before its first placement
+those S − 1 inputs leave room for nothing else. Ignore moves on the new places and I’ve left the
+old answer alone. Cap S at the original board size before adding them. Zero never suffices. One
+suffices exactly for a target with no inputs. In the ordinary game free lifts clean up any visit.
 Why does polynomial memory suffice? On n places a shortest play never repeats a board, so 2n
 moves suffice whenever any play works. To test a trip of at most 2j moves, try each legal middle
 board in turn and test the two trips of at most 2j−1 moves. At j = 0 test equality or one move.
@@ -13035,6 +13035,7 @@ down to a leaf holds no penny, or the board is full and lifting any one penny op
 No formula is offered here for the fewest ticks between the two floors; with no marks and the
 least room Theorem 25.46 puts it between 2N − 1 and 1.1 (N + 1)log2 3 through height 133; the
 upper bound N 2 holds at every height.
+
 Proposition 25.54 (Two floors, and the exact clocks on small trees). [shown for (i) and (ii);
 search and checked bounds for (iii); attaining plays checked through height nine in (iv), and
 checked at height seven in (v); Coq checks the recursion in (iv) and the split in (v) for stock
@@ -13042,24 +13043,28 @@ h + 3 at h ≥ 7. The least-stock case at height 133 is open] Play with no marks
 a graph in which every node is needed for the target v ∗ , and let N count those nodes.
 
   (i) A play that puts a penny on v ∗ takes at least 2N − S ticks.
+
  (ii) If v ∗ is nobody’s predecessor, a play that ends with v ∗ alone takes at least 4N − 1 − 2S
       ticks.
+
 (iii) On Th , each job in its least room, a reach takes 3, 10, 29, 84, 190, 531 ticks in 3, 4, 5, 6, 8, 9
       pennies and the root alone takes 5, 17, 53, 155, 429, 1001 ticks in 3, 5, 6, 7, 8, 10 pennies, for
       h = 1, . . . , 6.
+
  (iv) On Th the floor (i) is met from 3, 4, 6, 8, 13, 18, 26, 36, 52 pennies and the floor (ii) from
       3, 5, 7, 9, 13, 19, 27, 37, 53, for h = 1, . . . , 9; at every height these rooms are the values of a
       recursion that interleaves two branches by Liu’s merge at every height.
+
  (v) For h ≥ 2, give Th its least reach room S. Some fastest play leaves the left child alone
      using up to S pennies, reaches the right child with the other S − 1 and at least one of those
      free at the end of that stage, and places the root. In particular the fastest reach of T7 in
      ten pennies takes 1001 + 532 + 1 = 1534 ticks.
 
-Proof. (i) is Proposition 25.42(i). (ii) Look at the last placement of v ∗ . Before it every
-other needed node has been placed and at most S − 1 are held, so that part takes at least
 
                                                    250
-2(N − 1) − (S − 1) = 2N − 1 − S ticks. After it v ∗ stays put. Read the rest backwards with v ∗
+Proof. (i) is Proposition 25.42(i). (ii) Look at the last placement of v ∗ . Before it every
+other needed node has been placed and at most S − 1 are held, so that part takes at least
+2(N − 1) − (S − 1) = 2N − 1 − S ticks. After it v ∗ stays put. Read the rest backwards with v ∗
 left out: it starts with no penny below v ∗ , keeps within S − 1 pennies and ends holding every
 predecessor of v ∗ , so by the same count it takes at least 2N − 1 − S ticks as well. With the tick
 of v ∗ that is 4N − 1 − 2S. Both are proved in Coq in monograph/checks/ch22_tree_floors.v,
@@ -13110,11 +13115,11 @@ goes to the left child of 4, written 1000. Only the turn immediately below 2 has
 This works at any depth because doubling appends a zero in this notation and adding one
 changes that final zero to one. Below the chosen fork change its first direction and leave the rest
 of each address alone. Outside that fork keep the address. Do the swap twice and every penny
-is home. Depth stays the same, the root stays where it was, and the two children under each
-place go to the two children under its new address. Leaves still get their inputs for free.
 
                                                     251
-Now apply the swap to every penny on a board and to the address of the next move. You have
+is home. Depth stays the same, the root stays where it was, and the two children under each
+place go to the two children under its new address. Leaves still get their inputs for free.
+Now apply the swap to every penny on a board and to the address of the next move. You have
 the same number of pennies in hand. Any children the move had are still there at their new
 addresses. A child missing for a paid lift is missing there too. So you can follow a whole play,
 tick for tick and mark for mark, and swap back to recover it. This works for reaching the root
@@ -13161,12 +13166,11 @@ bare and lift it if it’s held.
                                  2, 5, 14, 10, 15, 11, 7, 14, 3, 15, 1
 
 In the five-penny row, tick 16 lifts 4. Check the board just before that tick. It holds 2, 4, 12, 13
-and 14. Both children of 4 (8 and 9) are gone. That’s the one mark. The row ends with 1 held
-on tick 25. In the six-penny row every lift has its children and 1 goes down on tick 24. So full
-
 
                                                   252
-speed with just five pennies costs at least one mark and exactly one suffices. Full speed with no
+and 14. Both children of 4 (8 and 9) are gone. That’s the one mark. The row ends with 1 held
+on tick 25. In the six-penny row every lift has its children and 1 goes down on tick 24. So full
+speed with just five pennies costs at least one mark and exactly one suffices. Full speed with no
 marks needs at least six pennies and exactly six suffice.
 
 
@@ -13211,12 +13215,13 @@ using the very same child cards.
 Make one card of all the lines that agree on the number down, whether the fork itself is covered,
 and all k entries. Draw an arrow between cards for every move between their lines with the
 whole supply. Use these cards at the next fork. At the very top we need only the first column.
-Here’s the check on the trick. A real leaf move has its arrow. Suppose both branches can report
-every real move. At their fork a move in a branch therefore has its arrow, and a move of the fork
+
 
 
                                                253
-itself has exactly the two root answers it needs. The card counts add up with the fork’s own
+Here’s the check on the trick. A real leaf move has its arrow. Suppose both branches can report
+every real move. At their fork a move in a branch therefore has its arrow, and a move of the fork
+itself has exactly the two root answers it needs. The card counts add up with the fork’s own
 penny, so a real move always fits. We included the empty line and followed every such arrow.
 Starting empty, we can trace any actual walk through the cards, one tick for each move. This
 proves the claim all the way up the tree.
@@ -13225,24 +13230,22 @@ most one more than the one here. With zero at the start, no walk can arrive in f
 the number on its card. Take the least number with the root covered for a visit. For the root
 alone insist on one penny down as well. No qualifying card rules the finish out altogether.
 
-                            height S     k top lines visit    alone
-                                 3 5     2       296   29 impossible
-                                 3 6     3       869   24        53
-                                 4 6     2    2,998    84 impossible
-                                 4 7     3   11,546    63       155
-                                 4 8     5   30,456    54       115
-                                 5 8     5 211,959 190          429
+                           height S k top lines visit             alone
+                                3 5 2           296     29 impossible
+                                3 6 3           869     24           53
+                                4 6 2         2,998     84 impossible
+                                4 7 3        11,546     63          155
+                                4 8 5        30,456     54          115
+                                5 8 5 211,959 190                   429
 Count left and right in order, before grouping the top lines. Try the six-penny row with just one
 column throughout. It gives 662 lines and a finish alone in 51 ticks. Give the player all three
 columns again. Now even he needs 53.
 Would you like to catch him at it? On the fifteen-place tree, root 1, play these four rows in
 order. The two stars cost him nothing. Keep an eye on places 5 and 9.
-
                  1 8 9 4 8 9 10 11 12 13 6 12 5 13 2 ⋆
                 15 10 8 4 8 9 11 14 15 7 3 14 1 3 14
                 29 7 8 14 12 15 13 6 9 12 4 8 10 13 11 ⋆
                 43 2 5 8 9 4 8 9 10 11
-
 The number before the bar is the tick on which the row starts. At the first star slide the penny
 on 5 straight to 9. At the second slide it back. I can hear you objecting. Who gave him two free
 moves?
@@ -13265,10 +13268,10 @@ walk in reverse. That’s the half of the bargain where I have to give up cheati
 
 Pick up seven pennies. Here the clock stops as soon as a penny sits on the root. Other pennies
 can still be on the tree. Allow one paid lift and the earliest you can get there is tick 241. Allow
-a second mark and you can get there at tick 183. A play you can follow move by move shows
 
                                                   254
-you can get there that soon. What rules out tick 182? To rule it out we’ll count what can be
+a second mark and you can get there at tick 183. A play you can follow move by move shows
+you can get there that soon. What rules out tick 182? To rule it out we’ll count what can be
 reached, one tick at a time.
 Starting from an empty tree, the fewest ticks to hold its root are as follows. The column is the
 largest number of paid lifts allowed.
@@ -13317,11 +13320,11 @@ or branch to use on an actual board.
 For each stock keep four numbers beside a board description. Here they measure arrival times.
 Column b asks how soon we can arrive from empty with at most b marks, for b = 0, 1, 2, 3.
 Use a stopping time H. For stocks seven, eight and nine take H = 241, 190, 161 respectively.
-Begin at tick zero with the empty description and no marks spent. Generate all the next pairs
 
 
                                                       255
-(description, marks actually spent) one tick at a time. Drop duplicates already reached and
+Begin at tick zero with the empty description and no marks spent. Generate all the next pairs
+(description, marks actually spent) one tick at a time. Drop duplicates already reached and
 paths over three marks. Record arrivals strictly before H. An arrival with one mark can improve
 columns one, two and three. In any column with no earlier arrival write H. A missing board
 gets H in every column. At the three stocks the numbers of stored descriptions are 177,633,

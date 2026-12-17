@@ -10,7 +10,7 @@ def test_every_reference_is_bound_to_its_entry():
     refs = {x: e for e in audit.entries(audit.BOOK.read_text()) for x in e["arxiv"]}
     records = json.loads(audit.REPORT.read_text())
     assert refs.keys() | audit.EXTRA == records.keys()
-    assert len(refs) == 99
+    assert len(refs) == 100
     for key, entry in refs.items():
         r = records[key]
         assert audit.digest(entry["plain"]) == r["entry_sha256"]

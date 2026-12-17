@@ -91,3 +91,16 @@ statement in spec:hard. The two-unit gap gives the reversible transfer directly.
 1980 result in the introduction is secondary evidence. Checking the
 original reduction and the omitted details of the extended abstract
 remains open.
+
+On December 17, 2026 the arXiv full version (2305.19104, version 1) and
+the conference author copy were both read, and
+[the statements were matched clause by clause](../papers/reviews/pebbling_hardness/README.md)
+against ledger row T24 and Proposition spec:hard. That record supersedes
+the failed requests above. Theorem 3.2 of the arXiv text is Theorem 3 of
+the conference paper, and Theorem 3.4 is Theorem 5. The gadget lemmas and
+product proofs of the full version were not checked line by line. The
+Gilbert–Lengauer–Tarjan paper returned HTTP 403 at SIAM, ACM and
+Princeton and is known here through Chan and his coauthors; its own move
+rules and fan-in bound were not checked. The ordinary-game statement for
+one sink and fan-in two is Theorem 3.4 of the arXiv text with gap one,
+in the game without sliding.

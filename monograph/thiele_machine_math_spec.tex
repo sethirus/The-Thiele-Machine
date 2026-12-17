@@ -6197,11 +6197,12 @@ starts the next is not always the cheapest, and $F(4,8)=0$ is reached only by wo
 turn.
 \end{remark}
 
-\begin{proposition}[Deciding it for every graph]\label{spec:hard} \kind{cited}
+\begin{proposition}[Deciding it for every graph]\label{spec:hard} \kind{cited; the search and the last sentence are argued here}
 Given a graph of fan-in two with one sink and a number $S$, it is PSPACE-complete to decide whether $S$
-pennies and no marks leave the sink alone on the board (Chan, Lauria, Nordstr\"om and Vinyals, Theorem 3.2),
-and PSPACE-complete to decide whether $S$ pennies reach the sink with no bound on the marks (Gilbert,
-Lengauer and Tarjan, as they cite it). For a given $S$, $M$ and $T$ a search of the boards, each with the
+pennies and no marks leave the sink alone on the board (Chan, Lauria, Nordstr\"om and Vinyals, Theorem 3.2 of the arXiv text, Theorem 3 of the conference
+paper),
+and PSPACE-complete to decide whether $S$ pennies reach the sink with no bound on the marks (Gilbert, Lengauer and Tarjan, as Chan and his coauthors report it; for fan-in two and one sink it is
+their Theorem 3.4 with $K=1$). For a given $S$, $M$ and $T$ a search of the boards, each with the
 marks spent so far, decides in finite time whether a play exists. The game with no marks is a case of the
 game with a budget of them, so a rule that worked out the fewest pennies for every graph and every budget in
 time polynomial in the size of the graph would put all of PSPACE in polynomial time.

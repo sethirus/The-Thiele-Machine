@@ -1961,7 +1961,8 @@ def test_open_review_view_preserves_every_key_and_source_clause():
         assert view.title(key, items[key].scope) == label
     for label in re.findall("<summary>(.*?)</summary>", html):
         assert label and not any(bad in label for bad in (r"\end{", r"\kind{", "] }", r"\ref{"))
-    assert view.review_type("L-T24", items["L-T24"]) == "Citation"
+    assert view.review_type("L-108a", items["L-108a"]) == "Citation"
+    assert view.review_type("L-T24", items["L-T24"]) == "Proof"
     assert view.review_type("L-17", items["L-17"]) == "Belief"
     assert view.review_type("L-65", items["L-65"]) == "Proof"
     assert view.review_type(prefix + "slot", items[prefix + "slot"]) == "Definition"
@@ -2122,7 +2123,7 @@ def test_work_filter_separates_computer_research_from_external_dependencies():
                for k, item in items.items() if k not in gate.REVIEWS)
     for key, work in [
         ("TREE-GENERAL", "Open mathematics"), ("POLICIES", "Computer experiment"),
-        ("L-T24", "Primary sources"), ("PRICE", "Outside records"),
+        ("L-3a", "Primary sources"), ("L-T24", "Proof and document checks"), ("PRICE", "Outside records"),
         ("MONITOR", "Outside records"), ("BATH", "Physical tests"),
         ("L-114", "Physical tests"), ("ADVANCE", "Independent verification"),
         ("RESERVOIR-READ", "Independent verification"), ("BUILD", "Publication checks"),
