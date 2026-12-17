@@ -17,6 +17,9 @@ comes from `make closure-status`. The hard gate remains
 [RATE-LIMIT](../research/frame/weak_rate.md) gives two bounds and a
 limit for the series in 91s and 91t. With x = 1−q², its leading term
 is ln(1/x)/x. First take the input width to infinity at fixed noise.
+[EchoLimits.both](../research/frame/EchoLimits.lean) now verifies this
+order of limits for both optimal depth functions. The proof depends
+on the shared budget inequality and the explicit encoding.
 The authors explicitly ask about equality with this series on supplement
 page S9 of their December draft. The question and the comparison on
 page 2 were located in the pinned PDF on December 17.

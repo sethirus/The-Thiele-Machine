@@ -61,3 +61,23 @@ def test_replay_rejects_bad_source_and_incomplete_reports():
                 good.replace("propext", "sorryAx"), good + "warning\n"):
         with pytest.raises(ValueError):
             check.check_proof(bad)
+
+
+def test_device_limits_in_full_replay():
+    from research.frame import check_read as replay
+    from scripts import check_closure as gate
+
+    from scripts.check_closure import BatchReplay
+    full = (*replay.MODULES, *replay.LIMITS)
+    for dep in ("CollectiveTrial", "WeakRate"):
+        assert full.index(dep) < full.index("EchoLimits")
+    proof = gate.REVIEWS["RATE-LIMIT"]
+    assert {f"research/frame/{m}.lean" for m in full} <= proof.files.keys()
+    assert isinstance(proof.replay, BatchReplay)
+    with pytest.raises(ValueError, match="RATE-LIMIT"):
+        proof.replay(gate.ROOT, {"research/frame/check_read.py": {"L-91s", "L-91t"}})
+    report = "'EchoLimits.both' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    replay.verify("EchoLimits", report)
+    for bad in ("", report.replace("both", "weak"), report.replace("Quot.sound", "sorryAx")):
+        with pytest.raises(ValueError):
+            replay.verify("EchoLimits", bad)

@@ -58,15 +58,28 @@ The left sum omits t₁ = a/x. Restoring it gives the upper bound above.
 The series converges by comparison with aʲ/x. Dividing by ln(1/x)
 and squeezing proves WeakRate.weak.
 
-Thus if the proposed optimum holds, its leading growth as x decreases
-to zero is ln(1/x)/x. The earlier upper coefficient a/x² divided by
-this optimum tends to infinity. The comparison concerns the exponential
+[EchoLimits.both](EchoLimits.lean) takes the limit of the actual optimal
+depth rates in 91s and 91t. For each fixed x strictly between zero and
+one, choose retention q = √(1−x). First let k grow at this q and at
+a fixed tolerance strictly between zero and one. Both optima converge
+to the same series, even when working width is restricted to the
+smallest odd number at least k². Only then let x decrease to zero.
+The leading growth of each limiting coefficient is ln(1/x)/x.
+The earlier upper coefficient a/x² divided by this optimum tends to infinity. The comparison concerns the exponential
 rate in k. It gives no finite-k lifetime by itself and says nothing
 about letting q depend on k.
+
+The Lean replay checks that the proof uses both sides of the optimum,
+the device construction and the shared inequality
+[TwoBudgets.logarithmic](TwoBudgets.lean) through
+[BackwardsRead.blocks](BackwardsRead.lean). It rejects a missing
+dependency even if a file with that name was imported. The
+[comparison with the paper](collective_rate.md) still requires
+independent review.
 
 Run `python research/frame/check_weak_rate.py --online` to check the
 source and the two Lean statements. Use `--pdf PATH` for an offline
 copy or omit both options for the mathematical calculation alone.
-Run `python research/frame/check_read.py` for the separate 91s and
-91t proofs and `python -m pytest -q tests/test_weak_rate.py` for the
-comparison checks. No historical claim is made for the series estimate.
+Run `python research/frame/check_read.py` for the 91s and 91t proofs
+and their two successive limits. Use
+`python -m pytest -q tests/test_weak_rate.py` for the comparison checks. No historical claim is made for the series estimate.

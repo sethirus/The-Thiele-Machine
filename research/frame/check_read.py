@@ -84,7 +84,12 @@ COLLECTIVE = {
                          "nextWord", "joint"),
     "CollectiveTrial": ("variation", "observe", "wins", "trial", "rates"),
 }
-READ = {**AGE, **SIGNS, **COLLECTIVE}
+# The weak-noise result uses both device rates, never conversely.
+LIMITS = {
+    "WeakRate": ("bounds", "weak"),
+    "EchoLimits": ("both",),
+}
+READ = {**AGE, **SIGNS, **COLLECTIVE, **LIMITS}
 DEPENDENCIES = (*check_noise.REPORTS, *check_signal.BASE, *check_signal.SIGNAL)
 AGE_MODULES = (*DEPENDENCIES, *BASE, *AGE)
 MODULES = (*AGE_MODULES, *SIGNS, *COLLECTIVE)
@@ -109,7 +114,7 @@ def verify(module, output):
 
 
 def main():
-    modules = MODULES
+    modules = (*MODULES, *LIMITS)
     if len(set(modules)) != len(modules):
         raise ValueError("Duplicate module in combined replay")
     with tempfile.TemporaryDirectory(prefix="read-") as tmp:
@@ -130,6 +135,11 @@ def main():
                     "tests/test_read_blocks.py", "tests/test_mixed_delivery.py",
                     "tests/test_collective_rate.py"],
                    cwd=check_noise.HERE.parents[1], check=True)
+    root = check_noise.HERE.parents[1]
+    subprocess.run([sys.executable, "research/frame/check_weak_rate.py"], cwd=root, check=True)
+    subprocess.run([sys.executable, "-m", "pytest", "-q", "--strict-backends",
+                    "--require-passes", "tests/test_weak_rate.py"], cwd=root, check=True)
+    print("RATE-LIMIT")
     for key in ("L-91o", "RESERVOIR-LIMIT", "L-91p", "L-91q", "L-91r", "L-91s", "L-91t"):
         print(key)
 

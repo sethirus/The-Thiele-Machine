@@ -618,12 +618,6 @@ def replay_paper_site(root: Path) -> str:
     return PAPER_SITE
 
 
-def replay_rate_limit(root: Path) -> str:
-    subprocess.run([sys.executable, "research/frame/check_weak_rate.py"], cwd=root, check=True)
-    room_cases(root, "tests/test_weak_rate.py")
-    return "RATE-LIMIT"
-
-
 def replay_paper_clocks(root: Path) -> str:
     subprocess.run([sys.executable, "research/uncomputation/tree_clock_tools/checked/check_first_rows.py"],
                    cwd=root, check=True)
@@ -3248,7 +3242,7 @@ NOISE_EVIDENCE = {
     "research/frame/collective_rate.md": "7ec9b2671a99cf559782684e5607a7a76465be3e2394c95e0cedcf0fc1b7a8d1",
     "monograph/collective_rate.tex": "c7cc93301b4da8a8585eab62ec2b81170bb7fb624957808015f105f34abf39af",
     "tests/test_collective_rate.py": "8dd1f8b7415c44bd7b00bdbadf189bfa1fd58b4f250bbcc4e58d94d28dd8bfdf",
-    "research/frame/check_read.py": "684b1f59f48b09f4d13cd860e82bf724acef84e70d4cb4161d3ef0fa562a933b",
+    "research/frame/check_read.py": "b4403b99483d631220134a456cde625754a64daa3b5e54b796f6f2bbee769187",
     **WRITTEN,
     "research/frame/check_signal.py": "75a15a6e21ed97ce771ae88454de428179606d6d4fca4a21a4989021eb6b0607",
     "monograph/noisy_dial.tex": "0b240fac65b1b341388f865310ee83fce5e9d8e992a021e781a2f25a6cec97be",
@@ -6129,16 +6123,15 @@ REVIEWS = {
     "RATE-LIMIT": Review(
         "b5c1fce45740cdf5f55e7d43d0158769ba6a707ab688cc052d33cc09f328aabf",
         {
-            **WRITTEN,
-            "research/frame/AgeSeries.lean": "af676fe2386f293f4f22bf9326188f3917850616e690ed0695140963428a181a",
-            "research/frame/CollectiveTrial.lean": "915f8bb0eef7e7aac69bbb4871e4455e9053818af07fcede056f25b2f767c927",
+            **SIGN_EVIDENCE,
+            "research/frame/EchoLimits.lean": "ec87b8e131c59f112e52f9a2416b8f4e795f2235c8f15bb57e46a06c48ed39c8",
             "research/frame/WeakRate.lean": "d9f39c30c540d4540702dfaf0062b11b0b1e9f3912dcd671c68093acf104d47e",
             "research/frame/check_weak_rate.py": "741581d14e2d34b6cb76538911ea457053a64c94cc1a5373a2a085f3fdadf474",
             "research/frame/collective_rate.py": "51d3a592ff5b8c0231e1a407afbd453494228d97320c78d247894deb2104a7ca",
-            "research/frame/weak_rate.md": "1cd73c6d2593966c274d2f613e6b4833d87c03ffa9b34746c923e9aad46c8f6b",
-            "tests/test_weak_rate.py": "a4e0151202760490d450858b5502b841d596e70ab7fc47627e9dfd7552ce3403",
+            "research/frame/weak_rate.md": "1a6016382be45eaaf4997319371e8244c2a89e4d579fefd64b39f7025dbfc16d",
+            "tests/test_weak_rate.py": "9feae7e104f8de752c54fe47ef3ed4cda3159d0925bd4d12875c0b6b4e09fc87",
         },
-        replay_rate_limit, requires=("L-91s", "L-91t"),
+        BatchReplay("research/frame/check_read.py", "RATE-LIMIT"), requires=("L-91s", "L-91t"),
     ),
 }
 
