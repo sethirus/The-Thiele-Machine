@@ -2502,6 +2502,9 @@ def test_marked_clocks_cover_both_editions_and_board_replay(key):
         lengths = [len(schedule(6, 33, i)) for i in range(5)]
         assert lengths == [441, 377, 317, 257, 253]
         assert "441, 377, 317, 257 and 253" in text
+        assert gate.MARKS + "Edge.v" in wide.files
+        assert [len(schedule(5, 16, e)) for e in range(6)] == [219, 189, 161, 133, 127, 125]
+        assert "Take away one more penny" in text
     else:
         assert "tests/test_greedy_cuts.py" in split.files
         assert "tests/test_mark_savings.py" in wide.files

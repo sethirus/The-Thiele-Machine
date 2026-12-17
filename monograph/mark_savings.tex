@@ -91,5 +91,55 @@ other's root and their parent since $s\ge b+1$. For four marks
 clean the last quarter too, using $b-1\le s-2$ places, and pay
 for its root lift instead of reversing a visit. The right root
 still lifts free. Every positive budget here permits the split
-with a clean left child first. The argument for these times stops
-at the stated stock limit.
+with a clean left child first. The next case needs a different
+ending.
+
+\paragraph{Take away one more penny.}
+At $s=b$ and $h\ge5$, the repeat counts for budgets zero through
+five are
+\[
+ 3b-1,\quad 2b,\quad b+2,\quad 4,\quad 1,\quad 0.
+\]
+The savings in repeats are $b-1,b-2,b-2,3,1$, then zero.
+
+The first two floors still hold. For two or three marks look at
+a half with at most two circles. It leaves at least three sites
+in the top group, unless its root is circled. In that case at most
+one circle lies below it. Its own group has size at least $b+1$,
+so it costs a repeat. If neither half has more than one circle,
+a half with a circled root costs at least $b-1$ repeats, and
+each other half contributes at least $b+1$ sites to the top.
+This gives at least $b+2$ repeats for two marks. If two circles
+fall in one half and none in the other, the untouched half gives
+$2b-1$ sites, and the other gives three sites or one site and a
+repeat. Again the floor holds. For three marks the half with at
+most one circle supplies either $b-1$ repeats or $b+1$ sites.
+The other supplies three sites or one and a repeat. This gives
+at least four repeats.
+
+Why must four marks still leave a repeat? Try the sorted cut
+rule for a play with no repeats. It takes the entire left half
+first. Its own clean job needs at least two marks since even
+one leaves a group of size $b+1$. Add a third to lift its root.
+For the right half, paying to lift its root would again cost at
+least three. Leaving it in the final group requires cutting at
+least one quarter. Even after cutting a whole quarter, the other
+quarter, the cut root, both half roots and the top would take
+$b+3$ places. So the right side needs at least two marks either
+way.
+
+For zero through two marks the earlier plays still fit. For
+three or four, clean the left half by its one-mark play. Its
+only repeat comes from visiting its last quarter to $b-2$.
+For three use the earlier right visit, which costs three repeats.
+For four, clean the first right quarter, then the first eighth
+of the last quarter. Keep both little roots. Fill the remaining
+eighth and place the three ancestors up to the top. This last
+board holds $b/2+5\le b$ pennies. Pay for the left half root,
+lift the right one free, pay for the first right quarter, lift
+the other quarter free, pay for the waiting eighth and reverse
+the fill. With five marks use this same ending and spend two
+marks inside the left half. There too we can keep one quarter
+root and one eighth root, fill the last eighth and finish up to
+the half root. Pay for the two waiting roots and undo the rest
+below the half root. No site needs a second placement.

@@ -19,7 +19,7 @@ def play(h, s, e):
             assert ready
             live.add(v)
             assert len(live) <= s
-    assert cost == min(4, e)
+    assert cost == min(5 if s == 1 << (h-1) else 4, e)
     assert live == {1}
     return len(moves)
 
@@ -43,6 +43,16 @@ def test_all_mark_savings():
 
 
 def test_reject_outside():
-    for args in [(3, 7, 0), (6, 32, 3), (5, 17, -1)]:
+    for args in [(3, 7, 0), (6, 31, 3), (5, 17, -1)]:
         with pytest.raises(ValueError):
             schedule(*args)
+
+
+def test_last_wide_stock():
+    for h in range(5, 13):
+        b = 1 << (h-1)
+        gaps = [3*b-1, 2*b, b+2, 4, 1, 0, 0]
+        lengths = [play(h, b, e) for e in range(7)]
+        assert lengths == [8*b-3+2*x for x in gaps]
+        savings = [a-c for a, c in zip(lengths, lengths[1:])]
+        assert savings == sorted(savings, reverse=True)

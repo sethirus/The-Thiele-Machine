@@ -54,8 +54,25 @@ def _clean(h, s):
 
 def schedule(h, s, budget):
     """A clean play, or a ValueError outside the proved range."""
+    if h >= 5 and s == 1 << (h-1) and budget >= 0:
+        if budget < 3:
+            return _ordinary(h, s, budget)
+        # The left child now costs one repeat on its one-mark schedule.
+        left = _ordinary(h-1, s, 1) if budget < 5 else full(h-1, s)
+        moves = list(_under(2, left))
+        moves.extend(_under(6, full(h-2, s-1)))
+        if budget == 3:
+            visit = list(_under(7, _visit(h-2, s-4)))
+            return moves + visit + [3, 1, 2, 3] + visit[::-1] + [6]
+        moves.extend(_under(14, full(h-3, s-2)))
+        last = list(_under(15, range(s//2-1, 0, -1)))
+        return moves + last + [7, 3, 1, 2, 3, 6, 7, 14] + last[::-1]
     if h < 4 or s < (1 << (h-1))+1 or budget < 0:
         raise ValueError("outside the wide-stock theorem")
+    return _ordinary(h, s, budget)
+
+
+def _ordinary(h, s, budget):
     if budget == 0:
         return _clean(h, s)
     left = _clean(h-1, s) if budget <= 2 else full(h-1, s, require_split=True)

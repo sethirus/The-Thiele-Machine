@@ -1025,7 +1025,9 @@ def replay_mark_wide(root: Path) -> str:
     for edition in (BOOK, SPEC):
         if (root / edition).read_text().splitlines().count(r"\input{mark_savings.tex}") != 1:
             raise ValueError("missing wide-stock schedules in " + edition)
-    check_mark_proofs(root, (("Gap.v", 3), ("Zones.v", 2), ("Three.v", 3)))
+    check_mark_proofs(root, (("Gap.v", 3), ("Zones.v", 2), ("Three.v", 3),
+                             ("Earlier.v", 2), ("CutPrice.v", 4), ("Greedy.v", 5),
+                             ("Edge.v", 3)))
     room_cases(root, "tests/test_mark_savings.py")
     return "MARK-WIDE"
 
@@ -4947,8 +4949,8 @@ REVIEWS = {
         "1c4d4160c2fbda40a26088c2db9df68e56618ea42ccb4d2c50cd251d60861453",
         {
             **TREE_EVIDENCE,
-            "monograph/mark_savings.tex": "24b36d38e4d473b4c40e4dcf27a7203c20ac81f3fc50cbe46558e7c01e11b4af",
-            "tests/test_mark_savings.py": "50ff9ba32885898503d4f0c05076e27658803bb9feca63c74dd7341f8e318600",
+            "monograph/mark_savings.tex": "7cd9784f4e6a011aff7a55c3979f204f878f73fe00f8651ebc2f172b0502a9f1",
+            "tests/test_mark_savings.py": "ddcc9f882986abbe8001174ff5f94eeb7ef30c3cb70fe8aa0cc77aea4269b8ff",
             "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
             "coq/kernel/nfi/UniversalCertificationCost.v": "77e044962562770fe1c5dbc417aacd21d810962c05c468d859d7148a014889cf",
             "monograph/checks/ch22_toll.v": "1cc6f52480bac27bd7d6f16cf398731f2333a18b2dc06b3027ea23a3ebc94e2f",
@@ -4956,8 +4958,12 @@ REVIEWS = {
             "research/uncomputation/tree_marks/Frontier.v": "6cb89edc03e9948922cd642120d565871aadeae54c460ebe9fb4556daf4e4728",
             "research/uncomputation/tree_marks/Gap.v": "50e13c5e1a4dbd7cbbf7706bbab2b4c513d1bdd23a5ac33f733dcfd086dddf43",
             "research/uncomputation/tree_marks/Zones.v": "7c78e6d0cd9347f4f58d55bf28553ea97be9cc60ec04222c132faadbbdd6ea91",
+            "research/uncomputation/tree_marks/Edge.v": "2e78b7b227e0a68fb2cd121de12de610df85079f5bc3f9384474426f7071230d",
+            "research/uncomputation/tree_marks/Greedy.v": "44062667b4d845490af0c378caea323bb0b9793e016ac112972c3f69493f609a",
+            "research/uncomputation/tree_marks/CutPrice.v": "530e253a79ffa20d7d05ff5e204cdde2f234450022ac275a7e69d88d1974eab1",
+            "research/uncomputation/tree_marks/Earlier.v": "4cbf3163aabc85e23f9358c9547298adb3429e4d00ddeb944e9b5586cbe7257c",
             "research/uncomputation/tree_marks/Three.v": "8750adb0fe0d473c3ca55a53702c90acce1ef04e53172d702103ef712e428849",
-            "research/uncomputation/tree_marks/three.py": "ea8301ddea0c15918cd465e8f0f98ae2126250edcea6d298413d06067155e084",
+            "research/uncomputation/tree_marks/three.py": "126d02c0902df4be84a450e8f068ee8eb75b481cdb11703bf7063127d9d1c71e",
             "research/uncomputation/tree_marks/greedy.py": "2018376ce88aa3225a8f1fc7786ca8095e0e93b8cc799f188a4674e31b9190d6",
         },
         replay_mark_wide,
