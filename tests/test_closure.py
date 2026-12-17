@@ -2285,6 +2285,16 @@ def test_pole_rule_uses_the_same_degree_as_the_rounded_bound():
         proof.replay(gate.ROOT, {"research/frame/check_desk_limits.py": {previous}})
 
 
+def test_stationary_play_needs_pole_and_its_own_output():
+    previous = "X:thiele_machine_math_spec:spec:desk-pole"
+    proof = gate.REVIEWS["X:thiele_machine_math_spec:spec:desk-play"]
+    assert proof.requires == (previous,)
+    assert {"monograph/desk_play.tex", "research/frame/StationaryPlay.lean",
+            "tests/test_stationary_play.py"} <= proof.files.keys()
+    with pytest.raises(ValueError, match="desk-play: missing"):
+        proof.replay(gate.ROOT, {"research/frame/check_desk_limits.py": {previous}})
+
+
 def test_tour_requires_both_printed_proofs_and_the_wire_replay(tmp_path, monkeypatch):
     proof = gate.REVIEWS["TOUR"]
     assert {"research/frame/TourProgram.v", "research/frame/TourLayout.v",

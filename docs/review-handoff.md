@@ -1,9 +1,9 @@
 # Review after the 78-item checkpoint
 
 The starting revision was f60d3aa. Of the 78 reviews then outstanding,
-36 now have registered checks. The register also tracks 15 additional
-results separately. It contains 766 obligations.
-Of these, 724 have checks and 42 remain open. These are review counts.
+36 now have registered checks. The register also tracks 16 additional
+results separately. It contains 767 obligations.
+Of these, 725 have checks and 42 remain open. These are review counts.
 Several reviews can depend on the same result. The current list always
 comes from `make closure-status`. The hard gate remains
 `make closure` and requires every replay.
@@ -16,6 +16,7 @@ comes from `make closure-status`. The hard gate remains
 
 | IDs | What was checked |
 |---|---|
+| desk-play | [One fixed table](../research/frame/growth/row_play.md) estimates rounded width within a machine-dependent factor at every deadline. Exhausting all fixed choices shows why equality fails. The secondary source comparison leaves priority open. |
 | L-73, L-73e, L-73f, L-78, landauer, floor-conditions, ldb | Applied assumptions, physical entropy, zero-energy counterexamples, sign reversal and path odds. The checks distinguish actual laboratory claims below. |
 | L-82, L-84 | Uniqueness of existing solutions, a separate volume argument for position-only forces, and the limits of the discrete controls. |
 | L-T11, energy, rounding-reading | Word price versus entropy, strip deadlines and exact rational rounding. |

@@ -39,6 +39,7 @@ REPORTS = {
     "DeskWave": ("collect", "shift", "lead", "upperRow", "orderRow", "combine", "size", "cover", "rounded", "upper", "follows", "lower"),
     "DeskGrowth": ("ceiling", "floorBound", "classification"),
     "DeskShape": ("support", "shape"),
+    "StationaryPlay": ("adaptive", "shift", "dominate", "stationary", "comparison", "overhead", "sameTime"),
     "DeskResolvent": ("source", "comparison"),
     "DeskSeries": ("collect", "weighted", "best", "constant"),
     "DeskPole": ("upper", "lower", "order", "unique", "rule"),
@@ -88,11 +89,12 @@ def replay(tmp):
         print(result.stdout, end="", flush=True)
     subprocess.run([sys.executable, "-m", "pytest", "-q", "--strict-backends", "--require-passes",
                     "tests/test_book_ledger.py", "tests/test_desk_limits.py",
-                    "tests/test_stationary.py", "tests/test_desk_certificates.py", "tests/test_desk_threshold.py"], check=True, cwd=ROOT)
+                    "tests/test_stationary.py", "tests/test_stationary_play.py", "tests/test_desk_certificates.py", "tests/test_desk_threshold.py"], check=True, cwd=ROOT)
     print("X:thiele_machine_math_spec:spec:desk-threshold")
     print("X:thiele_machine_math_spec:spec:desk-spectrum")
     print("X:thiele_machine_math_spec:spec:desk-degree")
     print("X:thiele_machine_math_spec:spec:desk-pole")
+    print("X:thiele_machine_math_spec:spec:desk-play")
     for row, slug in zip("efghij", (
             "quantum-desk", "desk-loss", "desk-forever", "desk-rate", "desk-reserve", "desk-paths")):
         print(f"X:thiele_machine_math_spec:spec:{slug}")

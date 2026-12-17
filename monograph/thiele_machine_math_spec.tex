@@ -3890,6 +3890,21 @@ $(bI-T)^{-1}\mathbf1$ over all tables $T$ is $d+1$.
 \input{desk_pole.tex}
 \argued{sec:desk-rate}
 
+\begin{theorem}[One stationary table at every deadline]\label{spec:desk-play} \kind{shown}
+Use the same nonempty starts, positive integer tickets and reachable
+rows. Let $W_t$ denote the rounded minimum width and $n$ the total
+number of places. There are a table $P$, a reachable place $y$ and
+$K>0$ such that for every $t\ge0$ and every sequence of row tables
+$T_1,\ldots,T_t$, without rounding in the products,
+\[
+ \|T_t\cdots T_1\mathbf1\|_\infty\le W_{t+n}
+ \le K(P^t\mathbf1)_y,\qquad W_t\le W_{t+n}\le n^n W_t.
+\]
+Exact equality between the optimum fixed and changing products can fail.
+\end{theorem}
+\input{desk_play.tex}
+\argued{sec:desk-rate}
+
 \begin{theorem}[A fixed wheel and the integer reserve gap]\label{spec:desk-reserve} \kind{shown}
 Under the hypotheses of the outside-room rule, fix $W\ge1$. A single
 wiring works forever on this wheel exactly when the count fits through

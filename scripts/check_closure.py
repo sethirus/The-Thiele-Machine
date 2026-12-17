@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "4eed1050b128ecd36bf87027290c0096a6cfc19aa5da8936408ecb6258e840c3"
+INVENTORY_DIGEST = "785fc57d62b342152ed684d93bd47953318b24ea80658e371e0ec80e85390964"
 
 
 @dataclass(frozen=True)
@@ -1471,8 +1471,8 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "5291e86334c4be628b7eee4f84445f4a5e9e5bcdecc337aff5111b54bb580a72",
-    SPEC: "dd2924ecb796e01381237ebac75d881beddf8602b4898e1d582acd71d99f7836",
+    BOOK: "2d22a274eb1e421f20194103758b6bb99ffa00797fa79ba691f283cb53d08edf",
+    SPEC: "2ab0d523bd2a8b124368b297476315edbaa6f53fde093b8e030bddad23e5af2f",
     MAP: "cf518cd7b3aad7c0c070c97a0a79ccfc6d7c660fba1e5111f5d371b810aa01d2",
 }
 
@@ -1586,10 +1586,16 @@ OUTSIDE_EVIDENCE = {
 
 
 DESK_LIMIT_EVIDENCE = {
+    "monograph/desk_play.tex": "4480ccbb64923e2bb6a1c21370bd53a6736285c23d35b6f9340d0f391cd8b7fe",
+    "tests/test_stationary_play.py": "96e5fea9d4dc524de1cf5988e32d823f0a2ffd7b221627c3597beb125299eafe",
+    "research/frame/growth/row_play.json": "96a45f114aa8ec86cc8c173ba59cd9788c42f4e86dd3a60fc8115333b7397cb0",
+    "research/frame/growth/row_play.md": "101054d4e3ef928319f43826a258aa42b07c23e4c26cb0beec8a721239e71fa1",
+    "research/frame/growth/row_play.py": "d79034b901d748c640f0dca44bdb212ae43cddb6ce85fc1eef9e465c0b9e67dc",
     "monograph/desk_pole.tex": "4492cac8029a5e73aadd3cec6ea990527459733c05c00ea1235e89173f8fd8c0",
     "research/frame/DeskPole.lean": "a9b8ca46b49762ea8d09007698f42def6ce60c2c5c6513fa7b3ab34a1338141f",
     "research/frame/DeskSeries.lean": "3922c165d1ed23d0f695f932186b22fff9c6d511c29afbc88be37f16be67ba6d",
     "research/frame/DeskResolvent.lean": "43b10e25386fec186377de175d52e3a91688c2ad214ee5aa74ac68f490646cbf",
+    "research/frame/StationaryPlay.lean": "15cf2db8592c625776b9eb23143018cd47e0733a5ebfd54b457d290ab23b1eed",
     "research/frame/DeskShape.lean": "4bb5a77692bf971d33cdcbb7743c18d1e2f9bf5908a79a1de0c4f04e58140939",
     "monograph/desk_degree.tex": "ec553a79b7e40f5c8cc9ea25fac279b1d89bee510d9ae734943fd6552ba29bd1",
     "research/frame/DeskGrowth.lean": "3d89af5c6d3d140c036020b509cf98ac99f7f28c63c0a7b2b8775ae7f9386187",
@@ -1629,7 +1635,7 @@ DESK_LIMIT_EVIDENCE = {
     "monograph/desk_loss.tex": "cf86fdea649dbec0304acfca73482af7c7cdc58979436a006829f761eaf8cf93",
     "monograph/desk_forever.tex": "f1b4af2fd896595fc309e4dd681793f18de3b2a4ec244f23cf230aae97ce640d",
     "monograph/desk_rate.tex": "4453d67e63e7d58e89b5b74a8a1a0fc1c547bbb8213985bfcea0720f551eeb26",
-    "research/frame/check_desk_limits.py": "dfe330ff8b044930822dd54dbb19e6a154b1c1ba257fa1abac26ae8bdc8ce29a",
+    "research/frame/check_desk_limits.py": "50db283ad06eca19f4017130ffa7b3ef2c7b5a01d7b7a6985158921ebdc99792",
     "research/frame/DeskCounts.v": "21db9b142952ac54f39473473811956d0ee9c56a0c8dd5d4f08918ef45e35c06",
     "research/frame/QuantumDesk.lean": "2635023cb325c6d7c901e0a0999c02a1d2787c34e3c0a59466f95e1a326f5dcc",
     "research/frame/DeskLoss.lean": "935047a151bc0e0de80786903773ff29a2a9f53f426f6781894b4f7720629aa2",
@@ -1693,6 +1699,10 @@ DESK_LIMIT_SCOPES = {
     "X:thiele_machine_math_spec:spec:desk-pole": (
         "8377b3bf747ccc6fc4059b9ff1744b501f37186ff1cc6d35c56c2b262bc12010",
         ("X:thiele_machine_math_spec:spec:desk-degree",),
+    ),
+    "X:thiele_machine_math_spec:spec:desk-play": (
+        "ca439972b47ce3ff3d2ab9e49318ef1ab711156ccc602df99f94047d1268e2e9",
+        ("X:thiele_machine_math_spec:spec:desk-pole",),
     ),
     "L-92h": (
         "a58a9b111771ce78cf76f14f4b5918da6d0eee82a6ef29dd7f330411619633c9",

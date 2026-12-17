@@ -1,0 +1,64 @@
+\paragraph{Can I pick the rows once and leave them alone?}
+Try four places numbered 0 through 3, all allowed starts. The two
+buttons send them, in order, to
+\[
+              A=(0,0,1,1),\qquad B=(1,0,0,0).
+\]
+Give each button one ticket. Nobody arrives at 2 or 3, so keep
+the ones there. If the entries at 0 and 1 are $x,y$, the next
+entries are
+\[
+          \max(x,x+y,y+2),\qquad \max(y,2,x).
+\]
+Start at $(1,1)$. You get $(3,2)$, then $(5,3)$, then $(8,5)$.
+How did the five get there? At place 0 take the three from $B$
+the first time. Next time take the sum from $A$.
+
+Try insisting on the same row at 0 both times. Pick $A$ and the
+first entry can be at most two after one press, so the next sum
+is at most four. Pick $B$ and the next offer is at most two plus
+two. Keeping the old entry there gives just one. Place 1 can
+reach at most three on the second press. Four is attainable by
+picking $A$ at both places. So a fixed table can give you the
+wrong number of settings even with no rounding.
+
+Here's what surprised me. You can pick \emph{one} table and
+\emph{one} entry before I tell you how many presses I want. Read
+only that entry after repeatedly applying your table to a column
+of ones on the reachable places. Even if you never round up,
+the number you read stays within a fixed factor of the least
+number of settings for every deadline. The factor can depend on
+the desk. This works even when the growth in bits per press is
+zero. The table is a way of estimating the bill. Its rows can
+come from different buttons. It needn't describe any one run.
+
+\paragraph{Why the factor lasts.}
+Write $W_t$ for the exact width after allowing up to $t$ presses.
+Let $n$ count all places. Start an unrounded calculation with one
+at each reachable place and zero elsewhere. That column is at most
+$r_n$. Every next row, however chosen, gives at most the corresponding
+rounded entry one press later. Thus every product of $t$ tables
+has each entry of its answer at most $W_{t+n}$. Each step increases
+the width by at most a factor of $n$, since even an undivided sum
+uses at most $n$ entries. Hence $W_{t+n}\le n^n W_t$.
+
+For the other direction take the table $P$ and nonnegative columns
+$C_0,\ldots,C_d$ used to count the poles. Put $C_{d+1}=0$ and
+choose $y$ with $C_d(y)>0$. Set
+\[
+                 H_j=\sum_{i=0}^d {j\choose i} C_i .
+\]
+The identity $PC_i=\lambda(C_i+C_{i+1})$ and Pascal's rule give
+$PH_j=\lambda H_{j+1}$. Choose $L>0$ with $H_d\le L\mathbf1$.
+Then
+\[
+ L(P^t\mathbf1)_y\ \ge\ \lambda^t H_{t+d}(y)
+ \ \ge\ \lambda^t{t+d\choose d}C_d(y)
+ \ \ge\ \lambda^t(t+1)^d C_d(y)/d!.
+\]
+Starting the comparison at $H_d$ keeps that last bound positive
+even at $t=0$. The growth bound already proved gives
+$W_{t+n+d}\le A\lambda^{t+n+d}(t+n+d+1)^d$ for a fixed $A$.
+Use $W_t\le W_{t+n}\le W_{t+n+d}$ and
+$t+n+d+1\le(n+d+1)(t+1)$. All the factors except
+$\lambda^t(t+1)^d$ can be put into one constant.
