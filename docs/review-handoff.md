@@ -3,7 +3,7 @@
 The starting revision was f60d3aa. Of the 78 reviews then outstanding,
 41 now have registered checks. The register also tracks 24 additional
 results separately. It contains 776 obligations.
-Of these, 745 have checks and 31 remain open. These are review counts.
+Of these, 746 have checks and 30 remain open. These are review counts.
 Several reviews can depend on the same result. The current list always
 comes from `make closure-status`. The hard gate remains
 `make closure` and requires every replay.
@@ -255,7 +255,7 @@ work, admission and deposit rules to versioned source lines. All nine
 files matched the online check. The two RFC copies contain the same text.
 This review does not establish reliance on a particular entry.
 
-## Open evidence checks (9)
+## Open evidence checks (8)
 
 | IDs | Evidence required |
 |---|---|
@@ -264,7 +264,6 @@ This review does not establish reliance on a particular entry.
 | BATH | Actual memory measurements with controls for preparation, temperature, correlations, uncertainty and reset. |
 | WORLD, L-114, thiele-thesis | A discriminating prediction, the declared closed-system boundary, competing predictions and measurements. The finite models establish conditional statements. |
 | L-P27, pt-every | The [opening texts](../research/frame/record_sources/machines.md#three-different-starting-points-for-p27) locate Euclid I, Abbott §20 and Hegel §134. Check the print translation, the remaining authors, flat order, distinction conservation and history constructions. |
-| L-116b | The wipe and swap proofs are in [ch23_wiping](../monograph/checks/ch23_wiping.v). The [single-bath proof and counterexample](../research/frame/one_bath.md) distinguish a restored engine from restored correlations. Verify the remaining source-specific claims. See the access record below. |
 
 ## Open release checks (5)
 
@@ -382,6 +381,17 @@ This review does not establish reliance on a particular entry.
   The later `6 16 10 --audit-ten` run separates more endpoints. Both
   directions give 665, 607, 553, 513, 511, 511, 511. This resolves the
   earlier 509 question by finite search.
+* **L-116b.** On December 17 the [sources of row 116b](../research/papers/reviews/row_116b/README.md)
+  were read: Turing (1936), Bennett (1982), Wolf, Coiteux-Roy and
+  Wolf, Wolpert in all three arXiv versions, Bub, and Szilard in the
+  1964 translation. Every quotation in the book is exact. Two things
+  were corrected. The row's citation list now names Turing, on whom
+  two of its sentences rest. The two sentences quoted from Wolpert are
+  only in arXiv version 3 of August 5, 2025, and the Sources entry now
+  names that version. The published texts of Wolpert, Wolf and Bub and
+  Szilard's German original were not obtained; no clause rests on them
+  alone. The comparison with perpetual motion is marked as the author's
+  reading, and no source read makes it. The review is registered.
 * **L-116b and SOURCES.** The [scan replay](../research/frame/record_sources/machines.md) now checks erasure on pp. 231 and 234. The physics sources below still need review. At `3b7df37` the primary texts were absent
   locally. The public PDF requests and the retry outside the sandbox
   returned HTTP 403 at the proxy for Wolf (1810.05276), Coiteux-Roy and

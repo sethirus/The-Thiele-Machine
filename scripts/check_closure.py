@@ -136,7 +136,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "059fc5df0582164ade77f50f46012c6f28d4646e10e16ffa7b096b49ed2c9bae"
+INVENTORY_DIGEST = "9bb214a2da1fb28ff85a8c06828c98dacf48fa591b70e5f338e4164e9d815440"
 
 
 @dataclass(frozen=True)
@@ -1543,9 +1543,9 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "010c8075629dca08db018d17572475cefbd18082c1fe7370ab15bab4369aea34",
+    BOOK: "b931f28ce30215f9a59c0823682a8a6e0fcb8b715b63232165cecf5b5e77521d",
     SPEC: "83570a5699ea1da77938a4d10769d8c26979a69551ef2b5cec7414f09b64bb7d",
-    MAP: "23311b56debbec69a3b377972a915eaf19c29f7d1e7430583f172fc0d1c3aff4",
+    MAP: "731219bbe5634e4ead4b49ef03ec093c9ec0bf944d5f02af36be84d0cb7bc2a4",
 }
 
 OUTCOME_LABEL = "X:thiele_machine_math_spec:spec:outcome-label"
@@ -4040,6 +4040,16 @@ def replay_machine_models(root: Path) -> str:
     return "L-3a"
 
 
+WIPE_REVIEW = "research/papers/reviews/row_116b"
+
+
+def replay_wipe_sources(root: Path) -> str:
+    # The validator exits with an error while any clause or book sentence lacks a passage that was read.
+    subprocess.run([sys.executable, f"{WIPE_REVIEW}/verify.py"], cwd=root, check=True)
+    room_cases(root, "tests/test_row_116b_review.py")
+    return "L-116b"
+
+
 def replay_reset_reports(root: Path) -> str:
     # The validator exits with an error while any row or book sentence lacks support in the reports read.
     subprocess.run([sys.executable, f"{RESET_REVIEW}/verify.py"], cwd=root, check=True)
@@ -6490,6 +6500,17 @@ REVIEWS = {
             "tests/test_machine_models_review.py": "1919af56a52b22e83cbed2884340a6f3570a7e25e4f75eb994bc220fd217ed5d",
         },
         replay_machine_models,
+    ),
+    "L-116b": Review(
+        "74890a2b56c3324059e0a92731cc98d2e9db256264168479447dd11ed633d87e",
+        {
+            **WRITTEN,
+            "research/papers/reviews/row_116b/README.md": "3dec2a9b39fcb7d38ae92a9a93476accafc3627f877c1deb7acbefe7f5659116",
+            "research/papers/reviews/row_116b/passages.json": "eed440a116c7f18444c0bc76f5b24346a473aa2131c40815b0d0c13254ae5d3c",
+            "research/papers/reviews/row_116b/verify.py": "d9514cd3d91120f5b1ea3fd0488532ec0c87bc18b8ed4bfbe1e605a06e3272be",
+            "tests/test_row_116b_review.py": "29434b9d9df7b9d0e0ac3f5d5a6b0029a893c425f6b49903b27e4473503b18e4",
+        },
+        replay_wipe_sources,
     ),
 }
 

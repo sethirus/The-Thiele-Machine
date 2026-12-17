@@ -1,0 +1,1256 @@
+{
+ "obligation": "L-116b",
+ "read_on": "2026-12-17",
+ "ledger": "monograph/checks/proof_map.md",
+ "book_file": "monograph/monograph.tex",
+ "evidence_rule": "A citation needs the passage, version and attribution. A belief must be identified as such.",
+ "sources": {
+  "turing1936": {
+   "citation": "A. M. Turing, On computable numbers, with an application to the Entscheidungsproblem, Proceedings of the London Mathematical Society (2) 42, pp. 230–265",
+   "link": "https://github.com/kylehg/church-turing/blob/0cbb0a49636612ad8efd71d41677ef19fb9b2cf1/reading/on-computable-numbers-with-an-application-to-the-entscheidungsproblem.pdf",
+   "version": "scan of the journal pages with an uncorrected text layer, 36 PDF pages, in a public repository at a fixed revision",
+   "sha256": "a126650c315e998ba96ea8248a60bde0afe60fec3e810acfc2b6c70d3b0e9f36",
+   "read": "pp. 231–234: the paragraphs on erasure and the first example table; the whole text layer searched for erase, charge, price, energy, cost, heat and work",
+   "text_layer": true,
+   "pages": "journal page = PDF page + 229",
+   "statements": {
+    "T.erase": {
+     "where": "p. 231, section 1",
+     "pdf_page": 2,
+     "fragment": "in other configurations it erases the scanned symbol"
+    },
+    "T.notes": {
+     "where": "p. 232, section 1",
+     "pdf_page": 3,
+     "fragment": "It will only be these rough notes which will be liable to erasure"
+    },
+    "T.E": {
+     "where": "p. 233, section 3",
+     "pdf_page": 4,
+     "fragment": "the scanned symbol is erased"
+    },
+    "T.alternate": {
+     "where": "p. 234, section 3",
+     "pdf_page": 5,
+     "fragment": "the other figures follow on alternate squares"
+    },
+    "T.place": {
+     "where": "p. 234, section 3",
+     "pdf_page": 5,
+     "fragment": "and are erased when we have finished with them"
+    },
+    "T.ink": {
+     "where": "p. 249, footnote",
+     "pdf_page": 20,
+     "fragment": "the cost of moving unit area of printer's ink"
+    }
+   },
+   "absent": [
+    "charge",
+    "price",
+    "energy"
+   ]
+  },
+  "bennett1982": {
+   "citation": "Charles H. Bennett, The thermodynamics of computation: a review, International Journal of Theoretical Physics 21(12), 1982, pp. 905–940",
+   "link": "https://fab.cba.mit.edu/classes/862.22/notes/computation/Bennett-1982.pdf",
+   "version": "scan of the journal article with an uncorrected text layer, 36 PDF pages, in a course archive at MIT",
+   "sha256": "265b3bb546fb083d698ea95fa3ff13c41ac378285160fcd62abbf6d86b696b50",
+   "read": "the abstract (pp. 905–906), the caption of Figure 1 (p. 909), the opening of section 4 (p. 922), the demon passages on pp. 927–929 and the fuel passage on pp. 934–936; the whole text layer searched for perpetual, second kind, second law, fuel, Szilard, Turing and demon",
+   "text_layer": true,
+   "pages": "journal page = PDF page + 904",
+   "statements": {
+    "B.law": {
+     "where": "p. 906, abstract",
+     "pdf_page": 2,
+     "fragment": "prevents the demon from breaking the second law"
+    },
+    "B.room": {
+     "where": "p. 906, abstract",
+     "pdf_page": 2,
+     "fragment": "act of erasing the record of one measurement to make room for the next"
+    },
+    "B.abstract": {
+     "where": "p. 906, abstract",
+     "pdf_page": 2,
+     "fragment": "has fuel value and can be made to do useful"
+    },
+    "B.turing": {
+     "where": "p. 909, Figure 1 caption",
+     "pdf_page": 5,
+     "fragment": "typical Turing machines, like other computers, often throw away information about their past"
+    },
+    "B.avoid": {
+     "where": "p. 922, section 4",
+     "pdf_page": 18,
+     "fragment": "such as erasure, which throw away information about the computer's preceding logical state"
+    },
+    "B.many": {
+     "where": "p. 927, section 5",
+     "pdf_page": 23,
+     "fragment": "entails a many-to-one mapping of the demon's physical state"
+    },
+    "B.next": {
+     "where": "p. 927, section 5",
+     "pdf_page": 23,
+     "fragment": "restoration of the measuring apparatus to a standard state in preparation for the next measurement"
+    },
+    "B.cycle": {
+     "where": "p. 928, section 5",
+     "pdf_page": 24,
+     "fragment": "the cycle of operation of a one-molecule"
+    },
+    "B.erase": {
+     "where": "p. 929, section 5",
+     "pdf_page": 25,
+     "fragment": "which must be erased to put the demon back into a standard state"
+    },
+    "B.heat": {
+     "where": "p. 929, section 5",
+     "pdf_page": 25,
+     "fragment": "must be converted into heat again in order to compress"
+    },
+    "B.low": {
+     "where": "p. 934, section 5",
+     "pdf_page": 30,
+     "fragment": "a physical system of low entropy"
+    },
+    "B.fuel": {
+     "where": "p. 935, section 5",
+     "pdf_page": 31,
+     "fragment": "A tape containing N zeros would similarly serve as a fuel"
+    },
+    "B.work": {
+     "where": "p. 935, section 5",
+     "pdf_page": 31,
+     "fragment": "of useful work as it randomized itself"
+    },
+    "B.quote": {
+     "where": "p. 935, section 5",
+     "pdf_page": 31,
+     "fragment": "would require an input of energy equal to the fuel value of the blank tape it produced"
+    }
+   },
+   "absent": [
+    "perpetu"
+   ]
+  },
+  "wolf2018": {
+   "citation": "Stefan Wolf, Second Thoughts on the Second Law, arXiv:1810.05276",
+   "link": "https://arxiv.org/pdf/1810.05276v1",
+   "version": "arXiv version 1, October 11, 2018, the only arXiv version; 14 pages",
+   "sha256": "8bb9ab201b0fe0ad281b6548c45898e6c28377c82efd592a41b345031098466f",
+   "read": "pp. 4–6 and the Kelvin paragraph on p. 10; the whole text searched for finite, work value, blank, erase, perpetual and second kind",
+   "text_layer": true,
+   "pages": "printed page = PDF page",
+   "statements": {
+    "W.resource": {
+     "where": "p. 5",
+     "pdf_page": 5,
+     "fragment": "The initial 0-string is the demon’s resource"
+    },
+    "W.value": {
+     "where": "p. 5, continued on p. 6",
+     "pdf_page": 5,
+     "fragment": "The all-0-string has work"
+    },
+    "W.extract": {
+     "where": "p. 6",
+     "pdf_page": 6,
+     "fragment": "we can extract kT N ln 2 free energy from the environment"
+    },
+    "W.finite": {
+     "where": "p. 6",
+     "pdf_page": 6,
+     "fragment": "tape is assumed to be finite — there would be infinite “work value” on it otherwise"
+    },
+    "W.kelvin": {
+     "where": "p. 10, section 4",
+     "pdf_page": 10,
+     "fragment": "“A single heat bath alone has no work value.”"
+    },
+    "W.count": {
+     "where": "p. 10, section 4",
+     "pdf_page": 10,
+     "fragment": "There exists no reversible circuit that concentrates redundancy"
+    }
+   },
+   "absent": [
+    "perpetu"
+   ]
+  },
+  "coiteux2022": {
+   "citation": "Xavier Coiteux-Roy and Stefan Wolf, Key Agreement and Oblivious Transfer from Free-Energy Limitations, arXiv:2206.01501",
+   "link": "https://arxiv.org/pdf/2206.01501v1",
+   "version": "arXiv version 1, June 3, 2022, the only arXiv version; 31 pages",
+   "sha256": "498956aa1e97f8b7232757325ead01e61cf7e6209f866956acf0ec2af99a7b1a",
+   "read": "the paragraphs cited on pp. 7–9 and 12; the whole text searched for free-energy tape, blank, Definition 1, Definition 2, last 1, perpetual and second kind",
+   "text_layer": true,
+   "pages": "printed page = PDF page",
+   "statements": {
+    "C.converse": {
+     "where": "p. 7, section 2.2",
+     "pdf_page": 7,
+     "fragment": "by randomizing n blank bits"
+    },
+    "C.proxy": {
+     "where": "p. 7, section 2.2",
+     "pdf_page": 7,
+     "fragment": "the all-0 string can be used as a proxy for free-energy"
+    },
+    "C.reversible": {
+     "where": "p. 8, Definition 1",
+     "pdf_page": 8,
+     "fragment": "reversible, deterministic, universal, prefix-free Turing machine"
+    },
+    "C.tape": {
+     "where": "p. 8, Definition 1",
+     "pdf_page": 8,
+     "fragment": "An initially blank free-energy tape"
+    },
+    "C.meter": {
+     "where": "p. 8, Definition 2",
+     "pdf_page": 8,
+     "fragment": "between the extremity and the last cell with a 1"
+    },
+    "C.consume": {
+     "where": "p. 9",
+     "pdf_page": 9,
+     "fragment": "we say it consumes an amount"
+    },
+    "C.pow": {
+     "where": "p. 9, Definition 3",
+     "pdf_page": 9,
+     "fragment": "produces a proof-of-work of value wout if it halts with a number wout of 0s"
+    },
+    "C.count": {
+     "where": "p. 12, before Lemma 1",
+     "pdf_page": 12,
+     "fragment": "wout bounds the free-energy output and is the maximum number of erased bits"
+    }
+   },
+   "absent": [
+    "perpetu"
+   ]
+  },
+  "wolpert_v3": {
+   "citation": "David H. Wolpert, The stochastic thermodynamics of computation, arXiv:1905.05669",
+   "link": "https://arxiv.org/pdf/1905.05669v3",
+   "version": "arXiv version 3, August 5, 2025; 115 pages",
+   "sha256": "d767b1ed02eb05e8be64864e4b4ac46aa244f951cdcbc4787111253008d6e75f",
+   "read": "the paragraphs cited on pp. 44 and 71, with the opening of section XI; the whole text searched for demon, miracle, exactly analogous, full cycle, Szilard, perpetual and second kind",
+   "text_layer": true,
+   "pages": "printed page = PDF page",
+   "statements": {
+    "P.cycle": {
+     "where": "p. 44, section VII",
+     "pdf_page": 44,
+     "fragment": "the demon’s memory gets reinitialized after each iteration"
+    },
+    "P.cyclic": {
+     "where": "p. 44, section VII",
+     "pdf_page": 44,
+     "fragment": "I define a cyclic device"
+    },
+    "P.analog": {
+     "where": "p. 71, section XI",
+     "pdf_page": 71,
+     "fragment": "exactly analogous to the supposed thermodynamic benefits of running a Maxwell’s demon"
+    },
+    "P.single": {
+     "where": "p. 71, section XI",
+     "pdf_page": 71,
+     "fragment": "in just a single run of your system, you can have your thermodynamic miracle"
+    },
+    "P.vapor": {
+     "where": "p. 71, section XI",
+     "pdf_page": 71,
+     "fragment": "as soon as you try to use the system more than once, to complete a full cycle, the miracle vaporizes"
+    }
+   },
+   "absent": [
+    "perpetu"
+   ]
+  },
+  "wolpert_v1": {
+   "citation": "David H. Wolpert, The stochastic thermodynamics of computation, arXiv:1905.05669",
+   "link": "https://arxiv.org/pdf/1905.05669v1",
+   "version": "arXiv version 1, May 14, 2019; 111 pages",
+   "sha256": "65349b006fe71c5c883164da323b985ac84865491cf4ae3120723267fb4699d2",
+   "read": "the paragraphs cited on pp. 44 and 71; the whole text searched for demon, miracle, exactly analogous and full cycle",
+   "text_layer": true,
+   "pages": "printed page = PDF page",
+   "statements": {
+    "P1.cycle": {
+     "where": "p. 44, section VII",
+     "pdf_page": 44,
+     "fragment": "the demon’s memory gets reinitialized after each iteration"
+    },
+    "P1.run": {
+     "where": "p. 44, section VII",
+     "pdf_page": 44,
+     "fragment": "are reinitialized by the end of each run of the device"
+    },
+    "P1.other": {
+     "where": "p. 71, section XI",
+     "pdf_page": 71,
+     "fragment": "thereby violating the second law. As it turns out, there are some thermodynamic advantages"
+    }
+   },
+   "absent": [
+    "miracle",
+    "exactly analogous"
+   ]
+  },
+  "wolpert_v2": {
+   "citation": "David H. Wolpert, The stochastic thermodynamics of computation, arXiv:1905.05669",
+   "link": "https://arxiv.org/pdf/1905.05669v2",
+   "version": "arXiv version 2, February 17, 2023; 113 pages",
+   "sha256": "4754187de84404c290208afd4d72de7c8623ebc9ab2f251af292444452a1cd47",
+   "read": "the paragraphs cited on pp. 44 and 71; the whole text searched for demon, miracle, exactly analogous and full cycle",
+   "text_layer": true,
+   "pages": "printed page = PDF page",
+   "statements": {
+    "P2.cycle": {
+     "where": "p. 44, section VII",
+     "pdf_page": 44,
+     "fragment": "the demon’s memory gets reinitialized after each iteration"
+    },
+    "P2.run": {
+     "where": "p. 44, section VII",
+     "pdf_page": 44,
+     "fragment": "are reinitialized by the end of each run of the device"
+    },
+    "P2.other": {
+     "where": "p. 71, section XI",
+     "pdf_page": 71,
+     "fragment": "thereby violating the second law. As it turns out, there are some thermodynamic advantages"
+    }
+   },
+   "absent": [
+    "miracle",
+    "exactly analogous"
+   ]
+  },
+  "bub2001": {
+   "citation": "Jeffrey Bub, Maxwell's Demon and the Thermodynamics of Computation, arXiv:quant-ph/0203017",
+   "link": "https://arxiv.org/pdf/quant-ph/0203017v1",
+   "version": "arXiv version 1, March 5, 2002, the only arXiv version; 13 pages; the preprint of the 2001 journal article",
+   "sha256": "1569fa8ec7ade8ccc8abaa86b687eff52554c75fa13a381869baeaa096292255",
+   "read": "the abstract, pp. 2–3 and the passages cited on pp. 8–10; the whole text searched for Szilard, Brillouin, perpetual, second kind, computer and cycle",
+   "text_layer": true,
+   "pages": "page of the arXiv file; the journal pages 569–579 were not seen",
+   "statements": {
+    "U.objective": {
+     "where": "p. 2, quoting Szilard",
+     "pdf_page": 2,
+     "fragment": "the construction of a perpetual-motion machine of the second kind"
+    },
+    "U.computer": {
+     "where": "p. 2",
+     "pdf_page": 2,
+     "fragment": "whether a mechanical demon incorporating a computer could work as a perpetual"
+    },
+    "U.szilard": {
+     "where": "p. 3",
+     "pdf_page": 3,
+     "fragment": "specifically at least k log 2 per bit of information, was first proposed by Szilard"
+    },
+    "U.brillouin": {
+     "where": "p. 3",
+     "pdf_page": 3,
+     "fragment": "and elaborated by Brillouin"
+    },
+    "U.engine": {
+     "where": "p. 8, section 4",
+     "pdf_page": 8,
+     "fragment": "Bennett’s entropy analysis of Szilard’s 1-molecule engine"
+    },
+    "U.reset": {
+     "where": "p. 9, section 4",
+     "pdf_page": 9,
+     "fragment": "must be dissipated to the environment in resetting the memory to 0"
+    }
+   }
+  },
+  "szilard1964": {
+   "citation": "Leo Szilard, On the decrease of entropy in a thermodynamic system by the intervention of intelligent beings, translated by Anatol Rapoport and Mechthilde Knoller, Behavioral Science 9(4), 1964, pp. 301–310",
+   "link": "https://fab.cba.mit.edu/classes/862.22/notes/computation/Szilard-1929.pdf",
+   "version": "the 1964 English translation of the 1929 paper, scan with an uncorrected text layer, 10 PDF pages, in a course archive at MIT",
+   "sha256": "505853f00a1c458ef90105b6f18278917d968d5720895b2c9f3ae477871dee34",
+   "read": "the opening on pp. 301–302 and the first example on p. 303; the whole text layer searched for perpetual, second kind, single molecule and heat reservoir",
+   "text_layer": true,
+   "pages": "journal page = PDF page + 300",
+   "statements": {
+    "S.objective": {
+     "where": "p. 301, opening",
+     "pdf_page": 1,
+     "fragment": "machine of the second kind, if one permits an"
+    },
+    "S.define": {
+     "where": "p. 302",
+     "pdf_page": 2,
+     "fragment": "long run could lift a weight at the expense of"
+    },
+    "S.bath": {
+     "where": "p. 303",
+     "pdf_page": 3,
+     "fragment": "large heat reservoir of a given temperature T"
+    },
+    "S.engine": {
+     "where": "p. 303",
+     "pdf_page": 3,
+     "fragment": "This gas shall consist of a single molecule"
+    },
+    "S.repeat": {
+     "where": "p. 303",
+     "pdf_page": 3,
+     "fragment": "The procedure can be repeated as many times as desired"
+    }
+   }
+  },
+  "repository": {
+   "citation": "The wiping proof and the single-bath note of this repository",
+   "link": "monograph/checks/ch23_wiping.v and research/frame/one_bath.md",
+   "version": "as printed in the working tree; the validator reads them in place",
+   "sha256": null,
+   "read": "both in full; ch23_wiping.v was compiled with Coq 8.18.0 in a scratch directory and its five results are closed under the global context",
+   "text_layer": true,
+   "pages": "plain text",
+   "statements": {
+    "K.merge": {
+     "where": "monograph/checks/ch23_wiping.v",
+     "fragment": "Theorem a_wipe_lands_two_on_one : wipe true = wipe false /\\ true <> false."
+    },
+    "K.rounds": {
+     "where": "monograph/checks/ch23_wiping.v",
+     "fragment": "Theorem a_wipe_clears_every_round : forall dropped,"
+    },
+    "K.room": {
+     "where": "monograph/checks/ch23_wiping.v",
+     "fragment": "Corollary n_bits_take_n_blank_bits : forall n F,"
+    },
+    "K.swap": {
+     "where": "monograph/checks/ch23_wiping.v",
+     "fragment": "Theorem a_swap_clears_it : forall (K : Type) (blank : K),"
+    },
+    "O.value": {
+     "where": "research/frame/one_bath.md",
+     "fragment": "Getting one fresh square does not specify a heat or work value."
+    },
+    "O.budget": {
+     "where": "research/frame/one_bath.md",
+     "fragment": "ΔE(R) ≤ kT [ΔH(R) + I_initial(A;R) − I_final(A;R)]."
+    },
+    "O.supply": {
+     "where": "research/frame/one_bath.md",
+     "fragment": "Reusing that pair as if it were the original supply would be a mistake."
+    }
+   }
+  }
+ },
+ "unread_versions": {
+  "wolpert_jpa": {
+   "citation": "Journal of Physics A: Mathematical and Theoretical 52, 193001 (2019)",
+   "link": "https://doi.org/10.1088/1751-8121/ab0850",
+   "stands_in": "wolpert_v1",
+   "reason": "The publisher answered the request for the PDF with HTTP 403 and a browser challenge page. The Crossref record gives volume 52, issue 19, article 193001 and the publication date April 8, 2019, before all three arXiv versions."
+  },
+  "wolf_lncs": {
+   "citation": "Adventures Between Lower Bounds and Higher Altitudes, Lecture Notes in Computer Science 11011, Springer (2018)",
+   "link": "https://link.springer.com/book/10.1007/978-3-319-98355-4",
+   "stands_in": "wolf2018",
+   "reason": "The page of the volume was reached. The chapter's text was not fetched; the book says it read the arXiv text."
+  },
+  "bub_shpmp": {
+   "citation": "Studies in History and Philosophy of Modern Physics 32(4), pp. 569–579 (2001)",
+   "link": "https://doi.org/10.1016/S1355-2198(01)00023-5",
+   "stands_in": "bub2001",
+   "reason": "The DOI led to the publisher's redirect page, which holds no text of the article."
+  },
+  "szilard1929": {
+   "citation": "Zeitschrift für Physik 53(11–12), pp. 840–856 (1929), the German original",
+   "link": "https://doi.org/10.1007/BF01341281",
+   "stands_in": "szilard1964",
+   "reason": "The publisher returned its article page in place of the PDF, with no text of the article. The 1964 translation was read; its editors say Szilard approved its publication."
+  }
+ },
+ "refused": [
+  {
+   "link": "https://iopscience.iop.org/article/10.1088/1751-8121/ab0850/pdf",
+   "result": "HTTP 403 with a browser challenge page"
+  },
+  {
+   "link": "https://link.springer.com/content/pdf/10.1007/BF02084158.pdf",
+   "result": "HTTP 200 with the article page in place of the PDF; the journal pages were read in the scan at MIT"
+  },
+  {
+   "link": "https://link.springer.com/content/pdf/10.1007/BF01341281.pdf",
+   "result": "HTTP 200 with the article page in place of the PDF"
+  },
+  {
+   "link": "https://doi.org/10.1016/S1355-2198(01)00023-5",
+   "result": "HTTP 200 with a redirect page and no text"
+  },
+  {
+   "link": "https://library.ucsd.edu/dc/object/bb0635577q/_1.pdf",
+   "result": "HTTP 503"
+  },
+  {
+   "link": "https://api.crossref.org/works/10.1002/bs.3830090402",
+   "result": "HTTP 429; a metadata request for the 1964 translation, not repeated"
+  },
+  {
+   "link": "https://www.sns.ias.edu/~tlusty/courses/InfoInBio/Papers/Bennett1982.pdf",
+   "result": "HTTP 404"
+  },
+  {
+   "link": "https://www.sns.ias.edu/~tlusty/courses/InfoInBio/Papers/Szilard1929.pdf",
+   "result": "HTTP 404"
+  },
+  {
+   "link": "https://sites.pitt.edu/~jdnorton/lectures/Rotman_Summer_School_2013/thermo_computing_docs/Szilard_1929.pdf",
+   "result": "HTTP 404"
+  }
+ ],
+ "other_copies": [
+  {
+   "link": "https://sites.pitt.edu/~jdnorton/lectures/Rotman_Summer_School_2013/thermo_computing_docs/Bennett_1982.pdf",
+   "sha256": "5fb35f5bff11553d99f33edd06ec259eec333ed625a7f3a322d6378cf1d2e539",
+   "note": "Bennett (1982), 36 page images without a text layer; the same file was served by a Georgia Tech address and by the Internet Archive. Not used for the fragments."
+  }
+ ],
+ "rows": {
+  "reviewed": {
+   "text": "| 116b | 23 | On Turing's tape a wipe lets the same square serve another round. Count only the squares used and that beats setting aside a fresh blank each time. His move rule puts no charge on two old symbols going to one. Here is the comparison I draw with physics. Imagine a device that hands out a newly settled bit every round and puts itself completely back as it was, with every supply restored. Put one heat bath at its disposal and substitute useful work for that bit. That is the promise of perpetual motion of the second kind | cited (Bennett; Wolf; Coiteux-Roy and Wolf; Wolpert; Bub after Szilard); the reading is mine |  |  | no proof needed |",
+   "sha256": "b26bfab35bdc05b53877d85fab1dcfacd8ccf0315360821d1825df03276fb3ae",
+   "prefix": "| 116b | 23 | ",
+   "middle": " | ",
+   "suffix": " |  |  | no proof needed |",
+   "claim": [
+    {
+     "id": "s1",
+     "text": "On Turing's tape a wipe lets the same square serve another round.",
+     "verdict": "supported with qualification",
+     "statements": [
+      "T.erase",
+      "T.E",
+      "T.place",
+      "K.rounds"
+     ],
+     "tried": [],
+     "note": "Turing's machine may erase the scanned symbol (p. 231) and erases place-keeping letters when it has finished with them (p. 234). The rounds are the book's game, and that one square serves any number of them is a_wipe_clears_every_round in ch23_wiping.v. Turing describes no rounds."
+    },
+    {
+     "id": "s2",
+     "text": "Count only the squares used and that beats setting aside a fresh blank each time.",
+     "verdict": "supported",
+     "statements": [
+      "K.rounds",
+      "K.room",
+      "K.swap"
+     ],
+     "tried": [],
+     "note": "The book's own count, with no source claimed. One square serves every round under the wipe; a run that loses nothing needs n blank bits to clear n bits, and the swaps reach that. ch23_wiping.v compiled with Coq 8.18.0 and reports no assumptions."
+    },
+    {
+     "id": "s3",
+     "text": "His move rule puts no charge on two old symbols going to one.",
+     "verdict": "supported with qualification",
+     "statements": [
+      "T.erase",
+      "T.E",
+      "T.ink",
+      "K.merge",
+      "B.turing"
+     ],
+     "tried": [],
+     "note": "A statement that something is absent. The instruction E erases whatever symbol is scanned (p. 233) and the paper attaches no cost to any instruction. Bennett (p. 909) says typical Turing machines throw away information by entering a state whose predecessor is ambiguous. The words charge, price and energy do not occur in the scan's text layer; cost occurs only on p. 249, for the ink that separates printed symbols. The text layer is uncorrected character recognition."
+    },
+    {
+     "id": "s4",
+     "text": "Here is the comparison I draw with physics.",
+     "verdict": "supported",
+     "statements": [
+      "B.law",
+      "B.room",
+      "W.kelvin",
+      "O.value"
+     ],
+     "tried": [],
+     "note": "Marks what follows as the author's. The nearest statements in the sources are Bennett's, that erasing the record to make room for the next measurement is the step that keeps the demon from breaking the second law (p. 906), and Wolf's Kelvin-like statement for reversible circuits (p. 10). Neither is about Turing's instruction table and neither names the machine."
+    },
+    {
+     "id": "s5",
+     "text": "Imagine a device that hands out a newly settled bit every round and puts itself completely back as it was, with every supply restored.",
+     "verdict": "supported with qualification",
+     "statements": [
+      "B.next",
+      "B.erase",
+      "P.cycle",
+      "P1.run",
+      "C.tape",
+      "C.pow",
+      "C.count",
+      "O.supply"
+     ],
+     "tried": [],
+     "note": "The author's construction. The sources supply its parts: a memory restored for the next measurement (Bennett p. 927), a device whose variables are all reinitialized by the end of each run (Wolpert p. 44), a blank tape as the supply (Coiteux-Roy and Wolf p. 8), with a count that bounds the bits a reversible machine can erase by the blank tape it uses (pp. 9 and 12). The row does not say that the incoming bit is arbitrary, as the chapter does, and 'completely' has to cover the joint state of device and receiver; see the hypotheses."
+    },
+    {
+     "id": "s6",
+     "text": "Put one heat bath at its disposal and substitute useful work for that bit.",
+     "verdict": "supported with qualification",
+     "statements": [
+      "B.fuel",
+      "B.work",
+      "C.converse",
+      "W.value",
+      "W.extract",
+      "O.value"
+     ],
+     "tried": [],
+     "note": "The exchange is in the sources: N zeros do NkT ln 2 of useful work as they randomize (Bennett p. 935); n blank bits yield n kT ln 2 of free energy from an environment (Coiteux-Roy and Wolf p. 7). In each the blank bit is used up. That the bit may stand for work in this device is the author's substitution, and the single-bath note says a fresh square alone fixes no heat or work value."
+    },
+    {
+     "id": "s7",
+     "text": "That is the promise of perpetual motion of the second kind",
+     "verdict": "supported with qualification",
+     "statements": [
+      "S.objective",
+      "S.define",
+      "S.bath",
+      "S.repeat",
+      "U.objective",
+      "U.computer",
+      "W.kelvin",
+      "O.budget"
+     ],
+     "tried": [],
+     "note": "The name is Szilard's (1964 translation p. 301, quoted by Bub p. 2): a machine that in the long run lifts a weight at the expense of the heat of a reservoir (p. 302). His one-molecule example has one reservoir and a procedure repeated as often as desired (p. 303). The sentence names the device and does not assert that it is impossible. The impossibility is proved in the single-bath note under hypotheses the row does not list."
+    }
+   ],
+   "evidence": [
+    {
+     "id": "e1",
+     "text": "cited (Bennett; Wolf; Coiteux-Roy and Wolf; Wolpert; Bub after Szilard);",
+     "verdict": "not supported as written",
+     "statements": [
+      "T.erase",
+      "B.quote",
+      "W.finite",
+      "C.tape",
+      "P.cycle",
+      "U.computer",
+      "S.objective"
+     ],
+     "tried": [],
+     "note": "All five were read and each carries what the chapter takes from it. The first and third sentences of the row are about Turing's paper, which the list does not name, so those two sentences have no citation in their own row. The chapter's table of sources does name Turing (1936) for Chapter 23."
+    },
+    {
+     "id": "e2",
+     "text": "the reading is mine",
+     "verdict": "supported",
+     "statements": [
+      "B.law",
+      "B.turing",
+      "W.kelvin",
+      "O.value"
+     ],
+     "tried": [],
+     "note": "Marked as the author's in the row, in the ledger line of the book and in the chapter ('My picture', 'In my tape picture'). In the pages read, no source makes the comparison for Turing's tape."
+    }
+   ]
+  },
+  "replacement": {
+   "text": "| 116b | 23 | On Turing's tape a wipe lets the same square serve another round. Count only the squares used and that beats setting aside a fresh blank each time. His move rule puts no charge on two old symbols going to one. Here is the comparison I draw with physics. Imagine a device that hands out a newly settled bit every round and puts itself completely back as it was, with every supply restored. Put one heat bath at its disposal and substitute useful work for that bit. That is the promise of perpetual motion of the second kind | cited (Turing; Bennett; Wolf; Coiteux-Roy and Wolf; Wolpert; Bub after Szilard); the reading is mine |  |  | no proof needed |",
+   "sha256": "74890a2b56c3324059e0a92731cc98d2e9db256264168479447dd11ed633d87e",
+   "prefix": "| 116b | 23 | ",
+   "middle": " | ",
+   "suffix": " |  |  | no proof needed |",
+   "claim": [
+    {
+     "id": "s1",
+     "text": "On Turing's tape a wipe lets the same square serve another round.",
+     "verdict": "supported with qualification",
+     "statements": [
+      "T.erase",
+      "T.E",
+      "T.place",
+      "K.rounds"
+     ],
+     "tried": [],
+     "note": "Turing's machine may erase the scanned symbol (p. 231) and erases place-keeping letters when it has finished with them (p. 234). The rounds are the book's game, and that one square serves any number of them is a_wipe_clears_every_round in ch23_wiping.v. Turing describes no rounds."
+    },
+    {
+     "id": "s2",
+     "text": "Count only the squares used and that beats setting aside a fresh blank each time.",
+     "verdict": "supported",
+     "statements": [
+      "K.rounds",
+      "K.room",
+      "K.swap"
+     ],
+     "tried": [],
+     "note": "The book's own count, with no source claimed. One square serves every round under the wipe; a run that loses nothing needs n blank bits to clear n bits, and the swaps reach that. ch23_wiping.v compiled with Coq 8.18.0 and reports no assumptions."
+    },
+    {
+     "id": "s3",
+     "text": "His move rule puts no charge on two old symbols going to one.",
+     "verdict": "supported with qualification",
+     "statements": [
+      "T.erase",
+      "T.E",
+      "T.ink",
+      "K.merge",
+      "B.turing"
+     ],
+     "tried": [],
+     "note": "A statement that something is absent. The instruction E erases whatever symbol is scanned (p. 233) and the paper attaches no cost to any instruction. Bennett (p. 909) says typical Turing machines throw away information by entering a state whose predecessor is ambiguous. The words charge, price and energy do not occur in the scan's text layer; cost occurs only on p. 249, for the ink that separates printed symbols. The text layer is uncorrected character recognition."
+    },
+    {
+     "id": "s4",
+     "text": "Here is the comparison I draw with physics.",
+     "verdict": "supported",
+     "statements": [
+      "B.law",
+      "B.room",
+      "W.kelvin",
+      "O.value"
+     ],
+     "tried": [],
+     "note": "Marks what follows as the author's. The nearest statements in the sources are Bennett's, that erasing the record to make room for the next measurement is the step that keeps the demon from breaking the second law (p. 906), and Wolf's Kelvin-like statement for reversible circuits (p. 10). Neither is about Turing's instruction table and neither names the machine."
+    },
+    {
+     "id": "s5",
+     "text": "Imagine a device that hands out a newly settled bit every round and puts itself completely back as it was, with every supply restored.",
+     "verdict": "supported with qualification",
+     "statements": [
+      "B.next",
+      "B.erase",
+      "P.cycle",
+      "P1.run",
+      "C.tape",
+      "C.pow",
+      "C.count",
+      "O.supply"
+     ],
+     "tried": [],
+     "note": "The author's construction. The sources supply its parts: a memory restored for the next measurement (Bennett p. 927), a device whose variables are all reinitialized by the end of each run (Wolpert p. 44), a blank tape as the supply (Coiteux-Roy and Wolf p. 8), with a count that bounds the bits a reversible machine can erase by the blank tape it uses (pp. 9 and 12). The row does not say that the incoming bit is arbitrary, as the chapter does, and 'completely' has to cover the joint state of device and receiver; see the hypotheses."
+    },
+    {
+     "id": "s6",
+     "text": "Put one heat bath at its disposal and substitute useful work for that bit.",
+     "verdict": "supported with qualification",
+     "statements": [
+      "B.fuel",
+      "B.work",
+      "C.converse",
+      "W.value",
+      "W.extract",
+      "O.value"
+     ],
+     "tried": [],
+     "note": "The exchange is in the sources: N zeros do NkT ln 2 of useful work as they randomize (Bennett p. 935); n blank bits yield n kT ln 2 of free energy from an environment (Coiteux-Roy and Wolf p. 7). In each the blank bit is used up. That the bit may stand for work in this device is the author's substitution, and the single-bath note says a fresh square alone fixes no heat or work value."
+    },
+    {
+     "id": "s7",
+     "text": "That is the promise of perpetual motion of the second kind",
+     "verdict": "supported with qualification",
+     "statements": [
+      "S.objective",
+      "S.define",
+      "S.bath",
+      "S.repeat",
+      "U.objective",
+      "U.computer",
+      "W.kelvin",
+      "O.budget"
+     ],
+     "tried": [],
+     "note": "The name is Szilard's (1964 translation p. 301, quoted by Bub p. 2): a machine that in the long run lifts a weight at the expense of the heat of a reservoir (p. 302). His one-molecule example has one reservoir and a procedure repeated as often as desired (p. 303). The sentence names the device and does not assert that it is impossible. The impossibility is proved in the single-bath note under hypotheses the row does not list."
+    }
+   ],
+   "evidence": [
+    {
+     "id": "r1",
+     "text": "cited (Turing; Bennett; Wolf; Coiteux-Roy and Wolf; Wolpert; Bub after Szilard);",
+     "verdict": "supported with qualification",
+     "statements": [
+      "T.erase",
+      "T.E",
+      "B.quote",
+      "W.finite",
+      "C.tape",
+      "P.cycle",
+      "U.computer",
+      "S.objective"
+     ],
+     "tried": [],
+     "note": "Every paper the row draws on is named and was read. Wolf, Coiteux-Roy and Wolf, and Bub were read as arXiv preprints, Wolpert in three arXiv versions, Szilard in the 1964 translation and through Bub's quotation; the published versions listed under unread_versions were not read."
+    },
+    {
+     "id": "e2",
+     "text": "the reading is mine",
+     "verdict": "supported",
+     "statements": [
+      "B.law",
+      "B.turing",
+      "W.kelvin",
+      "O.value"
+     ],
+     "tried": [],
+     "note": "Marked as the author's in the row, in the ledger line of the book and in the chapter ('My picture', 'In my tape picture'). In the pages read, no source makes the comparison for Turing's tape."
+    }
+   ]
+  }
+ },
+ "book": [
+  {
+   "id": "B1",
+   "where": "Chapter 23, Wiping one square",
+   "text": "Count the squares used and Turing's rule can keep using its original square.",
+   "verdict": "supported",
+   "statements": [
+    "T.erase",
+    "K.rounds"
+   ],
+   "note": "The book's count; one square under the wipe for any number of rounds."
+  },
+  {
+   "id": "B2",
+   "where": "Chapter 23, Wiping one square",
+   "text": "The swaps need that working square and one spare per round.",
+   "verdict": "supported",
+   "statements": [
+    "K.room",
+    "K.swap"
+   ],
+   "note": "The book's count, proved in ch23_wiping.v."
+  },
+  {
+   "id": "B3",
+   "where": "Chapter 23, Wiping one square",
+   "text": "From inside Turing's rules I can write blank without a line for replenishing those spares.",
+   "verdict": "supported with qualification",
+   "statements": [
+    "T.erase",
+    "T.E",
+    "T.ink"
+   ],
+   "note": "A statement that something is absent from Turing's paper; see s3."
+  },
+  {
+   "id": "B4",
+   "where": "Chapter 23, Wiping one square",
+   "text": "My picture for that comes from a heat engine.",
+   "verdict": "supported",
+   "statements": [
+    "B.law",
+    "W.kelvin",
+    "O.value"
+   ],
+   "note": "Marks the comparison as the author's."
+  },
+  {
+   "id": "B5",
+   "where": "Chapter 23, Wiping one square",
+   "text": "Imagine taking heat from a single bath, turning it all into work and bringing the engine right back to its start, ready to do the same thing again.",
+   "verdict": "supported with qualification",
+   "statements": [
+    "S.define",
+    "S.bath",
+    "S.repeat",
+    "W.kelvin",
+    "O.budget"
+   ],
+   "note": "The author's picture. It gives the single bath, the work and the restored engine. It leaves out the hypotheses under which the single-bath note proves such an engine gains nothing on average."
+  },
+  {
+   "id": "B6",
+   "where": "Chapter 23, Wiping one square",
+   "text": "Physicists call that imagined engine a perpetual motion machine of the second kind.",
+   "verdict": "supported with qualification",
+   "statements": [
+    "S.objective",
+    "S.define",
+    "U.objective",
+    "U.computer"
+   ],
+   "note": "The name is in Szilard (p. 301) and in Bub (p. 2). Szilard's own description is a machine that in the long run lifts a weight at the expense of the heat of a reservoir (p. 302). The words 'turning it all into work' and 'right back to its start' are the book's; no source read states the definition in that form."
+  },
+  {
+   "id": "B7",
+   "where": "Chapter 23, Wiping one square",
+   "text": "In my tape picture a settled square plays the part of the work drawn off.",
+   "verdict": "supported with qualification",
+   "statements": [
+    "B.fuel",
+    "C.proxy",
+    "W.value",
+    "O.value"
+   ],
+   "note": "Marked as the author's. The sources give the exchange between blank tape and work; the single-bath note says a fresh square alone fixes no work value."
+  },
+  {
+   "id": "B8",
+   "where": "Chapter 23, Wiping one square",
+   "text": "A tape instruction on paper doesn't drive an engine.",
+   "verdict": "supported",
+   "statements": [
+    "O.value"
+   ],
+   "note": "The author's own limit on the comparison, in agreement with the single-bath note."
+  },
+  {
+   "id": "B9",
+   "where": "Chapter 23, Wiping one square",
+   "text": "Charles Bennett wrote in 1982 that erasing a random tape takes energy ``equal to the fuel value of the blank tape it produced.''",
+   "verdict": "supported",
+   "statements": [
+    "B.quote",
+    "B.fuel"
+   ],
+   "note": "p. 935, quoted exactly; read in a scan of the journal pages."
+  },
+  {
+   "id": "B10",
+   "where": "Chapter 23, Wiping one square",
+   "text": "Stefan Wolf made the tape finite in his model so that the supply of blanks couldn't arrive with an infinite work value.",
+   "verdict": "supported with qualification",
+   "statements": [
+    "W.finite",
+    "W.value",
+    "W.resource"
+   ],
+   "note": "p. 6: the tape is assumed finite, since there would be infinite work value on it otherwise. 'The supply of blanks' is the book's gloss on that work value, in line with p. 5. Read in the arXiv text; the Springer chapter was not read."
+  },
+  {
+   "id": "B11",
+   "where": "Chapter 23, Wiping one square",
+   "text": "With Xavier Coiteux-Roy he put a meter on a separate ``free-energy tape.''",
+   "verdict": "supported with qualification",
+   "statements": [
+    "C.tape",
+    "C.meter",
+    "C.consume"
+   ],
+   "note": "p. 8: Definition 1 lists an initially blank free-energy tape and Definition 2 measures consumption by the position of the last 1 on it. 'Meter' is the book's word. Read in the arXiv text, the only version."
+  },
+  {
+   "id": "B12",
+   "where": "Chapter 23, Wiping one square",
+   "text": "David Wolpert compared a reversible computation prepared for a single run with Maxwell's demon.",
+   "verdict": "supported with qualification",
+   "statements": [
+    "P.analog",
+    "P.single",
+    "P.vapor",
+    "P1.other",
+    "P2.other"
+   ],
+   "note": "p. 71 of arXiv version 3 (August 5, 2025). Versions 1 and 2 end the paragraph differently and do not make the comparison. The source words it as a suggestion about the supposed benefits of finite-time reversible deterministic computation."
+  },
+  {
+   "id": "B13",
+   "where": "Chapter 23, Wiping one square",
+   "text": "The demon is the little sorting agent whose memory has to be ready again for the next load.",
+   "verdict": "supported",
+   "statements": [
+    "P.cycle",
+    "P1.cycle",
+    "P2.cycle",
+    "B.next",
+    "B.room"
+   ],
+   "note": "Wolpert p. 44 in all three arXiv versions; Bennett pp. 906 and 927."
+  },
+  {
+   "id": "B14",
+   "where": "Chapter 23, Wiping one square",
+   "text": "Jeffrey Bub, following Leo Szilard, put a computer inside that would-be engine.",
+   "verdict": "supported with qualification",
+   "statements": [
+    "U.objective",
+    "U.computer",
+    "S.objective"
+   ],
+   "note": "Bub p. 2 quotes Szilard's objective and asks whether a mechanical demon incorporating a computer could work as a perpetual motion machine. Read in the arXiv preprint; the journal pages were not seen."
+  },
+  {
+   "id": "B15",
+   "where": "Chapter 23, Wiping one square",
+   "text": "The question I wanted to ask of Turing's own tape was what it could keep doing every round if writing a fresh blank were free.",
+   "verdict": "supported",
+   "statements": [
+    "T.erase",
+    "K.rounds"
+   ],
+   "note": "Marked as the author's question."
+  },
+  {
+   "id": "B16",
+   "where": "Ledger line 116b in the book",
+   "text": "116b.\\enspace On Turing's tape a wipe lets the same square serve another round. Count only the squares used and that beats setting aside a fresh blank each time. His move rule puts no charge on two old symbols going to one. Here is the comparison I draw with physics. Imagine a device that hands out a newly settled bit every round and puts itself completely back as it was, with every supply restored. Put one heat bath at its disposal and substitute useful work for that bit. That is the promise of perpetual motion of the second kind & cited (Bennett; Wolf; Coiteux-Roy and Wolf; Wolpert; Bub after Szilard); the reading is mine & 23 \\\\",
+   "verdict": "not supported as written",
+   "statements": [
+    "T.erase",
+    "B.quote",
+    "W.finite",
+    "C.tape",
+    "P.cycle",
+    "U.computer",
+    "S.objective"
+   ],
+   "note": "The row as the book prints it. Its list of citations does not name Turing; see e1.",
+   "replacement": "116b.\\enspace On Turing's tape a wipe lets the same square serve another round. Count only the squares used and that beats setting aside a fresh blank each time. His move rule puts no charge on two old symbols going to one. Here is the comparison I draw with physics. Imagine a device that hands out a newly settled bit every round and puts itself completely back as it was, with every supply restored. Put one heat bath at its disposal and substitute useful work for that bit. That is the promise of perpetual motion of the second kind & cited (Turing; Bennett; Wolf; Coiteux-Roy and Wolf; Wolpert; Bub after Szilard); the reading is mine & 23 \\\\"
+  },
+  {
+   "id": "B17",
+   "where": "Chapter sources table, Chapter 23",
+   "text": "Turing (1936) kept the figures his clerk printed and gave it separate squares for rough work.",
+   "verdict": "supported",
+   "statements": [
+    "T.notes",
+    "T.alternate",
+    "T.place"
+   ],
+   "note": "pp. 232 and 234."
+  },
+  {
+   "id": "B18",
+   "where": "Chapter sources table, Chapter 23",
+   "text": "Bennett (1982), Wolf (2018), and Coiteux-Roy and Wolf (2022) treat a supply of blank tape as a resource.",
+   "verdict": "supported",
+   "statements": [
+    "B.fuel",
+    "W.resource",
+    "C.proxy"
+   ],
+   "note": "Bennett p. 935, Wolf p. 5, Coiteux-Roy and Wolf p. 7."
+  },
+  {
+   "id": "B19",
+   "where": "Chapter sources table, Chapter 23",
+   "text": "Wolpert (2019) distinguishes a cost on one run from repeating the job.",
+   "verdict": "supported with qualification",
+   "statements": [
+    "P1.cycle",
+    "P1.run",
+    "P.single",
+    "P.vapor"
+   ],
+   "note": "The 2019 arXiv text defines a cyclic device, whose variables are all reinitialized by the end of each run, and counts that cost (p. 44). The sentence that sets a single run against a full cycle is on p. 71 of version 3, dated 2025."
+  },
+  {
+   "id": "B20",
+   "where": "Sources, Bennett (1982)",
+   "text": "The demon taken apart one step at a time, with the cost moved from the look to the wipe.",
+   "verdict": "supported",
+   "statements": [
+    "B.law",
+    "B.room",
+    "B.cycle",
+    "B.next",
+    "B.many",
+    "B.erase",
+    "B.heat"
+   ],
+   "note": "The abstract (p. 906) and pp. 927–929."
+  },
+  {
+   "id": "B21",
+   "where": "Sources, Bennett (1982)",
+   "text": "Read in full. On pp.~934--935, a tape full of zeros as a fuel, and erasing a random tape as costing ``the fuel value of the blank tape it produced.''",
+   "verdict": "supported with qualification",
+   "statements": [
+    "B.low",
+    "B.fuel",
+    "B.quote"
+   ],
+   "note": "The pages and the quotation match. 'Read in full' is the author's statement about his own reading; this review read pp. 905–906, 927–929 and 934–936."
+  },
+  {
+   "id": "B22",
+   "where": "Sources, Bub (2001)",
+   "text": "Bub describes the earlier argument of Szilard and Brillouin, which puts an entropy cost of at least $k\\ln 2$ per bit at the measurement.",
+   "verdict": "supported with qualification",
+   "statements": [
+    "U.szilard",
+    "U.brillouin"
+   ],
+   "note": "p. 3 of the arXiv preprint, where the amount is written k log 2. The journal pages were not seen."
+  },
+  {
+   "id": "B23",
+   "where": "Sources, Bub (2001)",
+   "text": "Compare Bennett's account above, where the demon still owes a blank memory for the next round.",
+   "verdict": "supported",
+   "statements": [
+    "B.next",
+    "B.erase",
+    "U.reset"
+   ],
+   "note": "Bennett pp. 927 and 929."
+  },
+  {
+   "id": "B24",
+   "where": "Sources, Szilard (1929)",
+   "text": "The one-molecule engine.",
+   "verdict": "supported with qualification",
+   "statements": [
+    "S.engine",
+    "S.bath"
+   ],
+   "note": "p. 303 of the 1964 English translation. The German original, which the entry cites, was not obtained."
+  },
+  {
+   "id": "B25",
+   "where": "Sources, Coiteux-Roy and Wolf (2022)",
+   "text": "Read in the arXiv text, pp.~8--14. Definition 1 (p.~8) is a logically reversible Turing machine with an ``initially blank free-energy tape'' among its tapes, and Definition 2 measures what a run consumes by how far along that tape its last 1 sits.",
+   "verdict": "supported with qualification",
+   "statements": [
+    "C.reversible",
+    "C.tape",
+    "C.meter"
+   ],
+   "note": "p. 8. The entry names no version; one exists, dated June 3, 2022."
+  },
+  {
+   "id": "B26",
+   "where": "Sources, Wolf (2018)",
+   "text": "Read in the arXiv text. On p.~6 the tape of the universal machine ``is assumed to be finite,'' since there would be infinite work value on it otherwise.",
+   "verdict": "supported with qualification",
+   "statements": [
+    "W.finite"
+   ],
+   "note": "p. 6. The entry names no version; one exists, dated October 11, 2018."
+  },
+  {
+   "id": "B27",
+   "where": "Sources, Wolpert (2019)",
+   "text": "Read in the arXiv text, searched whole, with pp.~7, 10, 23 and 71 read. On p.~71 the benefits of reversible computing are ``exactly analogous to the supposed thermodynamic benefits of running a Maxwell's demon'': there for a single run, and ``as soon as you try to use the system more than once, to complete a full cycle, the miracle vaporizes.''",
+   "verdict": "not supported as written",
+   "statements": [
+    "P.analog",
+    "P.vapor",
+    "P1.other",
+    "P2.other"
+   ],
+   "note": "Both quotations are exact and are on p. 71 of arXiv version 3, dated August 5, 2025. The entry is dated 2019 and names no version. Versions 1 (2019) and 2 (2023) do not hold either sentence on p. 71 or anywhere else, and the journal article, published April 8, 2019, was not read. The source also says 'supposed' benefits of 'finite time reversible deterministic computation'.",
+   "replacement": "Read in the arXiv text, version 3 of August 5, 2025, searched whole, with pp.~7, 10, 23 and 71 read. On p.~71 of that version the supposed benefits of finite-time reversible computing are ``exactly analogous to the supposed thermodynamic benefits of running a Maxwell's demon'': there for a single run, and ``as soon as you try to use the system more than once, to complete a full cycle, the miracle vaporizes.'' Versions 1 and 2 lack both sentences, and the journal's text wasn't read."
+  },
+  {
+   "id": "B28",
+   "where": "Sources, Turing (1936–1937)",
+   "text": "Section 1 has the figures of the answer and the rough notes, ``It will only be these rough notes which will be liable to erasure.''",
+   "verdict": "supported",
+   "statements": [
+    "T.notes"
+   ],
+   "note": "p. 232, quoted exactly."
+  }
+ ],
+ "reading": {
+  "phrase": "perpetual motion",
+  "printed": 2,
+  "marks": [
+   {
+    "where": "row 116b",
+    "marker": "Here is the comparison I draw with physics."
+   },
+   {
+    "where": "row 116b, evidence cell",
+    "marker": "the reading is mine"
+   },
+   {
+    "where": "Chapter 23, Wiping one square",
+    "marker": "My picture for that comes from a heat engine."
+   },
+   {
+    "where": "Chapter 23, Wiping one square",
+    "marker": "In my tape picture"
+   }
+  ],
+  "where_the_sources_stop": "Bennett, Wolf, and Coiteux-Roy and Wolf give blank tape a work value. Bennett says that typical Turing machines throw away information (p. 909), that such steps need an entropy increase elsewhere (p. 927), and that erasing the record to make room for the next measurement is what keeps the demon from breaking the second law (p. 906). Wolpert requires the memory to be restored before the next run. Szilard, quoted by Bub, names the machine and gives one reservoir and a procedure repeated as often as desired. Wolf derives a Kelvin-like statement for reversible circuits by counting, and Coiteux-Roy and Wolf bound the bits a reversible machine erases by the blank tape it uses. In the pages read, and in a search of each text for the words perpetual and second kind, no source says that the erase instruction of Turing's 1936 table, or a device that hands out a settled bit every round and restores itself, is such a machine. Wolpert's own section on Turing machines was not read. Putting the uncharged wipe, the restored device, the single bath and the work together under Szilard's name is the author's step, and it is marked as his wherever it is printed.",
+  "hypotheses": [
+   {
+    "id": "h1",
+    "note": "Let A be a finite engine including its controls",
+    "status": "partly stated",
+    "row": "a device",
+    "comment": "The row has a device. That it is finite and that its controls count as part of it are not stated."
+   },
+   {
+    "id": "h2",
+    "note": "R the work receiver",
+    "status": "left out",
+    "row": null,
+    "comment": "The row speaks of useful work and names nothing that receives it."
+   },
+   {
+    "id": "h3",
+    "note": "B a finite Gibbs bath at positive temperature",
+    "status": "partly stated",
+    "row": "one heat bath",
+    "comment": "One bath is stated. That it starts in equilibrium at a positive temperature is not."
+   },
+   {
+    "id": "h4",
+    "note": "Initially B is independent of AR.",
+    "status": "left out",
+    "row": null,
+    "comment": "The bath must start independent of the device and the receiver."
+   },
+   {
+    "id": "h5",
+    "note": "The whole step is doubly stochastic.",
+    "status": "left out",
+    "row": null,
+    "comment": "The premise that the whole step keeps the even spread. Without it the bound does not follow."
+   },
+   {
+    "id": "h6",
+    "note": "The engine returns to its starting marginal.",
+    "status": "stated",
+    "row": "puts itself completely back as it was",
+    "comment": "The row asks for more than the proof needs."
+   },
+   {
+    "id": "h7",
+    "note": "Assume the same additive energy levels at the endpoints and conservation of mean energy, with no other work source.",
+    "status": "partly stated",
+    "row": "with every supply restored",
+    "comment": "No other source of work is covered by 'every supply restored'. The fixed energy levels and the conservation of mean energy are not stated."
+   },
+   {
+    "id": "h8",
+    "note": "With an independent start, subadditivity gives",
+    "status": "partly stated",
+    "row": "with every supply restored",
+    "comment": "Device and receiver must start independent, or their correlation counts as a supply. The note's three-bit example gains (ln 2)/5 on average with the device's own distribution restored. 'Every supply restored' covers this only if the correlation is read as a supply."
+   },
+   {
+    "id": "h9",
+    "note": "if the receiver's entropy does not increase",
+    "status": "left out",
+    "row": null,
+    "comment": "This is what makes the energy delivered work and not heat. The row says 'useful'."
+   },
+   {
+    "id": "h10",
+    "note": "The statement is about means.",
+    "status": "left out",
+    "row": null,
+    "comment": "The proof bounds the average gain per round. It makes no claim about each fluctuation."
+   },
+   {
+    "id": "h11",
+    "note": "Getting one fresh square does not specify a heat or work value.",
+    "status": "stated",
+    "row": "substitute useful work for that bit",
+    "comment": "The row presents the exchange of the bit for work as a substitution of the author's, not as a consequence of the tape proof."
+   }
+  ]
+ }
+}
