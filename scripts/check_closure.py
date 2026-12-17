@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "785fc57d62b342152ed684d93bd47953318b24ea80658e371e0ec80e85390964"
+INVENTORY_DIGEST = "0acad69089c32d9ca3162bf9c84bd8a3a9616bb57173ae01627a7ed00c5f223d"
 
 
 @dataclass(frozen=True)
@@ -1471,9 +1471,22 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "2d22a274eb1e421f20194103758b6bb99ffa00797fa79ba691f283cb53d08edf",
-    SPEC: "2ab0d523bd2a8b124368b297476315edbaa6f53fde093b8e030bddad23e5af2f",
-    MAP: "cf518cd7b3aad7c0c070c97a0a79ccfc6d7c660fba1e5111f5d371b810aa01d2",
+    BOOK: "faee74de596656eb7e27206ee9d9eb84801729363015b9bb4ed6c744c673c338",
+    SPEC: "efa195fedc30b572f87364ea1898583ef0afce3795ac15d3667e3c240a73f149",
+    MAP: "5f00d6ac8912ec863530562faebc5b2b52b4c672674fd33f38b05524ae749b18",
+}
+
+OUTCOME_LABEL = "X:thiele_machine_math_spec:spec:outcome-label"
+OUTCOME_CHECK = "research/frame/record_sources/outcome.py"
+OUTCOME_EVIDENCE = {
+    **WRITTEN,
+    "research/frame/Outcome.lean": "93efa6c0364cd6c1b78853481576799be74afe92e4501e7f97fc70ca5a0a4ee8",
+    "research/frame/record_sources/outcome.md": "358caee019c5f8b10bd633a54f160e234dbc5a0253713582be4c931836962b5d",
+    "research/frame/record_sources/outcome.py": "8888d7301a07c5dd9883b0880be8225550d4757296ddd8ef3d2d127a0586e202",
+    "research/frame/record_sources/outcome.json": "d362032482c17a39109b90986bb0d0b1bcfd7ef88fe3383e79f0ce9b45c8c395",
+    "research/frame/record_sources/verify.py": "ab371d3e0b2306b53cf81d9ff6a54fc0bb5caac9e0564d850284d065cc9248b2",
+    "monograph/checks/lean/lean-toolchain": "26df5f74b79af0cd9e298b6583993699a54938d047ba1919428da80d3ae80c6e",
+    "monograph/checks/lean/lake-manifest.json": "aaa8b340faf0af37e64120294bf217d7b83751b213ecf5fd92af4821ede788c6",
 }
 
 BOUNDED_LADDER = "X:thiele_machine_math_spec:spec:bounded-ladder"
@@ -5858,6 +5871,15 @@ REVIEWS = {
         },
         replay_record_sources,
         requires=("L-64", "L-65", "X:thiele_machine_math_spec:spec:fee-bond-budget"),
+    ),
+    OUTCOME_LABEL: Review(
+        "d25c6cc374ed6f4dbae9e74c0b9c72d26f7fb22bfc30bfd9f3817dcc576212dd",
+        OUTCOME_EVIDENCE, BatchReplay(OUTCOME_CHECK, OUTCOME_LABEL),
+    ),
+    "L-85": Review(
+        "4d7b49e72a6a03acffc104c0e61267589a2a557e4e9e3322edaaa5991d01ffdc",
+        OUTCOME_EVIDENCE, BatchReplay(OUTCOME_CHECK, "L-85"),
+        requires=("L-84b", OUTCOME_LABEL),
     ),
     "L-103": Review(
         "b44e58f803c30f4a554015206387b8eab5b93e796601837e3784badd9161479f",

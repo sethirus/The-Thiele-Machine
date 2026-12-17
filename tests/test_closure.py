@@ -2634,3 +2634,25 @@ def test_escape_rate_is_a_conditional_model_result(monkeypatch):
     monkeypatch.setitem(escape.SOURCES["integral"][-1], 1639, "zero temperature")
     with pytest.raises(ValueError, match="Source evidence differs for integral"):
         escape.sources()
+
+
+def test_history_comparison_requires_motion_and_label(monkeypatch):
+    from research.frame.record_sources import outcome
+
+    outcome.sources()
+    outcome.example()
+    assert gate.REVIEWS["L-85"].requires == ("L-84b", gate.OUTCOME_LABEL)
+    assert "research/frame/Outcome.lean" in gate.REVIEWS[gate.OUTCOME_LABEL].files
+    with pytest.raises(ValueError, match="L-85: missing"):
+        gate.REVIEWS["L-85"].replay(gate.ROOT, {gate.OUTCOME_CHECK: {gate.OUTCOME_LABEL}})
+    monkeypatch.setitem(outcome.SOURCES["weight"][-1], 175, "hard cutoff")
+    with pytest.raises(ValueError, match="Recheck weight"):
+        outcome.sources()
+
+
+def test_outcome_fails_if_original_lean_reports_are_lost(monkeypatch):
+    from research.frame.record_sources import outcome
+
+    monkeypatch.setattr(outcome, "check_output", lambda *a, **kw: "Outcome.hidden")
+    with pytest.raises(ValueError, match="Unexpected outcome assumptions"):
+        outcome.proof()
