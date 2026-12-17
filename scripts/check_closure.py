@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "32be30257e8d89b5b033474783787f94f6f36e88384c38c18d195289a165bb25"
+INVENTORY_DIGEST = "cd3b0d9aa1065d4c3aa1d17b791f1971cc7a172fee59d8196f0c299820d35c3e"
 
 
 @dataclass(frozen=True)
@@ -1241,6 +1241,28 @@ def replay_timed_visit(root: Path) -> str:
     return "TREE-PREFIX"
 
 
+CREDITS = "X:thiele_machine_math_spec:spec:computes-credits"
+CREDIT_CHECKS = (SETTLES, LATE, "X:thiele_machine_math_spec:spec:zermelo",
+                 "X:thiele_machine_math_spec:spec:diagonal")
+
+
+def replay_credits(root: Path) -> str:
+    subprocess.run(["lake", "build", "Mathlib.Dynamics.Ergodic.Conservative"],
+                   cwd=root / LEAN, check=True)
+    proof = root / "research/frame/Recurrence.lean"
+    report = subprocess.check_output(["lake", "env", "lean", str(proof)],
+                                     cwd=root / LEAN, text=True)
+    base = "depends on axioms: [propext, Classical.choice, Quot.sound]"
+    free = "does not depend on any axioms"
+    expected = [f"'Recurrence.{name}' {base}" for name in ("visits", "noGap", "constantOnRuns")]
+    expected += [f"'StableReading.{name}' {base if name == 'eitherAnswer' else free}"
+                 for name in ("stableCore", "greatest", "eitherAnswer", "ever")]
+    if report.splitlines() != expected:
+        raise ValueError("Unexpected recurrence or stability assumptions: " + report)
+    room_cases(root, "tests/test_machine_sources.py")
+    return CREDITS
+
+
 def replay_deed_sources(root: Path) -> str:
     command = root / "research/frame/record_sources/deeds.py"
     subprocess.run([sys.executable, str(command)], cwd=root, check=True)
@@ -1449,8 +1471,8 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "431996d8fb0ada8e147e5007a8401cb701e01a9b47afb3d5d1b4de1f31d7c2b7",
-    SPEC: "a9e7ccde388d02774e7973b6c9e58c7228b80de84bb056ac91b7dfe957600ad9",
+    BOOK: "413ac1db9d235dc08a946db6898a6b79a6250ab4761aa9ef7ad717968e39d209",
+    SPEC: "b5a9f21ff0469d549cad825ffedb454817252c9cfea6a178560884ced9abc57d",
     MAP: "764fac04f95c9e12021cd6853b187f794e9484851f4e8161a98829f80f88986f",
 }
 
@@ -5809,6 +5831,21 @@ REVIEWS = {
         replay_record_sources,
         requires=("L-64", "L-65", "X:thiele_machine_math_spec:spec:fee-bond-budget"),
     ),
+    CREDITS: Review(
+        "fa61f83dfabecc98b4844d9ec2bbfe7e1fb2c91c58e9fb4a196f2ad87c896d06",
+        {
+            **WRITTEN,
+            "research/frame/Recurrence.lean": "cb2b4d7f2ae85bbdefe28fc47850a7ac493457dbc1179d365c077ecfc883b7db",
+            "research/frame/record_sources/machines.md": "e25b38e9159112d9975dfe2a99376e3acbbf863843ebcffe8b97f4caa60b6906",
+            "research/frame/record_sources/machines.py": "006610a60b3c07e37536e583701515d5ed771b27a8fc647a67afce5f75ae8902",
+            "research/frame/record_sources/machines.json": "2a36e5714f90e6fb7b1374b01ec42834bf012acb3fc1d58cb906efa625352656",
+            "research/frame/record_sources/verify.py": "ab371d3e0b2306b53cf81d9ff6a54fc0bb5caac9e0564d850284d065cc9248b2",
+            "tests/test_machine_sources.py": "bbfc813a84f5d4e730b08ccfead912f53bdda94c56fe081da8bb6c7fd327eda1",
+            "monograph/checks/lean/lake-manifest.json": "aaa8b340faf0af37e64120294bf217d7b83751b213ecf5fd92af4821ede788c6",
+        },
+        replay_credits,
+        requires=CREDIT_CHECKS,
+    ),
     "L-22": Review(
         "f6edff23a8cd4fd847440aba49e336b20569b86a6876683e2093acd518d0a4c2",
         {
@@ -5871,6 +5908,7 @@ REVIEWS = {
 
 # These obligations require distinct evidence in addition to the common reserve.
 RESEARCH_DEPENDENCIES = {
+    CREDITS: set(CREDIT_CHECKS),
     "L-60d": {"L-64", "L-65", "X:thiele_machine_math_spec:spec:fee-bond-budget"},
     "ALG-TREE": {"TREE-CALLS", "MARK-DATA"},
     PAPER_THRESHOLDS: {"TREE-PLAN"},

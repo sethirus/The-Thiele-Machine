@@ -2567,3 +2567,15 @@ def test_all_heights_and_clean_terms_have_separate_evidence():
         replay = gate.REVIEWS[key].replay
         with pytest.raises(ValueError):
             replay(gate.ROOT, {replay.script: {"TREE-ACROSS"}})
+
+
+def test_credits_require_recurrence_and_diagonal(monkeypatch):
+    proof = gate.REVIEWS[gate.CREDITS]
+    assert set(proof.requires) == {gate.SETTLES, gate.LATE,
+                                  "X:thiele_machine_math_spec:spec:zermelo",
+                                  "X:thiele_machine_math_spec:spec:diagonal"}
+    assert "research/frame/Recurrence.lean" in proof.files
+    monkeypatch.setattr(gate.subprocess, "run", lambda *args, **kwargs: None)
+    monkeypatch.setattr(gate.subprocess, "check_output", lambda *args, **kwargs: "")
+    with pytest.raises(ValueError, match="Unexpected recurrence"):
+        proof.replay(gate.ROOT)

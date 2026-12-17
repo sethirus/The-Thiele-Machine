@@ -1,0 +1,120 @@
+# What stays true and what a program can tell
+
+The review of `spec:computes-credits` covers the four attributions
+in that remark. [The replay](machines.py) uses [these source records](machines.json).
+The tape and historical checks below also bear on three wider reviews.
+
+## Stability and the two possible answers
+
+[Chandy and Lamport, p. 64](https://github.com/papers-we-love/papers-we-love/blob/17d2a55e256274004544529f562a5d98c18085b7/distributed_systems/distributed-snapshots-determining-global-states-of-distributed-systems.pdf)
+require the implication from a true predicate at a state to the same
+predicate at every reachable state. Their requirement applies at every
+state. Our question can have a fixed answer here and still change elsewhere.
+
+For a set Q of states let Y(Q) consist of the starts whose entire future
+lies in Q, counting the start itself. By transitivity Y(Q) is stable.
+It lies inside Q by reflexivity. Any stable subset of Q lies inside Y(Q).
+The starts at which the answer is kept are precisely Y(Q) and Y(the
+complement of Q) together. The same proof works with branching. In a
+graph with arrows a to b and b to c, and c fixed, take Q={a,c}. Here
+the answer stays yes from c, even though Q itself is unstable.
+
+Mutual reachability is an equivalence relation by reflexivity and
+transitivity. Its classes are the maximal mutually reachable sets,
+the strongly connected components. For an arrow x to y the forward
+direction already holds, so the arrow crosses classes exactly when
+y cannot get back to x. See the separate `spec:settles` replay.
+
+## Two recurrence statements
+
+[Sean Carroll, lines 173–182](https://github.com/psu13/arxiv-psu/blob/639173e5b21dcfd287bc2190ff1ffa38a3dcd575/1702.00850/boltzmann.tex#L173-L182)
+attributes the use of Poincaré recurrence against monotone entropy
+increase to Zermelo. The [bibliography](https://github.com/psu13/arxiv-psu/blob/639173e5b21dcfd287bc2190ff1ffa38a3dcd575/1702.00850/boltzmann.tex#L752-L756)
+identifies the 1896 article at volume 57, page 485. This secondary
+source supports the historical attribution. Its next sentence about
+periodicity would be too strong as a general mathematical statement.
+
+[Recurrence.lean](../Recurrence.lean) proves the precise comparison.
+A measure-preserving map on a second-countable space with measurable
+open sets and finite measure returns to each neighborhood infinitely
+often for almost every start. If a continuous reading stays above
+a strictly higher threshold from some time on, its open sublevel
+neighborhood of the start gives a contradiction. A nondecreasing
+continuous reading must therefore be constant along almost every
+run. No step infers pointwise periodicity. On a finite set under
+an injection, repetition and cancellation instead give exact periodicity
+from each start. This last implication has its own `spec:zermelo` and
+`spec:late-look` checks. We attribute the thermodynamic application to
+Zermelo, not the finite proof.
+
+## Stopping, erasure and partial functions
+
+[Turing, On Computable Numbers](https://github.com/borb-pdf/borb-pdf-corpus/blob/934b44ce50c5367c1ad1880f3be5c36164f4e7c6/pdf/0070.pdf)
+distinguishes circular machines from machines that go on printing
+figures (p. 233). A machine can keep moving and still be circular.
+Page 248 separately asks whether a specified symbol ever appears as
+a print action. Given a machine and symbol, simulate one instruction
+at a time and enter an absorbing stopped state on that print action.
+If the source stops without printing it, continue idling with the
+stopped flag false. Thus kept no on the wrapper decides absence of the
+event. The book's own halting diagonal is a separate proof. Neither
+claim requires detecting every irreversible step.
+
+For L-116b, p. 231 expressly permits erasing the scanned symbol.
+Page 234 describes temporary marks erased after use. The instruction
+table does not impose a price on merging old symbols. The work-value,
+cycle and single-bath comparisons need separate sources.
+
+For L-3a, p. 263 explicitly gives an outline in both directions for
+sequences and identifies omitted constructions. The full 1937 article
+and the Shepherdson–Sturgis paper still need direct historical checks.
+A machine proof of the equivalence does not verify those attributions.
+
+## Independent comparison for L-3a
+
+[The Coq library](https://github.com/uds-psl/coq-library-undecidability/blob/8880e198bdc44cba1bd901f1fee701a95fc440ae/theories/Synthetic/Models_Equivalent.v#L23-L31)
+compares the graph R on k natural arguments and one natural result.
+The [tape convention](https://github.com/uds-psl/coq-library-undecidability/blob/8880e198bdc44cba1bd901f1fee701a95fc440ae/theories/TM/TM.v#L159-L166)
+allows a finite number of work tapes. They can be written as successive
+finite marked portions on a single tape, scanning to find each head and
+shifting a suffix to extend a portion when needed. Each simulated step
+finishes in finite time. A single tape is a special case after input and
+output copying. No time bound transfers.
+The [register convention](https://github.com/uds-psl/coq-library-undecidability/blob/8880e198bdc44cba1bd901f1fee701a95fc440ae/theories/MinskyMachines/MM.v#L21-L29)
+increments or decrements with a zero branch. The [term model](https://github.com/uds-psl/coq-library-undecidability/blob/8880e198bdc44cba1bd901f1fee701a95fc440ae/theories/L/L.v#L13-L53)
+uses weak call by value and encoded naturals. The library's
+`L_computable_can_closed` lets the comparison demand closed programs.
+There is no claim that different evaluation orders agree on termination
+of the same term.
+
+Our corollary composes the cycle of reductions into two equivalences
+at the same R. In particular each model specifies the output in both
+directions. Tape and lambda evaluation additionally require that every
+finish decodes. The first register always contains a natural number.
+Thus a missing output in the graph cannot be concealed by a malformed
+halting result.
+
+## Reproduce
+
+Run `python -m research.frame.record_sources.machines --online` with
+GitHub CLI and pdftotext. The two PDF byte hashes must agree before
+the page checks. The TeX and Coq text checks also compare the full
+files. The offline gate binds the source records, tests the distinction
+on all three-state graphs, checks the Lean declarations and requires
+the four separate mathematical dependencies.
+
+For the additional register and tape check use Coq 8.18, Equations
+v1.3-8.18 and MetaCoq Template v1.2.1-8.18. With those libraries on
+the Coq load path, build just the required dependency graph in a
+separate checkout, from the project root.
+
+```sh
+git clone --depth 1 --branch v1.1.1+8.18 https://github.com/uds-psl/coq-library-undecidability.git /tmp/models-818
+make -C /tmp/models-818/theories -j2 Synthetic/Models_Equivalent.vo
+python -m research.frame.record_sources.machines --library /tmp/models-818
+```
+
+The checker verifies the Git revision and tracked sources, compiles
+the corollary, queries its assumptions and runs coqchk on it with
+dependencies. This comparison is separate from the local Turing
+diagonal and from historical priority.

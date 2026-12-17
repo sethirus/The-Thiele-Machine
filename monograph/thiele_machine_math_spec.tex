@@ -6730,14 +6730,18 @@ The empty word tests the initial reading. Prefix a button $i$ to every word. Equ
 
 
 \begin{remark}[Whose the pieces are]\label{spec:computes-credits} \kind{cited}
-A question kept from a state on is Chandy and Lamport's stable property, taken at the state where it
-becomes fixed either way. The relation $s\rightsquigarrow t$ with $t\rightsquigarrow s$ sorts the states into the
-strongly connected components of the graph of moves, and a step with no way back is a step from one
-component to another. On finitely many states, clause (c) of Theorem~\ref{spec:late-look} is Zermelo's
-recurrence in the finite form of Proposition~\ref{spec:zermelo}. Whether a question is kept at a given
-state is not something a program can always decide: for the question ``stopped,'' deciding whether it is
-kept at no is deciding whether the machine never stops (Turing, 1936; the diagonal of
-Proposition~\ref{spec:diagonal}).
+Chandy and Lamport (1985, p.~64) call a predicate stable if its truth at any state
+implies its truth at every reachable state. Here we test one state at a time, for
+$Q$ or its complement. The set of states at which $Q$ is kept yes is itself stable,
+as is the set at which it is kept no. Mutual reachability gives the strongly connected
+components. A step with no way back leaves its component.
+Zermelo (1896) applied Poincaré's recurrence theorem to the heat question.
+Clause (c) of Theorem~\ref{spec:late-look} gives the finite counterpart
+(Proposition~\ref{spec:zermelo}). Injectivity gives exact return for every start.
+Turing (1936, p.~248) asks whether a machine ever prints a specified symbol.
+Simulate it and stop on that event. A decision that this new machine's
+``stopped'' answer is kept no would decide that the symbol never appears.
+For the direct stopping diagonal see Proposition~\ref{spec:diagonal}.
 \end{remark}
 
 \begin{theorem}[The direction]\label{spec:direction}

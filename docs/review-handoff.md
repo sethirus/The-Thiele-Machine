@@ -1,9 +1,9 @@
 # Review after the 78-item checkpoint
 
 The starting revision was f60d3aa. Of the 78 reviews then outstanding,
-31 now have registered checks. The register also tracks 14 additional
+32 now have registered checks. The register also tracks 14 additional
 results separately. It contains 765 obligations.
-Of these, 718 have checks and 47 remain open. These are review counts.
+Of these, 719 have checks and 46 remain open. These are review counts.
 Several reviews can depend on the same result. The current list always
 comes from `make closure-status`. The hard gate remains
 `make closure` and requires every replay.
@@ -30,6 +30,7 @@ comes from `make closure-status`. The hard gate remains
 | TREE-PREFIX | [All heights](../monograph/tree_handoff.tex) for the prefix in tree-poly (iii), including the exact spare test. For every numbered clean parent play there is a shorter visit with two fewer places. Every visit gives a clean parent in less than six times its length. Smallest stocks differ by two. |
 | TREE-REACH | [The exchange](../research/uncomputation/tree-clock.md#exchanging-two-clean-jobs) proves the split at every height h ≥ 2 in minimum room, without locating the jumps. |
 | T35-ROOM | Both room recursions, numerical thresholds through nine, the height-seven clocks and [the clean formula through seven](../research/uncomputation/tree-clock.md#checking-the-clean-formula-through-seven). |
+| computes-credits | [Chandy–Lamport and Turing scans](../research/frame/record_sources/machines.md), the historical attribution through Carroll, and Lean proofs of the two stable cores and the continuous recurrence comparison. Exact finite return and the stopping diagonal have separate checks. |
 | TREE-MEETING | [The clean finish in 2,789](../research/uncomputation/tree-clock.md#why-the-two-paths-must-meet) uses paths of 531 and 473 to exactly the same board. The separate checks for the smaller clocks, including the 429-move case, remain mandatory. |
 | TREE-ACROSS | [Deadline equivalence](../research/uncomputation/tree_clock_tools/checked/Across.v) at stock h + 3 for every h ≥ 7. T21 identifies this as the least stock through 132. TREE-SEVEN already proves 1,534 moves in ten places. |
 | last-penny-reading | [The complete search](../research/uncomputation/tree_marks/census.md) gives no visit at height seven with nine places and one mark. At height six the check separates eight places for the visit from nine for the clean finish. It depends on the formal price theorem and the printed play checks. |
@@ -93,7 +94,7 @@ work, admission and deposit rules to versioned source lines. All nine
 files matched the online check. The two RFC copies contain the same text.
 This review does not establish reliance on a particular entry.
 
-## Open evidence checks (21)
+## Open evidence checks (20)
 
 | IDs | Evidence required |
 |---|---|
@@ -103,7 +104,7 @@ This review does not establish reliance on a particular entry.
 | BATH | Actual memory measurements with controls for preparation, temperature, correlations, uncertainty and reset. |
 | WORLD, L-114, thiele-thesis | A discriminating prediction, the declared closed-system boundary, competing predictions and measurements. The finite models establish conditional statements. |
 | L-P27, pt-every | Check the primary passages behind the historical origins, flat order, distinction conservation and history constructions. |
-| L-3a, computes-credits | Check substitution, register and tape equivalence sources and the stable-predicate and limiting-output attributions. |
+| L-3a | [The three-model equivalence](../research/frame/record_sources/machines.md) passed Coq and coqchk at library revision 8880e19. The program uses closed terms. The Turing scan gives the 1936 outline. Compare Church (1936), Turing (1937) and Shepherdson–Sturgis (1963) with the original texts. Limiting output attribution remains under L-63b and SOURCES. |
 | L-56b | Verify the cited cache designs against their historical implementations. |
 | L-63b, L-63c | Compare the exact limit, oracle and mind-change conventions with their sources. Verify the fixed-level hierarchy statement and separate the open equality question. |
 | L-73g | [Lean excludes rounding alone](../research/frame/printed-precision.md) for the magnetic comparison. Recheck the original estimators, units, reported uncertainty and effective temperature. |
@@ -146,7 +147,7 @@ This review does not establish reliance on a particular entry.
   The later `6 16 10 --audit-ten` run separates more endpoints. Both
   directions give 665, 607, 553, 513, 511, 511, 511. This resolves the
   earlier 509 question by finite search.
-* **L-116b and SOURCES.** At `3b7df37` the primary texts were absent
+* **L-116b and SOURCES.** The [scan replay](../research/frame/record_sources/machines.md) now checks erasure on pp. 231 and 234. The physics sources below still need review. At `3b7df37` the primary texts were absent
   locally. The public PDF requests and the retry outside the sandbox
   returned HTTP 403 at the proxy for Wolf (1810.05276), Coiteux-Roy and
   Wolf (2206.01501), Wolpert (1905.05669), the Springer copy of Bennett
