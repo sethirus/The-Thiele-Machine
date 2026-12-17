@@ -1,0 +1,63 @@
+{
+  "question": "Which headline theorems use the shared two-budget theorems in their proof terms?",
+  "probe": "research/frame/Connected.lean",
+  "results": {
+    "Alarm.clock": [
+      "TwoBudgets.logarithmic",
+      "TwoBudgets.mirror",
+      "TwoBudgets.tilt"
+    ],
+    "Alarm.bill": [],
+    "Alarm.risk": [],
+    "Refill.balance": [],
+    "Refill.both": [],
+    "Refill.paid": [
+      "TwoBudgets.logarithmic",
+      "TwoBudgets.spill",
+      "TwoBudgets.mirror",
+      "TwoBudgets.tilt"
+    ],
+    "Lifetime.order": [
+      "TwoBudgets.logarithmic",
+      "TwoBudgets.upper",
+      "TwoBudgets.spill",
+      "TwoBudgets.mirror",
+      "TwoBudgets.tilt"
+    ],
+    "Lifetime.sealed": [
+      "TwoBudgets.logarithmic",
+      "TwoBudgets.upper",
+      "TwoBudgets.spill",
+      "TwoBudgets.mirror",
+      "TwoBudgets.tilt"
+    ],
+    "Kept.order": [
+      "TwoBudgets.logarithmic",
+      "TwoBudgets.upper",
+      "TwoBudgets.spill",
+      "TwoBudgets.mirror",
+      "TwoBudgets.tilt"
+    ],
+    "Kept.sealed": [
+      "TwoBudgets.logarithmic",
+      "TwoBudgets.upper",
+      "TwoBudgets.spill",
+      "TwoBudgets.mirror",
+      "TwoBudgets.tilt"
+    ],
+    "SealedMemory.sealed_memory": []
+  },
+  "must_use": {
+    "TwoBudgets.logarithmic": [
+      "Alarm.clock",
+      "Refill.paid",
+      "Lifetime.order",
+      "Lifetime.sealed",
+      "Kept.order",
+      "Kept.sealed"
+    ]
+  },
+  "stands_alone": [
+    "SealedMemory.sealed_memory"
+  ]
+}

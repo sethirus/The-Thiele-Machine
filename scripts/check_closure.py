@@ -136,7 +136,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "c9638f41ae07da0d20ae8384327b240c2e7fdcf2c9971788bbf1b6604ef0f8ff"
+INVENTORY_DIGEST = "059fc5df0582164ade77f50f46012c6f28d4646e10e16ffa7b096b49ed2c9bae"
 
 
 @dataclass(frozen=True)
@@ -1543,9 +1543,9 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "41037be160af52c58a576919339e5e1b0741be3d2d62b1edf2d09efb389b7836",
+    BOOK: "010c8075629dca08db018d17572475cefbd18082c1fe7370ab15bab4369aea34",
     SPEC: "83570a5699ea1da77938a4d10769d8c26979a69551ef2b5cec7414f09b64bb7d",
-    MAP: "7714ba5b9f18bc976e7dfb7c92783c83be434030d4cebfbd5ebe951dac0de409",
+    MAP: "23311b56debbec69a3b377972a915eaf19c29f7d1e7430583f172fc0d1c3aff4",
 }
 
 OUTCOME_LABEL = "X:thiele_machine_math_spec:spec:outcome-label"

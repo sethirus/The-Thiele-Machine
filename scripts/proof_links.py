@@ -33,6 +33,7 @@ SUPPLEMENTS = {
     FRAME + "OneBath.v": ("L-116b",),
     FRAME + "TwoWheel.lean": ("DESK-RESERVE",),
     FRAME + "advance/Kept.lean": ("ADVANCE",),
+    FRAME + "Connected.lean": ("BREAKTHROUGH",),
     "research/uncomputation/tree_marks/Marginal.v": ("MARK-SPEED",),
     **{CLOCKS + name + ".v": ("T35-DIST",) for name in
        ("Address", "Address11", "Address12", "CardDistances", "CardQuotes",

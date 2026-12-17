@@ -17829,8 +17829,8 @@ separate record of the visit
 454   The claim ledger
 
 
-                Claim                                                  Kind                     Chapter
-                P27. Where the questions came from. Euclid asks cited                           0
+                Claim                                                  Kind                       Chapter
+                P27. Where the questions came from. Euclid asks cited                             0
                 what part of a point you could pick out. Abbott puts
                 the Square in Pointland. Hegel asks what separates
                 pure being from nothing. In the film the Pointed
@@ -17857,10 +17857,11 @@ separate record of the visit
                 vary the timing of two requests to one switch.
                 Lamport calls the difficulty Buridan’s principle.
                 Anderson and Gouda give the gates-and-wires
-                version: a switch can choose a winner without
-                being able to promise a deadline for every pair of
-                arrivals
-                1. A Thiele machine has a reading of its possible       chosen (the definition) 0
+                version: in their model, with both requests present
+                from the start, a circuit whose every finished run
+                picks one winner, and which can pick either, also
+                has a run that never finishes
+                1. A Thiele machine has a reading of its possible       chosen (the definition)   0
                 states. Every allowed move keeps what that reading
                 has gained, and some run from an allowed start
                 raises it. Specify what each instruction does and its
@@ -17870,18 +17871,18 @@ separate record of the visit
                 separately. Row 110 shows how to read a tape
                 through that window. Row 110f tests for a gain by
                 looking for a way home
-                2. Once stopped, the machine reports the same           chosen (the way I count 0, 1
-                stopped state at the next tick                          it)
-                                                                       The claim ledger   455
+                                                                                         The claim ledger   455
 
 
-Claim                                                 Kind      Chapter
-3. Start a run while it is working and let it stop.     shown   0, 1
+Claim                                                 Kind                        Chapter
+2. Once stopped, the machine reports the same           chosen (the way I count   0, 1
+stopped state at the next tick                          it)
+3. Start a run while it is working and let it stop.     shown                     0, 1
 Read only whether it has stopped, and let STOPPED
 stay put. Charge at least one for every instruction
 that can bring it to a stop. This gives a Thiele
 machine
-3a. A register holds a whole number. A register         cited   1
+3a. A register holds a whole number. A register         cited                     1
 machine operates on such numbers. Alonzo Church
 gave rules for computing by substituting
 expressions, called lambda calculus. With
@@ -17890,38 +17891,38 @@ Turing’s tape compute the same partial functions:
 they can return the same answer on each input
 where an answer is due and can run forever on the
 others
-3c. Write down everything that fixes what happens shown         1
+3c. Write down everything that fixes what happens shown                           1
 next: the register values and the instruction about
 to run, for instance. One update takes that whole
 description to the next one. That is the pencil
 counter’s pattern. For a lambda expression, specify
 which available substitution to do next
-4. Follow the same step from each dot. Up to the shown          1
+4. Follow the same step from each dot. Up to the shown                            1
 first repeated dot, every landing is new. If there is a
 first repeat, it is either the starting dot or a dot
 reached from two different predecessors
-5. If stopping means there is no next step at all,      shown   1
+5. If stopping means there is no next step at all,      shown                     1
 there is no arrow out of the stopped state to meet
 the last incoming arrow. Adding a STOPPED
 self-loop changes that convention
-6. Use the same rule every tick. Start before the       shown   1
+6. Use the same rule every tick. Start before the       shown                     1
 answer settles and carry on afterward. Either two
 different starts on this run have the same next state,
 or the run keeps visiting fresh states. Returning to
 the start would undo the settled answer
-7. Take Hilbert’s hotel. Number the rooms from          shown   2
+7. Take Hilbert’s hotel. Number the rooms from          shown                     2
 zero upward with no last room. Send each guest to
 the next room. No two guests meet. Start at zero
 and ask whether the number is at least one: after
 the first move the answer stays yes
-8. An instruction sends every DONE state back to shown          2
-DONE and one extra start there as well. If there are
-only finitely many DONE states, two of those starts
-must land together under that instruction
 456   The claim ledger
 
 
                 Claim                                                Kind                       Chapter
+                8. An instruction sends every DONE state back to shown                          2
+                DONE and one extra start there as well. If there are
+                only finitely many DONE states, two of those starts
+                must land together under that instruction
                 9. Suppose the answer first becomes permanent on shown                          2
                 this run and there are K whole states that can hold
                 it. Count that first display as holding entry one. By
@@ -17957,17 +17958,17 @@ must land together under that instruction
                 even when you press it at 4. A price on each
                 individual arrow could leave the first arrival at 5a
                 free
-                13. If one instruction on finitely many states turns shown                      3
-                a NO into a YES, it must either merge two starts
-                somewhere or turn a YES back into a NO
-                somewhere. It can do both
-                14. Every price list obeying Bennett’s rule must       shown                    3
-                charge each instruction with a merge. You can leave
-                every other instruction free and still obey the rule
                                                                                          The claim ledger   457
 
 
 Claim                                                Kind                        Chapter
+13. If one instruction on finitely many states turns shown                       3
+a NO into a YES, it must either merge two starts
+somewhere or turn a YES back into a NO
+somewhere. It can do both
+14. Every price list obeying Bennett’s rule must        shown                    3
+charge each instruction with a merge. You can leave
+every other instruction free and still obey the rule
 14b. Take a finite machine with a kept yes-or-no        shown, and checked by    3
 reading. Suppose at most two starts share any           machine on 1,976 small
 finish of an instruction, and instructions that never cases, 714 of them
@@ -18003,15 +18004,15 @@ down
 taking both to YES suffice. Start at NO and set the
 price at one. With a single state there would be no
 change in reading to charge for
-20b. Try charging for a rise in every yes-or-no         shown                    4
-question. Pick any step that changes the state. Ask
-whether the machine is at its new destination. That
-answer went from no to yes, so this version of the
-toll would charge for every change
 458   The claim ledger
 
 
                 Claim                                                      Kind                 Chapter
+                20b. Try charging for a rise in every yes-or-no            shown                4
+                question. Pick any step that changes the state. Ask
+                whether the machine is at its new destination. That
+                answer went from no to yes, so this version of the
+                toll would charge for every change
                 20c. On a kept yes-or-no reading, a free instruction       shown                4
                 can neither raise a no (the toll would charge it) nor
                 lower a yes (that answer is kept). Read before and
@@ -18044,16 +18045,16 @@ toll would charge for every change
                 24. Follow one step. If even one of its threshold          shown                5
                 cups goes from down to up, that instruction costs at
                 least one under the toll
-                24b. A latch has only two readings. It cannot tell         shown                5
-                bottom, middle and top apart. Nor will one fixed
-                target explain every upward move. Try a rule that
-                sends bottom to top but leaves middle alone. The
-                target would have to be top to explain the first
-                move, and then it would pull middle up too
                                                                      The claim ledger   459
 
 
 Claim                                                 Kind      Chapter
+24b. A latch has only two readings. It cannot tell      shown   5
+bottom, middle and top apart. Nor will one fixed
+target explain every upward move. Try a rule that
+sends bottom to top but leaves middle alone. The
+target would have to be top to explain the first
+move, and then it would pull middle up too
 24c. A climb of three strict steps takes at least three shown   5
 cups that can only turn up. You also need enough
 different cup pictures for all the places. With three
