@@ -1,4 +1,4 @@
-"""Check the finite even-mixture test and the distinction from cooling."""
+"""Check finite cooling tests and the continuous Gaussian localization average."""
 from fractions import Fraction as Q
 from pathlib import Path
 from subprocess import check_output
@@ -48,7 +48,8 @@ def proof():
     src = ROOT / "research/frame/Cooling.lean"
     out = check_output(["lake", "env", "lean", str(src)],
                        cwd=ROOT / "monograph/checks/lean", text=True)
-    names = ("identityTest", "normal", "infinite", "limit", "finite", "averaged", "imbalance")
+    names = ("identityTest", "normal", "infinite", "limit", "finite", "averaged", "imbalance",
+             "line", "three", "continuousAverage", "averagedFilter")
     expected = []
     for name in names:
         axioms = ("propext, Quot.sound" if name == "averaged"

@@ -12,6 +12,15 @@ from .verify import check_files
 
 UND = "8880e198bdc44cba1bd901f1fee701a95fc440ae"
 SCANS = {
+    "definability": ("kylehg/church-turing",
+                     "2af431a0725099da6f5268b7bb39bc5d5026cc40",
+                     "20cb138b28a1ed1f9864ed41add3ec17d105b7ca11d09ef37804a4ee7f3e7701",
+                     {2: ("functions of Church and the general recursive", "already available"),
+                      3: ("properly-formed formula", "represent the natural numbers"),
+                      9: ("figures before the first",),
+                      10: ("No attempt is being made to give a formal proof",
+                           "Recursiveness of computable functions"),
+                      12: ("since the last", "complete configuration")}),
     "church": ("smallyunet/valuable-paper-backup",
                "25e66116b11332f6b1b57a64e15b0b7154122a5d",
                "3e683416eaeb934d0a8daee9739f0211ba395e6e0973ac24c2b9588c330a7c25",
@@ -41,13 +50,35 @@ def pages(name, raw):
         raise ValueError(f"{name} scan changed")
     text = check_output(["pdftotext", "-layout", "-", "-"], input=raw).decode().split("\f")
     for n, markers in locations.items():
-        normalized = " ".join(text[n-1].split())
+        page = text[n-1]
+        # The 1937 scan has machine-readable text only on the JSTOR cover.
+        if name == "definability":
+            image = check_output(["pdftoppm", "-f", str(n), "-singlefile",
+                                  "-scale-to", "1800", "-png", "-"], input=raw)
+            page = check_output(["tesseract", "stdin", "stdout", "-l", "eng"],
+                                input=image).decode()
+        normalized = " ".join(page.split())
         if any(phrase not in normalized for phrase in markers):
             raise ValueError(f"Check {name} page {n}")
     print(name, "verified pages", *locations)
 
 
 TEXTS = {
+    "point": ("PerseusDL/canonical-greekLit", "a0ba24d352ce6fdd1c356ae1e6fdce3bf31221d0",
+              "data/tlg1799/tlg001/tlg1799.tlg001.perseus-eng2.xml", {
+                  9: "Thomas Little Heath", 121: "that which has no part",
+                  218: "straight line from any point to any point",
+                  235: "less than two right angles", 242: "equal to the same thing",
+                  253: "<head>4</head>", 254: "Things which coincide",
+                  361: "be applied to the triangle", 367: "the whole triangle"}),
+    "pointland": ("GITenberg/Flatland--A-Romance-of-Many-Dimensions--Illustrated-_201",
+                  "37e64e10eda139f087c447de0fbae8eae0529889", "201.txt", {
+                      3488: "Section 20.", 3531: "realm of Pointland",
+                      3572: "King of Pointland", 3584: "he accepts them as his own"}),
+    "being": ("theding0x/red-vault", "36edc65a13961bea55506a7e74c842cb15291196",
+              "reference/archive/hegel/works/hl/hlbeing.md", {
+                  41: "A Being", 49: "B Nothing", 57: "C Becoming",
+                  59: "Unity of Being and Nothing", 61: "§ 134"}),
     "recurrence": ("psu13/arxiv-psu", "639173e5b21dcfd287bc2190ff1ffa38a3dcd575",
                    "1702.00850/boltzmann.tex", {
                        80: "Why Boltzmann Brains Are Bad", 82: "Sean M. Carroll",

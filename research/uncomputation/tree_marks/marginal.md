@@ -84,10 +84,23 @@ cost enters a subtraction.
 
 These are finite search results. The check of the earlier prefixes
 and the comparison with the two child clocks use separate records.
-The independent run by mark budget reproduced all nine height-five
-rows at stock 12 byte for byte, including the counts for each load.
-The height-six extension still needs that comparison. Neither the
-searches nor the conditional theorem settle all heights or stocks.
+On December 17 the search in budget order reproduced all nine
+height-five rows at stock 12 and all 27 height-six rows at stock 9
+byte for byte, including the counts for each load. The height-six
+comparison uses budgets 0 through 26, the first 55 lines of the
+longer time-ordered run and the complete budget-ordered run. Both
+give SHA-256
+`8d751ba5ff52cb59d180a3ec0c4ee7d454897b2d1bba958c0aba783e6d51440b`
+for the [same table](extra_clocks/h6_S9.txt). The extra seven budgets
+of the longer run are outside this comparison.
+
+[FirstSplit](FirstSplit.v) also bounds what can go wrong with the
+hypothesis about the two outer optima. For height at least two, if
+B(m) denotes the least time under the split with m marks, then
+B(m+1) ≤ C(m) ≤ B(m). The projection proves the first inequality
+and assembly the second. This does not give the needed B(m) = C(m)
+at every positive m. A shift by one mark matters when taking
+differences.
 
 ## What to replay
 

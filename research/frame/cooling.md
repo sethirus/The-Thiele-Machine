@@ -28,9 +28,50 @@ the bottom holds (n+1)/d, each of the remaining d−1−n occupied states
 holds 1/d, and the distance to absorption is (d−1−n)/d. Each step
 uses exactly the initial 1/d of displacement.
 
+## A location chosen anywhere in space
+
+One can check a continuous set of possible locations directly. Consider
+the jump in the [GRW rule, lines 175–207](https://github.com/psu13/arxiv-psu/blob/639173e5b21dcfd287bc2190ff1ffa38a3dcd575/quant-ph-0603027/bmgrw.tex#L175-L207)
+of Allori, Goldstein, Tumulka and Zanghì. Fix the particle label. At
+configuration $u$ its position is $q(u)$. Write $b=1/(2\sigma^2)$ with
+$\sigma>0$. The weight for centre $x$ is
+
+$$g_x(u)=(b/\pi)^{3/2}\exp(-b\|x-q(u)\|^2).$$
+
+Let $K_x$ multiply a wave function by $\sqrt{g_x}$. The probability
+density for the centre is $\|K_x\psi\|^2$. In the average of the
+normalized output projectors this weight cancels their denominator,
+with zero contribution from zero weight. The resulting state map is
+$A\mapsto\int K_x A K_x^*\,dx$.
+
+Does that map fix the identity? The order of the factors matters.
+Here $K_x$ is bounded and self-adjoint because the multiplier is real
+and bounded. For every square-integrable test vector,
+
+$$\int \langle\psi,K_x I K_x^*\psi\rangle\,dx
+ =\int\!\int g_x(u)\|\psi(u)\|^2\,d\mu(u)\,dx
+ =\|\psi\|^2.$$
+
+This defines the average at the identity as a weak integral. For a
+bounded operator the mixed matrix elements are absolutely integrable
+by Cauchy–Schwarz and the displayed norm identity. Polarization gives
+the identity operator back. Trace preservation alone would put the
+adjoint on the other side and would leave this question unanswered.
+
+Lean checks the scalar integral on the line and in three dimensions,
+the exchange of the two nonnegative integrals, and the norm identity
+for the actual square-root multiplier (`averagedFilter`). It permits
+any measurable position map on an s-finite configuration space and
+measurable squared norms, including complex wave functions viewed as a
+real normed space. The operator interpretation above is on paper.
+Averaging over particle labels with fixed probabilities and composing
+with unitary evolution both preserve the identity. A centre selected
+and kept as a record is a different experiment.
+
 ## What is still owed
 
-This finite calculation does not verify an unbounded generator. A
+The single GRW jump leaves the continuous spontaneous localization
+generator and its dissipative variants to be checked separately. A
 normalized identity does not exist in infinite dimension. An operator
 test there must specify the space, the extension to the identity, and
 the picture used. A trace-preserving map's adjoint always fixes the

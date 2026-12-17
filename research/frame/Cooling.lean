@@ -1,3 +1,4 @@
+import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import Mathlib.Topology.MetricSpace.Basic
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Tactic.Linarith
@@ -74,3 +75,82 @@ end Cooling
 #print axioms Cooling.finite
 #print axioms Cooling.averaged
 #print axioms Cooling.imbalance
+
+open MeasureTheory Real
+open scoped ENNReal
+noncomputable section
+namespace Cooling
+
+-- b = 1/(2σ²). The argument x is a centre, y the position.
+def bell (b y x : ℝ) : ℝ≥0∞ :=
+  ENNReal.ofReal (exp (-b * (x - y)^2) / √(π / b))
+
+theorem line {b : ℝ} (hb : 0 < b) (y : ℝ) :
+    (∫⁻ x : ℝ, bell b y x) = 1 := by
+  have hi := ((integrable_exp_neg_mul_sq hb).comp_sub_right y).div_const (√(π / b))
+  unfold bell
+  rw [← ofReal_integral_eq_lintegral_ofReal hi (Filter.Eventually.of_forall fun x => by
+    dsimp; positivity), integral_div, integral_sub_right_eq_self
+      (fun z : ℝ => exp (-b * z^2)) y, integral_gaussian, div_self (by positivity),
+      ENNReal.ofReal_one]
+
+abbrev Space := ℝ × ℝ × ℝ
+
+def density (b : ℝ) (y x : Space) :=
+  bell b y.1 x.1 * (bell b y.2.1 x.2.1 * bell b y.2.2 x.2.2)
+
+theorem three {b : ℝ} (hb : 0 < b) (y : Space) :
+    (∫⁻ x : Space, density b y x) = 1 := by
+  have m (t : ℝ) : Measurable (bell b t) := by unfold bell; fun_prop
+  have pair : Measurable (fun x : ℝ × ℝ => bell b y.2.1 x.1 * bell b y.2.2 x.2) :=
+    ((m _).comp measurable_fst).mul ((m _).comp measurable_snd)
+  unfold density
+  refine Eq.trans (lintegral_prod_mul (μ:=volume) (ν:=volume)
+    (m y.1).aemeasurable pair.aemeasurable) ?_
+  have pair1 : (∫⁻ x : ℝ × ℝ, bell b y.2.1 x.1 * bell b y.2.2 x.2) = 1 := by
+    refine Eq.trans (lintegral_prod_mul (μ:=volume) (ν:=volume)
+      (m y.2.1).aemeasurable (m y.2.2).aemeasurable) ?_
+    rw [line hb, line hb, one_mul]
+  rw [pair1, line hb, one_mul]
+
+-- Integrate all centres, with no distribution over a uniform position
+-- and no finite-volume cutoff. For a wave function w is its squared norm.
+theorem continuousAverage {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [SFinite μ]
+    {b : ℝ} (hb : 0 < b) {q : Ω → Space} (hq : Measurable q)
+    {w : Ω → ℝ≥0∞} (hw : Measurable w) :
+    (∫⁻ x : Space, ∫⁻ u, density b (q u) x * w u ∂μ) = ∫⁻ u, w u ∂μ := by
+  have m : Measurable (Function.uncurry (fun x u => density b (q u) x * w u)) := by
+    unfold Function.uncurry density bell
+    fun_prop
+  rw [lintegral_lintegral_swap m.aemeasurable]
+  apply lintegral_congr
+  intro u
+  have d : Measurable (density b (q u)) := by unfold density bell; fun_prop
+  rw [lintegral_mul_const _ d, three hb, one_mul]
+
+theorem averagedFilter {Ω E : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [SFinite μ]
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {σ : ℝ} (hs : 0 < σ) {q : Ω → Space} (hq : Measurable q)
+    {ψ : Ω → E} (hw : Measurable (fun u => ENNReal.ofReal (‖ψ u‖ ^ 2))) :
+    (∫⁻ x : Space, ∫⁻ u, ENNReal.ofReal
+      (‖√(density ((2*σ^2)⁻¹) (q u) x).toReal • ψ u‖ ^ 2) ∂μ) =
+      ∫⁻ u, ENNReal.ofReal (‖ψ u‖ ^ 2) ∂μ := by
+  refine Eq.trans ?_ (continuousAverage (μ:=μ) (b:=(2*σ^2)⁻¹) (by positivity) hq hw)
+  apply lintegral_congr
+  intro x
+  apply lintegral_congr
+  intro u
+  have finite : density ((2*σ^2)⁻¹) (q u) x ≠ ⊤ := by
+    unfold density bell
+    exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top
+      (ENNReal.mul_ne_top ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top)
+  rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _), mul_pow,
+    Real.sq_sqrt ENNReal.toReal_nonneg, ENNReal.ofReal_mul ENNReal.toReal_nonneg,
+    ENNReal.ofReal_toReal finite]
+
+end Cooling
+end
+#print axioms Cooling.line
+#print axioms Cooling.three
+#print axioms Cooling.continuousAverage
+#print axioms Cooling.averagedFilter

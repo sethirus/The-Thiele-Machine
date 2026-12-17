@@ -2,7 +2,30 @@
 
 The review of `spec:computes-credits` covers the four attributions
 in that remark. [The replay](machines.py) uses [these source records](machines.json).
-The tape and historical checks below also bear on three wider reviews.
+The checks also bear on the history in P27, 3a and 116b.
+
+## Three different starting points for P27
+
+* [Euclid in Heath's translation, book I](https://github.com/PerseusDL/canonical-greekLit/blob/a0ba24d352ce6fdd1c356ae1e6fdce3bf31221d0/data/tlg1799/tlg001/tlg1799.tlg001.perseus-eng2.xml#L121)
+  defines a point by absence of parts. Postulate 1 allows a line
+  between two points. Definition 1 alone gives no action. The source
+  check also locates postulate 5, common notions 1 and 4 and the
+  superposition in proposition 4. At lines 252–254 the XML number
+  is 7 and the printed heading is 4.
+* [Abbott, section 20](https://github.com/GITenberg/Flatland--A-Romance-of-Many-Dimensions--Illustrated-_201/blob/37e64e10eda139f087c447de0fbae8eae0529889/201.txt#L3488)
+  has the Square speak to the King. The Sphere says the King takes
+  the words for his own. The King does receive a message. What he
+  lacks is the distinction between two possible origins.
+* [Hegel, chapter 1, §134](https://github.com/theding0x/red-vault/blob/36edc65a13961bea55506a7e74c842cb15291196/reference/archive/hegel/works/hl/hlbeing.md#L61)
+  puts the quoted sentence in the section on becoming. The next
+  sentences discuss the difference as well as the unity of being and
+  nothing. The transcription matches the attribution to the web text.
+  It does not independently authenticate the printed translation.
+
+The line checks locate these passages, including the heading and
+paragraph number for Hegel. I read the sentence at line 63 separately.
+The use of a transition rule and an observer who may confuse two
+histories belongs to the book. These sources supply no such theorem.
 
 ## Stability and the two possible answers
 
@@ -66,9 +89,36 @@ table does not impose a price on merging old symbols. The work-value,
 cycle and single-bath comparisons need separate sources.
 
 For L-3a, p. 263 explicitly gives an outline in both directions for
-sequences and identifies omitted constructions. The full 1937 article
-and the Shepherdson–Sturgis paper still need direct historical checks.
-A machine proof of the equivalence does not verify those attributions.
+sequences and identifies omitted constructions. The later article gives
+the tables. The distinction matters for what we credit to which source.
+
+## What Turing supplies in 1937
+
+[Computability and λ-Definability](https://github.com/kylehg/church-turing/blob/0cbb0a49636612ad8efd71d41677ef19fb9b2cf1/reading/computability-and-lambda-definability.pdf)
+has a cover before p. 153. I checked the page images on December 17.
+Here is the argument relevant to 3a.
+
+* On p. 153 Turing credits an existing result of Kleene for the step
+  from general recursive to λ-definable. He takes the route through
+  λ-K on the way from λ-definable to computable.
+* On pp. 154–155 his formation rule permits abstraction even when the
+  variable is absent. The numeral for zero uses that freedom. For each
+  numeral n, the application must convert to a numeral for the value.
+* On pp. 160–161 the machine prints the successive values in unary,
+  separated by zeroes. The first block represents the value at zero.
+  Turing explicitly leaves the verification of the machine informal
+  on p. 161. He identifies the need to formalize substitution.
+* On pp. 161–163 he codes complete configurations, detects printed
+  figures and reads the length of a block by locating the next zero.
+  The use of least search for that zero matters. If a required zero
+  never appeared, this output convention would fail to deliver any
+  subsequent value either.
+
+This establishes the historical comparison for functions defined
+everywhere on the stated numerals. Claim 3a also allows a procedure to
+run forever on selected arguments. Its modern graph check below treats
+each input separately. The original Shepherdson–Sturgis paper still
+needs a direct comparison for the register attribution.
 
 ## When can a rule ignore its argument?
 
@@ -116,8 +166,11 @@ halting result.
 ## Reproduce
 
 Run `python -m research.frame.record_sources.machines --online` with
-GitHub CLI and pdftotext. The two PDF byte hashes must agree before
-the page checks. The TeX and Coq text checks also compare the full
+GitHub CLI, Poppler and Tesseract with English data. Each PDF hash
+must match before checking the marked pages. For the 1937 scan only
+the cover has searchable text. The checker renders the selected pages
+and locates the cited passages by OCR. Read the images to check the
+notation. The TeX and Coq text checks also compare the full
 files. The offline gate binds the source records, tests the distinction
 on all three-state graphs, checks the Lean declarations and requires
 the four separate mathematical dependencies.

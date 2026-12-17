@@ -1507,7 +1507,7 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "241c9784a8b12c7a56f9bef6d4403f30c4479cbf97cedfb745eae8cfb8b71ea5",
+    BOOK: "ec205d30ae895b952d706514cd9a1a4ba9e6f54bccb92b55e4b3a541989ca86c",
     SPEC: "4770b0a0a762c5893c5956c69485d6d02c3ce9153f0de56752560756276f9000",
     MAP: "9a37a5b55e25a7a04935b80b5a8de427825f074a66409e31bce5a2d0e1d269ae",
 }
@@ -5978,9 +5978,9 @@ REVIEWS = {
         "310c29ad4b8dbb920e40c73695eff3a1c5071fea92e4d94ac328a7d4dd328ca4",
         {
             **WRITTEN,
-            "research/frame/Cooling.lean": "222cddf8009904a9db5712e737fbb8e3ab4778ca965f55db57645eee8fcff20a",
-            "research/frame/cooling.md": "22bb994861909fdfc80e540f865570ce3b33accab0726bd7b7d56ca8d86fb2d5",
-            "research/frame/check_cooling.py": "d6091969e951f197c27e999c3b949c7814829365b24e7ee7a3d6f57dd684033d",
+            "research/frame/Cooling.lean": "b68f42fc0d1ab0abb9f44ff887ce30743ac5e2b4a19c92360f60b4f84091b23f",
+            "research/frame/cooling.md": "33f1ebddff4e7f321646158cdbb775ce77b971a71c5c25d6fbf707118a711e59",
+            "research/frame/check_cooling.py": "0d9aa85db541cf6bf82c4bd7f484c86ce697812583016e4d00a917bd4984a12c",
             "monograph/checks/lean/lean-toolchain": "26df5f74b79af0cd9e298b6583993699a54938d047ba1919428da80d3ae80c6e",
             "monograph/checks/lean/lake-manifest.json": "aaa8b340faf0af37e64120294bf217d7b83751b213ecf5fd92af4821ede788c6",
         },
@@ -6041,11 +6041,11 @@ REVIEWS = {
         {
             **WRITTEN,
             "research/frame/Recurrence.lean": "cb2b4d7f2ae85bbdefe28fc47850a7ac493457dbc1179d365c077ecfc883b7db",
-            "research/frame/record_sources/machines.md": "99bb1449547862d3b34a46ec63779e61efb369b39d8ddc56b786b38b62e1336f",
-            "research/frame/record_sources/machines.py": "f0a2cde00a13434f8f5beff698f1988e7b64a4cc8f712d60a884f59361200038",
-            "research/frame/record_sources/machines.json": "8beb09f868211cdf1e857cbc5bb6e7f6f46c8cf457ee3e9db4eb4706789bdd08",
+            "research/frame/record_sources/machines.md": "5115a9f1c817b804bc14c2736352ede3be17fad9a27aee6c8ee91b34986feb0c",
+            "research/frame/record_sources/machines.py": "bd27ac39dba530c2f5b002465dbfb314485166b7334244c7f186668d1e4527a7",
+            "research/frame/record_sources/machines.json": "7f7ea0d843e71594e9caf6288c7f87f01545a71470a8e70ae811ba4fcd4c1eec",
             "research/frame/record_sources/verify.py": "ab371d3e0b2306b53cf81d9ff6a54fc0bb5caac9e0564d850284d065cc9248b2",
-            "tests/test_machine_sources.py": "bbfc813a84f5d4e730b08ccfead912f53bdda94c56fe081da8bb6c7fd327eda1",
+            "tests/test_machine_sources.py": "3da5cb2cf38384957b5188c116b8286c3a1b96c2d17077bd718eba27b70bb734",
             "monograph/checks/lean/lake-manifest.json": "aaa8b340faf0af37e64120294bf217d7b83751b213ecf5fd92af4821ede788c6",
         },
         replay_credits,

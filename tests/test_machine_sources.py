@@ -38,3 +38,33 @@ def test_yes_and_no_are_separate_stable_cores():
                 for j in arrows[i]:
                     assert (i not in future[j]) == (future[j] < future[i])
     assert differs
+
+
+def test_turing_1937_scan_needs_the_caveat_on_page_161(monkeypatch):
+    raw = b"image pages with a searchable cover"
+    pages = machines.SCANS["definability"][-1]
+    assert 10 in pages and "No attempt" in pages[10][0]
+    monkeypatch.setitem(machines.SCANS, "definability",
+                        ("repo", "blob", machines.sha256(raw).hexdigest(), pages))
+
+    def read(command, *, input):
+        if command[0] == "pdftotext":
+            return b"cover" + b"\f" * 12
+        if command[0] == "pdftoppm":
+            assert input == raw
+            return command[command.index("-f") + 1].encode()
+        assert command[0] == "tesseract"
+        return (" ".join(pages[int(input)]) if input != b"10" else "").encode()
+
+    monkeypatch.setattr(machines, "check_output", read)
+    with pytest.raises(ValueError, match="definability page 10"):
+        machines.pages("definability", raw)
+
+
+def test_pointland_requires_the_king_to_take_the_words_for_his_own(monkeypatch):
+    entry = machines.TEXTS["pointland"]
+    lines = entry[-1].copy()
+    lines[3584] = "a stranger sent the words"
+    monkeypatch.setitem(machines.TEXTS, "pointland", (*entry[:3], lines))
+    with pytest.raises(ValueError, match="pointland"):
+        machines.evidence()
