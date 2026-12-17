@@ -136,7 +136,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "9bb214a2da1fb28ff85a8c06828c98dacf48fa591b70e5f338e4164e9d815440"
+INVENTORY_DIGEST = "585193bcd9cdc9e94c450e415eb00b4f0a1cc9400465d1042599bfbdb8f5aa79"
 
 
 @dataclass(frozen=True)
@@ -1674,7 +1674,7 @@ DESK_LIMIT_EVIDENCE = {
     "monograph/desk_play.tex": "4480ccbb64923e2bb6a1c21370bd53a6736285c23d35b6f9340d0f391cd8b7fe",
     "tests/test_stationary_play.py": "5889b8030a58640954bb3f869ef9b2cdbfdc8e730898e1979628f4f4f192ef07",
     "research/frame/growth/row_play.json": "2133eeb425230a5dcd1bd738e526b9750b101a5a8a164d56bcdc2c7a26ff1bc6",
-    "research/frame/growth/row_play.md": "485f2729e2be2137c6fd75dd1eca362e8931cb8107c4ca03f53b0f6b3867d657",
+    "research/frame/growth/row_play.md": "dfa5f6377558cb2800538f635f5badc5e7a419e44bfcd41fc9e0cee1a55f2f5d",
     "research/frame/growth/row_play.py": "f0ee6e8c37bfb231f41ae30af39d244a8161aef14d9802e109b6ecb5a44fb54a",
     "monograph/desk_pole.tex": "4492cac8029a5e73aadd3cec6ea990527459733c05c00ea1235e89173f8fd8c0",
     "research/frame/DeskPole.lean": "a9b8ca46b49762ea8d09007698f42def6ce60c2c5c6513fa7b3ab34a1338141f",
@@ -1734,7 +1734,7 @@ DESK_LIMIT_EVIDENCE = {
     "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
     "research/frame/EqualDenominator.lean": "8a8d68a901d5a4a771f2234599d3e92fe7834bda0798b6b067c19bd96755b380",
     "research/frame/TwoSettings.lean": "a88c6607d928496726df278d45ef6e891aa0cab628b78ce942f07acaa208182d",
-    "research/frame/growth/stationary.md": "713fafc473e38116f92c2cd05237608c4b35a3e089deeab156a58f483266ead1",
+    "research/frame/growth/stationary.md": "ec7ea1f132db351f2a90d137455e132d8441ed1df6e4bf0ca3ebb6ced2dffff4",
     "research/frame/growth/stationary.json": "9a40b1b8826f3b25c30b7f990ef7b14490cf5621f732aab51b7d1acb8427750a",
     "research/frame/growth/stationary.py": "0b2d637b795b21cbfd818389a525b3e0e224d9b8f5ac1e515ef97d4a03fac50f",
     "research/frame/record_sources/verify.py": "ab371d3e0b2306b53cf81d9ff6a54fc0bb5caac9e0564d850284d065cc9248b2",

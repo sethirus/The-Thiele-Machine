@@ -76,10 +76,13 @@ WORK = {
     "Proof and document checks": {
         "T35-DIST", "T35-ROOM", "MARK-DATA", "BRANCH", "ALG-CHAIN", "TOUR",
         "BORROW", "WIRES", "HEAT", "COVERAGE", "PAPERS", "CAMERA", "PAPER-CLOCKS", "JOINT-TEST", "RATE-LIMIT",
+        "ROOT", "ROOT-PARTS", "ROOT-LINK",
     },
     "Open mathematics": {
         "TREE-SLOT", "TREE-REACH", "TREE-CLEAN", "MARK-BLOCK",
         "MARK-SPEED", "DESK-GROWTH", "DESK-RESERVE", "TREE-GENERAL", "MIX", "ALG-TREE",
+        "ROOT-LEAN", "ROOT-STRIP", "ROOT-TREE", "ROOT-MIX", "ROOT-MEMORY",
+        "ROOT-RESERVOIR", "ROOT-ALARM",
     },
     "Computer experiment": {"POLICIES"},
     "Outside records": {"MONITOR", "PRICE"},

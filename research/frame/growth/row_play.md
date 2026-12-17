@@ -43,9 +43,9 @@ Run `python -m research.frame.growth.row_play --online` to compare
 the [saved lines and file hash](row_play.json) against all three files, and
 `python research/frame/check_desk_limits.py` for the mathematical replay.
 The original arXiv and Dagstuhl endpoints returned HTTP 403 including
-on retry. DESK-GROWTH still requires checking the original game paper,
-the finer growth literature and finite-horizon automata work. The
-comparison makes no priority claim.
+on retry. [The comparison with prior statements](prior/README.md)
+reads the original game paper and the growth literature. It leaves
+four clauses open. The comparison makes no priority claim.
 
 ## Positive starts and rounding
 
@@ -54,8 +54,13 @@ Bondarenko's [Dynamics of piecewise linear maps and sets of nonnegative matrices
 describes exactly the coordinatewise maximum operation used in the
 unrounded problem. It reports a comparison written as
 `g^n(v) ∼ B^n v` for strictly positive v, allowing B outside the
-given family. Check the paper's definition of ∼ and construction of B
-before assigning a specific constant, entry or policy to that statement.
+given family, because that family need not be closed under interchange
+of rows. In [version 2](https://arxiv.org/abs/math/0606047v2), page 2,
+a ∼ b means that each sequence is at most a constant times the other
+for all large n. For a family closed under interchange of rows the
+paper proves a member C whose powers dominate those of every member
+(pages 3 and 11). For the maximum map the single matrix and the
+two-sided bound are Theorem 3.6(b) and (c) of Zijm's thesis.
 
 Here is the overlap directly. Restrict to places reachable from the
 permitted starts. For each button take the pushforward matrix divided
@@ -97,19 +102,32 @@ states the game objective and simple optimal strategies for a subclass.
 records two closer precedents. These are comparisons with the annotations.
 The proofs here use neither as a premise.
 
-* [Blondel and Nesterov, 2009](https://doi.org/10.1137/080723764),
-  lines 2393–2406. With independent rows, the largest spectral radius
-  of one allowed matrix gives the joint spectral radius. Apply that to
-  the enlarged set on reachable places. A button by itself need never
-  realize this maximum.
+* With independent rows, the largest spectral radius of one allowed
+  matrix gives the joint spectral radius. This is part of Theorem 3.6
+  of [Zijm's 1982 thesis](https://ir.cwi.nl/pub/32056/32056D.pdf),
+  pages 56 and 57. [Asarin and colleagues](https://arxiv.org/abs/1506.04885v3)
+  state it as equation (2) on page 3 with a reference to Theorem 2 of
+  Nesterov and Protasov, 2013. The bibliography entry for
+  [Blondel and Nesterov, 2009](https://doi.org/10.1137/080723764),
+  lines 2393–2406, reports the same. Neither of those two papers was
+  read. Apply the statement to the enlarged set on reachable places.
+  A button by itself need never realize this maximum.
 * [Bui, 2022](https://doi.org/10.1016/j.laa.2022.08.029), lines
   3393–3426. The annotation also reports a two-sided estimate for the
   **norm of the largest product**, with an integer polynomial degree.
   For the maximum row sum that quantity is exactly U(t). Thus an estimate
   of this form for the products transfers to W(t) by the inequalities
-  above. Here the work is to prove that comparison for the rounded
-  machine, construct the wiring at every deadline, and compute the
-  [degree](poles.md). The product estimate alone supplies no sockets
+  above. [Theorem 3 of the paper](https://arxiv.org/abs/2104.13073v3),
+  page 6, states the estimate for every finite set of nonnegative
+  matrices, and its proof takes the degree as one less than the
+  largest number of components of largest radius on a chain. Theorem
+  3.6 of Zijm's thesis gives the estimate, the same degree and one
+  maximizing matrix for sets with independent rows. Above base one the
+  rounded width has the same order by
+  [adding one place](prior/README.md#rounding). Here the work is the
+  rounded machine at base one, arbitrary starts, the wiring at every
+  deadline and the [pole form of the degree](poles.md). The product
+  estimate alone supplies no sockets
   and gives no exact width at a specified deadline.
 
 Clearing denominators can hide the distinction we need to make. The
@@ -136,6 +154,8 @@ Keep the hypotheses on the row family. The entry for
 [Varney and Morris, 2025](https://doi.org/10.1016/j.laa.2025.01.013),
 lines 17749–17770, reports a finite family with a noninteger exponent
 in the wider matrix problem. Finiteness alone does not justify the
-degree rule. The annotation does not establish that the example
-satisfies our sign and row restrictions. Check the full statements,
-proofs and any corrections before drawing conclusions about priority.
+degree rule. [The 2022 preprint](https://arxiv.org/abs/2209.00449v1),
+Theorem 5 and Corollary 6.1 on page 19, builds the example from a
+block with entries sin θ, −sin θ and cos θ − 1. It is not a
+nonnegative family and does not satisfy our sign and row restrictions.
+The journal text and any corrections were not read.

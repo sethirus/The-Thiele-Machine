@@ -177,8 +177,13 @@ text and priority of the individual bounds open.
   in that passage. Our objective takes the maximum over all starts.
 * These passages establish the two relevant conventions. They do
   not decide historical priority for the gap, the families, or the
-  machine application. DESK-RESERVE still requires comparison with
-  the original period-vector and stationary-size literature.
+  machine application. The whole reserve is the primitive period
+  vector of Björner and Lovász (1992, Proposition 4.1), and the tree
+  identity above is Lemma 2.8 of Farrell and Levine
+  (arXiv:1502.04690v3, page 7).
+  [The comparison with prior statements](prior/README.md) did not find
+  the cutoff at two or the two families. Four papers named there were
+  not read, so DESK-RESERVE stays open.
 
 Run `python -m research.frame.growth.stationary --online` to compare
 the [recorded lines and full hashes](stationary.json) with both files
