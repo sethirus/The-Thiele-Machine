@@ -1,9 +1,9 @@
 # Review after the 78-item checkpoint
 
 The starting revision was f60d3aa. Of the 78 reviews then outstanding,
-39 now have registered checks. The register also tracks 18 additional
-results separately. It contains 769 obligations.
-Of these, 730 have checks and 39 remain open. These are review counts.
+39 now have registered checks. The register also tracks 19 additional
+results separately. It contains 770 obligations.
+Of these, 731 have checks and 39 remain open. These are review counts.
 Several reviews can depend on the same result. The current list always
 comes from `make closure-status`. The hard gate remains
 `make closure` and requires every replay.
@@ -76,6 +76,40 @@ California code transcription. It includes the remedy for an unstamped
 deed and the limits and exemptions on the page charge.
 
 
+## Page check for PRINT and PUBLIC
+
+The contents on pages 7–8 of both PDFs give these boundaries. For each
+revision read the start of the next section as the exclusive endpoint.
+The total includes front matter. These ranges describe the main PDF only.
+
+| Section | 94d15ff | 2fa4c7f | Change in pages |
+|---|---|---|---|
+| Opening through the afterword | 1–401 | 1–447 | +46 |
+| Claim ledger | 402–452 | 448–505 | +7 |
+| Appendices A–G | 453–528 | 506–582 | +3 |
+| Appendix H | 529–553 | 583–678 | +71 |
+| Appendix I | 554–665 | 679–890 | +100 |
+| Sources | 666–742 | 891–969 | +3 |
+
+The two slips on pages 9–10 and the two desks on pages 345–349 still
+pose concrete questions a reader can answer. Chapter 21 grew from 34
+to 60 pages. Keep the decision on page 349 in view. With 21 settings
+one desk can promise ten presses and the other three. On pages 359–361
+the reader must follow a pole calculation before returning to the
+examples. Consider moving that derivation to the technical companion
+with a direct link in both directions. Preserve the hypotheses, claim
+numbers, proofs and replays in any rearrangement. Check the front
+matter on page 4 against the author's preference for a brief account
+of methods. The current page still contains an extended personal
+disclosure. No rearrangement or change of authorial voice is included
+in this check.
+
+T30c in the ledger on page 489 uses the clean endpoint. The printed
+sequence on page 724 and in the specification on page 211 agrees with
+the [tested moves](../research/frame/check_overlap.py). The first visit
+to 29 in T30b has a different endpoint. Both PDFs and the paper were
+checked together at 2fa4c7f. The rest of PRINT remains open.
+
 ## Open proof checks (19)
 
 | IDs | What prevents acceptance |
@@ -118,7 +152,7 @@ This review does not establish reliance on a particular entry.
 | L-73g | [Lean excludes rounding alone](../research/frame/printed-precision.md) for the magnetic comparison. Recheck the original estimators, units, reported uncertainty and effective temperature. |
 | L-108a, L-108b | Inspect each named averaged collapse model and its experimental claims. Check preservation of the uniform state separately from energy exchange. |
 | L-T24 | The endpoint reduction and polynomial-space test are in both editions. Theorem 3 on page 8 of the [2015 conference paper](../research/frame/tree_stocks.md) confirms the reversible statement. Finish the reduction checks alongside hard, including the original Gilbert–Lengauer–Tarjan source. |
-| L-116b | The wipe and swap proofs are in [ch23_wiping](../monograph/checks/ch23_wiping.v). Verify the source-specific claims and single-bath comparison. See the access record below. |
+| L-116b | The wipe and swap proofs are in [ch23_wiping](../monograph/checks/ch23_wiping.v). The [single-bath proof and counterexample](../research/frame/one_bath.md) distinguish a restored engine from restored correlations. Verify the remaining source-specific claims. See the access record below. |
 
 ## Open release checks (5)
 
