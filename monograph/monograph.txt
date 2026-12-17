@@ -17385,13 +17385,13 @@ registers reach 47. Eight squares is what one extra mark buys the pennies here. 
 general mixing gains exactly one such stretch once marks are allowed, and gains no
 stretch at zero marks.
     Change the job again. On a complete binary tree, ask to leave just the root penny
-and take all the others home, with exactly the least room for doing that without
-a mark. The construction of Chan and his colleagues fits that room. Counting its
-moves gives at most the square of the number of nodes at every height. That answers
-the question Komarath, Sarma and Sawlani posed about polynomial time for this
-family. It leaves open exactly how fast the best such play is on tall trees. The jumps
-at heights 36 and 67 belong to a different experiment, reaching the root with just
-height plus two pennies and counting the marks you need.
+and take all the others home, with exactly the least room for doing that without a
+mark. The construction of Chan and his colleagues fits that room. Count the moves
+and the square of the node count suffices at every height. Yokoyama’s group also
+answers yes to Komarath, Sarma and Sawlani’s polynomial time question. How fast
+is the best play on tall trees? The jumps at heights 36 and 67 belong to a different
+experiment, reaching the root with just height plus two pennies and counting the
+marks you need.
     The sealed quantum memory in Appendix H has a different clock again. We
 put half a quantum pair away untouched and ask how well the other half can be
 returned. Each tick independently disturbs the phase of each bit in the box with the
@@ -32452,7 +32452,8 @@ might you be there? Their paper, posted in 2016 and printed in 2018, gave an upp
 bound that grows faster than any fixed power of the number of places. They asked
 whether some fixed power would do. Here’s a play in minimum room that finishes
 in at most the square of that number. We’ll use Chan and his coauthors’ walk down
-the right edge. The work here is counting how long that walk takes.
+the right edge. Yokoyama’s group also proved a polynomial bound. Here we count
+this particular walk.
     Going in, clean each left branch and then the little tree at the foot. Going out,
 undo just that work, which costs as many ticks backwards as forwards. In between,
 climb the right edge once, leaving its top penny alone above the prepared supports.
@@ -39018,13 +39019,15 @@ Halpern, Jens Eisert and Philippe Faist (2025). Complexity-constrained quantum
                 penny alone at the far end. A play allowed to stop with other pennies still down
                 answers a different question. Dated source and theorem statements. For T30c
                 the same revision’s chain proofs give the root equation in CriticalRoot, the growth
-                formula in Final and its attaining parameter in KappaAttainment.
-                Haimeng Zhao, Yuzhen Zhang and John Preskill (2026). Learning to erase quantum
-                states: thermodynamic implications of quantum learning theory. npj Quantum
-                Information 12, 137. DOI: 10.1038/s41534-026-01273-4; arXiv: 2504.07341. Read
+                formula in Final and its attaining parameter in KappaAttainment. For T25 see the
+                same collection’s complete tree proof. Its height counts levels, one more than mine.
+                It gives polynomial time in minimum room too.
                                                                                           Sources   967
 
 
+Haimeng Zhao, Yuzhen Zhang and John Preskill (2026). Learning to erase quantum
+states: thermodynamic implications of quantum learning theory. npj Quantum
+Information 12, 137. DOI: 10.1038/s41534-026-01273-4; arXiv: 2504.07341. Read
 in the arXiv text (version 2). Learning a state from many copies can be made
 fully reversible, so the copies can be erased at the optimal energy cost, efficiently
 when learning is efficient. Under the conjecture that one-way functions resist sub-
@@ -39035,6 +39038,7 @@ genuine quantum feature.”
 
 
 Chapter 23. What’s shown, what’s chosen, what’s argued
+
 Elie M. Adam (2019). Generativity and Interactional Effects: an Overview. arXiv:
 1911.10406. Read in the arXiv text. Definition 3 (p. 6) calls an order-preserving
 observation map a veil. Definition 4 gives you two orders in which to try things. First
@@ -39060,12 +39064,12 @@ a known input distribution. For a deterministic step the entropy produced is the
 released less the entropy lost between inputs and outputs (p. 8). Among the open
 problems: “Can we show trade-offs between time, space, and entropy production?”
 (p. 55).
-Erik D. Demaine, Jayson Lynch, Geronimo J. Mirano and Nirvan Tyagi (2016).
-Energy-Efficient Algorithms. Proceedings of the 2016 ACM Conference on
-Innovations in Theoretical Computer Science (ITCS), pp. 321–332. DOI:
 968   Sources
 
 
+                Erik D. Demaine, Jayson Lynch, Geronimo J. Mirano and Nirvan Tyagi (2016).
+                Energy-Efficient Algorithms. Proceedings of the 2016 ACM Conference on
+                Innovations in Theoretical Computer Science (ITCS), pp. 321–332. DOI:
                 10.1145/2840728.2840756. Energy counted beside time and space, charging for
                 the bits an instruction destroys. Read in the ACM text for section 2, the models,
                 section 6, the sorting and graph algorithms with their energy counts, and section
@@ -39100,18 +39104,22 @@ Innovations in Theoretical Computer Science (ITCS), pp. 321–332. DOI:
                 of Physics A 52, 193001. arXiv: 1905.05669. Read in the arXiv text, searched whole,
                 with pp. 7, 10, 23 and 71 read. On p. 71 the benefits of reversible computing are
                 “exactly analogous to the supposed thermodynamic benefits of running a Maxwell’s
-                demon”: there for a single run, and “as soon as you try to use the system more than
-                once, to complete a full cycle, the miracle vaporizes.”
                                                                                            Sources   969
 
 
+demon”: there for a single run, and “as soon as you try to use the system more than
+once, to complete a full cycle, the miracle vaporizes.”
+
+
 Afterword
+
 Meta (2021). Introducing Meta: A Social Technology Company. Meta Newsroom,
 28 October 2021. Announcement at about.fb.com, facebook-company-is-now-meta.
 Facebook’s parent company takes the name Meta.
 
 
 What’s mine, and what isn’t
+
 Danel Ahman, Cédric Fournet, Cătălin Hriţcu, Kenji Maillard, Aseem Rastogi and
 Nikhil Swamy (2018). Recalling a Witness: Foundations and Applications of Mono-
 tonic State. POPL 2018. arXiv: 1707.02466. Read in the arXiv text. State that

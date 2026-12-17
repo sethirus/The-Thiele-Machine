@@ -6041,15 +6041,15 @@ $h\le133$, and less than $3+\log_2h$ after. So $3^{h+1}(4/3)^{\Delta(h)-1}=4^{h+
 \input{tree_handoff.tex}
 
 \begin{remark}[The question this answers, and the one it leaves]\label{spec:tree-poly-reading}
-The play of (i) is the one by which Chan, Lauria, Nordstr\"om and Vinyals show that $h+\Delta(h)$ pennies
-are enough. Komarath, Sarma and Sawlani bound the length of a play of this shape by the recursion
-$t(h)\le2[t(h-1)+\dots+t(\log h+1)]+(2h-\log h+1)^{3\log h}$, replace the bracket by $h\,t(h-1)$, and
-conclude $n^{O(\log\log n)}$ for a tree of $n$ nodes (their Theorem 17). They list first among their open
-problems whether an optimal play of a complete binary tree takes at most $O(n^k)$ steps for a fixed $k$.
-Their own recursion, summed instead of bounded term by term, already gives $O(3^h)$ times their last term,
-which is $n^{\log_23+o(1)}$; Theorem~\ref{spec:tree-poly} gives the play with every count explicit, and the
-answer is yes with $k=2$. I found no statement of this in what I could read, and the reading is recorded
-under Sources in the book. What stays unknown at every height is the exact fewest ticks. In the least room with no marks it
+Chan, Lauria, Nordstr\"om and Vinyals use the play of (i) to show that $h+\Delta(h)$ pennies
+suffice. Komarath, Sarma and Sawlani count levels $H=h+1$ and include the starting board in their time $u$.
+In Theorem 17 they give
+$u(H)\le2[u(H-1)+\dots+u(\log H+1)]+(2H-\log H+1)^{3\log H}$, replace the bracket by $H\,u(H-1)$
+and conclude $n^{O(\log\log n)}$. Their first open question asks whether some fixed power of $n$ suffices in minimum room.
+Summing the bracket instead gives $O(3^H)$ times the last term, hence $n^{\log_23+o(1)}$.
+Theorem~\ref{spec:tree-poly} gives at most $n^2$ moves, hence at most $n^2+1$ boards.
+Yokoyama Lab's \href{https://github.com/yokoyama-lab/reversible-pebbling/blob/6ee99d6b692ebb57702f49697058593b6686d2d9/projects/tree-pebbling-lean/TreePebbling/CBT.lean#L495-L590}{tree proof} also gives polynomial time, with
+$3^{h+\lceil\log_2(h+1)\rceil}$ moves. Neither bound gives the fastest time at every height. In the least room without marks it
 lies between the floors of Proposition~\ref{spec:tree-floors} and $t(h)$; for the root left alone the search
 finds $5$, $17$, $53$ and $155$ for $h=1,\dots,4$, against $t(h)=5$, $21$, $65$ and $199$, so the play
 above is not the fastest. Proposition~\ref{spec:tree-floors} gives the exact clocks through $h=6$. The check beside the chapter proves in Coq, for every $6\le h\le133$, that a

@@ -124,3 +124,48 @@ def test_least_space_rows_in_book_and_spec():
         minimum_room_rows(book.replace("190 & 531", "190 & 402"), spec, paper)
     with pytest.raises(AssertionError):
         minimum_room_rows(book, spec.replace("155,429,1001", "155,429,783"), paper)
+
+
+def test_other_polynomial_bound_uses_levels_and_same_endpoint():
+    from research.frame import check_tree_comparison as replay
+
+    book = (gate.ROOT / gate.BOOK).read_text()
+    spec = (gate.ROOT / gate.SPEC).read_text()
+    paper = SOURCE.read_text()
+    note = spec.split(r"\label{spec:tree-poly-reading}")[1].split(r"\end{remark}")[0]
+    link = f"{replay.REV}/projects/{replay.TREE}/CBT.lean"
+    assert all(link in doc for doc in (book, note, paper))
+    assert "I found no statement of this" not in note
+    assert "$H=h+1$" in note and "$n^2+1$ boards" in note
+    assert r"$3^{h+\lceil\log_2(h+1)\rceil}$" in note
+    assert r"$3^{H+\lceil\log_2 H\rceil-1}$" in paper
+    assert r"\cite{yokotree}" in paper and r"\bibitem{yokotree}" in paper
+    clean = {}
+    for h, stock, _, ticks in printed(paper):
+        if ticks is not None:
+            clean[h] = min(clean.get(h, (stock, ticks)), (stock, ticks))
+    assert clean[4] == (7, 155)
+    for h, (stock, ticks) in clean.items():
+        levels = h + 1
+        # Rb is the minimum stock. In particular the external upper bound
+        # on stock must hold for the actual least feasible rows in section 6.
+        cap = levels + (levels - 1).bit_length()
+        assert stock <= cap
+        assert ticks <= 3**(stock-1) <= 3**(cap-1)
+        if h == 4:
+            assert (3**(stock-1), 3**(cap-1)) == (729, 2187)
+
+
+def test_source_change_blocks_external_lean_build(monkeypatch):
+    from research.frame import check_tree_comparison as replay
+
+    calls = []
+
+    def altered(command, **kwargs):
+        calls.append(command)
+        return b"changed"
+
+    monkeypatch.setattr(replay.subprocess, "check_output", altered)
+    with pytest.raises(ValueError, match="Source mismatch.*Game.lean"):
+        replay.check()
+    assert len(calls) == 1 and calls[0][:2] == ["gh", "api"]

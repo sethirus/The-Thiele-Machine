@@ -12378,17 +12378,15 @@ picked branch can therefore reach its root in s places starting empty. Its moves
 time than the whole clean play, which also has to lift the top. Even two places cannot suffice for
 the clean play since both children must be held at the placement. This gives the exact difference
 of two in the least stocks. It does not identify the fastest walk.
-Remark 25.47 (The question this answers, and the one it leaves). The play of (i) is the one
-by which Chan, Lauria, Nordström and Vinyals show that h + ∆(h) pennies are enough.
-Komarath, Sarma and Sawlani bound the length of a play of this shape by the recursion
-t(h) ≤ 2[t(h − 1) + · · · + t(log h + 1)] + (2h − log h + 1)3 log h , replace the bracket by h t(h − 1),
-and conclude nO(log log n) for a tree of n nodes (their Theorem 17). They list first among their
-open problems whether an optimal play of a complete binary tree takes at most O(nk ) steps for
-a fixed k. Their own recursion, summed instead of bounded term by term, already gives O(3h )
-times their last term, which is nlog2 3+o(1) ; Theorem 25.46 gives the play with every count explicit,
-and the answer is yes with k = 2. I found no statement of this in what I could read, and the
-reading is recorded under Sources in the book. What stays unknown at every height is the exact
-fewest ticks. In the least room with no marks it lies between the floors of Proposition 25.54 and
+Remark 25.47 (The question this answers, and the one it leaves). Chan, Lauria, Nordström and
+Vinyals use the play of (i) to show that h + ∆(h) pennies suffice. Komarath, Sarma and Sawlani
+count levels H = h + 1 and include the starting board in their time u. In Theorem 17 they give
+u(H) ≤ 2[u(H −1)+· · ·+u(log H +1)]+(2H −log H +1)3 log H , replace the bracket by H u(H −1)
+and conclude nO(log log n) . Their first open question asks whether some fixed power of n suffices in
+minimum room. Summing the bracket instead gives O(3H ) times the last term, hence nlog2 3+o(1) .
+Theorem 25.46 gives at most n2 moves, hence at most n2 + 1 boards. Yokoyama Lab’s tree proof
+also gives polynomial time, with 3h+⌈log2 (h+1)⌉ moves. Neither bound gives the fastest time at
+every height. In the least room without marks it lies between the floors of Proposition 25.54 and
 t(h); for the root left alone the search finds 5, 17, 53 and 155 for h = 1, . . . , 4, against t(h) = 5,
 21, 65 and 199, so the play above is not the fastest. Proposition 25.54 gives the exact clocks
 through h = 6. The check beside the chapter proves in Coq, for every 6 ≤ h ≤ 133, that a play
@@ -12425,11 +12423,11 @@ retained marks. The counts on disjoint branches sum to at most the full mark cou
 play can be replayed at any smaller budget with a free slot at each retained placement, by the
 same induction. For k pennies held outside a branch at each of its placements, the filtered board
 has at least k fewer pennies at those instants, so the restricted trace fits with room reduced
+by k. To locate a last empty branch in a finite play ending with both branches occupied, test
+both branches on each board and take the last failure. It exists when both branches start empty.
 
                                                  238
-by k. To locate a last empty branch in a finite play ending with both branches occupied, test
-both branches on each board and take the last failure. It exists when both branches start empty.
-The next move crosses the cut, every board after it passes the test, and splitting the trace into
+The next move crosses the cut, every board after it passes the test, and splitting the trace into
 prefix, crossing move and suffix preserves the sum of their actual charges. Let µs (h) be the
 fewest marks of a play with h + 2 pennies that comes to a board with a penny on the root and
 at most h + 1 pennies down; then µ(h) ≤ µs (h).
@@ -12477,10 +12475,12 @@ and a checked one-mark tree play attains the bound.
 Theorem 25.46(i), with (h − 1) + ∆(h − 1) ≤ h + 3 pennies. Reach the root of the right subtree
 by Theorem 25.46(iii), with (h − 2) + ∆(h) = h + 2 pennies and the one held; since h ̸= g(4) it
 ends with at most h + 1 there. Place the root, lift the left child for a mark, and run the play in
+the right subtree backwards.
+
+
 
                                                239
-the right subtree backwards.
-(iv) and (v). The floor is (ii) with µ(6) ≥ µ(5) = 1. For the play let xh be the root, xj−1 the
+(iv) and (v). The floor is (ii) with µ(6) ≥ µ(5) = 1. For the play let xh be the root, xj−1 the
 right child of xj and yj its left child. For j = h, h − 1, . . . , 7 leave yj alone by the play of (iii) for
 one mark each: a tree of height j − 1 with j + 2 pennies, while h − j are held. Leave y6 and then
 y5 alone without a mark by Theorem 25.46(i), with 8 and 7 pennies. Leave x4 alone for one
@@ -12530,11 +12530,11 @@ do the second with at most p − 1. Hold the target while you reverse the first 
 of the p pennies is down at the finish. Distance zero needs none.
 For a more distant target, first clean the stretch of 2p−1 squares. Hold its endpoint. With p − 1
 pennies reach the remaining n − 2p−1 squares by this same rule. The final board consists of
+the held endpoint and whatever the shorter play leaves. For five pennies going to 30, the large
 
 
                                                    240
-the held endpoint and whatever the shorter play leaves. For five pennies going to 30, the large
-stretches end at 16, 24 and 28. Two pennies can clean the last two squares, leaving 30. Four
+stretches end at 16, 24 and 28. Two pennies can clean the last two squares, leaving 30. Four
 down, one in hand. At 31 the last two pennies instead have to reach three more squares from 28,
 leaving 30 and 31 both held. All five are down. The same count proves by induction that this
 play leaves a spare whenever n < 2p − 1. In the long case the remaining distance is then strictly
@@ -12583,11 +12583,11 @@ What the parent has to pay. We need a lower bound that will hold even for somebo
 works both branches at once. Give each node an address. Write 1 for the whole root. Append a
 0 for a left turn or a 1 for a right turn. The right child is 11 and its left child is 110. Watch
 just the right subtree. Drop the direction that got you into it and those addresses become 1
+and 10. The child relationship is unchanged. A leaf still reads its source. Discard moves outside
 
 
                                                 241
-and 10. The child relationship is unchanged. A leaf still reads its source. Discard moves outside
-your subtree. Each retained lift sees exactly the same children and costs exactly what it cost
+your subtree. Each retained lift sees exactly the same children and costs exactly what it cost
 before. Any board with a penny held outside leaves at most the original stock minus one penny
 available inside.
 To avoid losing track of which tree we’re measuring, let h now be the height of a child. The
@@ -12636,10 +12636,10 @@ at most two above it. To locate the jump we now have to rule out every cheaper f
 Why the first extra mark is forced at height 36. Lay out 38 pennies for the height-36
 tree. Can we reach its root for 31 marks? Follow one route from the root down to a height-five
 tree. There are 31 forks on the way, each with a second branch hanging off to one side. Imagine
+having the root of every one of those branches ready and held. Cover those 31 pennies with
 
                                                242
-having the root of every one of those branches ready and held. Cover those 31 pennies with
-your hand. You have seven left to play on the little tree and the 31 squares above it. Each of
+your hand. You have seven left to play on the little tree and the 31 squares above it. Each of
 those squares still needs the square below. Its other input is under your hand.
 That picture suggests a cheaper board to search. There’s a catch. Whoever plays on the full tree
 is entitled to lift a penny under your hand and use the room. Why should our smaller board

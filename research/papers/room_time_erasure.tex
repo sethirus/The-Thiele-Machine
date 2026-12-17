@@ -74,7 +74,7 @@ This count yields a short quadratic bound. At a change of foot $m=1$ and $t(h)=4
 \[
  t(h)=3t(h-1)+s(m)-s(m-1).
 \]
-Consequently $t(h)\ge3^h$ by induction. Since $\lceil\log_2m\rceil\le m-1\le h-1$, one has $s(m)\le3^{h-1}\le t(h-1)$. In both cases $t(h)\le4t(h-1)+1$. The initial value is $1$ and $4(2^h-1)^2+1\le(2^{h+1}-1)^2$ for $h\ge1$. Hence $t(h)\le N^2$ for every height. This gives polynomial time in minimum clean space for the complete tree, the question posed by Komarath, Sarma and Sawlani \cite{kss}. Faster plays can exist in that stock.
+Consequently $t(h)\ge3^h$ by induction. Since $\lceil\log_2m\rceil\le m-1\le h-1$, one has $s(m)\le3^{h-1}\le t(h-1)$. In both cases $t(h)\le4t(h-1)+1$. The initial value is $1$ and $4(2^h-1)^2+1\le(2^{h+1}-1)^2$ for $h\ge1$. Hence $t(h)\le N^2$ for every height. This gives polynomial time in minimum clean space for the complete tree, the question posed by Komarath, Sarma and Sawlani \cite{kss}. Yokoyama's group also answers this question \cite{yokotree}. Their height $H=h+1$ counts levels and their bound is $3^{H+\lceil\log_2 H\rceil-1}$. Neither count asserts optimal time.
 
 The recurrence gives $1,5,21,65,199,599,2397$ at heights zero through six. The foot remains at $k=5$ for $7\le h\le133$. At $h=16$, $t(h)=141618853$. Subsequent increments of $t(h)/3^h$ are at most $2187/3^h$ through 133 because $m\le128$. Summing this geometric tail gives $(141618853+2187/2)/43046721<3.29$. The earlier values satisfy the same $3.29$ factor directly. Thus throughout this range $t(h)<1.1(N+1)^{\log_2 3}$.
 
@@ -834,6 +834,7 @@ Several large language model assistants, among them ChatGPT (OpenAI) and Claude 
 
 \begin{thebibliography}{99}
 \bibitem{thiele} D. Thiele, \emph{The Thiele Machine}, Chapters 16 and 22, Appendix I and mathematical specification. \href{https://github.com/sethirus/The-Thiele-Machine/tree/7d6e9ad1189350dcf5adfb630e9df5665854ff83}{Manuscript, proofs and finite certificates}.
+\bibitem{yokotree} Yokoyama Lab, \emph{Space-optimal reversible pebbling of complete binary trees}, WiNF 2026 proof collection. \href{https://github.com/yokoyama-lab/reversible-pebbling/blob/6ee99d6b692ebb57702f49697058593b6686d2d9/projects/tree-pebbling-lean/TreePebbling/CBT.lean#L495-L590}{CBT.lean, cbt\_M\_le and cbt\_M\_le\_rpow}.
 \bibitem{yoko} T. Yokoyama, \emph{Erasure-budgeted clean reversible pebbling}, November 2026. \href{https://github.com/yokoyama-lab/reversible-pebbling/tree/6ee99d6b692ebb57702f49697058593b6686d2d9/ErasurePebbling}{Theorem A and Compression.conjB2}.
 \bibitem{knill} E. Knill, An analysis of Bennett's pebble game (1995), \href{https://arxiv.org/abs/math/9508218}{math/9508218}.
 \bibitem{ltv} M. Li, J. Tromp and P. Vitányi, Reversible simulation of irreversible computation, \emph{Physica D} 120 (1998), 168--176.

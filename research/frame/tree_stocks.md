@@ -152,3 +152,46 @@ clean stock, then checks the endpoints against the Coq statements.
 At height six the 402-move visit uses ten places. It cannot replace
 the 531-move minimum at nine places. The wider search at eleven and
 twelve remains under T35-DIST.
+
+## Another proof of polynomial time
+
+The first question on page 14 has a second affirmative answer in
+[Yokoyama Lab's collection](https://github.com/yokoyama-lab/reversible-pebbling/tree/6ee99d6b692ebb57702f49697058593b6686d2d9/projects/tree-pebbling-lean).
+I checked the following at revision 6ee99d6b. This comparison establishes
+overlap. It does not establish who answered first.
+
+* In [Game](https://github.com/yokoyama-lab/reversible-pebbling/blob/6ee99d6b692ebb57702f49697058593b6686d2d9/projects/tree-pebbling-lean/TreePebbling/Game.lean#L39-L54)
+  take B empty. On a tree every genuine step toggles one vertex with
+  all its children present. A bound of t allows t+1 boards. The endpoint
+  in Mval is the root alone. Rb minimizes the peak independently of time.
+  The theorem M_Rb_le_three_pow bounds the minimum time by 3^(Rb−1)
+  for any acyclic input for which a play exists.
+* In [CBT](https://github.com/yokoyama-lab/reversible-pebbling/blob/6ee99d6b692ebb57702f49697058593b6686d2d9/projects/tree-pebbling-lean/TreePebbling/CBT.lean#L495-L590)
+  their height H counts levels. The minimum-stock result cbt_M_le gives
+  at most 3^(H+ceil(log₂ H)−1) moves. With H=h+1 this is
+  3^(h+ceil(log₂(h+1))). The other two results cbt_M_le_card_pow
+  and cbt_M_le_rpow give (N+1)^4 and, eventually for every positive ε,
+  (N+1)^(log₂ 3 + ε). These are upper bounds. Neither proof determines
+  the optimal exponent.
+* At edge height four there are 31 nodes. The level formula gives
+  3^7 = 2,187. Substituting the actual seven places into the general
+  graph bound gives 3^6 = 729. The book's N² bound gives 961. Its
+  counted walk takes 199, and the minimum is 155. None of these
+  inequalities picks out the fastest play by itself.
+
+Run `python research/frame/check_tree_comparison.py` with GitHub CLI
+access. The check pins three source digests, builds Game, Strat and
+CBT in a fresh directory, then checks the four assumption reports.
+The December 17 replay used this project's Lean 4.28.0 environment.
+All three files compiled unchanged and the four results reported
+only propext, Classical.choice and Quot.sound. The upstream project
+specifies 4.31.0. This replay covers those results only.
+
+A [separate search report](https://github.com/yokoyama-lab/reversible-pebbling/blob/6ee99d6b692ebb57702f49697058593b6686d2d9/projects/exact-rev-complexity/p5/h8/RESULT.md)
+reports 2,789 moves at eight levels with eleven places. At seven levels
+it gives 1,001, 783, 723 and 667 at stocks ten through thirteen.
+These match the [clean results](../uncomputation/tree-clock.md) at
+edge heights seven and six. The replay identifies this report by
+digest only. Its authors distinguish their searches from formal
+certificates. These clean times cannot certify the first visits of
+369 and 344 moves required by T35-DIST.
