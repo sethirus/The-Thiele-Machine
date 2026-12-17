@@ -9529,15 +9529,27 @@ wait for the bell and read the answer. That would give us the always-finishing
                Ershov also used effectively described orders as a budget. The marker on such a
                budget must go strictly down on a revision and cannot go down forever. Across that
                extended ladder one recovers all the sets decidable by settling guesses.
-                   I learned the limit lemma from Ludovic Patey’s thesis, and the place of these
-               questions in the hierarchy of decidable and guessable sets from Andrew Marks’s
-               notes on a theorem of the logician Emil Post. My account of Ershov’s extended
+                   Here is a way to see why the order matters. Number the inputs and give each
+               one its own strip of paper. Write 0 on the strip to begin with. Whenever the answer
+               changes, write the number of that tick to the left of the last number. A strip might
                                                                     17.6 The ladder and the wall   251
 
 
+read 19, 7, 2, 0. Now lay the strips end to end, input 0 first, then input 1 and so on.
+The marker for a given input starts at its 0 and moves left on every change.
+    You can check whether a particular number belongs on a particular strip. Just
+run that input up to that tick. You can also tell which of any two entries goes first.
+If the guesses settle on every input, each strip is finite. There is no way to keep
+moving left forever. Conversely, if one answer changes forever, its strip alone gives
+you an endless walk to the left. Here is the catch. Finding out whether 19 belongs
+on the strip is one job. Finding out whether anything will ever go to its left is the
+very question that got us into trouble. The order gives us no bell.
+    I learned the limit lemma from Ludovic Patey’s thesis, and the place of these
+questions in the hierarchy of decidable and guessable sets from Andrew Marks’s
+notes on a theorem of the logician Emil Post. My account of Ershov’s extended
 ladder comes through Nikolay Bazhenov and his coauthors. I haven’t read those
 results in the original papers.
-   Here’s how I understand the point again. When the front cup has settled, the
+    Here’s how I understand the point again. When the front cup has settled, the
 back machine can take its next step on the strength of that one yes. In Chapter 16
 you can see the move it has to wait to make. There is still a space of ways the front
 job could have gone. In Chapter 21 we’ll look at its possible histories as things in
@@ -9549,7 +9561,7 @@ sense in which the whole history can be picked out as one point. The guessers ha
 their own hierarchy, with its own theorems and authors. I see the same question in
 both places: what did it take for one level to earn something the next could use?
 Extending that picture to nature is my interpretation.
-   There’s also a ladder about time. Measure an input by how many symbols it takes
+    There’s also a ladder about time. Measure an input by how many symbols it takes
 to write it. A polynomial time limit allows, for example, a fixed multiple of the
 square or cube of that length, with the power fixed in advance for all inputs. Call
 the yes-or-no problems that a program can decide within some such bound P. In
@@ -9559,29 +9571,30 @@ certificate must fail. Think of checking a proposed route from Chapter 4. Runnin
 fast decider would also let you check the answer without even opening a certificate.
 So every problem in P is in NP. Can every problem in NP also be decided that fast?
 That’s the open question called P versus NP.
-   Albert Meyer and Larry Stockmeyer studied the ladder called the polynomial
+    Albert Meyer and Larry Stockmeyer studied the ladder called the polynomial
 hierarchy. Picture a yes claim backed by some short choice, then a claim that has
 to withstand every short challenge, with further rounds allowed at higher levels.
 Each level has a fixed number of rounds. At the first level you ask for a certificate
-just once. That gives exactly NP. If P equals NP, a polynomial-time test preceded by
-“there exists a short choice” can itself be decided in polynomial time. “Every short
-choice works” can be decided too: ask whether a failing choice exists and reverse
-the answer. Work from the innermost choice outward. Each time, the input to the
-new test includes the choices already made. A polynomial in a polynomial is still
-a polynomial. We use that fact a fixed number of times. Every level would come
-down to P. Let the number of rounds grow with the input and this argument gives
-no single polynomial time limit. If P and NP are different, the first level above P
-already gives a difference. We know how those implications work. We don’t know
-which case holds.
 252   17 What a machine can’t decide about itself
 
 
+               just once. That gives exactly NP. If P equals NP, a polynomial-time test preceded by
+               “there exists a short choice” can itself be decided in polynomial time. “Every short
+               choice works” can be decided too: ask whether a failing choice exists and reverse
+               the answer. Work from the innermost choice outward. Each time, the input to the
+               new test includes the choices already made. A polynomial in a polynomial is still
+               a polynomial. We use that fact a fixed number of times. Every level would come
+               down to P. Let the number of rounds grow with the input and this argument gives
+               no single polynomial time limit. If P and NP are different, the first level above P
+               already gives a difference. We know how those implications work. We don’t know
+               which case holds.
                    These ladders all started somewhere. A row starts with its chosen cups. Our
                tower has a bottom machine. The clerk’s ladder starts with ordinary programs. None
                of those constructions requires there to be a level below every level.
 
 
                17.7 Two walls
+
                Come back to the two slips from the tape. I can make the problem very small. There
                are only two possible starts, and all you see in either is a penny on the same square.
                In one the lid is open, in the other it’s shut. Hand me the photograph cropped to

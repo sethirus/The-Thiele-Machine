@@ -1,0 +1,71 @@
+{
+  "guesses": {
+    "link": "https://github.com/LudovicPatey/learning/blob/a68fb33a4e95b1611c6c212d6b30b97a704f43f7/content/turing-degrees/limit-computability.md",
+    "sha256": "6f07e3884d48f082ad3269974da874583cb48a386926585120171a2cd2c160b5",
+    "lines": {
+      "16": "Equivalently, $A$ is limit computable if there is a total computable function $g : \\nat^2 \\to \\{0, 1\\}$ with $A(x) = \\lim_s g(x, s)$ for every $x$, where the limit of a sequence of integers is the value it eventually takes. A c.e. approximation (:ref{#def-ce-approx}) is a $\\Delta^0_2$ approximation in which elements may enter but never leave; so c.e. sets are limit computable. In a general $\\Delta^0_2$ approximation, $A_s(x)$ may change any finite number of times.",
+      "28": ":::theorem[Shoenfield's limit lemma]{#thm-limit-lemma}",
+      "29": "A set $A$ is computable in $\\emptyset'$ if and only if it is limit computable. More generally, for every $X$, a set is computable in $X'$ if and only if it has an $X$-computable $\\Delta^0_2$ approximation.",
+      "39": "C(x, y) \\iff \\exists s \\geq y\\ \\ A_s(x) \\neq A_y(x)",
+      "191": "The limit lemma is due to Shoenfield (1959), and was also observed by Gold and by Putnam (1965), in connection with learning in the limit and trial-and-error predicates. The theorem on computation functions is due to Miller and Martin (1968); it is Theorem 5.6.6 of Soare (2016), and Proposition \"Martin and Miller\" of the section on limit computability of Monin and Patey, whose proof is followed here. The name \"Martin–Miller theorem\" used in earlier versions of this lesson is not standard. Soare defines the computation function with $\\mu s > x$ and $A \\uh x$ the restriction to the elements $y \\leq x$, which makes no difference to the argument. The limit lemma is Lemma 3.6.2 of Soare (2016), Theorem 2.6.1 of Downey and Hirschfeldt (2010) and Lemma 1.4.2 of Nies (2009); moduli are treated in Soare (2016, §3.5). The d.c.e. sets and the hierarchy of $n$-c.e. sets were introduced by Putnam and by Ershov.",
+      "244": "The sets with an approximation of this kind are the **$\\omega$-c.e.** sets. With :ref{#ex-bounded-changes-use}, the exercise shows that they are exactly the sets computable from $\\emptyset'$ with a computably bounded use (Soare 2016, Theorem 3.8.8; Downey and Hirschfeldt 2010, Corollary 2.6.2)."
+    }
+  },
+  "jump": {
+    "link": "https://github.com/LudovicPatey/learning/blob/a68fb33a4e95b1611c6c212d6b30b97a704f43f7/content/turing-degrees/turing-jump.md",
+    "sha256": "ff514d37b5b8c9a38b3c4cef786720d80bf1a10416459d0f0dcc27740e24f1b9",
+    "lines": {
+      "26": "2. The relativized halting problem $K^X = \\{ \\langle e, x \\rangle : \\Phi^X_e(x)\\converge \\}$ is $X$-c.e., and $X' = \\{ e : \\langle e, e \\rangle \\in K^X \\}$; conversely, $K^X$ reduces to $X'$ by item 2 of the theorem below. So $X' \\equiv_1 K^X$, and either set may serve as the jump.",
+      "38": "4. $X' \\not\\leq_T X$;"
+    }
+  },
+  "levels": {
+    "link": "https://github.com/LudovicPatey/learning/blob/a68fb33a4e95b1611c6c212d6b30b97a704f43f7/content/arithmetic-hierarchy/post-theorem.md",
+    "sha256": "ba6962f2d760f29838db93f93c3a6f4cd23bf2eff45c8636337c45f0da5a7fe3",
+    "lines": {
+      "58": ":::theorem[Post]{#thm-post}",
+      "62": "2. a set is $\\Delta^0_{n+1}(X)$ if and only if it is computable in $X^{(n)}$;"
+    }
+  },
+  "notations": {
+    "link": "https://github.com/LudovicPatey/learning/blob/a68fb33a4e95b1611c6c212d6b30b97a704f43f7/content/computable-ordinals/kleene-o.md",
+    "sha256": "3d26cfd658cd771d408d3583350cc609b958bf95207dc57b4383af9f3a2ac148",
+    "lines": {
+      "15": "1. $1 \\in \\mathcal O$ and $|1| = 0$;",
+      "16": "2. if $a \\in \\mathcal O$, then $2^a \\in \\mathcal O$, $|2^a| = |a| + 1$, and $b <_{\\mathcal O} 2^a$ if and only if $b = a$ or $b <_{\\mathcal O} a$;",
+      "17": "3. if $\\Phi_e$ is total, $\\Phi_e(n) \\in \\mathcal O$ and $\\Phi_e(n) <_{\\mathcal O} \\Phi_e(n+1)$ for every $n$, then $3 \\cdot 5^e \\in \\mathcal O$, $|3 \\cdot 5^e| = \\sup_n |\\Phi_e(n)|$, and $b <_{\\mathcal O} 3 \\cdot 5^e$ if and only if $b <_{\\mathcal O} \\Phi_e(n)$ for some $n$.",
+      "37": "3. If $a \\in \\mathcal O$ and $b <_{\\mathcal O} a$, then $b \\in \\mathcal O$ and $|b| < |a|$."
+    }
+  },
+  "indices": {
+    "link": "https://github.com/LudovicPatey/learning/blob/a68fb33a4e95b1611c6c212d6b30b97a704f43f7/content/fundamentals/fixed-point.md",
+    "sha256": "08fb8254d714031c54ed33efb6e6f471a08237f4efd9609c15e6e2f97d7a642f",
+    "lines": {
+      "140": ":::theorem[Fixed point theorem with parameters]{#thm-fixed-point-parameters}",
+      "141": "For every total computable $f : \\nat^2 \\to \\nat$, there is a total computable $n : \\nat \\to \\nat$ such that $\\Phi_{n(y)} = \\Phi_{f(y, n(y))}$ for every $y$."
+    }
+  },
+  "changes": {
+    "link": "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Computability/TuringDegree/MindChange.lean",
+    "sha256": "b8962ccfdcecbbee3642199319dfe38bfb4c8c27e8341addc8c18c13614e8c70",
+    "lines": {
+      "42": "- Yu. L. Ershov, *A hierarchy of sets. I*, Algebra and Logic **7** (1968), 25–43,",
+      "71": "classical exact ((Finset.range S).filter (fun s ↦ f (s + 1) x ≠ f s x)).card",
+      "462": "∃ p : ℕ → ℕ → Bool, Computable₂ p ∧ (∀ x, p 0 x = false) ∧",
+      "481": "∃ (p : ℕ → ℕ → Bool) (b : ℕ → ℕ), Computable₂ p ∧ Computable b ∧",
+      "482": "Converges (fun s x ↦ cond (p s x) (1 : ℕ) 0) (A.indicator 1) ∧ HasMindChangeBound p b",
+      "1040": "theorem exists_isNCE_succ_and_not_isNCE (n : ℕ) : ∃ D : Set ℕ, IsNCE (n + 1) D ∧ ¬ IsNCE n D := by",
+      "1059": "∃ D : Set ℕ, TuringReducible D.oracle (∅ : Set ℕ).jump.oracle ∧ ¬ IsOmegaCE D := by"
+    }
+  },
+  "boolean": {
+    "link": "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Computability/TuringDegree/DeltaTwo.lean",
+    "sha256": "2aca4e1c1489e320e8bdb9e61e07b615fef3a5b1e68328aeb9f250599060e64b",
+    "lines": {
+      "332": "theorem computableIn_jump_iff_exists_converges_bool {g : α → Bool} :",
+      "333": "ComputableIn {Z.jump.oracle} g ↔",
+      "334": "∃ f : ℕ → α → Bool, ComputableIn₂ {Z.oracle} f ∧ Converges f g :=",
+      "440": "IsDelta Z 2 (· ∈ A) ↔ TuringReducible A.oracle Z.jump.oracle :="
+    }
+  }
+}

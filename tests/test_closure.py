@@ -2588,3 +2588,18 @@ def test_fixed_ladder_keeps_equality_open():
     assert "cited; open" in gate.inventory(gate.ROOT)["L-63c"].scope
     with pytest.raises(ValueError, match="bounded-ladder: missing"):
         gate.REVIEWS[gate.BOUNDED_LADDER].replay(gate.ROOT, {gate.LADDER_CHECK: {"L-63c"}})
+
+
+def test_revision_budgets_distinguish_fixed_and_computable_bounds(monkeypatch):
+    from research.frame.record_sources import revisions
+    from scripts import check_closure as gate
+
+    revisions.sources()
+    changes = revisions.SOURCES["changes"][-1]
+    monkeypatch.setitem(changes, 481, "constant allowance")
+    with pytest.raises(ValueError, match="Source evidence differs for changes"):
+        revisions.sources()
+    check = gate.REVIEWS["L-63b"]
+    assert "research/frame/Revisions.lean" in check.files
+    with pytest.raises(ValueError, match="L-63b: missing"):
+        check.replay(gate.ROOT, {check.replay.script: {"L-63c"}})

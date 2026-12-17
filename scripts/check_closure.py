@@ -1471,9 +1471,9 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "5f826992843e1c8be417f28cd7df9d9288709a3c12899c05fd24aab3b5de1af2",
+    BOOK: "ec9196323a808cda0e85c79e8798cb72ae7eb9b8a2703f691aa74598b49b1dd3",
     SPEC: "dd2924ecb796e01381237ebac75d881beddf8602b4898e1d582acd71d99f7836",
-    MAP: "9cf343eeb48bef1ed66df091961de789b451c341412f0e6116e0e3aec79baa21",
+    MAP: "f5be1b3d3290beca038ce5c27c96d215a037e8c57ae89dc3b839d3fcd1e7b182",
 }
 
 BOUNDED_LADDER = "X:thiele_machine_math_spec:spec:bounded-ladder"
@@ -5848,6 +5848,19 @@ REVIEWS = {
         },
         replay_record_sources,
         requires=("L-64", "L-65", "X:thiele_machine_math_spec:spec:fee-bond-budget"),
+    ),
+    "L-63b": Review(
+        "bd04246b3c446fb0fe0cc9fba14e5ad8b6521702dee2889cd98c2d9a3bd9df9a",
+        {
+            **WRITTEN,
+            "research/frame/Revisions.lean": "d48477bd6e921ce2d27397459d4261a5e85ba4c0f07bbc85b45f37d0ffac18ed",
+            "research/frame/record_sources/revisions.md": "c665c6daf2fc0425d82191c34bcd79dc838cef14548e9baa193ca89dceb8903d",
+            "research/frame/record_sources/revisions.py": "ef43725cb421c0f2634862dab7e99c61ed40b2950316bc4361be09427e9ea3a5",
+            "research/frame/record_sources/revisions.json": "3902d508e85fb6eaec0f6c609aae85140e7e9239c805365398d6afb313015e39",
+            "research/frame/record_sources/verify.py": "ab371d3e0b2306b53cf81d9ff6a54fc0bb5caac9e0564d850284d065cc9248b2",
+            "monograph/checks/lean/lean-toolchain": "26df5f74b79af0cd9e298b6583993699a54938d047ba1919428da80d3ae80c6e",
+        },
+        BatchReplay("research/frame/record_sources/revisions.py", "L-63b"),
     ),
     BOUNDED_LADDER: Review(
         "7ad10285e104dd63839e75443ad1b90804960f5415cf9dff1e8167a986b35a61",
