@@ -184,11 +184,30 @@ C(h, S) ≥ min(F, L_a, L_b, L_ab), where F is the formula's value,
 
 L_a = 2C(h − 1, S − 1) + 1 + min over W of [d_S(W) + d_(S−2)(W)], L_b = C(h − 1, S) + C(h − 1, S − 2) + 1 + 2R(h − 1, S − 1) and L_ab = C(h − 1, S − 1) + C(h − 1, S − 2) + 1 + R(h − 1, S) + R(h − 1, S − 1),
 
-with W over boards holding the root that are reachable in S − 2 slots. L_b and L_ab only arise just after a jump (heights 2, 6, 134, …); elsewhere C(h − 1, S − 2) is infinite. So the formula holds whenever L_a ≥ F, an inequality (N1) weaker than (M′), plus L_b ≥ F and L_ab ≥ F just after a jump. With the searched values these hold at every height from 2 to 6, so the formula is proved there by this route too, including height 6 (1,041, 1,047 and 1,070 against 1,001; L_a = 2·339 + 1 + M(5, 10, 8, 8) with M(5, 10, 8, 8) = 362). At height 7 a further search of the 197,617 boards on a height-6 tree reachable in 9 slots gives M(6, 10, 9, 9) = 1,004, and crude bounds give L_a ≥ 1,011. So
+with W over boards holding the root that are reachable in S − 2 slots. L_b and L_ab only arise just after a jump (heights 2, 6, 134, …); elsewhere C(h − 1, S − 2) is infinite. So the formula holds whenever L_a ≥ F, an inequality (N1) weaker than (M′), plus L_b ≥ F and L_ab ≥ F just after a jump. With the searched values these hold at every height from 2 to 6, so the formula is proved there by this route too, including height 6 (1,041, 1,047 and 1,070 against 1,001; L_a = 2·339 + 1 + M(5, 10, 8, 8) with M(5, 10, 8, 8) = 362). At height seven the second alternative already gives 2,800 moves.
 
-C(7, 11) = C(6, 11) + 2,006,
+#### Why the two paths must meet
 
-proved. A search from the root alone in 11 slots on the height-6 tree (`tree_clock_tools/proofs/pbfs.cpp`, 1,815,878,570 boards) gives C(6, 11) = 783, so C(7, 11) = 2,789. In 12 slots it gives C(6, 12) = 723. A general version of (M′), bounding the gap d_a(W) − d_(a+1)(W) of any board by the clock's gap, is false: at height 4 one board loses 92 moves going from 8 slots to 7, against 40 for the clock. So a proof at every height has to use that W is reachable in the least reach room.
+Cut at the last placement of the height-seven root. Read the return trip backwards. Now two paths in rooms eleven and ten arrive at exactly the same two height-six boards. Each must have its own root. The cost of one path cannot be minimized by choosing an endpoint that the other path misses.
+
+Here is the lower bound in [Routes.cut](tree_clock_tools/checked/Meeting.v). Forget a child's work each time it empties. Of the two surviving paths on the return side, the first child has room ten and the second has at most nine. In the first child the path must have passed through its own root alone. To see why, take the last time either child holds at least nine. The other then has at most one. An empty board or a lone nonroot cannot reach its root in eight (the height-five obstruction in [Exchange.wait_case](tree_clock_tools/checked/Exchange.v)). If neither ever held nine the same obstruction applies. The second child cannot have reached its root alone in nine. So the first child pays at least 1,001 on this side. Move its remaining segment, reversed, onto the other path. This gives a clean finish on that path too.
+
+* With eleven places for this finish it costs at least 783. The other child must reach one and the same board in ten and nine. Its two paths cost at least 1,004 together, as proved below.
+* With ten places the clean finish costs another 1,001. The other visits cost at least 531 and 266. The latter already follows from the height-five visits in eleven and ten, 125 + 140 + 1.
+
+Including the parent, the lower bound is 1 + min(1,001 + 783 + 1,004, 2·1,001 + 531 + 266) = 2,789. [CleanSeven](tree_clock_tools/checked/CleanSeven.v) gives all the moves. Its meeting paths take 531 and 473 and agree at every one of the 127 sites. Undoing the return path leaves just the top.
+
+**Where the 1,004 comes from.** On the nine-place path stop just as its root first goes down. Transfer all subsequent child moves in reverse order to the ten-place path, ignoring root toggles. Charge at least one root placement on each path. The two child boards now share at most eight places, so neither holds more than seven. Apply the same last-large-child argument one level down. A lone nonroot is no help in seven places since every smaller tree can be built cleanly there and a height-five visit is impossible there. This time the second child *can* have been alone. The three lower bounds before the two placements are
+
+* 339 + 295 + 368 = 1,002 if the clean child gets ten on the other path,
+* 2·339 + 190 + 140 = 1,008 if it gets nine,
+* 429 + 295 + 2·140 = 1,004 if the second child was alone in eight.
+
+The 368 is a joint lower bound in rooms nine and eight. [Shared](tree_clock_tools/checked/Shared.v) follows the first walk up to a card and the second backwards from **that card**. No uniqueness of a board's representation is assumed. The first label starts at zero and increases by at most one along an edge. The second ends at zero and decreases by at most one along an eight-place edge. At every card with its root and fewer than eight pennies the labels sum to at least 368. Dropping the last restriction gives only 366 on this graph. The check covers 16,187 cards built from 730,814 ordered positions.
+
+Run [check_meeting.py](tree_clock_tools/checked/check_meeting.py) to regenerate the labels, kernel-check the inequalities and run the 2,789-move witness. [Combined.reduced](tree_clock_tools/checked/Combined.v) takes the earlier bounds as explicit premises. The separate replays supplying them are TREE-ACROSS (Across.exclude at five), TREE-PHOTO (Small.time5_8, Nine.time5_9, Finish10.time5_10 and Finish11.time5_11), TREE-NINE (Six.time6_9), TREE-TEN (Short10.time6_10) and TREE-ELEVEN (Time11.clean11).
+
+The height-six calculation with 11 slots gives 783. In 12 slots it gives C(6, 12) = 723. A general version of (M′), bounding the gap d_a(W) − d_(a+1)(W) of any board by the clock's gap, is false: at height 4 one board loses 92 moves going from 8 slots to 7, against 40 for the clock. So a proof at every height has to use that W is reachable in the least reach room.
 
 **Which clean plays the formula is proved against.** The direct bound can be sharpened so that what is left concerns only boards of one or two pennies, at every height. Take h ≥ 3, write k = h − 1 and ρ = ρ(k), so the least clean room is S = γ(h) = ρ + 2, and γ(k) is ρ + 1, or ρ when k is a height where the reach room jumps (5, 133, …, so h = 6, 134, …). Write F for the formula's value, M₁ = M(k, ρ + 1, ρ, ρ), and d_a(Z) for the least moves from empty to a board Z of one subtree in a slots.
 

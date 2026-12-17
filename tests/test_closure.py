@@ -23,10 +23,10 @@ def test_inventory_covers_every_printed_row():
     }
     assert {key for key in items if key.startswith("L-")} == ledger
     assert {gate.LEVER_STATEMENT, "X:sealed_dephasing:theorem", "X:room_time_erasure:spec:prices"} <= items.keys()
-    assert {"L-T35", "L-91b", "L-117k", "RETURN-44", "RETURN-69", "TREE-WEAVE", "TREE-CARDS", "TREE-PHOTO", "TREE-NINE", "TREE-ROUTES", "TREE-TEN", "TREE-SPARE", "TREE-SEVEN", "TREE-MERGE", "TREE-RANKS", "TREE-BRANCHES", "TREE-FILL", "TREE-ELEVEN", "TREE-TWELVE", "TREE-TWELVE", "TREE-PRUNE", "TREE-PLAN", "TREE-OFFERS", "MIRROR", "PHASE-CUT", "PHASE-CODE", "L-91d", "REFILL", "L-91e", "WIDTH", "MASKS", "CARD-PAIR", "MEMORY", "APPOINTMENT", "L-91f", "L-91g", "L-91h", "L-91i", "L-91j", "L-91k", "L-91l", "DURATION", "PHASE-ORBITS", "PHASE-GENERAL", "SYNTHESIS", "BREAKTHROUGH", "TWO-AGES", "RESERVOIR-LIMIT", "RESERVOIR-READ", "ADVANCE"} <= items.keys()
+    assert {"L-T35", "L-91b", "L-117k", "RETURN-44", "RETURN-69", "TREE-WEAVE", "TREE-CARDS", "TREE-PHOTO", "TREE-NINE", "TREE-ROUTES", "TREE-TEN", "TREE-SPARE", "TREE-MEETING", "TREE-SEVEN", "TREE-MERGE", "TREE-RANKS", "TREE-BRANCHES", "TREE-FILL", "TREE-ELEVEN", "TREE-TWELVE", "TREE-TWELVE", "TREE-PRUNE", "TREE-PLAN", "TREE-OFFERS", "MIRROR", "PHASE-CUT", "PHASE-CODE", "L-91d", "REFILL", "L-91e", "WIDTH", "MASKS", "CARD-PAIR", "MEMORY", "APPOINTMENT", "L-91f", "L-91g", "L-91h", "L-91i", "L-91j", "L-91k", "L-91l", "DURATION", "PHASE-ORBITS", "PHASE-GENERAL", "SYNTHESIS", "BREAKTHROUGH", "TWO-AGES", "RESERVOIR-LIMIT", "RESERVOIR-READ", "ADVANCE"} <= items.keys()
 
 
-@pytest.mark.parametrize("key", ["L-T35", "TREE-CLEAN", "TREE-WEAVE", "TREE-CARDS", "TREE-PHOTO", "TREE-NINE", "TREE-ROUTES", "TREE-TEN", "TREE-SPARE", "TREE-SEVEN", "TREE-MERGE", "TREE-RANKS", "TREE-BRANCHES", "TREE-FILL", "TREE-ELEVEN", "TREE-TWELVE", "TREE-TWELVE", "TREE-PRUNE", "TREE-PLAN", "TREE-OFFERS", "MIRROR", "PHASE-CUT", "PHASE-CODE", "L-91d", "REFILL", "L-91e", "WIDTH", "MASKS", "CARD-PAIR", "MEMORY", "APPOINTMENT", "L-91f", "L-91g", "L-91h", "L-91i", "L-91j", "L-91k", "L-91l", "DURATION", "PHASE-ORBITS", "PHASE-GENERAL", "SYNTHESIS", "BREAKTHROUGH", "TWO-AGES", "RESERVOIR-LIMIT", "RESERVOIR-READ", "ADVANCE", "X:sealed_dephasing:theorem"])
+@pytest.mark.parametrize("key", ["L-T35", "TREE-CLEAN", "TREE-WEAVE", "TREE-CARDS", "TREE-PHOTO", "TREE-NINE", "TREE-ROUTES", "TREE-TEN", "TREE-SPARE", "TREE-MEETING", "TREE-SEVEN", "TREE-MERGE", "TREE-RANKS", "TREE-BRANCHES", "TREE-FILL", "TREE-ELEVEN", "TREE-TWELVE", "TREE-TWELVE", "TREE-PRUNE", "TREE-PLAN", "TREE-OFFERS", "MIRROR", "PHASE-CUT", "PHASE-CODE", "L-91d", "REFILL", "L-91e", "WIDTH", "MASKS", "CARD-PAIR", "MEMORY", "APPOINTMENT", "L-91f", "L-91g", "L-91h", "L-91i", "L-91j", "L-91k", "L-91l", "DURATION", "PHASE-ORBITS", "PHASE-GENERAL", "SYNTHESIS", "BREAKTHROUGH", "TWO-AGES", "RESERVOIR-LIMIT", "RESERVOIR-READ", "ADVANCE", "X:sealed_dephasing:theorem"])
 def test_deleting_a_requirement_invalidates_inventory(key):
     items = gate.inventory(gate.ROOT)
     del items[key]
@@ -2527,3 +2527,15 @@ def test_algebraic_tree_needs_the_growth_proof_and_all_comparisons(tmp_path, mon
     monkeypatch.setattr(gate.subprocess, "check_output", truncated)
     with pytest.raises(ValueError, match="unexpected Carry"):
         proof.replay(tmp_path)
+
+
+def test_common_board_reduction_needs_every_earlier_clock():
+    key = "TREE-MEETING"
+    assert gate.replay_partition(key) == "tree-meeting"
+    assert key in gate.RESEARCH_DEPENDENCIES["T35-ROOM"]
+    review = gate.REVIEWS[key]
+    items = gate.inventory(gate.ROOT)
+    for name in ("TREE-PHOTO", "TREE-NINE", "TREE-TEN", "TREE-ELEVEN", "TREE-ACROSS"):
+        trimmed = replace(review, requires=tuple(k for k in review.requires if k != name))
+        with pytest.raises(ValueError, match="missing research dependency"):
+            gate.validate(gate.ROOT, items, {key: trimmed})
