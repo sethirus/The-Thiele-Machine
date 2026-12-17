@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "4bb00dda107bd87d2cfa48462b0f9bed3ac8f8b595dc9f76e64c0151b0c03886"
+INVENTORY_DIGEST = "920627c1d6e59e6b8f2d01b23b513019564f84b271e78926d2f028bf6b5e29b7"
 
 
 @dataclass(frozen=True)
@@ -616,6 +616,19 @@ def replay_paper_site(root: Path) -> str:
                    cwd=root, check=True)
     room_cases(root, "tests/test_sealed_paper.py::test_whole_dial_with_a_three_dimensional_reference")
     return PAPER_SITE
+
+
+def replay_rate_limit(root: Path) -> str:
+    subprocess.run([sys.executable, "research/frame/check_weak_rate.py"], cwd=root, check=True)
+    room_cases(root, "tests/test_weak_rate.py")
+    return "RATE-LIMIT"
+
+
+def replay_paper_clocks(root: Path) -> str:
+    subprocess.run([sys.executable, "research/uncomputation/tree_clock_tools/checked/check_first_rows.py"],
+                   cwd=root, check=True)
+    room_cases(root, "tests/test_paper_clocks.py", "tests/test_paper_tables.py::test_tree_and_mark_tables")
+    return "PAPER-CLOCKS"
 
 
 def replay_paper_clock(root: Path) -> str:
@@ -6044,7 +6057,7 @@ REVIEWS = {
             **TREE_BRANCHES,
             "monograph/tree_seven.tex": "b239dc0d41626fe8b5200d35d4951b31821b03b751c98f98918b6da90fa247aa",
             "research/uncomputation/tree-clock.md": "406726f573a5d622d4713d32d6804fe210db02b50bc889cd87e96729b2b068e7",
-            "research/papers/review-map.md": "7ff66f1471b482d37f83ec7398789ab25e252d28610a77b3d6ab26ad58b7339e",
+            "research/papers/review-map.md": "44166d821374c6729f87b51e9cc3278f56728f967c83e69459dbe7c3cf1df1fc",
             "tests/test_tree_meeting.py": "0e156f47e2004609837d15243c4792ff89c306e82f58bc91b70ee3e3a53a8518",
             "tests/test_tree_seven.py": "a97a142267e88d39a9fa99e398b26328d2e2f5bb210e38b8dd553d791537ee4c",
             "tests/test_threshold_reports.py": "dd128ac84e99ae3361e90aae830f611ac2a54fd420db05f56b1f2e228ac0b43f",
@@ -6091,11 +6104,50 @@ REVIEWS = {
         },
         replay_clean_overlap, requires=("L-T18", "L-T30", "L-T30b"),
     ),
+    "PAPER-CLOCKS": Review(
+        "dd9f907c26bb9c6298a53708c58859899dab2d7c45b5017645a00908624da3e5",
+        {
+            **WRITTEN,
+            "coq/kernel/nfi/UniversalCertificationCost.v": "77e044962562770fe1c5dbc417aacd21d810962c05c468d859d7148a014889cf",
+            "monograph/checks/ch22_tree_floors.v": "2599d58d7119f8b8617035878b4546a8ea46205315a6cb69a474b27666e7a09a",
+            "research/papers/room_time_erasure.tex": "3b3873537526e0a55494d11ba1856dfba906d499559144ff0122c413cef518d2",
+            "research/uncomputation/tree_clock_tools/checked/Fast.v": "84c2e1117e19111e04a7892f53cae8e033712c0c55dda9947d5c159c206a2d48",
+            "research/uncomputation/tree_clock_tools/checked/FirstRows.v": "651f6bd540e6d002eb614d21d7cac2ad9f2ca420b49a4ffc77da8bc04e78ce69",
+            "research/uncomputation/tree_clock_tools/checked/Five.v": "401a8d4d0d910cd34ac93980b59101b72674347bccd927b84fb24a0dbff7e210",
+            "research/uncomputation/tree_clock_tools/checked/Fold.v": "aa67bb1c26ee22d9e76d8983118bd0c5dc05950879500c91123576be264cbaac",
+            "research/uncomputation/tree_clock_tools/checked/TreeView.v": "6c5e680d6776a137ea74c59969a451b4dc570964945634dfe5014cd13563d15f",
+            "research/uncomputation/tree_clock_tools/checked/certification.py": "979e8db47999930437d1b62a3cb4cde885760282a8227cc24331382330caea67",
+            "research/uncomputation/tree_clock_tools/checked/check_first_rows.py": "909c924aa1ad3c933d5f1f0b6a40ecd885a596140f7ecda8b657ce30753365b8",
+            "research/uncomputation/tree_clock_tools/checked/check_ten.py": "a0fae34ff68c389d0fc9d4c05ee4ec71eda9728b096058289780b5f6a4c43393",
+            "research/uncomputation/tree_clock_tools/checked/large_sides.py": "598cbd0fffb9309d3f03474b458c85e191eca72337418c028e19a0fd43ac8f25",
+            "research/uncomputation/tree_clock_tools/checked/make_bounds.py": "4d06e23629ffc61253a095875ee8b3379778acfc2e1b2dafedd57a83acaf69d0",
+            "tests/test_paper_clocks.py": "2549257a3549bc41b65749950a42149132bc40607c7bf692069e0862cd8e1c08",
+            "tests/test_paper_tables.py": "5a4d6abcf2b553fe2a13a39ee4183bc0b5ae20ec51cc514ac74e1435484bd58e",
+        },
+        replay_paper_clocks, requires=("TREE-CARDS", "TREE-PHOTO", "TREE-NINE", "TREE-TEN"),
+    ),
+    "RATE-LIMIT": Review(
+        "b5c1fce45740cdf5f55e7d43d0158769ba6a707ab688cc052d33cc09f328aabf",
+        {
+            **WRITTEN,
+            "research/frame/AgeSeries.lean": "af676fe2386f293f4f22bf9326188f3917850616e690ed0695140963428a181a",
+            "research/frame/CollectiveTrial.lean": "915f8bb0eef7e7aac69bbb4871e4455e9053818af07fcede056f25b2f767c927",
+            "research/frame/WeakRate.lean": "d9f39c30c540d4540702dfaf0062b11b0b1e9f3912dcd671c68093acf104d47e",
+            "research/frame/check_weak_rate.py": "741581d14e2d34b6cb76538911ea457053a64c94cc1a5373a2a085f3fdadf474",
+            "research/frame/collective_rate.py": "51d3a592ff5b8c0231e1a407afbd453494228d97320c78d247894deb2104a7ca",
+            "research/frame/weak_rate.md": "1cd73c6d2593966c274d2f613e6b4833d87c03ffa9b34746c923e9aad46c8f6b",
+            "tests/test_weak_rate.py": "a4e0151202760490d450858b5502b841d596e70ab7fc47627e9dfd7552ce3403",
+        },
+        replay_rate_limit, requires=("L-91s", "L-91t"),
+    ),
 }
 
 
 # These obligations require distinct evidence in addition to the common reserve.
 RESEARCH_DEPENDENCIES = {
+    "RATE-LIMIT": {"L-91s", "L-91t"},
+    "PAPER-CLOCKS": {"TREE-CARDS", "TREE-PHOTO", "TREE-NINE", "TREE-TEN"},
+    "JOINT-TEST": {"MEMORY", PAPER_SITE, PAPER_RESERVE},
     "L-56b": {"L-55", "L-56", "L-57"},
     "L-63c": {BOUNDED_LADDER},
     CREDITS: set(CREDIT_CHECKS),

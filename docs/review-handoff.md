@@ -1,9 +1,9 @@
 # Review after the 78-item checkpoint
 
 The starting revision was f60d3aa. Of the 78 reviews then outstanding,
-39 now have registered checks. The register also tracks 19 additional
-results separately. It contains 770 obligations.
-Of these, 731 have checks and 39 remain open. These are review counts.
+39 now have registered checks. The register also tracks 22 additional
+results separately. It contains 773 obligations.
+Of these, 733 have checks and 40 remain open. These are review counts.
 Several reviews can depend on the same result. The current list always
 comes from `make closure-status`. The hard gate remains
 `make closure` and requires every replay.
@@ -13,6 +13,20 @@ comes from `make closure-status`. The hard gate remains
 [Original requirements](../PROJECT_INDEX.md#tier-1)
 
 ## Newly registered
+
+[RATE-LIMIT](../research/frame/weak_rate.md) gives two bounds and a
+limit for the series in 91s and 91t. With x = 1−q², its leading term
+is ln(1/x)/x. First take the input width to infinity at fixed noise.
+The authors explicitly ask about equality with this series on supplement
+page S9 of their December draft. The question and the comparison on
+page 2 were located in the pinned PDF on December 17.
+
+[FirstRows](../research/uncomputation/tree_clock_tools/checked/FirstRows.v)
+proves the first three rows of the paper’s small-tree table. With four
+places at height two a ten-move visit is possible and no clean finish
+exists at any deadline. PAPER-CLOCKS checks all eighteen rows against the
+numbered Coq statements and requires the other proofs on replay. T35-DIST
+still includes two visit times absent from this paper.
 
 | IDs | What was checked |
 |---|---|
@@ -110,7 +124,7 @@ the [tested moves](../research/frame/check_overlap.py). The first visit
 to 29 in T30b has a different endpoint. Both PDFs and the paper were
 checked together at 2fa4c7f. The rest of PRINT remains open.
 
-## Open proof checks (19)
+## Open proof checks (20)
 
 | IDs | What prevents acceptance |
 |---|---|
@@ -130,7 +144,8 @@ checked together at 2fa4c7f. The rest of PRINT remains open.
 | wide-numbers | [Fifty labelled grid searches](../research/uncomputation/decomposition/graphs/grid_clock.md) now cover both endpoints through height or side six. Reconcile the tree and least-space dependencies with the full printed remark. |
 | hard | [Visit reduction](../research/frame/visit_reduction.md) transfers persistent hardness to unrestricted visiting. Check the original two-input, one-sink reductions and their endpoints. |
 | thesis-consequences | Follow the conditional product, shift and heat claims through their hypotheses and verify the named collapse equations under the same notion of a closed system. |
-| PAPERS | The crosswalk and table checks now exist. The least-stock theorem, its referenced source and the remaining tree proof dependencies still require review. |
+| JOINT-TEST | Check the several-pair binary divergence at the exact product threshold and the final reserve, including the zero-layer case for the printed bound. |
+| PAPERS | Check every paper result against the [crosswalk](../research/papers/review-map.md), including JOINT-TEST. The weaker several-pair formula in the specification cannot justify the sharper one in the paper. |
 | COVERAGE | Check ordinary prose, notes, assumptions, tables and executable invariants against the complete set of IDs. The TeX environment inventory cannot find all of these. |
 
 [Claim 60d](../research/frame/record_sources/README.md) now links the
@@ -142,7 +157,7 @@ This review does not establish reliance on a particular entry.
 
 | IDs | Evidence required |
 |---|---|
-| ADVANCE | Independent evaluation against dated comparable results, or preregistered measurements and replication under the alternative route. |
+| ADVANCE | [Compare the same echo depth and order of limits](../research/frame/weak_rate.md). Independent evaluation against dated comparable results, or preregistered measurements and replication under the alternative route. |
 | MONITOR | A registered independent monitor action tied to the exact entry and signed head, or the protocol's decisive negative. |
 | PRICE | An eligible independently priced system, preregistration and observable comparisons. Empty samples give no result. |
 | BATH | Actual memory measurements with controls for preparation, temperature, correlations, uncertainty and reset. |

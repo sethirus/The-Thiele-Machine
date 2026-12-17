@@ -75,7 +75,7 @@ def review_type(key, item):
 WORK = {
     "Proof and document checks": {
         "T35-DIST", "T35-ROOM", "MARK-DATA", "BRANCH", "ALG-CHAIN", "TOUR",
-        "BORROW", "WIRES", "HEAT", "COVERAGE", "PAPERS", "CAMERA",
+        "BORROW", "WIRES", "HEAT", "COVERAGE", "PAPERS", "CAMERA", "PAPER-CLOCKS", "JOINT-TEST", "RATE-LIMIT",
     },
     "Open mathematics": {
         "TREE-SLOT", "TREE-REACH", "TREE-CLEAN", "MARK-BLOCK",

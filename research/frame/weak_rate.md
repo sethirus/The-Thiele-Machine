@@ -1,0 +1,72 @@
+# What did the reservoir paper leave open?
+
+The authors ask a more specific question than the one on page 5.
+On [supplement page S9, PDF page 15](https://github.com/eybmits/fresh-qubits-memory/blob/13d9a4507259b29a0e23c5a598910e5831e6f4f0/paper/memory_limits_prl_2026-12-12-v2.pdf#page=15)
+Baumann, Stein and Linnhoff-Popien write “Whether the optimal rate
+equals Λ(q²) is open.” The date on the first page is December 11, 2026.
+The authors already give the series and a device approaching it from
+below. The question is whether *any other device could do better*.
+
+On December 17 the authors' v2 branch still pointed to 13d9a450.
+The PDF matched the [recorded digest](collective_rate.md#source-and-comparison).
+This establishes what that draft asks. Independent review of the proposed
+answer and comparison with subsequent work remain open under ADVANCE.
+
+## Same question, same order of limits
+
+At fixed retention 0 < q < 1 and tolerance 0 < ε < 1, maximize echo
+depth W over all finite working widths, encodings and fixed unitaries
+with k input wires. A step replaces that port, applies the unitary,
+then independently depolarizes every wire. Depth is the first common
+suffix length for which **every** pair of histories gives half trace
+distance at most ε. A witness of depth W > 0 can still separate two
+histories after W−1 common inputs. The signal is a difference between
+two pasts. Preserving unknown entanglement is a different task.
+
+[CollectiveOptimum](CollectiveOptimum.lean) defines the two histories,
+their common preparations, the first passing length and the maximum
+over machines. [CollectiveTrial.rates](CollectiveTrial.lean) takes
+the limit of log₂ W divided by k. Its first statement allows arbitrary
+finite working width. Its second fixes the smallest odd working width
+at least k². The proposed answer for both is
+
+    Λ(a) = Σ over j ≥ 1 of aʲ/(1−aʲ),     a = q².
+
+The [shared proof](collective_rate.md#which-shared-theorem-is-doing-the-work)
+limits how often a surviving signal can pass another block of noise.
+The cost of a delivery depends on how long ago it arrived. Summing
+the age-dependent costs gives the upper coefficient. A separate physical
+construction is needed to attain it. That is where the authors' device
+enters the proof. The four defining rules supply neither the noise
+inequality nor the construction.
+
+## Taking the weak noise limit afterwards
+
+Write x = 1−a. For each fixed x in (0,1), [WeakRate.bounds](WeakRate.lean)
+gives
+
+    ln(1/x) ≤ x Λ(1−x) ≤ (1−x)(1 + ln(1/x)).
+
+To check it by hand let tⱼ = aʲ/(1−aʲ) and
+Dⱼ = ln(1−aʲ). Apply ln u ≤ u−1 to the ratio of successive
+denominators and to its reciprocal. This gives
+
+    x tⱼ₊₁ / a ≤ Dⱼ₊₁ − Dⱼ ≤ x tⱼ.
+
+Sum from j = 1. The logarithms telescope to −ln x in the limit.
+The left sum omits t₁ = a/x. Restoring it gives the upper bound above.
+The series converges by comparison with aʲ/x. Dividing by ln(1/x)
+and squeezing proves WeakRate.weak.
+
+Thus if the proposed optimum holds, its leading growth as x decreases
+to zero is ln(1/x)/x. The earlier upper coefficient a/x² divided by
+this optimum tends to infinity. The comparison concerns the exponential
+rate in k. It gives no finite-k lifetime by itself and says nothing
+about letting q depend on k.
+
+Run `python research/frame/check_weak_rate.py --online` to check the
+source and the two Lean statements. Use `--pdf PATH` for an offline
+copy or omit both options for the mathematical calculation alone.
+Run `python research/frame/check_read.py` for the separate 91s and
+91t proofs and `python -m pytest -q tests/test_weak_rate.py` for the
+comparison checks. No historical claim is made for the series estimate.

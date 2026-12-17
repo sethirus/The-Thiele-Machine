@@ -6,7 +6,7 @@ The ID in each row identifies the replay in scripts/check_closure.py.
 Run the numerical cross-check with
 `python -m pytest -q tests/test_paper_tables.py tests/test_threshold_reports.py tests/test_sealed_paper.py`.
 The table tests read both TeX sources and count all eleven displayed arrays and tables.
-The release review still requires the missing proofs indicated below.
+The table below separates the formal dependencies from the additional paper claims.
 
 ## Sealed quantum memory
 
@@ -16,7 +16,7 @@ The release review still requires the missing proofs indicated below.
 | §3 | App. H, dephasing | L-91b. Commuting pinchings and data processing on the untouched sites. Correlated flips invalidate the product argument. |
 | §4, first theorem | App. H, dephasing | X:sealed_dephasing:theorem. The Bell score is the pass probability. Full pinching excludes positive time above 1/2. |
 | §4, last-layer | App. H, last-layer | X:sealed_dephasing:last-layer. Retain the final coherence before dividing. Requires at least one layer. |
-| §5, several pairs | App. H, dephasing | L-91b. Across the reference cut, squared overlap of a product with the maximally entangled vector is at most 1/d by Cauchy–Schwarz. Mixtures preserve the bound. Binary relative entropy decreases in its second argument up to F. Substitute 1/d for F above 1/d, then use the staircase. This is a joint test. |
+| §5, several pairs | App. H, dephasing | JOINT-TEST, L-91b, X:sealed_dephasing:last-layer. Across the reference cut, squared overlap of a product with the maximally entangled vector is at most 1/d by Cauchy–Schwarz. Mixtures preserve the bound. Binary relative entropy decreases in its second argument up to F. Substitute 1/d for F above 1/d, then use the staircase. The printed binary floor retains the NO term for every k. The weaker kF−h(F) estimate in the mathematical edition alone does not establish this row. |
 | §5, resets and added wires | Ch. 21, App. H, dephasing-rate | L-91b, reset-wire. Subadditivity limits the entropy removed by discarding one qubit to one bit. An added wire increases capacity by one. Count each supply once. |
 | §6, numerical table | App. H and last-layer | Both §4 rows. Decimal recomputation in test_paper_tables uses full precision before flooring both columns. |
 
@@ -29,8 +29,8 @@ The release review still requires the missing proofs indicated below.
 | §3 clock table, App. B move array and exclusion | App. I, mixing-clock and five_register_clock.tex | L-T30, L-T30b. The 89 steps prove an upper bound. The five-register kernel replay is required for exclusion. The table test separately executes all printed moves. |
 | §3, cleaning link 16 | App. I, overlap_clock.tex | L-T30c. Union of live labels, both endpoint searches and the complete 67-move walk. This is a clean finish. |
 | §4 and App. C, both mark tables, triangle diagram | App. I, last-penny and last-penny-reading | L-T22, L-T26, T26-FULL, RETURN-BASE, RETURN-44 and RETURN-69. Check the cuts at 36 and 67 and the range through 133. The diagram numbers the 21 sites. |
-| §5, clean construction and exponent | App. I, wide-room and tree-poly | L-T25 and L-T25b. Timing the construction does not minimize the clock. The minimum-space citation is outstanding under wide-room. |
-| §6, small clock table | App. I, tree-floors | L-T34, TREE-CARDS, TREE-PHOTO, TREE-NINE and TREE-TEN. Rebuild check_layers.py --nine for the small cases. The wider height-five proofs use Finish10, Finish11, Finish12 and Five. T35-DIST still needs the larger visit certificates. |
+| §5, clean construction and exponent | App. I, wide-room and tree-poly | L-T25 and L-T25b. Timing the construction does not minimize the clock. The [source comparison](../frame/tree_stocks.md) and the wide-room and tree-poly checks cover the least stock and construction. Use the height and endpoint conventions of those checks. |
+| §6, small clock table | App. I, tree-floors | PAPER-CLOCKS compares the 18 rows with the Coq statements. FirstRows checks heights one and two. TREE-CARDS covers Small, TREE-PHOTO covers Nine, Finish10, Finish11, Finish12 and Five. TREE-NINE and TREE-TEN cover Six and Short10. The last two rows use nine and ten places. T35-DIST also asks for visits with eleven and twelve places. Neither of those visit times occurs in this table. |
 | §6, thm:floors and equality conditions | App. I, tree-floors, tree_fill.tex | X:room_time_erasure:thm:floors, TREE-FILL. Omit the last lift only when another slot can be occupied. |
 | §6, thm:thresholds | App. I, tree-floors and tree_branches.tex | TREE-MERGE, TREE-BRANCHES, TREE-FILL and L-T27. TREE-PLAN checks both directions from the executable table to numbered plays at every height. [Printed.paper](../uncomputation/tree_clock_tools/checked/Printed.v) applies Least to both minima at every height through nine, including the two large computations in Fast8 and Fast9. |
 | §6, three meetings and six ten-slot prices | tree_routes.tex, tree_ten.tex | TREE-ROUTES and TREE-TEN. Match both outgoing and reverse trips on the same board. |
