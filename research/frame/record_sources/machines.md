@@ -70,6 +70,25 @@ sequences and identifies omitted constructions. The full 1937 article
 and the Shepherdson–Sturgis paper still need direct historical checks.
 A machine proof of the equivalence does not verify those attributions.
 
+## When can a rule ignore its argument?
+
+[Church's 1936 article](https://github.com/smallyunet/valuable-paper-backup/blob/1ca213cab149a7c892248c4c508ebda29de8fd55/%5BAuthor%5D%20A.lonzo.Church/An%20Unsolvable%20Problem%20of%20Elementary%20Number%20Theory.pdf)
+has a cover before p. 345. In section 2, p. 346, forming an abstraction
+requires a free occurrence of the variable in the body. Page 347 gives
+the substitution step with its restrictions on names. Thus the identity
+applied to N is allowed for a well-formed N. The second start in Chapter
+23, a constant function applied to M, uses the wider syntax. Page 355
+explicitly discusses dropping the occurrence condition in the notes to
+Theorems XVI and XVII. In the [Coq proof](../Direction.v) the constructor
+`lam` accepts any body. The lift and substitution lemma let the discarded
+argument be arbitrary even when N has free variables.
+
+For 3a, check the scope of the comparison too. Church on p. 348 requires
+a positive integer value for each tuple of positive integers. On p. 355
+he compares recursive functions and lambda-definability and credits Kleene
+for proof details. That comparison alone cannot justify the ledger's
+nontermination clause. The graph proof below covers partial functions.
+
 ## Independent comparison for L-3a
 
 [The Coq library](https://github.com/uds-psl/coq-library-undecidability/blob/8880e198bdc44cba1bd901f1fee701a95fc440ae/theories/Synthetic/Models_Equivalent.v#L23-L31)

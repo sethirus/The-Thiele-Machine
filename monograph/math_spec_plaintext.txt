@@ -16653,11 +16653,13 @@ xk−1 has the box down and xj−i+k−1 , with j − i + k − 1 ≥ k, has it 
 least d where they differ, p = i − d and q = j − d give xp ̸= xq and xp+1 = xq+1 .
 
 Argued in Chapter 23 of the book.
-Remark 26.5. For branching steps Proposition 26.3 says little: in the lambda calculus every term
-N is one step from (λx.x)N and from (λy.N )M , where M can be chosen different from N so the
-two starting terms are distinct, and y is not free in N . The single-run statement, Theorem 26.4,
-applies to one run of any kind of step, including noisy and quantum steps with infinitely many
-yes states. Steps in continuous time are not covered.
+Remark 26.5. For branching steps Proposition 26.3 says little. In the untyped λ-calculus allowing
+unused binders, every term N is one step from (λx.x)N and from (λy.N )M , where M can be
+chosen different from N so the two starting terms are distinct, and y is not free in N . Church
+(1936, p. 346) required a free occurrence in the body, which excludes the second abstraction.
+The single-run statement, Theorem 26.4, applies to one run of any kind of step, including noisy
+and quantum steps with infinitely many yes states. Steps in continuous time are not covered.
+
 Thesis 26.6 (The Thiele thesis). [thesis] Every physical system, taken together with everything it
 interacts with, evolves by steps that keep the even spread: on a countable set of states, the step’s
 table of chances has every column summing to one as well as every row, as in Proposition 24.3;
@@ -16695,11 +16697,12 @@ onto each half costs the original budget altogether. For the other direction tak
 starts. Split each interval at the halfway mark if it straddles it. Stretch the two lists separately
 back to full size. Each now covers the original piece. If every cover of the original needs at least
 B, each half before stretching needs at least B/2.
-Here’s the one subtlety about adding those halves. Say the two lists together fit a budget C.
-Stop counting the first after any finite subtotal a. Every subtotal of the second fits C − a, since
+
 
                                                  322
-we can wait until both have been reached. So C − a ≥ B/2. Now every subtotal of the first fits
+Here’s the one subtlety about adding those halves. Say the two lists together fit a budget C.
+Stop counting the first after any finite subtotal a. Every subtotal of the second fits C − a, since
+we can wait until both have been reached. So C − a ≥ B/2. Now every subtotal of the first fits
 C − B/2. This too must be at least B/2. Hence C ≥ B. The two lengths really do agree.
 Finally, leave every point where it is except for sending 0 to 1/2. The starts for any piece change
 by at most the point 0. Any cover can include that point for as little extra length as you please.
@@ -16748,11 +16751,11 @@ the even spread. For the proposed thermalizing collapse laws the test is whether
 dynamics changes the identity. In finite dimension convergence from the even mixture to a
 different thermal state suffices. A preferred temperature alone does not, by Proposition 24.6.
 An averaged equation fixing the evenly mixed state passes this particular test.
-Remark 26.10 (The physical Church–Turing thesis for final answers). [assumed once, as the
-hypothesis of Proposition 26.12(c)] Every physical process that computes with final answers
 
                                                 323
-has an exact description as a machine with one next state for every state, given by a program-
+Remark 26.10 (The physical Church–Turing thesis for final answers). [assumed once, as the
+hypothesis of Proposition 26.12(c)] Every physical process that computes with final answers
+has an exact description as a machine with one next state for every state, given by a program-
 computable step on a countable set of states, with inputs placed by a computable map, on which
 the answer is a computable box that no run from any input ever turns from up to down, on
 accepted and rejected inputs alike. Proposition 26.11 shows that everything in this statement
@@ -16804,10 +16807,10 @@ and every w ∈ Σ, the map equal to t except that at (q, a) it writes w is a ta
 mark, the model contains tables that rub it out and tables that print it with no check before; no
 condition of the model makes a mark, once written, stay.
 
-Proof. Every map of that type is a table.
-
                                                 324
-Remark 26.14 (Turing’s own record). [cited (Turing, 1936)] Turing’s 1936 machines write the
+Proof. Every map of that type is a table.
+
+Remark 26.14 (Turing’s own record). [cited (Turing, 1936)] Turing’s 1936 machines write the
 figures of the computed sequence on alternate squares, and of the rest he wrote, “It will only be
 these rough notes which will be liable to erasure”; the sequence computed is “the subsequence of
 the symbols printed by it which are of the first kind.” So his machines carry a record that never
@@ -16859,8 +16862,6 @@ machine. Take a move ι ∈ I, a map in : X → S, a set H ⊆ S of stopped stat
 out : S → Y , and write sn = run(ιn , in(x)). The machine computes a relation f ⊆ X × Y by
 (ι, in, H, out) when in(x) ∈ S0 for every x, and (x, y) ∈ f exactly when some n has sn ∈ H,
 out(sn ) = y and sk ∈/ H for every k < n.
-
-
 
                                                    325
 Which photograph did I give you? Take the table with no instructions in it. Our clerk

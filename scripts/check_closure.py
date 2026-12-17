@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "c343f50e3276fbbf43ca93c07c6a7231bbe037eb81d01357894c8c691051f917"
+INVENTORY_DIGEST = "2e0c94ee3a9464f8404528639e5c689c2815037a89f4637878bafc6338af6307"
 
 
 @dataclass(frozen=True)
@@ -1471,8 +1471,8 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "f5310dcbc9207eb64f66292a791d82f5e3060264aba5dd43cf6402767143457d",
-    SPEC: "5c1c6c5cf87d7d5188284832c84f39f532eb1077ea950593ab68213fe812377f",
+    BOOK: "c3ee8e4b097bc2f7fedb30f7e1b40207a5162f89e26b98127c6e349a72f2908c",
+    SPEC: "c180c5de29928aa0c43f43788536276c1c606f5b0893967d79e695c47042195e",
     MAP: "5f00d6ac8912ec863530562faebc5b2b52b4c672674fd33f38b05524ae749b18",
 }
 
@@ -5521,7 +5521,7 @@ REVIEWS = {
         requires=("L-58a", "L-58c", "L-58d", "L-58f", "L-58h", "L-94c", "L-94f", "L-63e"),
     ),
     "X:thiele_machine_math_spec:spec:lambda": Review(
-        "5f314f1192c1f971e76f17ec8d78d9c519e69be58c48ce9d420eee1e2d19cc4e",
+        "3a6ce259ea65af2752bd2b5afaa85b358072fb91f3a416577324d0c484b54ba2",
         COMPOSITION_EVIDENCE, BatchReplay("research/frame/check_composition.py", "X:thiele_machine_math_spec:spec:lambda"),
         requires=("X:thiele_machine_math_spec:spec:branch-run",),
     ),
@@ -5979,9 +5979,9 @@ REVIEWS = {
         {
             **WRITTEN,
             "research/frame/Recurrence.lean": "cb2b4d7f2ae85bbdefe28fc47850a7ac493457dbc1179d365c077ecfc883b7db",
-            "research/frame/record_sources/machines.md": "e25b38e9159112d9975dfe2a99376e3acbbf863843ebcffe8b97f4caa60b6906",
-            "research/frame/record_sources/machines.py": "006610a60b3c07e37536e583701515d5ed771b27a8fc647a67afce5f75ae8902",
-            "research/frame/record_sources/machines.json": "2a36e5714f90e6fb7b1374b01ec42834bf012acb3fc1d58cb906efa625352656",
+            "research/frame/record_sources/machines.md": "99bb1449547862d3b34a46ec63779e61efb369b39d8ddc56b786b38b62e1336f",
+            "research/frame/record_sources/machines.py": "f0a2cde00a13434f8f5beff698f1988e7b64a4cc8f712d60a884f59361200038",
+            "research/frame/record_sources/machines.json": "8beb09f868211cdf1e857cbc5bb6e7f6f46c8cf457ee3e9db4eb4706789bdd08",
             "research/frame/record_sources/verify.py": "ab371d3e0b2306b53cf81d9ff6a54fc0bb5caac9e0564d850284d065cc9248b2",
             "tests/test_machine_sources.py": "bbfc813a84f5d4e730b08ccfead912f53bdda94c56fe081da8bb6c7fd327eda1",
             "monograph/checks/lean/lake-manifest.json": "aaa8b340faf0af37e64120294bf217d7b83751b213ecf5fd92af4821ede788c6",

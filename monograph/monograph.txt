@@ -16166,15 +16166,15 @@ on that part of our walk. With only one way out we’d have gone round again.
 
 One run through a machine whose steps branch. Follow the numbered visits along the solid arrows. Dashed
    arrows are choices we passed up. Find the two solid arrows that arrive at the dot marked 7 and 10.
-    Alonzo Church’s lambda calculus is a way of calculating by applying a written
-rule to an argument. Give me any expression you like as the answer, and call it
-N. Write one instruction saying “give me back what I hand you,” and hand it N.
-Write another saying “whatever I hand you, give me back N,” and hand it something
-different. In one step both papers now say N. In Church’s notation the first paper
-was (λx.x ) N. The second was (λy.N ) M, with M different from N and y a name
-unused in N. The letter after λ names the argument. The expression after the dot
-says what comes back. Finding two possible ways into N was easy. Finding both
-arrivals in somebody’s actual diary is a different claim.
+    Give me any expression you like as the answer, and call it N. Write one instruction
+saying “give me back what I hand you,” and hand it N. Write another saying
+“whatever I hand you, give me back N,” and hand it something different. Both
+papers now say N. In the usual lambda calculus the two starts are (λx.x ) N and
+(λy.N ) M, with M different from N and y a name unused in N. The letter after
+λ names the argument. The second rule ignores it. Church’s 1936 paper (p. 346)
+required the rule to use it, so that paper’s rules would bar my second start. Finding
+two ways into N here was easy. Finding both arrivals in somebody’s actual diary is a
+different claim.
     Where does the diary argument stop? It needs successive entries and a way to tell
 when two states are exactly the same. On a continuous clock there is no first instant
 after twelve. You can take a photograph every second and apply the argument
