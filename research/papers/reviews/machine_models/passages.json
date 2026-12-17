@@ -212,12 +212,48 @@
     },
     "shepherdson1963": {
       "citation": "J. C. Shepherdson and H. E. Sturgis, Computability of recursive functions, Journal of the ACM 10(2), April 1963, pp. 217–255",
-      "link": "https://doi.org/10.1145/321160.321170",
-      "version": "publisher's version of record; title, authors, volume, issue, pages and date confirmed in the Crossref record",
-      "sha256": null,
-      "read": false,
-      "reason": "On December 17, 2026 the ACM Digital Library answered the PDF request with HTTP 403 and a browser challenge page. No other copy was found: Semantic Scholar's file host returned an empty HTTP 202, CORE and zbMATH Open hold no full text or review, and two web searches found only the publisher's copy.",
-      "statements": {}
+      "link": "https://www.cs.cmu.edu/~15455/resources/ShepherdsonSturgis1963.pdf",
+      "version": "scan of the journal pages in a Carnegie Mellon course archive; 39 PDF pages; the text layer is uncorrected character recognition, so fragments are given as it prints them",
+      "sha256": "85de10dd5cae672dff65e5f41666e0d414daa5f9c106ceeed6ca851436b96e72",
+      "read": "pp. 217-223 and 235 in full; the other pages searched for the words time, storage and economy",
+      "text_layer": true,
+      "statements": {
+        "SS.converse": {
+          "where": "p. 217, section 1",
+          "pdf_page": 1,
+          "fragment": "all functions computable by any finite, discrete, deterministic device supplied with unlimited storage are"
+        },
+        "SS.economy": {
+          "where": "p. 218, section 1",
+          "pdf_page": 2,
+          "fragment": "we do not. discuss questions of economy in programming; our aim is to show as simply as possible"
+        },
+        "SS.machine": {
+          "where": "p. 219, section 2",
+          "pdf_page": 3,
+          "fragment": "P(n): add 1 to the number in register n"
+        },
+        "SS.runs": {
+          "where": "p. 222, section 3",
+          "pdf_page": 6,
+          "fragment": "is undefined t h e m a c h i n e will n o t s t o p"
+        },
+        "SS.proved": {
+          "where": "p. 223, section 3",
+          "pdf_page": 7,
+          "fragment": "This completes the proof that all partial recursivc functions are computable by the U R M"
+        },
+        "SS.tape": {
+          "where": "p. 235, result 9.1",
+          "pdf_page": 19,
+          "fragment": "is u n d e f i n e d the m a c h i n e w i l l not stop"
+        },
+        "SS.marks": {
+          "where": "p. 235, after result 9.1",
+          "pdf_page": 19,
+          "fragment": "then all partial recursive functions of natural numbers are c o m p u t a b l e on a Turing machine"
+        }
+      }
     }
   },
   "rows": {
@@ -291,14 +327,18 @@
         {
           "id": "e2",
           "text": "Shepherdson and Sturgis proved it for machines with registers,",
-          "verdict": "not verified",
+          "verdict": "supported with qualification",
           "statements": [
-            "SEP.registers"
+            "SS.machine",
+            "SS.runs",
+            "SS.proved",
+            "SS.tape",
+            "SS.marks",
+            "SS.converse",
+            "SS.economy"
           ],
-          "unread": [
-            "shepherdson1963"
-          ],
-          "note": "The paper could not be read, so no theorem number or page is given. A secondary source the book lists names it for register machines among the equivalent formalisms."
+          "unread": [],
+          "note": "Section 3 shows the register machine computes every partial recursive function and does not stop where the function has no value; result 9.1 gets the same for a Turing machine. That nothing more is computable is outlined on p. 217 as straightforward. The paper sets economy aside (p. 218), so the match is of what is computed, not of time or room."
         },
         {
           "id": "e3",
@@ -333,8 +373,8 @@
       ]
     },
     "replacement": {
-      "text": "| 3a | 1 | A register holds a whole number. A register machine operates on such numbers. Alonzo Church gave rules for computing by substituting expressions, called lambda calculus. With unbounded working room these models and Turing's tape compute the same partial functions: they can return the same answer on each input where an answer is due and can run forever on the others | cited |  |  | no proof needed for the cited part; Turing, in 1937, proved the match with Church's lambda calculus for functions that have a value at every number, using Kleene's 1936 result for one direction and leaving the check of his machine informal (p. 161); Shepherdson and Sturgis are cited for machines with registers; both in Sources. The form with unanswered inputs is the three-model comparison in research/frame/record_sources/machines.md |",
-      "sha256": "58dce66f615149f7dd937839624ccd2fa7b229d79c184aa13407c032f9ff4a5e",
+      "text": "| 3a | 1 | A register holds a whole number. A register machine operates on such numbers. Alonzo Church gave rules for computing by substituting expressions, called lambda calculus. With unbounded working room these models and Turing's tape compute the same partial functions: they can return the same answer on each input where an answer is due and can run forever on the others | cited |  |  | no proof needed for the cited part; Turing, in 1937, proved the match with Church's lambda calculus for functions that have a value at every number, using Kleene's 1936 result for one direction and leaving the check of his machine informal (p. 161); Shepherdson and Sturgis showed that machines with registers, and through them Turing's machines, compute every partial recursive function and never stop where it has no value (1963, pp. 221–223 and 235), and outlined the converse as straightforward (p. 217); both in Sources. The form with unanswered inputs is the three-model comparison in research/frame/record_sources/machines.md |",
+      "sha256": "f90295934ef2a6a70d859fd2c81852f86e9c9eaaca99379300aadd258246e3ab",
       "prefix": "| 3a | 1 | ",
       "middle": " | cited |  |  | ",
       "suffix": " |",
@@ -417,15 +457,19 @@
         },
         {
           "id": "r3",
-          "text": "Shepherdson and Sturgis are cited for machines with registers;",
-          "verdict": "not verified",
+          "text": "Shepherdson and Sturgis showed that machines with registers, and through them Turing's machines, compute every partial recursive function and never stop where it has no value (1963, pp. 221–223 and 235), and outlined the converse as straightforward (p. 217);",
+          "verdict": "supported",
           "statements": [
-            "SEP.registers"
+            "SS.machine",
+            "SS.runs",
+            "SS.proved",
+            "SS.tape",
+            "SS.marks",
+            "SS.converse",
+            "SS.economy"
           ],
-          "unread": [
-            "shepherdson1963"
-          ],
-          "note": "States only that the paper is cited. Its content stays unchecked until the text is read."
+          "unread": [],
+          "note": "Machine at p. 219; the sense of computing, with no stop on an undefined value, at p. 222; the proof ends on p. 223; the tape form is result 9.1 on p. 235; the converse is outlined in the introduction."
         },
         {
           "id": "r4",
@@ -464,7 +508,7 @@
         "CQ.equiv",
         "CQ.mm"
       ],
-      "note": "Holds for the two-instruction register model in the formal comparison, for partial functions. The 1963 paper was not read."
+      "note": "Holds for the two-instruction register model in the formal comparison, for partial functions. The 1963 paper proves that both machines compute every partial recursive function (pp. 223 and 235) and outlines the converse (p. 217)."
     },
     {
       "id": "B2",
@@ -484,11 +528,17 @@
       "id": "B3",
       "where": "Sources, Chapter 1, Shepherdson and Sturgis",
       "text": "Machines with registers instead of a tape compute the same things Turing's machine does.",
-      "verdict": "not verified",
+      "verdict": "supported with qualification",
       "statements": [
-        "SEP.registers"
+        "SS.machine",
+        "SS.runs",
+        "SS.proved",
+        "SS.tape",
+        "SS.marks",
+        "SS.converse",
+        "SS.economy"
       ],
-      "note": "The paper was not read."
+      "note": "Both machines compute every partial recursive function (pp. 223 and 235). That neither computes more is outlined on p. 217, not proved. The paper does not compare time or room (p. 218)."
     },
     {
       "id": "B4",

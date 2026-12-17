@@ -3,7 +3,7 @@
 The starting revision was f60d3aa. Of the 78 reviews then outstanding,
 41 now have registered checks. The register also tracks 24 additional
 results separately. It contains 776 obligations.
-Of these, 744 have checks and 32 remain open. These are review counts.
+Of these, 745 have checks and 31 remain open. These are review counts.
 Several reviews can depend on the same result. The current list always
 comes from `make closure-status`. The hard gate remains
 `make closure` and requires every replay.
@@ -255,16 +255,15 @@ work, admission and deposit rules to versioned source lines. All nine
 files matched the online check. The two RFC copies contain the same text.
 This review does not establish reliance on a particular entry.
 
-## Open evidence checks (10)
+## Open evidence checks (9)
 
 | IDs | Evidence required |
 |---|---|
-| ADVANCE | [Compare the same echo depth and order of limits](../research/frame/weak_rate.md). Independent evaluation against dated comparable results, or preregistered measurements and replication under the alternative route. |
+| ADVANCE | [Compare the same echo depth and order of limits](../research/frame/weak_rate.md). Independent evaluation against dated comparable results, or preregistered measurements and replication under the alternative route. The [December 17 comparison](../research/frame/advance/README.md) read Ben-Or, Gottesman and Hassidim (arXiv:1301.1995v1) and the later work it could reach, and matched `Lifetime.sealed` to their closing question on p. 13 clause by clause. It finds the question answered with qualifications: the registered statement uses the Bell test where the source uses distance from separable states ([Kept.lean](../research/frame/advance/Kept.lean) restates it for the negative part), the order holds only from about 2^24600 wires at p = 0.1 and target 0.4, and the lower bound uses one unitary on all wires per step. No independent reader has checked it, so this stays open. |
 | MONITOR | The [archived pages](../research/pointer/results-ct.md#independent-monitor) identify the actual precertificate. The monitor reports a different head and its revocation request failed. Find an independent action tied to both this entry and the registered signed head, or a decisive negative under the original protocol. |
 | BATH | Actual memory measurements with controls for preparation, temperature, correlations, uncertainty and reset. |
 | WORLD, L-114, thiele-thesis | A discriminating prediction, the declared closed-system boundary, competing predictions and measurements. The finite models establish conditional statements. |
 | L-P27, pt-every | The [opening texts](../research/frame/record_sources/machines.md#three-different-starting-points-for-p27) locate Euclid I, Abbott §20 and Hegel §134. Check the print translation, the remaining authors, flat order, distinction conservation and history constructions. |
-| L-3a | [The three-model equivalence](../research/frame/record_sources/machines.md) passed Coq and coqchk at library revision 8880e19. The program uses closed terms. The Turing scan gives the 1936 outline. Church (1936), pp. 346–348 and 355, uses a stricter formation rule and compares total functions. See [the source check](../research/frame/record_sources/machines.md#when-can-a-rule-ignore-its-argument). [Turing (1937), pp. 153–155 and 160–163](../research/frame/record_sources/machines.md#what-turing-supplies-in-1937), gives the tables and explains the informal step. The [December 17 reading](../research/papers/reviews/machine_models/README.md) matched the row to Turing (1937), Church (1936) and the Coq statement; the row now says Turing treated functions with a value at every number, took one direction from Kleene and left the machine check informal. Check Shepherdson–Sturgis (1963) directly: the review validator fails until that paper is read. The December 17 requests for DOI 10.1145/321160.321170 through ACM, OpenAlex, Semantic Scholar and the archive returned HTTP 403. Limiting output attribution still needs original page checks under SOURCES. |
 | L-116b | The wipe and swap proofs are in [ch23_wiping](../monograph/checks/ch23_wiping.v). The [single-bath proof and counterexample](../research/frame/one_bath.md) distinguish a restored engine from restored correlations. Verify the remaining source-specific claims. See the access record below. |
 
 ## Open release checks (5)
@@ -289,6 +288,17 @@ This review does not establish reliance on a particular entry.
   published size, an absent root and no search hits cannot establish
   that nobody acted. Test any newly available action record against
   the signed root in [the observation](../research/pointer/observations/ct.json).
+* **L-3a.** On December 17 the [machine-model sources](../research/papers/reviews/machine_models/README.md)
+  were read: Turing (1937) in full, the appendix of Turing (1936),
+  Church (1936) and, from the scan the author supplied at Carnegie
+  Mellon, Shepherdson and Sturgis (1963), pp. 217–223 and 235. The
+  register paper proves that its machines and Turing machines compute
+  every partial recursive function and never stop where it has no value.
+  It outlines the converse on p. 217, sets economy aside on p. 218 and
+  compares neither time nor storage. The row and the Sources entry now
+  say that. The form with unanswered inputs rests on the
+  [three-model comparison](../research/frame/record_sources/machines.md).
+  The review is registered.
 * **L-73g.** On December 17 the [reset reports](../research/papers/reviews/reset_experiments/README.md)
   were read: Jun, Gavrilov and Bechhoefer; Gavrilov and Bechhoefer;
   Dago and Bellon; Bérut, Petrosyan and Ciliberto (2013 and 2015);

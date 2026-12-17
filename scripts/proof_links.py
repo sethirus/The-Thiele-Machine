@@ -32,7 +32,7 @@ SUPPLEMENTS = {
     BOOK + "lean/ThieleBook.lean": ("BUILD",),
     FRAME + "OneBath.v": ("L-116b",),
     FRAME + "TwoWheel.lean": ("DESK-RESERVE",),
-    FRAME + "VisitReduction.lean": ("L-T24", "X:thiele_machine_math_spec:spec:hard"),
+    FRAME + "advance/Kept.lean": ("ADVANCE",),
     "research/uncomputation/tree_marks/Marginal.v": ("MARK-SPEED",),
     **{CLOCKS + name + ".v": ("T35-DIST",) for name in
        ("Address", "Address11", "Address12", "CardDistances", "CardQuotes",

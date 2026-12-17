@@ -64,12 +64,21 @@ SOURCES = {
     "copeland": ("https://plato.stanford.edu/archives/spr2024/entries/church-turing/",
                  "a7799e8f69a63541f2ccc06859d65d703839d03f78758a9856d6c93e42624479", {
         "SEP.registers": ("section 4.1, The inductive and equivalence arguments", "register machines (Shepherdson")}),
+    "shepherdson1963": ("https://www.cs.cmu.edu/~15455/resources/ShepherdsonSturgis1963.pdf",
+                        "85de10dd5cae672dff65e5f41666e0d414daa5f9c106ceeed6ca851436b96e72", {
+        "SS.converse": ("p. 217, section 1", "all functions computable by any finite, discrete, deterministic device supplied with unlimited storage are"),
+        "SS.economy": ("p. 218, section 1", "we do not. discuss questions of economy in programming; our aim is to show as simply as possible"),
+        "SS.machine": ("p. 219, section 2", "P(n): add 1 to the number in register n"),
+        "SS.runs": ("p. 222, section 3", "is undefined t h e m a c h i n e will n o t s t o p"),
+        "SS.proved": ("p. 223, section 3", "This completes the proof that all partial recursivc functions are computable by the U R M"),
+        "SS.tape": ("p. 235, result 9.1", "is u n d e f i n e d the m a c h i n e w i l l not stop"),
+        "SS.marks": ("p. 235, after result 9.1", "then all partial recursive functions of natural numbers are c o m p u t a b l e on a Turing machine")}),
     "book": (BOOK, None, {
         "BOOK.ss": ("Sources, Chapter 1", "J. C. Shepherdson and H. E. Sturgis (1963)"),
         "BOOK.t37": ("Sources, Chapter 1", "Alan M. Turing (1937)")}),
 }
-# Named in the row and not read. A review that cites one of these stays open.
-UNREAD = {"shepherdson1963": "https://doi.org/10.1145/321160.321170"}
+# Papers named in the row and not read. A review that cites one of these stays open.
+UNREAD = {}
 
 # The match table. Each part of the row has a verdict. Joined in order the
 # parts must reproduce the row, so an edited row no longer matches.
@@ -77,15 +86,15 @@ ROWS = {
     "reviewed": ("65c332996ee31f2952837c797be1fcb01b7b1617f17729a2ddbba03fdc89dcce", {
         "c1": "supported with qualification", "c2": "supported with qualification",
         "c3": "supported with qualification", "c4": "supported with qualification",
-        "e1": "supported with qualification", "e2": "not verified",
+        "e1": "supported with qualification", "e2": "supported with qualification",
         "e3": "not supported as written", "e4": "supported"}),
-    "replacement": ("58dce66f615149f7dd937839624ccd2fa7b229d79c184aa13407c032f9ff4a5e", {
+    "replacement": ("f90295934ef2a6a70d859fd2c81852f86e9c9eaaca99379300aadd258246e3ab", {
         "c1": "supported with qualification", "c2": "supported with qualification",
         "c3": "supported with qualification", "c4": "supported with qualification",
-        "r1": "supported", "r2": "supported", "r3": "not verified", "r4": "supported",
+        "r1": "supported", "r2": "supported", "r3": "supported", "r4": "supported",
         "r5": "supported with qualification"}),
 }
-PASSAGES = {"B1": "supported with qualification", "B2": "not supported as written", "B3": "not verified",
+PASSAGES = {"B1": "supported with qualification", "B2": "not supported as written", "B3": "supported with qualification",
             "B4": "supported", "B5": "supported with qualification", "B6": "supported"}
 
 

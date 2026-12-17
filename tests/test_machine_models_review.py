@@ -20,15 +20,19 @@ def test_record():
     label = verify.check_ledger(data, ledger())
     assert label in verify.ROWS
     verify.check_book(data, (verify.ROOT / verify.BOOK).read_text(encoding="utf-8"))
-    # The register paper was not read, so its clause stays open in both rows.
-    assert "e2" in verify.open_clauses(data, "reviewed")
-    assert verify.open_clauses(data, "replacement") == ["r3"]
+    # The first reviewed row still credits the 1936 appendix; the printed row has no open clause.
+    assert verify.open_clauses(data, "reviewed") == ["e3"]
+    assert verify.open_clauses(data, "replacement") == []
+    assert label == "replacement"
 
 
-def test_status_stays_open_while_the_register_paper_is_unread(capsys):
-    # Both recorded rows keep an unverified clause, so the command cannot report the row settled.
+def test_status_is_settled_only_for_the_printed_row(capsys, monkeypatch):
+    assert verify.main([]) == 0
+    assert "Not settled by the sources: none." in capsys.readouterr().out
+    # The earlier row keeps a clause its source does not carry, so it cannot report settled.
+    monkeypatch.setattr(verify, "check_ledger", lambda data, page: "reviewed")
     assert verify.main([]) == 2
-    assert "Not settled by the sources: " in capsys.readouterr().out
+    assert "Not settled by the sources: e3" in capsys.readouterr().out
 
 
 def test_only_the_two_recorded_rows_pass():
@@ -47,7 +51,8 @@ def test_only_the_two_recorded_rows_pass():
 
 
 @pytest.mark.parametrize("change", ["absent", "hash", "link", "fragment", "where", "long", "date",
-                                    "upgrade", "read", "silent", "row", "order", "passage", "unknown"])
+                                    "upgrade", "read", "silent", "register", "page", "row", "order", "passage",
+                                    "unknown"])
 def test_mutation(change):
     data = record()
     reviewed = data["rows"]["reviewed"]
@@ -68,9 +73,14 @@ def test_mutation(change):
     elif change == "upgrade":
         reviewed["evidence"][2]["verdict"] = "supported"
     elif change == "read":
-        data["sources"]["shepherdson1963"]["read"] = "in full"
+        data["sources"]["shepherdson1963"]["read"] = ""
     elif change == "silent":
-        reviewed["evidence"][1]["unread"] = []
+        reviewed["evidence"][1]["unread"] = ["shepherdson1963"]
+    elif change == "register":
+        data["sources"]["shepherdson1963"]["statements"]["SS.proved"]["fragment"] = (
+            "all total recursive functions are computable by the URM")
+    elif change == "page":
+        data["sources"]["shepherdson1963"]["statements"]["SS.tape"]["where"] = "p. 236"
     elif change == "row":
         reviewed["claim"][3]["text"] = reviewed["claim"][3]["text"].replace("partial ", "")
     elif change == "order":

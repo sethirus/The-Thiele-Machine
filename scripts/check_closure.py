@@ -1543,9 +1543,9 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "d57bc3b71a46e8d09c579d04d1f797dce9d80031fcae33767b501aed80574247",
+    BOOK: "8764477840212e18cf2b11580d770feccfd119875f4e0326baf9ebceb634e9f7",
     SPEC: "83570a5699ea1da77938a4d10769d8c26979a69551ef2b5cec7414f09b64bb7d",
-    MAP: "5a462c2cfc43de970d4c2843cff34713d89088b82b8639937bd56480e7379fcd",
+    MAP: "7714ba5b9f18bc976e7dfb7c92783c83be434030d4cebfbd5ebe951dac0de409",
 }
 
 OUTCOME_LABEL = "X:thiele_machine_math_spec:spec:outcome-label"
@@ -4030,6 +4030,16 @@ def replay_collapse(key: str, root: Path) -> str:
 RESET_REVIEW = "research/papers/reviews/reset_experiments"
 
 
+MACHINE_REVIEW = "research/papers/reviews/machine_models"
+
+
+def replay_machine_models(root: Path) -> str:
+    # The validator exits with an error while any clause of the printed row lacks a passage that was read.
+    subprocess.run([sys.executable, f"{MACHINE_REVIEW}/verify.py"], cwd=root, check=True)
+    room_cases(root, "tests/test_machine_models_review.py")
+    return "L-3a"
+
+
 def replay_reset_reports(root: Path) -> str:
     # The validator exits with an error while any row or book sentence lacks support in the reports read.
     subprocess.run([sys.executable, f"{RESET_REVIEW}/verify.py"], cwd=root, check=True)
@@ -6469,6 +6479,17 @@ REVIEWS = {
             "monograph/checks/ch20_heat.py": "c7e2a298d0f044dd9601471668531df110ee49d161a6edd27761f636b804f4f8",
         },
         replay_reset_reports,
+    ),
+    "L-3a": Review(
+        "f90295934ef2a6a70d859fd2c81852f86e9c9eaaca99379300aadd258246e3ab",
+        {
+            **WRITTEN,
+            "research/papers/reviews/machine_models/README.md": "79656dfc582672af0120020cf3cd9e5f0878d5ad7a637c54c875ddc932598711",
+            "research/papers/reviews/machine_models/passages.json": "ab424ea539ec030c69bbd3732ed034a7eb98c30061acc17dbb2c5ddbbf134ab3",
+            "research/papers/reviews/machine_models/verify.py": "4fa2702fb54d49267b757b9e5d2397a3e908f4e789df3182876ba51961e117aa",
+            "tests/test_machine_models_review.py": "1919af56a52b22e83cbed2884340a6f3570a7e25e4f75eb994bc220fd217ed5d",
+        },
+        replay_machine_models,
     ),
 }
 
