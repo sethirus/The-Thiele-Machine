@@ -48,3 +48,20 @@ def test_reachable_ones_can_require_a_head_start():
 
 def test_game_source():
     row_play.check()
+
+
+def test_integer_rescaling_hides_the_critical_degree():
+    # Enumerate every independently selected row at each step. One policy
+    # must attain all four coordinates together, even with retention scaled.
+    for second in (False, True):
+        desk = example(second, 2)
+        scaled = desk.initial
+        for t, rounded in enumerate(desk.rows(24)):
+            power = 2**t
+            peak = power + t*power//2 if second else 2*power-1
+            assert scaled == (power, power, peak, peak)
+            assert max(rounded) == (t+1 if second else min(t+1, 2))
+            options = {tuple(2*x for x in apply(desk, policy, scaled))
+                       for policy in product(range(3), repeat=4)}
+            scaled = tuple(map(max, zip(*options)))
+            assert scaled in options

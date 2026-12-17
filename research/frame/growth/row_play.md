@@ -40,7 +40,7 @@ when the root is one. This does not make the table exactly optimal
 at each deadline. The four-place example separates those questions.
 
 Run `python -m research.frame.growth.row_play --online` to compare
-the [saved lines and file hash](row_play.json) against both files, and
+the [saved lines and file hash](row_play.json) against all three files, and
 `python research/frame/check_desk_limits.py` for the mathematical replay.
 The original arXiv and Dagstuhl endpoints returned HTTP 403 including
 on retry. DESK-GROWTH still requires checking the original game paper,
@@ -64,9 +64,13 @@ coordinatewise maximum over this small set gives g. Closing the set
 under independent row choices leaves g unchanged. Conversely, for
 any input column choose a maximizing row at each destination. One
 matrix in the enlarged set now attains g on that entire column.
-By induction and positivity every length t product is bounded by
-the t-fold iterate, and one product attains it. The product selected
-this way can depend on t and on the starting column.
+Fix the starting column. At each step choose all the maximizing rows
+on the current iterate. By induction and positivity every length t product
+is bounded by the t-fold iterate. The first t tables of this **one
+sequence** attain the whole column at once, for every t. See
+[StationaryPlay.simultaneous](../StationaryPlay.lean) for the reachable
+ones column. Each table in that sequence may differ from its predecessor.
+The constant table in the next comparison serves a different purpose.
 
 For the all-ones column on reachable places, let U(t) be the largest
 entry of that iterate. Put n equal to the number of states and W(t)
@@ -87,8 +91,51 @@ a constant estimate into a linear one.
 
 The abstract of [Asarin and colleagues](https://arxiv.org/abs/1506.04885)
 states the game objective and simple optimal strategies for a subclass.
-The abstract of [Bui](https://arxiv.org/abs/2104.13073) bounds the joint
-spectral radius through products on strongly connected components.
-A bound on the exponential base by itself cannot separate the two
-critical examples. These comparisons leave the exact hypotheses in
-the full texts and the priority question open.
+## How much follows from matrix results?
+
+[Kozyakin's annotated bibliography](https://github.com/kozyakin/JSRbib/blob/87a36792a4f72e9160fe16d416f5999570c4298b/JSR%2Bmatprod.bib)
+records two closer precedents. These are comparisons with the annotations.
+The proofs here use neither as a premise.
+
+* [Blondel and Nesterov, 2009](https://doi.org/10.1137/080723764),
+  lines 2393–2406. With independent rows, the largest spectral radius
+  of one allowed matrix gives the joint spectral radius. Apply that to
+  the enlarged set on reachable places. A button by itself need never
+  realize this maximum.
+* [Bui, 2022](https://doi.org/10.1016/j.laa.2022.08.029), lines
+  3393–3426. The annotation also reports a two-sided estimate for the
+  **norm of the largest product**, with an integer polynomial degree.
+  For the maximum row sum that quantity is exactly U(t). Thus an estimate
+  of this form for the products transfers to W(t) by the inequalities
+  above. Here the work is to prove that comparison for the rounded
+  machine, construct the wiring at every deadline, and compute the
+  [degree](poles.md). The product estimate alone supplies no sockets
+  and gives no exact width at a specified deadline.
+
+Clearing denominators can hide the distinction we need to make. The
+entry for [Jungers, Protasov and Blondel, 2008](https://doi.org/10.1016/j.laa.2007.08.001)
+at lines 9134–9145 describes four growth classes for nonnegative
+integer matrices. Multiply every row choice, including retention, by
+the common denominator D. [StationaryPlay.clearRows](../StationaryPlay.lean)
+checks that each product on the starting column acquires exactly the
+factor D^t at length t. Once D exceeds one, even the identity choice alone
+puts this family in the exponential class.
+
+Try it on the [two four-place desks](../button_room.py) with two
+tickets per button and all starts allowed. In the unrounded calculation
+the two open entries remain one. The two shut entries start at one
+and have equal value u. The first table updates u to max(u,1+u/2),
+the second to u+1/2. Consequently the largest row sums after clearing
+denominators are 2^(t+1)−1 and 2^t(1+t/2). Both have base two.
+Divide back by 2^t and the first stays below two while the second
+grows without bound. Round at each press instead and the actual
+widths are min(t+1,2) and t+1. This is why the comparison has to
+preserve the polynomial factor even when the exponential rates agree.
+
+Keep the hypotheses on the row family. The entry for
+[Varney and Morris, 2025](https://doi.org/10.1016/j.laa.2025.01.013),
+lines 17749–17770, reports a finite family with a noninteger exponent
+in the wider matrix problem. Finiteness alone does not justify the
+degree rule. The annotation does not establish that the example
+satisfies our sign and row restrictions. Check the full statements,
+proofs and any corrections before drawing conclusions about priority.

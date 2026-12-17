@@ -163,6 +163,58 @@ theorem sameTime (D : Finset S) (f : I → S → S) (k : I → ℕ)
   exact ⟨(bounds t q s).1.trans (by exact_mod_cast overhead pos start t (Fintype.card S)),
          (Nat.cast_le.mpr mono).trans (bounds t q s).2⟩
 
+-- On the unrounded column one changing sequence realizes every prefix
+-- maximum. The sequence can depend on the initial column.
+def envelope (D : Finset S) (f : I → S → S) (k : I → ℕ) : ℕ → S → ℝ
+  | 0 => unit D f k
+  | t+1 => fun y => univ.sup' univ_nonempty fun i =>
+      pick f k y i (envelope D f k t)
+
+theorem simultaneous (D : Finset S) (f : I → S → S) (k : I → ℕ) :
+    ∃ q, (∀ t, play D f k q t = envelope D f k t) ∧
+      ∀ r t, play D f k r t ≤ play D f k q t := by
+  have opt (t : ℕ) (y : S) : ∃ i,
+      envelope D f k (t+1) y = pick f k y i (envelope D f k t) := by
+    obtain ⟨i, _, hi⟩ := Finset.exists_mem_eq_sup' univ_nonempty
+      (fun j => pick f k y j (envelope D f k t))
+    exact ⟨i, hi⟩
+  choose q hq using opt
+  have exactPlay (t : ℕ) : play D f k q t = envelope D f k t := by
+    induction t with
+    | zero => rfl
+    | succ t ih =>
+      funext y
+      rw [play, ih]
+      exact (hq t y).symm
+  refine ⟨q, exactPlay, ?_⟩
+  intro r t
+  rw [exactPlay]
+  induction t with
+  | zero => exact le_rfl
+  | succ t ih =>
+    intro y
+    refine (orderRow f k y (r t y) ih).trans ?_
+    exact le_sup' (fun j => pick f k y j (envelope D f k t)) (mem_univ (r t y))
+
+-- Multiplying all rows by the same factor includes the retention row.
+def rescaled (D : Finset S) (f : I → S → S) (k : I → ℕ)
+    (b : ℕ) (q : ℕ → S → Option I) : ℕ → S → ℝ
+  | 0 => unit D f k
+  | t+1 => fun y => b * pick f k y (q t y) (rescaled D f k b q t)
+
+theorem clearRows (D : Finset S) (f : I → S → S) (k : I → ℕ)
+    (b : ℕ) (q : ℕ → S → Option I) (t : ℕ) :
+    rescaled D f k b q t = fun y => (b : ℝ)^t * play D f k q t y := by
+  induction t with
+  | zero => simp [rescaled, play]
+  | succ t ih =>
+    funext y
+    simp only [rescaled, ih, play, pow_succ']
+    cases q t y with
+    | none => simp only [pick, mul_assoc]
+    | some i =>
+      simp only [pick, DeskPolicy.row, ← Finset.mul_sum, mul_div_assoc, mul_assoc]
+
 end StationaryPlay
 #print axioms StationaryPlay.adaptive
 #print axioms StationaryPlay.shift
@@ -171,3 +223,5 @@ end StationaryPlay
 #print axioms StationaryPlay.comparison
 #print axioms StationaryPlay.overhead
 #print axioms StationaryPlay.sameTime
+#print axioms StationaryPlay.simultaneous
+#print axioms StationaryPlay.clearRows
