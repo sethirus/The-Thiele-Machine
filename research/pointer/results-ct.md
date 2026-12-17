@@ -43,7 +43,16 @@ Leaf zero is a precertificate entry logged at 2024-04-30T07:50:13.463Z. It was i
 
 ## Independent monitor
 
-crt.sh is operated by Sectigo, not by the log's operator. Its certificate page 13244925866 names the same precertificate (SHA-256 `4DDADAF8…829BE2FA`) and lists it as **entry #0 of `https://ct2026-b.trustasia.com/log2026b`**, timestamp 2024-04-30 07:50:13 UTC. It also lists entry #0 of log2026a. crt.sh has indexed the entry under its identity, serial and issuer, and records a CRL check against the certificate's CRL address on 2026-10-14 22:18:30 UTC. That artifact is tied to the same entry.
+crt.sh is operated by Sectigo, not by the log's operator. Its certificate page 13244925866 names the same precertificate (SHA-256 `4DDADAF8…829BE2FA`) and lists it as **entry #0 of `https://ct2026-b.trustasia.com/log2026b`**, timestamp 2024-04-30 07:50:13 UTC. It also lists entry #0 of log2026a. crt.sh has indexed the entry under its identity, serial and issuer, and records an attempted revocation check on 2026-10-14 at 22:18:30 UTC. The connection was reset. The page reports the status as unknown. That artifact is tied to the same entry.
+
+The [offline replay](replay_observations.py) checks both archived pages.
+The inclusion path covers the leaf. The precertificate in the extra data
+needs another check. For this entry its final extension is the 21-byte
+poison extension. Removing it and reducing the three enclosing DER
+lengths gives the 772 bytes of the certificate body in the leaf, exactly.
+The fingerprint of the whole precertificate matches the monitor page.
+This is a check of the recorded specimen, with no general certificate
+validation claim.
 
 It is not tied to the same head. For this log, crt.sh publishes its latest tree head as 2026-10-14 23:02:22 UTC with tree size 3,004,320,509, last polled at 2026-10-14 23:05:49 UTC. It publishes no root hash. That head is not the one verified above, and with no root no consistency proof could tie the two. Cert Spotter's public issuances API returned nothing for the leaf's name. No other independent artifact naming this entry and this head was found.
 

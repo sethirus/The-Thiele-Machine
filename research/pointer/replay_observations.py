@@ -4,7 +4,11 @@ This starts at saved tracer responses and candidate lists. It cannot
 recreate missing node internals, authenticate RPC servers or identify
 the human owners of addresses. No scores from a prior run are inputs.
 """
+from base64 import b64decode
 from collections import Counter, defaultdict
+from datetime import datetime, timezone
+from html import unescape
+import re
 import gzip
 from hashlib import sha256
 from itertools import groupby
@@ -90,8 +94,76 @@ def inclusion(saved):
 
     check = certificate_transparency("list", "signature", DATA / "ct_log_list_pubkey.pem", read=read)
     require(check["list_sha256"] == saved["list"]["sha256"], "log list digest")
+    with gzip.open(DATA / "ct_crtsh_13244925866.html.gz", "rt", encoding="utf-8") as cert, \
+         gzip.open(DATA / "ct_crtsh_monitored_logs.html.gz", "rt", encoding="utf-8") as logs:
+        monitor_record(saved, check, cert.read(), logs.read())
+
+
+def table_rows(page):
+    """Read the innermost cells of the two archived crt.sh tables, including font tags."""
+    for row in re.split(r"<TR\b[^>]*>", page, flags=re.I)[1:]:
+        cells = re.findall(r"<T[HD]\b[^>]*>(.*?)</T[HD]>",
+                           row.partition("</TR>")[0], re.I | re.S)
+        yield [" ".join(unescape(re.sub(r"<[^>]+>", " ", c)).split()) for c in cells]
+
+
+def monitor_record(saved, check, certificate, logs):
+    """Reconstruct the observed entry and the different head, without trusting a verdict flag."""
     monitor = saved["monitors"]["crt.sh"]
-    require(monitor["published_head_for_log2026b"]["tree_size"] != check["head"]["tree_size"]
+    require(check["log"] == saved["log"], "different selected log")
+    url = check["log"]["url"].rstrip("/")
+    entry = b64decode(check["leaf_input"], validate=True)
+    require(entry[:2] == b"\0\0" and entry[10:12] == b"\0\1", "precertificate entry")
+    seconds = int.from_bytes(entry[2:10], "big") // 1000
+    stamp = datetime.fromtimestamp(seconds, timezone.utc)
+    records = list(table_rows(certificate))
+    require(f"<TITLE>crt.sh | {monitor['certificate_id']}</TITLE>" in certificate,
+            "monitor certificate page")
+    extra = b64decode(saved["extra_data"], validate=True)
+    length = int.from_bytes(extra[:3], "big")
+    require(0 < length <= len(extra)-3, "precertificate size")
+    precert = extra[3:3+length]
+    # RFC 6962 section 3.2. extra_data is outside the signed tree. Rebuild
+    # the exact TBS of this specimen, where poison is the final extension
+    # and each of the three affected DER lengths uses two octets.
+    poison = bytes.fromhex("3013060a2b06010401d6790204030101ff04020500")
+    def sequence(data, tag=b"\x30"):
+        return tag + b"\x82" + len(data).to_bytes(2, "big") + data
+    require(precert == sequence(precert[4:]), "precertificate envelope")
+    tbs = precert[4:8+int.from_bytes(precert[6:8], "big")]
+    require(tbs == sequence(tbs[4:]) and tbs.endswith(poison), "poison extension")
+    starts = [i for i in range(4, len(tbs)-len(poison)-7)
+              if tbs[i] == 0xA3 and tbs[i:] == sequence(sequence(tbs[i+8:]), b"\xa3")]
+    require(len(starts) == 1, "extensions envelope")
+    offset = starts[0]
+    extensions = tbs[offset+8:-len(poison)]
+    stripped = sequence(tbs[4:offset] + sequence(sequence(extensions), b"\xa3"))
+    require(entry[44:] == len(stripped).to_bytes(3, "big") + stripped + b"\x00\x00",
+            "leaf TBS and precertificate differ")
+    digest = sha256(precert).hexdigest()
+    require(digest == monitor["precertificate_sha256"] == saved["leaf"]["precertificate_sha256"]
+            and [row[1].lower() for row in records if row[:1] == ["SHA-256"]] == [digest],
+            "monitor fingerprint")
+    require(check["proof"]["leaf_index"] == saved["leaf_index"] == 0
+            and [row for row in records if row and row[-1] == url] ==
+            [[stamp.strftime("%Y-%m-%d %H:%M:%S UTC"), "0", "TrustAsia", url]]
+            and [e for e in monitor["log_entries"] if e["log"] == url] ==
+            [dict(log=url, entry=0, timestamp_utc=stamp.strftime("%Y-%m-%dT%H:%M:%SZ"))],
+            "monitor entry")
+    crl = [row for row in records if row[:1] == ["CRL"]]
+    require(len(crl) == 1 and crl[0][2] == "Unknown (Expired)"
+            and crl[0][-1].startswith("2026-10-14 22:18:30 UTC ")
+            and "connection reset by peer" in crl[0][-1], "CRL attempt")
+    rows = [row for row in table_rows(logs) if row[1:2] == [url]]
+    require(len(rows) == 1 and len(rows[0]) >= 8, "monitor log row")
+    row = rows[0]
+    head = monitor["published_head_for_log2026b"]
+    require(row[0].replace(" ", "") == "TrustAsia" and head["tree_size"] == int(row[4])
+            and head["latest_sth_utc"] == row[3].replace(" ", "T") + "Z"
+            and head["last_get_sth_call_utc"] == row[7].replace(" ", "T") + "Z"
+            and head["root_hash"] is None, "monitor head")
+    require(int(row[4]) != check["head"]["tree_size"]
+            and monitor["tied_to_entry"] is True and monitor["tied_to_head"] is False
             and saved["verdicts"]["rival_independent_monitor"] == "inconclusive",
             "inspect monitor evidence again")
 

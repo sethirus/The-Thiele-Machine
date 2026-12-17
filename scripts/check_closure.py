@@ -3585,10 +3585,10 @@ OBSERVATION_FILES = {
     "research/pointer/protocol.md": "e51ebc1152933a0d14d189c214626c53e5bac48368e2fb0138027fdf1fe06477",
     "research/pointer/replay.md": "fad324d75077eff9d684335f0cd78caa01a7970d266bbf79f92889f92be86e7d",
     "research/pointer/replay_git.py": "f5f8ad19d764326ac09ca1e06b9fe27c7e75d861ec0c0013b418681974be6761",
-    "research/pointer/replay_observations.py": "1df429ee89ccdecd48abbfbec4cc15fb218b749488cca8f87ff69379f57c00a5",
+    "research/pointer/replay_observations.py": "ac5f9a93d4448e7fb11b72aed1326cda7092cd64bbea2b053b50d57e23fdd82d",
     "research/pointer/replay_sqlite.py": "3791377227bf36dfef34433ee0be59032b03f29936b255dcfefa971a50d5803f",
     "research/pointer/results-amendment-3.md": "d98219b69280d2a5e9b3f0a4f8c45f49474e8f45672994dcd8e8c08c1619958a",
-    "research/pointer/results-ct.md": "1142918e8bedab1542e587f1014b5ec59b2695c447b3e75a5ff76c3a35ae15db",
+    "research/pointer/results-ct.md": "2ad64764b047a6cca498ed322cd04cdd601f18918ad8472a7b176d466d41bdfa",
     "research/pointer/results.md": "cd4beb2782c6913fb4e76736e99608b6db3bb0abecee56e0f3d56599c7e6dc15",
 }
 
@@ -4262,7 +4262,7 @@ REVIEWS = {
         {
             **WRITTEN,
             "tests/test_compiler_replay.py": "b3600616fa61ffbc6a07b0e8c7fedbbdfa4157eeda1b7203a1b7c12d51edac66",
-            "tests/test_research_handoffs.py": "7641c2f721fb2ebb6bf5c836aaf31caea5dd0365478306f1eecbbc7f7724e7e8",
+            "tests/test_research_handoffs.py": "888fec60da1eb44d94f9e6121da5858e00ca63bb289ab9fb3e1154f47137c49b",
             "monograph/checks/ch22_mixexact.v": "744f9a3e591809c552a918905b52fa6bb8336f34956e4a61d2ca52d6f0d2e151",
             "research/uncomputation/README.md": "54ec32df622412512d501cb3b185e511921b6979279f338999979084297739d0",
             "research/uncomputation/benchmark-protocol.md": "9c9714b525ffe7665d003ed3c6f042b5c0cb4fb56e5e18b30ce46f874bb5ce9e",

@@ -228,3 +228,35 @@ def test_recorded_ct_verdict_matches_its_observations():
     assert v["rival_independent_monitor"] == ("pass" if tied else "inconclusive")
     assert v["first"] == ("pass" if tied and v["established_event"] == "pass" else "inconclusive")
     assert v["second"] == {"sample": "empty", "N": 0}
+
+
+def test_archived_monitor_pages_must_agree_with_the_registered_leaf_and_head():
+    import base64
+    import gzip
+    import json
+    from research.pointer import replay_observations as observed
+
+    data = observed.DATA
+    saved = json.loads((data / "ct.json").read_text())
+    cert = gzip.decompress((data / "ct_crtsh_13244925866.html.gz").read_bytes()).decode()
+    logs = gzip.decompress((data / "ct_crtsh_monitored_logs.html.gz").read_bytes()).decode()
+    observed.monitor_record(saved, saved, cert, logs)
+    for old, new, reason in [
+        ("07:50:13 UTC", "07:50:12 UTC", "monitor entry"),
+        (saved["leaf"]["precertificate_sha256"].upper(), "F" * 64, "monitor fingerprint"),
+        ("connection reset by peer", "successful", "CRL attempt"),
+    ]:
+        with pytest.raises(ValueError, match=reason):
+            observed.monitor_record(saved, saved, cert.replace(old, new), logs)
+    with pytest.raises(ValueError, match="monitor head"):
+        observed.monitor_record(saved, saved, cert, logs.replace("3004320509", "3004320510"))
+    with pytest.raises(ValueError, match="monitor log row"):
+        observed.monitor_record(saved, saved, cert, logs + logs)
+    with pytest.raises(ValueError, match="inspect monitor"):
+        same_size = dict(saved, head=dict(saved["head"], tree_size=3004320509))
+        observed.monitor_record(saved, same_size, cert, logs)
+    # Keep the timestamp and fingerprint, alter a byte of the logged TBS.
+    entry = bytearray(base64.b64decode(saved["leaf_input"]))
+    entry[75] ^= 1
+    with pytest.raises(ValueError, match="leaf TBS"):
+        observed.monitor_record(saved, dict(saved, leaf_input=base64.b64encode(entry)), cert, logs)

@@ -253,7 +253,7 @@ This review does not establish reliance on a particular entry.
 | IDs | Evidence required |
 |---|---|
 | ADVANCE | [Compare the same echo depth and order of limits](../research/frame/weak_rate.md). Independent evaluation against dated comparable results, or preregistered measurements and replication under the alternative route. |
-| MONITOR | A registered independent monitor action tied to the exact entry and signed head, or the protocol's decisive negative. |
+| MONITOR | The [archived pages](../research/pointer/results-ct.md#independent-monitor) identify the actual precertificate. The monitor reports a different head and its revocation request failed. Find an independent action tied to both this entry and the registered signed head, or a decisive negative under the original protocol. |
 | BATH | Actual memory measurements with controls for preparation, temperature, correlations, uncertainty and reset. |
 | WORLD, L-114, thiele-thesis | A discriminating prediction, the declared closed-system boundary, competing predictions and measurements. The finite models establish conditional statements. |
 | L-P27, pt-every | The [opening texts](../research/frame/record_sources/machines.md#three-different-starting-points-for-p27) locate Euclid I, Abbott §20 and Hegel §134. Check the print translation, the remaining authors, flat order, distinction conservation and history constructions. |
@@ -276,6 +276,15 @@ This review does not establish reliance on a particular entry.
 
 ## Additional checks on the remaining work
 
+* **MONITOR.** At `4f92c51` the December 17 repeat requests for the
+  two crt.sh pages returned HTTP 403, including the retry. A public
+  code search for the root prefix, timestamp 1797155217144, tree size
+  3117741433 with TrustAsia, and the leaf name found no matches.
+  The snapshot replay checks the log row and the entry row separately,
+  including the exact 772 bytes under the signed leaf. A different
+  published size, an absent root and no search hits cannot establish
+  that nobody acted. Test any newly available action record against
+  the signed root in [the observation](../research/pointer/observations/ct.json).
 * **L-108a, L-108b and SOURCES.** At `0903359` the two arXiv
   requests (2203.04231 and 2506.05507) and the Nature and APS
   article requests returned HTTP 403 even on retry. A
