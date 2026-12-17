@@ -1,0 +1,43 @@
+\subsection{How many slips are on the table?}
+\label{sec:overlap-clock}
+
+Try a shorter trip with a stricter finish. Give me 16 all by itself and the other four registers empty. Keep the same buttons. No wiping. Five pennies need 71 ticks. Five registers need 67. Here's the part I want you to watch. It takes only one pair sharing a register at a time to save all four ticks. Can that trick change the rate at which the time grows?
+
+Use five piles A through E. Read A1 as a flip of slip 1 in pile A. The four lines end at ticks 17, 34, 51 and 67.
+\[
+\begin{array}{@{}l@{}}
+\mathrm{A1\ B2\ C3\ D4\ E5\ C3\ C6\ B2\ B7\ A1\ A8\ B7\ B9\ C6\ C10\ E5\ E11}\\
+\mathrm{B9\ B12\ E9\ E11\ C10\ C13\ E9\ E14\ C13\ C15\ D16\ C15\ C13\ E14\ E1\ C13\ C2}\\
+\mathrm{E1\ E3\ D4\ B4\ E3\ E1\ C2\ C9\ E1\ E10\ C9\ C11\ B12\ C5\ C11\ E6\ C5}\\
+\mathrm{C9\ E10\ C7\ C9\ A1\ A8\ C5\ C7\ E2\ E6\ C3\ C5\ B4\ C3\ E2\ A1}
+\end{array}
+\]
+On tick 28 the 16 goes into D on top of the 4. At tick 37 the 3 in E lets us take that 4 out. The answer is ready. We still owe thirty ticks of cleaning.
+
+How do we know nobody can finish sooner? Start one search empty and one with 16 alone. Every flip runs backwards with the same key in another pile. If the two searches can meet within 33 ticks apiece, we can finish in at most 66. Conversely any play that short splits into two such trips. Sort the piles after each flip. If the two ends meet in a different order we can rename the piles on the return trip.
+
+The two lists through tick 33 hold 9,115,354 and 1,041,546 different boards. They have no board in common. You can check that count using just the blank, the sixteen single slips and their 120 pairs for each pile. Cross out every label above 16. A key we need still stands alone. Apply the two-slip reduction above. Every last pile is empty or single, so the reduction preserves the entire finish. The search beside Claim T30c compares the full boards.
+
+Now put a penny on every number you can find anywhere in the piles. Count a number just once, even if it's hidden in two different mixtures. When the first copy comes in or the last goes out, its key is there. Those changes alone give a legal penny play. If at most $P$ different numbers are ever present together, $P$ pennies suffice, and their clock stops no later. In particular the play above has to show six different numbers together at least once. With five we could beat the penny minimum using pennies.
+
+Here's what that tells us on long strips. Call the number of registers $S$, the destination $N$ and the clean time $T$. For any $d,r\ge1$ choose positive $a,b$ with $a+b=1$, $a^{1-d}\le1+r$ and $b^{1-d}\le r$, whenever they exist. Then
+\[
+                   N^d\le T r^{P-1}.
+\]
+To see why, take the clean penny recipe that costs no more than our trip. Its single link costs one. Each split into $m$ and $g$ links pays for $m$ in the full room, then $m$ and $g$ each with one fewer penny. Convexity gives
+\[
+ (m+g)^d\le a(m/a)^d+b(g/b)^d\le m^d+r m^d+r g^d .
+\]
+Apply the bound to the three shorter trips. Each missing penny puts back exactly one factor $r$. That proves the inequality by induction.
+
+Even if you allow any mixtures, the two-slip reduction gives a play no longer than yours with $P\le2S$. Try $d=4/3$, $r=417/400$ and $a=11737/100000$. Cube the two weight tests to check them with integers. We get
+\[
+                    N^4\le T^3(417/400)^{3(2S-1)}.
+\]
+In the least room $S=1+\lceil\log_2 N\rceil$ this gives a power of $N$ greater than $1.213$ as a lower bound, up to a constant factor.
+
+Return to one pair. Put $N=2^s$ and $S=s+1$. Allow even $B$ extra distinct numbers beyond $S$. For $q>0$ take $r>1$ with $r^{-q}+(1+r)^{-q}=1$. Those terms give $b$ and $a$ for $d=1+1/q$. Hence
+\[
+             (2^{1+1/q}/r)^s\le T r^B .
+\]
+Yokoyama's growth and attainment results give a $q$ for which the base on the left is the limiting $s$th root of the ordinary penny time. Take $s$th roots here too. If $B/s$ tends to zero, the factor $r^{B/s}$ tends to one. Since we can always play the ordinary game, the shortest time under this limit on the piles has the very same exponent. One pair can save ticks. To cut the exponent by a fixed amount we would have to hold at least $(1+\epsilon)S$ distinct numbers together at some point, for some fixed $\epsilon>0$. I don't know whether that would be enough.

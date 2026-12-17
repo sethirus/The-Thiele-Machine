@@ -60,6 +60,12 @@ def witness(moves, target=None):
 
 def clock():
     moves = (HERE / "overlap.md").read_text().split("```text")[1].split("```")[0].split()
+    printed = (CHECKS.parent / "overlap_clock.tex").read_text().split(r"\begin{array}")[1]
+    printed = printed.split(r"\end{array}")[0].splitlines()[1:]
+    slips = [slip for line in printed
+             for slip in line.split(r"\mathrm{")[1].split("}")[0].split("\\ ")]
+    if moves != slips:
+        raise ValueError("printed flips differ from the clean witness")
     witness(moves, target="D")
     with TemporaryDirectory() as scratch:
         exe = Path(scratch) / "distance"
