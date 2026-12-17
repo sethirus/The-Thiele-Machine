@@ -421,8 +421,33 @@ jobs:
       - run: |
           python -m pip install -q -r requirements.txt
           python -m pip install -q -e . --no-deps
+      # Compact12 exceeded 17 GB locally. Only the disposable hosted VM
+      # for this partition needs extra space during coqc and coqchk.
+      - name: Provide temporary swap for the twelve-place proof
+        if: matrix.partition == 'tree-12' && runner.environment == 'github-hosted'
+        shell: bash
+        run: |
+          free -h
+          df -h "$RUNNER_TEMP"
+          total_kib=$(awk '/^(MemTotal|SwapTotal):/ {total += $2} END {print total}' /proc/meminfo)
+          need_mib=$((24 * 1024 - total_kib / 1024))
+          if (( need_mib > 0 )); then
+            file=$(mktemp "$RUNNER_TEMP/tree-swap.XXXXXX")
+            dd if=/dev/zero of="$file" bs=1M count="$need_mib" status=none
+            sudo chown root:root "$file"
+            sudo mkswap "$file"
+            sudo swapon "$file"
+            free -h
+          fi
       - name: Rebuild and verify this tree result from source
-        run: python scripts/check_closure.py --mode replay --partition "${{ matrix.partition }}"
+        shell: bash
+        run: |
+          if [[ "${{ matrix.partition }}" == tree-12 ]]; then
+            (while sleep 300; do free -h; ps -C coqc,coqchk -o comm,etime,rss || true; done) &
+            monitor=$!
+            trap 'kill "$monitor" 2>/dev/null || true' EXIT
+          fi
+          python scripts/check_closure.py --mode replay --partition "${{ matrix.partition }}"
 
   # Build all four publications from source before exposing the downloadable copies.
   book-build:
