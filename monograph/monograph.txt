@@ -9537,7 +9537,7 @@ wait for the bell and read the answer. That would give us the always-finishing
 
 ladder comes through Nikolay Bazhenov and his coauthors. I haven’t read those
 results in the original papers.
-    Here’s how I understand the point again. When the front cup has settled, the
+   Here’s how I understand the point again. When the front cup has settled, the
 back machine can take its next step on the strength of that one yes. In Chapter 16
 you can see the move it has to wait to make. There is still a space of ways the front
 job could have gone. In Chapter 21 we’ll look at its possible histories as things in
@@ -9549,7 +9549,7 @@ sense in which the whole history can be picked out as one point. The guessers ha
 their own hierarchy, with its own theorems and authors. I see the same question in
 both places: what did it take for one level to earn something the next could use?
 Extending that picture to nature is my interpretation.
-    There’s also a ladder about time. Measure an input by how many symbols it takes
+   There’s also a ladder about time. Measure an input by how many symbols it takes
 to write it. A polynomial time limit allows, for example, a fixed multiple of the
 square or cube of that length, with the power fixed in advance for all inputs. Call
 the yes-or-no problems that a program can decide within some such bound P. In
@@ -9559,20 +9559,26 @@ certificate must fail. Think of checking a proposed route from Chapter 4. Runnin
 fast decider would also let you check the answer without even opening a certificate.
 So every problem in P is in NP. Can every problem in NP also be decided that fast?
 That’s the open question called P versus NP.
-    Albert Meyer and Larry Stockmeyer studied the ladder called the polynomial
+   Albert Meyer and Larry Stockmeyer studied the ladder called the polynomial
 hierarchy. Picture a yes claim backed by some short choice, then a claim that has
 to withstand every short challenge, with further rounds allowed at higher levels.
-Each level has a fixed number of rounds. If P equals NP, a polynomial-time test
-preceded by “there exists a short choice” can itself be decided in polynomial time.
-“Every short choice works” can be decided too: ask whether a failing choice exists
-and reverse the answer. Work from the innermost choice outward, a fixed number
-of times. Every level would come down to P. If P and NP are different, the first level
-above P already gives a difference. We know how those implications work. We don’t
-know which case holds.
-    These ladders all started somewhere. A row starts with its chosen cups. Our
-tower has a bottom machine. The clerk’s ladder starts with ordinary programs. None
-of those constructions requires there to be a level below every level.
+Each level has a fixed number of rounds. At the first level you ask for a certificate
+just once. That gives exactly NP. If P equals NP, a polynomial-time test preceded by
+“there exists a short choice” can itself be decided in polynomial time. “Every short
+choice works” can be decided too: ask whether a failing choice exists and reverse
+the answer. Work from the innermost choice outward. Each time, the input to the
+new test includes the choices already made. A polynomial in a polynomial is still
+a polynomial. We use that fact a fixed number of times. Every level would come
+down to P. Let the number of rounds grow with the input and this argument gives
+no single polynomial time limit. If P and NP are different, the first level above P
+already gives a difference. We know how those implications work. We don’t know
+which case holds.
 252   17 What a machine can’t decide about itself
+
+
+                   These ladders all started somewhere. A row starts with its chosen cups. Our
+               tower has a bottom machine. The clerk’s ladder starts with ordinary programs. None
+               of those constructions requires there to be a level below every level.
 
 
                17.7 Two walls
@@ -37793,17 +37799,21 @@ ity_notes_v1. Theorem 16.7, which the notes call Post’s hierarchy theorem, and
 Theorem 16.13, the limit lemma.
 Albert R. Meyer and Larry J. Stockmeyer (1972). The equivalence problem for regu-
 lar expressions with squaring requires exponential space. 13th Annual Symposium
-on Switching and Automata Theory, pp. 125–129. The ladder for feasible time.
-Cited through the Wikipedia article on the polynomial hierarchy, which gives “P =
-NP if and only if P = PH”; not read in the original. Wikipedia, Polynomial hierarchy
+on Switching and Automata Theory, pp. 125–129. For the attribution see Lance
+Fortnow, A Relativized World Where the Polynomial-Time Hierarchy Looks Like the
+Arithmetic Hierarchy, historical account. He distinguishes the oracle definition from
+the alternating short choices used here.
+Stephen Cook. The P versus NP Problem. Clay Mathematics Institute, pp. 1–2 and
+8–9. The checking relation, the two time classes and the conditional collapse of the
+polynomial hierarchy. Whether P equals NP is an open question.
 Yiannis N. Moschovakis (2010). Kleene’s Amazing Second Recursion Theorem.
 Bulletin of Symbolic Logic 16(2), pp. 189–239. DOI: 10.2178/bsl/1286889124.
-Extended abstract in Computer Science Logic 2009, Lecture Notes in Computer
-Science 5771, pp. 24–39. “This little gem is stated unbilled and proved (completely)
-in the last two lines of §2 of the short note Kleene [1938].”
 938   Sources
 
 
+                Extended abstract in Computer Science Logic 2009, Lecture Notes in Computer
+                Science 5771, pp. 24–39. “This little gem is stated unbilled and proved (completely)
+                in the last two lines of §2 of the short note Kleene [1938].”
                 Caspar Oesterheld (2019). Robust program equilibrium. Theory and Decision 86(1),
                 pp. 143–159. DOI: 10.1007/s11238-018-9679-3. Programs that cooperate by
                 simulating each other, with a grounding step to stop the regress.
@@ -37837,13 +37847,13 @@ in the last two lines of §2 of the short note Kleene [1938].”
                 Bertrand Russell (1903). The Principles of Mathematics. Cambridge University
                 Press. Chapter X, The Contradiction, §100: “I was led to it in the endeavour to
                 reconcile Cantor’s proof that there can be no greatest cardinal number with the
-                very plausible supposition that the class of all terms . . . has necessarily the greatest
-                possible number of members.” Text of §100 at fair-use.org, s100.
-                Bertrand Russell (1906). Les paradoxes de la logique. Revue de métaphysique et
-                de morale 14, pp. 627–650. The first printing of Berry’s paradox, credited to G. G.
-                                                                                      Sources   939
+                                                                                            Sources   939
 
 
+very plausible supposition that the class of all terms . . . has necessarily the greatest
+possible number of members.” Text of §100 at fair-use.org, s100.
+Bertrand Russell (1906). Les paradoxes de la logique. Revue de métaphysique et
+de morale 14, pp. 627–650. The first printing of Berry’s paradox, credited to G. G.
 Berry; for Berry’s work as a junior librarian at the Bodleian see Wikipedia, Berry
 paradox.
 Joseph R. Shoenfield (1959). On degrees of unsolvability. Annals of Mathematics
@@ -37870,7 +37880,6 @@ PDF at intelligence.org, TilingAgentsDraft.
 
 
 Chapter 18. Five real systems
-
 Will Arthur and David Challener, with Kenneth Goldman (2015). A Practical Guide
 to TPM 2.0: Using the Trusted Platform Module in the New Age of Security. Apress.
 Chapter 11, NV Indexes, pp. 137–150 (bit-field indexes and counters); Chapter
@@ -37878,12 +37887,12 @@ Chapter 11, NV Indexes, pp. 137–150 (bit-field indexes and counters); Chapter
 10.1007/978-1-4302-6584-9.
 Anne Broadbent, Gus Gutoski and Douglas Stebila (2013). Quantum One-Time
 Programs. Advances in Cryptology, CRYPTO 2013. arXiv: 1211.1080. Read in the
-arXiv text. One-time programs “based solely on quantum information, do not exist,
-even with computational assumptions,” apart from a class of functions for which
-running the program again gives nothing away.
 940   Sources
 
 
+                arXiv text. One-time programs “based solely on quantum information, do not exist,
+                even with computational assumptions,” apart from a class of functions for which
+                running the program again gives nothing away.
                 Vitalik Buterin (2016). EIP-150: Gas cost changes for IO-heavy operations. Ethereum
                 Improvement Proposals, created 24 September 2016. eips.ethereum.org/EIPS/eip-
                 150. The repair switched on in the Tangerine Whistle fork, raising the prices of the
@@ -37917,13 +37926,13 @@ running the program again gives nothing away.
                 Victor Costan and Srinivas Devadas (2016). Intel SGX Explained. Cryptology ePrint
                 Archive, Paper 2016/086. IACR ePrint 2016/086. How SGX enclaves are measured
                 and how they produce reports of their own, apart from the chip’s registers.
-                Scott A. Crosby and Dan S. Wallach (2009). Efficient data structures for tamper-
-                evident logging. Proceedings of the 18th USENIX Security Symposium, Montreal.
-                Conference page at usenix.org. Logs built on hash trees at Rice University, with short
-                proofs that an entry is in and that a later version extends an earlier one.
                                                                                             Sources   941
 
 
+Scott A. Crosby and Dan S. Wallach (2009). Efficient data structures for tamper-
+evident logging. Proceedings of the 18th USENIX Security Symposium, Montreal.
+Conference page at usenix.org. Logs built on hash trees at Rice University, with short
+proofs that an entry is in and that a later version extends an earlier one.
 Joe DeBlasio, for the Chrome CT team (2025). Discussion: removal of one-6962-log
 requirement. Certificate Transparency Policy group, 17 November 2025. Google
 Groups post, chromium.org ct-policy, thread amrnTiDFdwM. The proposal to stop
@@ -37957,13 +37966,13 @@ Science 5157, pp. 39–56. Read in the proceedings’ extended abstract, where t
 theorems are stated informally. The one-time memory holds two keys and “one
 additional tamper-proof bit set to 0”; given an input it checks the bit, sets it to 1 and
 gives out one key.
-Vipul Goyal, Yuval Ishai, Amit Sahai, Ramarathnam Venkatesan and Akshay Wadia
-(2010). Founding Cryptography on Tamper-Proof Hardware Tokens. Theory of
-Cryptography Conference (TCC 2010). Read in the Cryptology ePrint Archive text,
-report 2010/153. Theorem 13: tokens that are one-time memories for single bits
 942   Sources
 
 
+                Vipul Goyal, Yuval Ishai, Amit Sahai, Ramarathnam Venkatesan and Akshay Wadia
+                (2010). Founding Cryptography on Tamper-Proof Hardware Tokens. Theory of
+                Cryptography Conference (TCC 2010). Read in the Cryptology ePrint Archive text,
+                report 2010/153. Theorem 13: tokens that are one-time memories for single bits
                 are enough, with no further assumption, for a class of two-party computations that
                 includes one-time programs.
                 Maurice Herlihy (1991). Wait-free synchronization. ACM Transactions on Program-
@@ -37998,12 +38007,12 @@ report 2010/153. Theorem 13: tokens that are one-time memories for single bits
                 Mozilla (n.d.). Certificate Transparency. MDN Web Docs. developer.mozilla.org,
                 Certificate Transparency. Browser implementations are based on RFC 6962, though
                 RFC 9162 is the current specification.
-                Devon O’Brien (2018). Certificate Transparency Enforcement in Google Chrome.
-                Certificate Transparency Policy group, 6 February 2018. Google Groups post,
-                chromium.org ct-policy, thread wHILiYf31DE. Certificates issued after 30 April
                                                                                             Sources   943
 
 
+Devon O’Brien (2018). Certificate Transparency Enforcement in Google Chrome.
+Certificate Transparency Policy group, 6 February 2018. Google Groups post,
+chromium.org ct-policy, thread wHILiYf31DE. Certificates issued after 30 April
 2018 must comply with Chrome’s CT policy or are not trusted, with a full-page
 warning for the visitor.
 Karl Palmskog, Milos Gligoric, Lucas Peña, Brandon Moore and Grigore Roşu (2018).

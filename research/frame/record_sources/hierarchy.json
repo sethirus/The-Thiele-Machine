@@ -1,0 +1,71 @@
+{
+  "texts": {
+    "clay": {
+      "link": "https://github.com/lean-dojo/LeanMillenniumPrizeProblems/blob/603053dc267cf3efe422f438eb78098c0ececd6f/scripts/clay_refs.py",
+      "sha256": "79e46d0af4f32b81beb38db067abc5a3ccfa9b5d61c3656f69cc62df16020028",
+      "lines": {
+        "54": "\"PVersusNP\": [",
+        "56": "url=\"https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf\",",
+        "58": "sha256=\"018f3d473d16c35e807e8cdfbd0bed3ccf7a56452e3e10c6b1d84b56eaf2cf59\","
+      }
+    },
+    "history": {
+      "link": "https://github.com/fortnow/AI-Papers/blob/d7a0e31ea7847a36bd255226119a2f0e0015c2b3/ph-like-ah-oracle.tex",
+      "sha256": "68de8564aec18a65fa982807a3d6c84c2ffc77e8c5b6eeb7df36a528e12769fe",
+      "lines": {
+        "37": "\\author{Lance Fortnow}",
+        "91": "Meyer and Stockmeyer~\\cite{MS72,Stockmeyer76} defined the polynomial-time hierarchy as",
+        "94": "$\\Delta^P_{k+1}=P^{\\Sigma^P_k}$. Wrathall~\\cite{Wrathall76} and Stockmeyer showed",
+        "95": "that $\\Sigma^P_k$ is exactly the class defined by $k$ alternating polynomially",
+        "96": "bounded quantifiers over a polynomial-time predicate. The inclusion",
+        "1276": "A.~Meyer and L.~Stockmeyer.",
+        "1277": "\\newblock The equivalence problem for regular expressions with squaring requires",
+        "1280": "Theory}, pages 125--129, 1972."
+      }
+    },
+    "classes": {
+      "link": "https://github.com/facebookresearch/atlas-lean/blob/37170f320020609a80ef343ebe3b2bbc143e4305/MathlibExt/Computability/Complexity.lean",
+      "sha256": "0f5b7c0ad5bd6e51f001352ddda5ed9bc3f5570e6d5e06ca5e01ed8c7dfadb65",
+      "lines": {
+        "234": "def P : DecisionComplexityClass :=",
+        "235": "{ L | IsPolyTime L }",
+        "247": "def NP : DecisionComplexityClass :=",
+        "248": "{ L | ∃ (p : Polynomial ℕ), ∃ R : (List Bool × List Bool) → Bool,",
+        "249": "IsPolyTime R ∧",
+        "250": "∀ x, L x ↔ ∃ w : List Bool, w.length ≤ p.eval x.length ∧ R (x, w) }"
+      }
+    },
+    "levels": {
+      "link": "https://github.com/facebookresearch/atlas-lean/blob/37170f320020609a80ef343ebe3b2bbc143e4305/CSLibExt/Computability/Complexity/Classes.lean",
+      "sha256": "1a248760a0b75e1f9ce70467b083cb41d1b7344839449baad0672cffd5024f4e",
+      "lines": {
+        "432": "def AltQuant (bound : ℕ → ℕ) : ℕ → Bool →",
+        "434": "| 0, _, R, x => R (x, []) = true",
+        "436": "∃ w, w.length ≤ bound x.length ∧",
+        "439": "∀ w, w.length ≤ bound x.length →",
+        "449": "def SigmaK (k : ℕ) : DecisionComplexityClass :=",
+        "451": "∀ x, L x ↔ AltQuant (fun n => p.eval n) k true R x}",
+        "472": "def PH : DecisionComplexityClass := ⋃ k, SigmaK k"
+      }
+    },
+    "collapse": {
+      "link": "https://github.com/facebookresearch/atlas-lean/blob/37170f320020609a80ef343ebe3b2bbc143e4305/CSLibExt/Complexity/KeyTheorems/PHCollapse.lean",
+      "sha256": "0cd1d70ea0d02d81324c10f83442c035298a5422a7aac0ef778bbcb134a56264",
+      "lines": {
+        "413": "private theorem polyBoundedExists (h : P = NP) (i : ℕ) {f : Bits → Bool}",
+        "418": "let V (q : Bits × Bits) := decide (q.2.length ≤ (boundWord q.1).length) && f (extend i q)",
+        "476": "polyBoundedExists h i (ih (i + 1) false)",
+        "478": "have hf := compl_mem_P (L := fun s => decide (quantified R (i + 1) k true s))",
+        "531": "public theorem ph_collapses :",
+        "533": "PH = MetaMathlibExt.ComplexityTheory.P"
+      }
+    }
+  },
+  "pages": {
+    "1": "The P versus NP problem is to determine",
+    "2": "a polynomial-time checking relation",
+    "8": "languages in the polynomial hierarchy",
+    "9": "the polynomial hierarchy collapses to P"
+  },
+  "blob": "ff6de8f14f52107ef16ddcea4e6255c3a819ab0b"
+}

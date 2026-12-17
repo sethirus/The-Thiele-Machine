@@ -129,7 +129,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "cd3b0d9aa1065d4c3aa1d17b791f1971cc7a172fee59d8196f0c299820d35c3e"
+INVENTORY_DIGEST = "4eed1050b128ecd36bf87027290c0096a6cfc19aa5da8936408ecb6258e840c3"
 
 
 @dataclass(frozen=True)
@@ -1471,10 +1471,28 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "413ac1db9d235dc08a946db6898a6b79a6250ab4761aa9ef7ad717968e39d209",
-    SPEC: "b5a9f21ff0469d549cad825ffedb454817252c9cfea6a178560884ced9abc57d",
-    MAP: "764fac04f95c9e12021cd6853b187f794e9484851f4e8161a98829f80f88986f",
+    BOOK: "5f826992843e1c8be417f28cd7df9d9288709a3c12899c05fd24aab3b5de1af2",
+    SPEC: "dd2924ecb796e01381237ebac75d881beddf8602b4898e1d582acd71d99f7836",
+    MAP: "9cf343eeb48bef1ed66df091961de789b451c341412f0e6116e0e3aec79baa21",
 }
+
+BOUNDED_LADDER = "X:thiele_machine_math_spec:spec:bounded-ladder"
+LADDER_CHECK = "research/frame/record_sources/hierarchy.py"
+LADDER_EVIDENCE = {
+    **WRITTEN,
+    "research/frame/Hierarchy.lean": "c9411e19b34e3dda8b6eb7d9593d7aaa949603e76595d608035193f3b1b4d6fc",
+    "research/frame/record_sources/hierarchy.md": "ecfa4619b39aa7c0c4af94cfea63b44737da80387aad1aa9b2bb28955f8b1c63",
+    "research/frame/record_sources/hierarchy.py": "05069c647472a6b96ea7ae54667ac49257f989e85f8b2607ccda29bd28d5bae4",
+    "research/frame/record_sources/hierarchy.json": "d400990828a7fdec21b8e71b14beda09c94b13904b3f4c98d82015f06618420e",
+    "research/frame/record_sources/verify.py": "ab371d3e0b2306b53cf81d9ff6a54fc0bb5caac9e0564d850284d065cc9248b2",
+    "monograph/checks/lean/lean-toolchain": "26df5f74b79af0cd9e298b6583993699a54938d047ba1919428da80d3ae80c6e",
+}
+
+
+def replay_ladder_sources(root: Path, batch=None) -> str:
+    room_cases(root, "tests/test_hierarchy_sources.py")
+    return BatchReplay(LADDER_CHECK, "L-63c")(root, batch)
+
 
 TREE_BRANCHES = {
     **WRITTEN,
@@ -5831,6 +5849,16 @@ REVIEWS = {
         replay_record_sources,
         requires=("L-64", "L-65", "X:thiele_machine_math_spec:spec:fee-bond-budget"),
     ),
+    BOUNDED_LADDER: Review(
+        "7ad10285e104dd63839e75443ad1b90804960f5415cf9dff1e8167a986b35a61",
+        LADDER_EVIDENCE, BatchReplay(LADDER_CHECK, BOUNDED_LADDER),
+    ),
+    "L-63c": Review(
+        "3961554255df8a3941a8309b751cb574cc76ba04995c7e15c04dccc4fe444f33",
+        {**LADDER_EVIDENCE,
+         "tests/test_hierarchy_sources.py": "29bf9c85cc7e137efe368dcada59edf9c4359bea8a93a8bf666dc54dbbb8ec9a"},
+        replay_ladder_sources, requires=(BOUNDED_LADDER,),
+    ),
     CREDITS: Review(
         "fa61f83dfabecc98b4844d9ec2bbfe7e1fb2c91c58e9fb4a196f2ad87c896d06",
         {
@@ -5908,6 +5936,7 @@ REVIEWS = {
 
 # These obligations require distinct evidence in addition to the common reserve.
 RESEARCH_DEPENDENCIES = {
+    "L-63c": {BOUNDED_LADDER},
     CREDITS: set(CREDIT_CHECKS),
     "L-60d": {"L-64", "L-65", "X:thiele_machine_math_spec:spec:fee-bond-budget"},
     "ALG-TREE": {"TREE-CALLS", "MARK-DATA"},

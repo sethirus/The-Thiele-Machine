@@ -2579,3 +2579,12 @@ def test_credits_require_recurrence_and_diagonal(monkeypatch):
     monkeypatch.setattr(gate.subprocess, "check_output", lambda *args, **kwargs: "")
     with pytest.raises(ValueError, match="Unexpected recurrence"):
         proof.replay(gate.ROOT)
+
+
+def test_fixed_ladder_keeps_equality_open():
+    review = gate.REVIEWS["L-63c"]
+    assert review.requires == (gate.BOUNDED_LADDER,)
+    assert "research/frame/Hierarchy.lean" in gate.REVIEWS[gate.BOUNDED_LADDER].files
+    assert "cited; open" in gate.inventory(gate.ROOT)["L-63c"].scope
+    with pytest.raises(ValueError, match="bounded-ladder: missing"):
+        gate.REVIEWS[gate.BOUNDED_LADDER].replay(gate.ROOT, {gate.LADDER_CHECK: {"L-63c"}})

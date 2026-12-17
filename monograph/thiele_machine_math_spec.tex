@@ -2808,6 +2808,34 @@ higher step on the second and then leave it alone. Both copies obey the
 rules. A yes on the common stretch accepts the second copy too.
 \end{proof}
 
+\begin{proposition}[A fixed number of short choices]\label{spec:bounded-ladder}\kind{shown}
+Let $\mathrm P$ be the languages decidable in deterministic polynomial time.
+Starting with a polynomial-time test on a tuple of bit strings, allow $k$
+alternating blocks of polynomially bounded strings. Write $\Sigma_k^p$ for
+an existential first block, $\Pi_k^p$ for a universal first block and
+$\mathrm{PH}=\bigcup_{k\ge0}\Sigma_k^p$. Both level-zero classes are $\mathrm P$.
+Then $\Sigma_1^p=\mathrm{NP}$ by the polynomial certificate definition, and
+\[
+ \mathrm P=\mathrm{NP}\quad\Longleftrightarrow\quad \mathrm P=\mathrm{PH}.
+\]
+If $\mathrm P\ne\mathrm{NP}$, already $\Sigma_1^p$ strictly contains $\mathrm P$.
+\end{proposition}
+\begin{proof}
+A verifier can ignore an empty certificate, giving $\mathrm P\subseteq\mathrm{NP}$.
+Suppose equality holds. Keep the input and earlier choices as a tuple, with
+lengths marked. A polynomial length bound in the original input is polynomially
+bounded in this tuple and can be checked in polynomial time. The same holds for
+a polynomial bound in the tuple length. If the remaining test $V$ is polynomial
+time, the question whether some permitted $w$ passes $V$ belongs to
+$\mathrm{NP}$ and hence to $\mathrm P$. For a universal block ask whether some
+permitted $w$ fails $V$ and reverse the answer. This gives the induction on the
+remaining blocks for either first quantifier. Packing or reading a tuple takes
+polynomial time and each fixed composition of polynomials is polynomial.
+The degree need not be uniform in $k$. The converse and strict inclusion
+follow from $\mathrm P\subseteq\Sigma_1^p=\mathrm{NP}\subseteq\mathrm{PH}$.
+No step decides the equality premise.
+\end{proof}
+
 %=============================================================================
 \section[Five real systems (book chapter 18)]{Five real systems}\label{spec:ch18}
 
