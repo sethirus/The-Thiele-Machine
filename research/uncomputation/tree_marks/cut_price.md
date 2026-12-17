@@ -92,12 +92,49 @@ S−1 places as well. This proves the two alternatives in crossed.
 The unrestricted and split calculations give the same **least positive
 budget** at all 476 stocks tested, heights 2 through 12 and stocks from
 h+2 through min(N,64). The positive qualifier matters when the whole
-tree fits. These tests concern 2N−1 moves only. They leave MARK-BLOCK
-at other speeds and MARK-SPEED's marginal question open.
+tree fits. The [all-height argument](../../../monograph/greedy_cuts.tex) now proves
+this equality at every feasible stock, for heights at least two.
+It leaves MARK-BLOCK at other speeds and MARK-SPEED's marginal question open.
+
+## The first cut at full speed
+
+[Greedy.v](Greedy.v) uses the same layout as CutPrice.v, with no fuel,
+height cap, stock cap or price sentinel. The sorted list has one entry
+per cut. An entry of height j covers 2^j leaves. An ordinary leaf
+contributes one to z and costs nothing. The proof uses three facts.
+
+1. An extra place saves at least as much on a taller cut. See shift,
+   swap and order. These compare the recursively computed prices before
+   using any claim about optimality.
+2. Three adjacent cuts of equal width, or a pair of width w starting
+   with more than 2w places, can be shortened without a higher price.
+   The rest of the list gets the freed place. See shorten.
+3. For each power p, if all widths are smaller than p and their sum
+   plus z is divisible by p, their sum alone is at most p in a sorted
+   list admitting no such replacement. See packed. With fewer than
+   half the leaves uncovered, first forces a half-tree cut.
+
+Theorem bound extracts the list and proves the lower bound. Theorem
+build constructs an attaining list. For height j+1, left_first supplies
+the two pieces, the left at full stock, the right with one place
+occupied. The price includes a paid lift of the left child, so it is
+one when the unforced optimum is zero. Lemma two assembles the pieces.
+The move-to-list argument above is separate from this kernel proof.
+
+[greedy.py](greedy.py) uses these equations to compute a price without
+enumerating cut orders. It also emits numbered toggles with or without
+a forced first cut. At height 133 in 135 places the price is
+376205995001444507797161856067087624787 marks. This evaluates the
+recurrence only. Expanding that play would require 2^135−3 moves.
+[Independent board checks](../../../tests/test_greedy_cuts.py) replay
+both constructions on the 476 earlier cases and around the transition
+to zero marks. They also compare smaller final allowances against the
+unrestricted search.
 
 Run from the repository root
 
 ```sh
 python research/uncomputation/tree_marks/cut_price.py
+python -c 'import scripts.check_closure as g; print(g.replay_mark_split(g.ROOT))'
 python -c 'import scripts.check_closure as g; print(g.replay_mark_growth(g.ROOT))'
 ```

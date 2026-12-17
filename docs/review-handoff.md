@@ -1,8 +1,9 @@
 # Review after the 78-item checkpoint
 
 The starting revision was f60d3aa. Of the 78 reviews then outstanding,
-26 now have registered checks. The strict rate test, spectral formula, polynomial factor and pole rule add four statements with their own replays. The whole-call proof, the split at stock h + 3, the binary chain and the marked clocks add four reviews. The fastest clean bound adds one more. The exact width for two readings adds one review. The timed visit adds one more. The register contains 762 obligations.
-Of these, 710 have checks and 52 remain open. These are review counts.
+26 now have registered checks. The register also tracks 13 additional
+results separately. It contains 764 obligations.
+Of these, 713 have checks and 51 remain open. These are review counts.
 Several reviews can depend on the same result. The current list always
 comes from `make closure-status`. The hard gate remains
 `make closure` and requires every replay.
@@ -24,6 +25,8 @@ comes from `make closure-status`. The hard gate remains
 | turing | Configuration versus observation, stuck states and the scope of the physical hypothesis. |
 | L-91s, L-91t | [Both echo rates](../research/frame/collective_rate.md#from-the-physical-wash-to-both-limits) from the full fixed-port update, including the joint history and the trace distance test. Independent comparison remains under ADVANCE. |
 | Paper, thm:thresholds | [All 18 minimum stocks](../research/uncomputation/tree_clock_tools/checked/Printed.v) on numbered trees through height nine, with both endpoints and lower exclusions. |
+| MARK-WIDE | [All clean budgets](../monograph/mark_savings.tex) when h ≥ 4 and s ≥ 2^(h−1)+1. Coq checks the deficits on arbitrary plays and the savings comparison. The attaining walks have paper proofs and 2,400 replays. |
+| MARK-SPLIT | [Every height at the fastest clean time](../research/uncomputation/tree_marks/cut_price.md#the-first-cut-at-full-speed). Sorting and combining cuts give the same answer as allowing any order. For a positive budget the first cut can be the entire left child. |
 | TREE-PREFIX | [All heights](../monograph/tree_handoff.tex) for the prefix in tree-poly (iii), including the exact spare test. For every numbered clean parent play there is a shorter visit with two fewer places. Every visit gives a clean parent in less than six times its length. Smallest stocks differ by two. |
 | TREE-ACROSS | [Deadline equivalence](../research/uncomputation/tree_clock_tools/checked/Across.v) at stock h + 3 for every h ≥ 7. T21 identifies this as the least stock through 132. TREE-SEVEN already proves 1,534 moves in ten places. |
 | last-penny-reading | [The complete search](../research/uncomputation/tree_marks/census.md) gives no visit at height seven with nine places and one mark. At height six the check separates eight places for the visit from nine for the clean finish. It depends on the formal price theorem and the printed play checks. |
@@ -33,6 +36,7 @@ comes from `make closure-status`. The hard gate remains
 | TWO-READS | [Helper width](../monograph/chain_reads.tex) is exactly k−1 for all Boolean requests with two additive readings and one fixed code. The Lean proof handles nonlinear readings and checks the recursive program with arbitrary borrowed bits. |
 | ALG-CHAIN | [Word and bit programs](../research/uncomputation/algebraic/chains/README.md) include both clocks for odd splits, a symmetry-reduced two-bit search, and one-item gate translations. Eight links in four slots take 25 game moves. The tested translation takes 43, 67 or 91 gates for two, three or four values. |
 | BINARY-CHAIN | [Two borrowed bits](../research/uncomputation/algebraic/chains/README.md#two-borrowed-bits-and-subexponential-time) suffice for every binary chain in subexponential time, even with single-entry reads. The program and proof both count the target among the two bits. |
+| ALG-TREE | [Partial child calls](../research/uncomputation/algebraic/README.md#what-if-a-child-leaves-work-behind) disprove optimality of the earlier three-bit schedule at every height from two on. Lean checks the programs and growth bound. The exact height-two minimum remains between 24 and 32. The review replays both comparison tables. |
 | TREE-CALLS | Exact minimum with whole child calls, a separate lower bound with interleaving, and restoration on arbitrary starting triples. [Proof and scope](../research/uncomputation/algebraic/README.md#how-much-can-a-different-schedule-save). |
 | TOUR | [Wire translation](../research/uncomputation/algebraic/chains/logspace.md#which-wires-does-the-program-actually-use), whole-table reads, address guards, signed carries and restoration. The Python and Coq lists match on three sizes. |
 | BRANCH | All small branching searches, two printed schedules, larger witnessed savings, child swaps and the pinned adder comparison. |
@@ -42,7 +46,27 @@ The thresholds label belongs to the room and erasure paper. The named
 register still specifies the complete burden for each item. An open
 proof may already have partial constructions or supporting calculations.
 
-## Open proof checks (24)
+The two primary-source comparisons for DESK-GROWTH and DESK-RESERVE
+are still open. At 4ffdbf5 the public arXiv PDF endpoints for math/0606047,
+0801.3306, 1502.04645, 1412.0340, 1512.06801 and 1507.00485 returned
+HTTP 403, including the retry outside the sandbox. University pages at
+Cornell, Chalmers, UPC and Toronto also failed. The identifiers are
+search leads. Verify the actual texts, theorem assumptions, integer
+normalizations and relevance before making any priority claim.
+
+On December 17 the proxy refused the cited texts for L-22 with
+HTTP 403 even after retrying outside the sandbox. The specific
+[1694 Act](https://www.british-history.ac.uk/statutes-realm/vol6/pp495-502)
+checks are clauses I, VII and IX, including exceptions to exclusion
+from evidence. Compare the reproduced California text with
+[section 27320](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=27320.)
+for the time of reception and
+[section 27361](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=27361.)
+for the first page, later pages and exemptions. Neither the two
+official links nor the two California Public Law copies returned text.
+The earlier bibliography records the author's reading.
+
+## Open proof checks (23)
 
 | IDs | What prevents acceptance |
 |---|---|
@@ -50,16 +74,15 @@ proof may already have partial constructions or supporting calculations.
 | DESK-RESERVE | Claim 92i already checks the family and both optima. Compare prior bounds on integer stationary vectors and the fractional maximum with the start constraints imposed. |
 | RESERVOIR-READ | Complete both ceilings, including the cancellation correction, zero exponent, mixed inputs and age sum. Match the 64-wire example and the independent comparison. |
 | BREAKTHROUGH | Demonstrate the required use of SYNTHESIS and a strict matched advance with independent support under ADVANCE. |
-| T35-DIST | Complete the lower certificates for height-six first visits with 11 and 12 slots. The clean times 783 and 723 and visit witnesses 369 and 344 answer different questions. Coq checks the split and both final comparisons. [VisitBranch](../research/uncomputation/tree_clock_tools/checked/VisitBranch.v) isolates the remaining three premises. Certify graph validity, local drawer coverage and the price bounds on branch walks including the sparse improvements. The C++ replay covers these inputs separately. |
+| T35-DIST | Complete the lower certificates for height-six first visits with 11 and 12 slots. The clean times 783 and 723 and visit witnesses 369 and 344 answer different questions. Coq checks the split and both final comparisons. [VisitBranch](../research/uncomputation/tree_clock_tools/checked/VisitBranch.v) isolates the remaining three premises. [CheckedPrices](../research/uncomputation/tree_clock_tools/checked/CheckedPrices.v) reduces all listed branch prices to local potential tests, including walks that return to empty. Certify graph validity, local drawer coverage and the numerical inequalities including the sparse improvements. The C++ replay covers these inputs separately. |
 | T35-ROOM | [Converse.decides_both](../research/uncomputation/tree_clock_tools/checked/Converse.v) checks the recursion for both endpoints at every positive height. The two largest threshold rows now have kernel checks. Finish the split through 133 and the clean formula through seven. At 133 the other branch can hold two pennies. [Exchange.jump](../research/uncomputation/tree-clock.md#a-visit-that-cannot-leave-a-spare) reduces this to comparing the savings from 136 to 137 at every smaller height with that at 132. The comparison at 133 concerns 134. |
 | L-T35, tree-floors | Use the checked thresholds and the height-seven time together with the outstanding split and clean comparisons in each source. |
-| TREE-SLOT | The [finite searches](../research/uncomputation/tree_clock_tools/slot_bound.md) match the height-six witnesses at stocks 13 through 16. [The visit threshold](../research/uncomputation/tree_clock_tools/slot_bound.md#one-peak-is-enough) gives at least 477 at stock 17 and an exact 473 at stock 18, settling CV at 17. The two [17-place searches](../research/uncomputation/tree_clock_tools/slot_bound.md#the-clock-at-seventeen) and the five-loan schedule leave 479, 481 or 483. Certify the finite numerical floors and resolve the remaining CM and CV inequalities. |
+| TREE-SLOT | The [finite searches](../research/uncomputation/tree_clock_tools/slot_bound.md) match the height-six witnesses at stocks 13 through 16. [The visit threshold](../research/uncomputation/tree_clock_tools/slot_bound.md#one-peak-is-enough) gives at least 477 at stock 17 and an exact 473 at stock 18, settling CV at 17. The [third search at 17](../research/uncomputation/tree_clock_tools/slot_bound.md#the-clock-at-seventeen) reaches 483, matching the five-loan schedule. This gives successive savings of 46, 28, 10 and 4. Certify the finite numerical floors and resolve the remaining CM and CV inequalities. |
 | TREE-REACH | Prove or refute the all-height split at the jumps starting with 133 and g(5). |
 | TREE-CLEAN | Establish the optimum in minimum space, the two-switch alternatives on exceptional boards and the resulting exponent. |
-| MARK-BLOCK | [The visit criterion and three failures](../research/uncomputation/tree_marks/turns.md) are checked. Settle the clean decomposition across all budgets. |
-| MARK-SPEED | The two exact stock predictions fail and the order of growth is proved. Prove or refute diminishing marginal time savings for both goals. |
+| MARK-BLOCK | [The visit criterion and three failures](../research/uncomputation/tree_marks/turns.md) are checked. MARK-SPLIT proves the clean decomposition at 2N−1 moves. MARK-WIDE covers all budgets with s ≥ 2^(h−1)+1 and h ≥ 4. Settle the remaining cases requiring repeated placements. |
+| MARK-SPEED | The two exact stock predictions fail and the order of growth is proved. Prove or refute diminishing marginal time savings on the remaining clean stocks and on visits. |
 | MIX | The bounded reach and distance replays leave the zero-erasure asymptotic clean clock unresolved. |
-| ALG-TREE | Prove optimality or tighten the advertised three-bit schedules under the identical algebraic instruction set, including borrowed contents. Whole calls are settled. [Three borrowed bits with Boolean updates](../research/uncomputation/algebraic/three_reads.md) now need at least 24 moves at height two. The upper bound is 36. |
 | HEAT | The conditional results and dome replay do not verify each experimental premise. Reconcile L-73g at original precision, including work versus heat and feedback. |
 | wide-room | Validate the unrestricted persistent-space citation for both the tree and triangle at all heights. TREE-PREFIX supplies the conversion to visit space. |
 | tree-poly, tree-poly-reading | Check that least-space identification and the source's exact question, including the year and model. TREE-PREFIX checks the timed prefix and spare. |

@@ -1,0 +1,95 @@
+\paragraph{What is the next mark worth?}
+At height six try 33 pennies. The fastest clean times with zero,
+one, two, three and four marks are 441, 377, 317, 257 and 253 moves.
+The second mark saves 60 moves. So does the third. Here is an entire
+range where a later mark never saves more than the preceding one.
+
+Take $h\ge4$, write $b=2^{h-1}$ and $N=4b-1$, and give the player
+$s\ge b+1$ pennies. We count repeated placements $X$. Every repeat
+adds two moves to $2N-1$. Write $[u]_+=\max(0,u)$. The least $X$
+with at most $e$ marks is
+\[
+\begin{array}{c|l}
+e & X_e\\ \hline
+0 & [4b-1-s]_+ \\
+1 & \max(0,4b-2s,2b+1-s) \\
+2 & [2b-1-s]_+ + [b+3-s]_+ \\
+3 & [b+3-s]_+ \\
+4\text{ or more} & 0.
+\end{array}
+\]
+Thus $2X_{e+1}\le X_e+X_{e+2}$, by substitution, breaking at
+$b+3,2b-1,2b+1,4b-1$. The following proof matters because the
+cheapest plays are allowed to mix the branches.
+
+\paragraph{What must be missing?}
+Circle every site with a paid lift. At the root and at each circled
+site start a group. Follow both branches down to the next circles,
+including them, or to the leaves. At the placement of a group's
+starting site every missing member has to be placed at least twice.
+Its parent needed it. If that parent is present and uncircled it
+will need it again to come off. If the parent is itself missing,
+use the two placements of the parent on opposite sides of this
+instant. The induction starts with both children present. Count
+only members below the start of each group. These sets are disjoint,
+so we can add all the shortages above $s$.
+
+Without a circle the whole tree counts. With one circle below the
+root the two sizes sum to $4b$, and the top size is at least $2b+1$.
+A circle at the top itself cannot help. For two circles, if either
+half has none, the top size is at least $2b+1$. Its shortage covers
+the stated sum since $s\ge b+1$. Otherwise each half has one. A
+circle at a child starts a group of size $2b-1$. A circle farther
+down leaves at least $b+1$ sites of that half in the top group.
+If both circles are at children use $2b-1\ge b+3$. If only one is,
+the top has at least $b+3$ sites. If neither is, it has at least
+$2b+3$. With three circles some half still has at most one, so
+some group still has at least $b+3$ sites. This proves the floors.
+
+\paragraph{The plays.}
+First make an unpaid visit placing each site once. In a tree of
+height $h\ge5$, fill each of the eight trees three levels down in
+turn. Place children before parents, then leave just that little
+root by lifting its descendants from the top down. This needs at
+most $b/2-1+7$ places. Put down the seven remaining sites. The
+finish holds 15. Both numbers fit in $b$ places. To finish instead
+with any larger number up to $N$, omit the last lifts one by one.
+After the last lift there are only placements, so the new peak is
+at most the larger of the old peak and the new finish.
+
+At height four use the eight-place visit, and for the smaller pieces
+use six places at height three and five at height two. To check the
+short starts directly, number the top 1 and the children of $i$ by
+$2i,2i+1$. Toggle these sites from left to right, then place 1.
+\begin{quote}\small
+Two. $4,\allowbreak 5,\allowbreak 2,\allowbreak 4,\allowbreak 5,\allowbreak 6,\allowbreak 7,\allowbreak 3$.\\
+Three. $12,\allowbreak 13,\allowbreak 6,\allowbreak 12,\allowbreak 13,\allowbreak 14,\allowbreak 15,\allowbreak 7,\allowbreak 3,\allowbreak 7,\allowbreak 14,\allowbreak 15,\allowbreak 8,\allowbreak 9,\allowbreak 4,\allowbreak 8,$
+$9,\allowbreak 10,\allowbreak 11,\allowbreak 5,\allowbreak 10,\allowbreak 11,\allowbreak 2$.\\
+Four. $24,\allowbreak 25,\allowbreak 12,\allowbreak 26,\allowbreak 27,\allowbreak 13,\allowbreak 6,\allowbreak 12,\allowbreak 24,\allowbreak 25,\allowbreak 13,\allowbreak 26,\allowbreak 27,$
+$16,\allowbreak 17,\allowbreak 8,\allowbreak 18,\allowbreak 19,\allowbreak 9,\allowbreak 4,\allowbreak 8,\allowbreak 16,\allowbreak 17,\allowbreak 9,\allowbreak 18,\allowbreak 19,\allowbreak 20,\allowbreak 21,\allowbreak 10,$
+$20,\allowbreak 21,\allowbreak 22,\allowbreak 23,\allowbreak 11,\allowbreak 5,\allowbreak 2,\allowbreak 5,\allowbreak 11,\allowbreak 22,\allowbreak 23,\allowbreak 28,\allowbreak 29,\allowbreak 14,\allowbreak 28,$
+$29,\allowbreak 30,\allowbreak 31,\allowbreak 15,\allowbreak 30,\allowbreak 31,\allowbreak 7,\allowbreak 3,\allowbreak 7$.
+\end{quote}
+On the whole tree fill to $\min(s,N)$ and reverse all but the last
+placement. Before that placement the peak was at most $s-1$, even
+after omitting lifts. The return fits and repeats just the missing
+sites. This gives row zero.
+
+For one mark clean the left half this same way in $s$ places. Visit
+the right to a finish of $\min(2b-1,s-2)$. Place the top, pay to
+lift the left root and reverse the right visit. The repeats number
+$[2b-1-s]_++[2b+1-s]_+$.
+
+For two marks keep the same left job. Clean the left quarter of
+the right half without repeats, using $b-1$ places. Visit the last
+quarter to $\min(b-1,s-4)$ sites. Place the right root and the top.
+Pay to lift the left root, lift the right root free, reverse the
+last visit and pay to lift the waiting quarter root. This gives row
+two. For three marks spend the extra mark inside the left job, so
+it needs no repeats. Indeed each quarter fits whole beside the
+other's root and their parent since $s\ge b+1$. For four marks
+clean the last quarter too, using $b-1\le s-2$ places, and pay
+for its root lift instead of reversing a visit. The right root
+still lifts free. Every positive budget here permits the split
+with a clean left child first. The argument for these times stops
+at the stated stock limit.

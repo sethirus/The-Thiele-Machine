@@ -24,23 +24,23 @@ The budget B counts register bits. The program counter is counted separately.
 
 ## Results
 
-Operations, with erasures in brackets. Every algebraic and hybrid program makes no erasures.
+Operations, with erasures in brackets. Every algebraic and hybrid program makes no erasures. The short calls column uses three borrowed bits. The hybrid column gives a particular schedule at each listed budget. It may be slower than a schedule that fits a smaller budget.
 
-| h | B | pebbling, fastest | pebbling, fewest erasures | reversible pebbling | Ben-Or–Cleve | Cook–Mertz | hybrid |
-|---|---|---|---|---|---|---|---|
-| 2 | 3 | impossible | impossible | impossible | **36** | doesn't fit | – |
-| 2 | 4 | 13 (2) | 15 (1) | impossible | 36 | doesn't fit | – |
-| 2 | 5 | 13 (1) | 17 (0) | 17 | 36 | doesn't fit | – |
-| 3 | 3–4 | impossible | impossible | impossible | **148** | doesn't fit | – |
-| 3 | 5 | 29 (4) | 41 (1) | impossible | 148 | doesn't fit | – |
-| 3 | 6 | 29 (4) | 53 (0) | 53 | 148 | 345 | 132 |
-| 4 | 3–5 | impossible | impossible | impossible | **596** | doesn't fit | – |
-| 4 | 6 | 61 (10) | 115 (1) | impossible | 596 | 2,073 | **532** |
-| 4 | 7 | 61 (7) | 155 (0) | 155 | 596 | 2,073 | 356 |
-| 5 | 3–5 | impossible | impossible | impossible | **2,388** | doesn't fit | – |
-| 5 | 6 | impossible | impossible | impossible | 2,388 | 12,441 | **2,132** |
-| 5 | 7 | 125 (18) | 271 (3) | impossible | 2,388 | 12,441 | **1,428** |
-| 5 | 8 | 125 (14) | 429 (0) | 429 | 2,388 | 12,441 | 964 |
+| h | B | pebbling, fastest | pebbling, fewest erasures | reversible pebbling | Ben-Or–Cleve | Short calls | Cook–Mertz | hybrid |
+|---|---|---|---|---|---|---|---|---|
+| 2 | 3 | impossible | impossible | impossible | 36 | 32 | doesn't fit | – |
+| 2 | 4 | 13 (2) | 15 (1) | impossible | 36 | 32 | doesn't fit | – |
+| 2 | 5 | 13 (1) | 17 (0) | 17 | 36 | 32 | doesn't fit | – |
+| 3 | 3–4 | impossible | impossible | impossible | 148 | 108 | doesn't fit | – |
+| 3 | 5 | 29 (4) | 41 (1) | impossible | 148 | 108 | doesn't fit | – |
+| 3 | 6 | 29 (4) | 53 (0) | 53 | 148 | 108 | 345 | 132 |
+| 4 | 3–5 | impossible | impossible | impossible | 596 | 356 | doesn't fit | – |
+| 4 | 6 | 61 (10) | 115 (1) | impossible | 596 | 356 | 2,073 | 532 |
+| 4 | 7 | 61 (7) | 155 (0) | 155 | 596 | 356 | 2,073 | 356 |
+| 5 | 3–5 | impossible | impossible | impossible | 2,388 | 1,156 | doesn't fit | – |
+| 5 | 6 | impossible | impossible | impossible | 2,388 | 1,156 | 12,441 | 2,132 |
+| 5 | 7 | 125 (18) | 271 (3) | impossible | 2,388 | 1,156 | 12,441 | 1,428 |
+| 5 | 8 | 125 (14) | 429 (0) | 429 | 2,388 | 1,156 | 12,441 | 964 |
 
 The least room for pebbling with free erasures is h + 2. The least room for reversible pebbling is the least clean room of the tree clocks, 5, 6, 7 and 8 for h = 2 to 5. The full trade-off at the least rooms, as erasures:operations:
 
@@ -49,11 +49,11 @@ The least room for pebbling with free erasures is h + 2. The least room for reve
 
 ## What this shows
 
-1. **Below every pebbling room, algebra computes with no erasures.** Ben-Or and Cleve uses three bits at every height. No penny play works there with any number of marks. The exhaustive search confirms this up to height five with up to 40 marks.
+1. **Below every pebbling room, algebra computes with no erasures.** Ben-Or and Cleve uses three bits at every height. No penny play works there with any number of marks. For heights two through five the reach search at h + 1 places also fails with 7, 15, 31 and 40 marks respectively.
 2. **Between h + 2 and the least reversible room, algebra beats pebbling on erasures at any running time.** At (h, B) = (2, 4), (3, 5), (4, 6) and (5, 7) every penny play needs at least 1, 1, 1 and 3 erasures, however long it runs, and the algebraic programs need none. That lower bound comes from the exhaustive search, so it is a machine proof within this model. The price is time: 1,428 operations at height five and seven bits, against 271 for the three-erasure play and 125 for the fastest.
-3. **Where reversible pebbling fits, it wins on time.** At height five and eight bits it takes 429 operations with no erasures, against 964 for the hybrid and 2,388 for Ben-Or and Cleve. The ratio of Ben-Or and Cleve to reversible pebbling at least room grows: 2.1, 2.8, 3.8, 5.6.
+3. **Where reversible pebbling fits, it wins on time.** At height five and eight bits it takes 429 operations with no erasures, against 964 for the hybrid, 1,156 with short calls and 2,388 for Ben-Or and Cleve. The ratio of Ben-Or and Cleve to reversible pebbling at least room grows: 2.1, 2.8, 3.8, 5.6.
 
-So the answer, for these trees, is yes. Algebra escapes the pebble law on erasure. With N nodes it needs constant room and about N² operations with no erasures at all, where pennies need room growing with the height or else pay marks. For tree evaluation, then, forgetting can be made free at polynomial cost in time. The toll is the whole cost there.
+Three borrowed bits suffice even when a pebble play would need more blank bits and paid erasures. For h at least two this comparison concerns the outputs, space and allowed instructions. The programs can use a table on arguments that are still mixed with the borrowed data. A pebble can use the table only on the actual child values. The instruction stream and program counter remain separate from the three data bits.
 
 ## How much can a different schedule save?
 
@@ -86,9 +86,30 @@ shows why the lower bound needs the guarantee on all starts.
 
 [A stronger counting bound](three_reads.md) applies to the three borrowed bits with Boolean target updates. Even with interleaving, a tree with n vertices needs at least 4n − 4 operations. The whole-call upper bounds above still apply.
 
-## What this doesn't settle
+## What if a child leaves work behind?
 
-- For heights two and up it remains open here whether three bits and arbitrary interleaving can beat the whole-call schedule. The Cook–Mertz and hybrid counts are also upper bounds.
+The answer to the whole-call question changes at every height from two on. In a short call we add the result to the first bit, preserve the second, and add the right child's value to the third. At height zero just add the leaf. At a fork the four table reads are the same as before. Use the following calls after them. The words in parentheses name wires in order. No move is spent exchanging wires.
+
+| After read | Full program | Short program |
+|---|---|---|
+| 1 | short left (x,y,t) | short left (x,y,t) |
+| 2 | short right (y,x,t) | full right (y,x,t) |
+| 3 | short left (x,y,t) | short left (x,y,t) |
+| 4 | short right (y,x,t) | stop |
+
+The extra toggles land on t, which no table read uses as an argument. Each pair cancels because its extra is a function only of the input. Thus the parent sees both intended arguments at every read. The single full right call in the short program keeps the target free of an unmatched toggle. This proves both promises recursively for every table and every initial triple. [Carry.lean](Carry.lean) checks the code, the register contents, the count and the growth bound. [carry.py](carry.py) emits the updates in the same format as the earlier schedules.
+
+Write C and P for the two lengths. Starting with (1,1), the next pair is (4+4P,4+2P+C). The full lengths satisfy C(h+2) = 2C(h+1) + 4C(h) + 12. Set z = 1+√5. Both 5C(h)+12 and z^h satisfy the homogeneous recurrence with coefficients 2 and 4. Comparison at zero and one bounds 5C(h)+12 between 13 and 18 times z^h at every height. This improves the exponential base of the displayed construction from 4 to 1+√5. It establishes no priority or unrestricted minimum. For example the minimum at height two is between 24 and 32.
+
+## Checking the other schedules
+
+[Four.lean](Four.lean) verifies the fork calculation in the field with four elements. Let w² = w+1. In the version using explicit scaling, a child value l takes a borrowed bit pair x to w x + w² l. After three rounds the pair returns to x. In the version without scaling, add the child with coefficients w, 1, w² in that order and multiply the argument inside the table read by w, w², 1 respectively. This gives precisely the same three arguments. Their sum is l, and the sum of the three products for the two children is lr. The constant term occurs three times, which is once in this field. Consequently every table a+bx+cy+dxy adds the desired scaled answer for any starting contents. Induction from the direct leaf addition now gives the result. The six recursive calls incur 15 or 3 further operations per fork. The lengths at height h are 4·6^h−3 and (8·6^h−3)/5.
+
+In a pebble schedule give each occupied site its own bit, initialized to zero before placement. A legal placement adds its actual value. On a free lift the same calculation cancels it. A paid lift sets the bit to zero once. These three cases preserve the stated invariant after each move. The hybrid uses an unmarked visit of length r in W blank bits at a cut, toggles a borrowed output from the root and reverses the visit. That gives the full-call guarantee in 2r+1 operations. Every level above the cut replaces a length t by 4t+4. The W blank bits are reusable at every call. All comparison counts include the terminal program counter position when quoting counter widths.
+
+## What remains open
+
+- The unrestricted three-bit minimum above height one remains open here. The Cook–Mertz and hybrid counts are also upper bounds.
 - Trees are formulas. Ben-Or and Cleve's time grows as 4 to the depth, so evaluated directly a deep computation costs exponential time. [Chains](chains/README.md) show how far that goes: with a fixed number of values a chain of any length is still shallow once rewritten as a composition, and algebra beats the chain law there too, at a time exponent that grows with the width of a value. Whether every computation can forget nothing with almost linear time and space at once is still Buhrman, Tromp and Vitányi's open problem.
 - The control is counted, not charged. Ben-Or and Cleve's program counter takes 6, 8, 10 and 12 bits for h = 2 to 5. The natural recursive control resets a phase counter on entering each child, 340 times at height five. Every one of those resets overwrites the same finished value, so it erases no information, as `control.py` checks. Counters that wrap round avoid even the assignments. Registers plus program counter at height five come to 15 bits for Ben-Or and Cleve, 17 for reversible pebbling and 14 to 16 for pebbling with marks.
 

@@ -170,3 +170,56 @@ Example visit_through_six :
   (true,100,6);(true,599,1);(true,1199,3)].
 Proof. vm_compute. reflexivity. Qed.
 Print Assumptions visit_through_six.
+
+(* Charge root instructions on a separate certification meter. A
+   successful visit sets a permanent bit, even if the root later lifts.
+   This meter is neither elapsed moves nor the game's paid erasures. *)
+Require Import UniversalCertificationCost.
+Module VisitMeter.
+Definition state := (option (board*nat) * bool)%type.
+Definition step h s (a:state) (v:positive) : state :=
+ let after := match fst a with
+              | None => None
+              | Some (f,b) => play h s f b [v]
+              end in
+ (after, snd a || match after with
+                   | None => false
+                   | Some _ => Pos.eqb v 1%positive
+                   end).
+Definition price (v:positive) := if Pos.eqb v 1%positive then 1 else 0.
+Lemma toll h s (a:state) v : snd a=false -> snd (step h s a v)=true -> price v>=1.
+Proof.
+ unfold step,price. cbn [snd]. intros E. rewrite E. destruct (Pos.eqb v 1%positive);
+ [lia|destruct (fst a) as [[f b]|];[destruct (play h s f b [v])|];discriminate].
+Qed.
+Definition meter h s := mk_cert_system state positive (step h s) price snd (toll h s).
+
+Lemma follows h s w f b flag g c :
+ play h s f b w=Some (g,c) -> (f 1%positive=true -> flag=true) ->
+ exists seen,cs_run (meter h s) w (Some (f,b),flag)=(Some (g,c),seen) /\
+   (g 1%positive=true -> seen=true) /\ (flag=true -> seen=true).
+Proof.
+ induction w as [|v w IH] in f,b,flag|-*;cbn [play];intros P R.
+ - inversion P;subst. exists flag;auto.
+ - destruct (ready h f v && (f v || (b <? s))) eqn:E;[|discriminate].
+   change (exists seen:bool,cs_run (meter h s) w (step h s (Some (f,b),flag) v)=(Some (g,c),seen) /\ (g 1%positive=true -> seen=true) /\ (flag=true -> seen=true)).
+   unfold step;cbn [fst snd play];rewrite E.
+   assert (Y:flip f v 1%positive=true -> flag || Pos.eqb v 1%positive=true).
+   { destruct (Pos.eq_dec 1%positive v) as [<-|N].
+     - destruct flag;reflexivity.
+     - rewrite flip_off by exact N. intros A;rewrite (R A);reflexivity. }
+   destruct (IH _ _ _ P Y) as (seen&G&K&L).
+   exists seen;repeat split;auto. intros U;apply L;rewrite U;reflexivity.
+Qed.
+
+Theorem visit_cost h :
+ let m:=meter h (VisitPrefix.stock h) in
+ cs_total_cost m (VisitPrefix.visit h)>=1.
+Proof.
+ intro m. destruct (VisitPrefix.visit_room_and_time h) as (g&b&P&R&_).
+ destruct (follows _ _ _ _ _ false _ _ P ltac:(discriminate)) as (v&E&T&_).
+ apply (universal_nfi_any_substrate m _ (Some (empty,0),false));[reflexivity|].
+ unfold m;rewrite E;exact (T R).
+Qed.
+End VisitMeter.
+Print Assumptions VisitMeter.visit_cost.

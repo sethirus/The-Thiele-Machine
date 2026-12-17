@@ -1,4 +1,4 @@
-# Pennies thirteen through sixteen at height six
+# Pennies thirteen through seventeen at height six
 
 With no marks, the job is to go from an empty 127-place binary tree
 to the root alone. The earlier 685-move solution leaves two pennies on
@@ -354,18 +354,45 @@ in the original list. The two middle loans overlap. The copy now fits
 in sixteen places, and both copies leave the very same sixteen sites
 occupied. So 238 + 1 + 244 moves suffice.
 
-From the repository root the command below rebuilds the two relaxations
+From the repository root the command below rebuilds all three relaxations
 and checks their complete outputs, including the audit in both directions.
 
 ```sh
 python research/uncomputation/tree_clock_tools/check_seventeen.py
 ```
 
-Both start with 106,952,355 height-five cells. Eight peaks give
+All start with 106,952,355 height-five cells. Eight peaks give
 508,343 cards, 6,674,838 exits and 191,935,069 offers. Nine peaks and
 the extra four distance columns give 1,037,421 cards, 13,981,722 exits
-and 249,093,264 offers. Both give the same row for smaller final loads
+and 249,093,264 offers. The first two give the same row for smaller final loads
 one through eight, respectively 659, 597, 541, 491, 479, 479, 479, 479.
 This is a finite lower search outside Coq. The interval left by these
 two runs is 479 through 483 in steps of two. The comparison at stock
 17 proved above uses only the weaker 477 bound from the visit threshold.
+
+The third search keeps the nine peaks and asks for 67 further distances.
+Run the compiled search with `6 17 9 --audit-chained`. Allow roughly
+25 GiB for this larger table. Each extra column starts from a previously
+computed column. For example, start with the distance using fifteen
+places. At load at most two, let the available stock fall to twelve.
+From that new column permit a drop to eleven at load at most four,
+then to ten at load at most five. The starting prices for each stage
+are the preceding distances at every qualifying board, without
+rounding. The first ordinary distance is stored one above zero, so
+zero can continue to mean unreachable.
+
+I chose those comparisons by following changes of stock on cheap
+profiles of the previous relaxation. This choice affects the ability
+to tell two boards apart. It places no condition on any walk. The
+complete graph is built again with the longer keys. Every edge still
+projects to an edge or stays in the same class. The extra columns
+cannot exclude a play on the grounds that it followed some other
+pattern of allowances.
+
+This gives 2,129,295 cards, 27,431,962 directed exits and 298,380,660
+offers. The smaller final loads one through eight cost at least
+659, 597, 541, 491, 483, 483, 483 and 483. Thus the finite calculation
+meets the 483-move play. The savings at stocks 16 through 19 in
+succession are 46, 28, 10 and 4 moves. The new lower comparison
+depends on the numerical search. Coq checks the attaining play and
+the comparison at 17 that uses only the weaker lower bound above.

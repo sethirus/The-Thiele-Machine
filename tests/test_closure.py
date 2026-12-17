@@ -2479,3 +2479,48 @@ def test_visit_conversion_cannot_certify_unrestricted_minima(label):
                       requires=("TREE-PREFIX",))
     with pytest.raises(ValueError, match="distinct supporting evidence"):
         gate.validate(gate.ROOT, items, {"TREE-PREFIX": visit, key: attempt})
+
+
+@pytest.mark.parametrize("key", ["MARK-SPLIT", "MARK-WIDE"])
+def test_marked_clocks_cover_both_editions_and_board_replay(key):
+    from research.uncomputation.tree_marks.three import SMALL, schedule
+
+    split = gate.REVIEWS["MARK-SPLIT"]
+    wide = gate.REVIEWS["MARK-WIDE"]
+    assert "MARK-SPLIT" in wide.requires and "MARK-GROWTH" in split.requires
+    for main in ["MARK-BLOCK", "MARK-SPEED"]:
+        assert "MARK-WIDE" in gate.RESEARCH_DEPENDENCIES[main]
+    for proof, review in [("Greedy", split), ("Three", wide)]:
+        assert gate.MARKS + proof + ".v" in review.files
+        assert gate.MARKS + proof.lower() + ".py" in review.files
+    if key == "MARK-WIDE":
+        text = (gate.ROOT / "monograph/mark_savings.tex").read_text()
+        short = text.split("Toggle these sites")[1].split(r"\end{quote}")[0]
+        for name, h in [("Two", 2), ("Three", 3), ("Four", 4)]:
+            row = short.split(name + ".")[1].split(".")[0]
+            assert list(map(int, re.findall(r"\d+", row))) == SMALL[h]
+        lengths = [len(schedule(6, 33, i)) for i in range(5)]
+        assert lengths == [441, 377, 317, 257, 253]
+        assert "441, 377, 317, 257 and 253" in text
+    else:
+        assert "tests/test_greedy_cuts.py" in split.files
+        assert "tests/test_mark_savings.py" in wide.files
+
+
+def test_algebraic_tree_needs_the_growth_proof_and_all_comparisons(tmp_path, monkeypatch):
+    proof = gate.REVIEWS["ALG-TREE"]
+    assert {"TREE-CALLS", "MARK-DATA"} <= set(proof.requires)
+    assert set(proof.requires) <= gate.RESEARCH_DEPENDENCIES["ALG-TREE"]
+    assert len([p for p in proof.files if "/out/play_" in p]) == 18
+    for file in ("Four.lean", "Carry.lean", "carry.py", "results.csv", "results_hybrid.csv"):
+        assert "research/uncomputation/algebraic/" + file in proof.files
+    (tmp_path / gate.BOOK).parent.mkdir()
+    for edition in (gate.BOOK, gate.SPEC):
+        (tmp_path / edition).write_text(r"\input{tree_calls.tex}")
+
+    def truncated(*args, **kwargs):
+        return "".join(f"'Carry.{name}' depends on axioms: [propext, Quot.sound]\n"
+                       for name in ("correct", "count", "recurrence", "beats"))
+    monkeypatch.setattr(gate.subprocess, "check_output", truncated)
+    with pytest.raises(ValueError, match="unexpected Carry"):
+        proof.replay(tmp_path)

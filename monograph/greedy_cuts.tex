@@ -1,0 +1,109 @@
+\paragraph{Can we always build half the tree first?}
+Look again at that search. It lets us start with any little tree
+that fits. At the fastest clean time, $2N-1$ moves, we can settle the
+first choice once and for all. At height $h\ge2$, in any stock
+$S\ge h+2$, if we need a mark we can spend one on the left child
+itself. Finish that entire half cleanly first. Leave its root down,
+work on the right, place the top and pay to lift the left root.
+The right can finish clearing with the places it had before the turn.
+This costs the fewest possible marks even against a player free to
+interleave both halves. If the whole tree fits, we need no marks.
+Insisting on the same split then costs exactly one.
+
+\paragraph{The count.}
+Let $L(s)=\lfloor(s+1)/2\rfloor$. It counts how many leaves a full
+binary tree can have in $s$ places. Count a cut root as one leaf in
+the group above it. Write $E_j(s,r)$ for the following calculation on
+a height $j$ tree with $s$ places to build in and room for $r$ leaves
+in the final group. Use $2\le r\le L(s)$ and $s\ge j+2$.
+Put $F_j(s)=1+E_j(s,L(s))$ for the price of a cut, including its lift.
+For $j\ge1$ put
+\[
+ Q_j(s,1)=F_j(s),\qquad
+ Q_j(s,r)=\min\{F_j(s), E_j(s,r)\}\quad(r\ge2).
+\]
+For $j\ge1$ calculate
+\[
+ E_j(s,r)=
+ \begin{cases}
+  0 & 2^j\le r,\\
+  F_{j-1}(s)+Q_{j-1}(s-1,r-1) & 2^j>r .
+ \end{cases}
+\]
+Height one always takes the first line. The second line cuts the
+left child. On the right we can cut again or keep the last group
+ready to lift for free. One leaf left forces the cut. Every choice
+fits by the preceding construction. The first child keeps one place
+while we build the second, and the final group leaves room for both
+child roots and their parent. When the whole tree fits the left child
+costs one and all of the right fits beside it and the top.
+
+\paragraph{Why the largest cut can go first.}
+We must show that no other list beats this calculation.
+Increasing either allowance never raises the calculated price. This
+follows up the recursion since every previous option still fits.
+For a cut of height $i\ge1$ the following two comparisons do the work:
+\[
+ \begin{aligned}
+ F_{i+1}(s)&\ge F_i(s)+F_i(s-1)
+       &&\text{if the parent tree does not fit whole},\\
+ F_{i+1}(s)&\le F_i(s)+F_i(s-2)
+       &&\text{if the last cut fits in }s-2.
+ \end{aligned}
+\]
+In the first line an uncut right group can save at most its own
+lift, since its final allowance is at most $L(s-1)$. That saving
+is covered by the parent's lift. In the second line let the right
+use only $s-2$ places. Its last group fits since $L(s-2)=L(s)-1$.
+We save its lift and pay the parent's. If the parent fits whole
+the second inequality is immediate.
+
+Apply the second line at $s+1$ and subtract it from the first at $s$.
+The saving from one extra place is at least as large for height
+$i+1$ as for height $i$. If the parent fits whole already, both
+savings are zero. By repeating the comparison, any two adjacent cuts
+out of size order may trade places without raising the price.
+The smaller one fits where the larger one was. Sort the list.
+
+Among the cheapest sorted lists for a given allowance take a shortest
+one. If three consecutive cuts have the same width $w=2^i$, replace
+the first two by their parent and move the third one place earlier.
+The second comparison pays for this, since the third cut had to fit
+in $s-2$ places. Later cuts have more room. Two equal cuts can also
+combine whenever $s>2w$, since a whole child of $2w-1$ sites fits
+beside its sibling's root and the parent. The parent cut then costs
+at most two. Sort again after a replacement. These arguments apply
+whenever the combined cut lies strictly below the top.
+
+\paragraph{Why a half must occur.}
+Let $z$ count ordinary leaves outside the cuts. If $z\ge2^{h-1}$
+and we need a cut, we have room for one cut of half the tree
+and all the leaves of the other half. The first half fits whole in
+the initial stock. One mark suffices, and every nonempty list pays
+at least one.
+
+Suppose instead that $z<2^{h-1}$ and no cut is as big as half.
+The replacements above are all allowed. Thus there are no triples.
+At a repeated width $w$ the stock at that point is at most $2w$,
+so $z<w$. Indeed, if $a$ cuts have gone before, the final group
+has at least $a+2+z$ leaves in the original $s+a$ places.
+
+Here is the counting trick. For a power of two $p$, suppose all
+remaining widths are smaller than $p$ and their sum plus $z$ is a
+multiple of $p$. Their sum alone is at most $p$. This is immediate
+at $p=2$ since every cut has width at least two. Put $w=p/2$.
+Remove all copies of $w$ and apply the assertion at $w$ to the rest.
+With zero or one copy we are done. With two, the remaining sum is
+at most $w$ and $z<w$. Together they must still be a multiple of
+$p$, so they are zero. This proves the assertion. Take $p=2^{h-1}$.
+Even adding $z$ we now have fewer than $2^h$ leaves, a contradiction.
+
+So we may take half first. For the lower bound, induct on height.
+Price each cut using the result for its smaller tree. After the first
+half the remaining list either cuts the other half or uses only
+proper cuts there, with one less place and one less leaf allowed.
+These are exactly the alternatives in $Q$. This proves the count
+for every final allowance, hence for $r=L(S)$ too. The proof checker
+verifies the calculation on the recursive lists. The passage from
+arbitrary plays to those lists is the board argument above.
+Once a site may be placed twice that argument loses its premise.

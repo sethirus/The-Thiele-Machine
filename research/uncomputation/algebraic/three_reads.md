@@ -12,13 +12,13 @@ The lower bound uses a finite permutation enumeration. It applies to
 these bit updates. The broader model allowing an arbitrary permutation
 at each read still has the separate [Lean bound](Calls.lean).
 
-| Height | Earlier lower bound | Three-bit lower bound | Whole-call construction |
-|---:|---:|---:|---:|
-| 1 | 8 | 8 | 8 |
-| 2 | 21 | 24 | 36 |
-| 3 | 45 | 56 | 148 |
-| 4 | 93 | 120 | 596 |
-| 5 | 189 | 248 | 2,388 |
+| Height | Earlier lower bound | Three-bit lower bound | Whole-call construction | [Partial child calls](README.md#what-if-a-child-leaves-work-behind) |
+|---:|---:|---:|---:|---:|
+| 1 | 8 | 8 | 8 | 8 |
+| 2 | 21 | 24 | 36 | 32 |
+| 3 | 45 | 56 | 148 | 108 |
+| 4 | 93 | 120 | 596 | 356 |
+| 5 | 189 | 248 | 2,388 | 1,156 |
 
 ## Reduction
 

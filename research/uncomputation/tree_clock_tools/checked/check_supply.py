@@ -17,7 +17,7 @@ def main():
                "Weave": 3, "Supply": 3, "Offers": 6, "Drawer": 4, "VisitCards": 4,
                "Distances": 7, "BoardSwap": 4, "VisitPairs": 4,
                **{f"Replay{stock}": 1 for stock in CASES}, "VisitCut": 4,
-               "VisitBranch": 4}
+               "VisitBranch": 4, "CheckedPrices": 3}
     here = Path(__file__).resolve().parent
     with TemporaryDirectory(prefix="tree-supply-") as work:
         build_meter(work)

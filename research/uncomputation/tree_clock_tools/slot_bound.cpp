@@ -56,7 +56,7 @@ Graph combine(const Graph &g, int first, int h) {
   cerr << "height " << h << " cells " << raw.size() << " ";
   // Distances only split ties. Load and the root bit must agree.
   // Zero means unreachable, so store each actual distance plus one.
-  using Key = array<unsigned short, max_stock + (detail ? 45 : 9)>;
+  using Key = array<unsigned short, max_stock + (detail ? (max_stock == 17 ? 76 : 45) : 9)>;
   vector<Key> key(raw.size());
   for (size_t i = 0; i < raw.size(); i++) {
     key[i][0] = load(raw[i]);
@@ -126,7 +126,37 @@ Graph combine(const Graph &g, int first, int h) {
           refine(max_stock + 8, cap - 1, cap - 5, 2);
           // Extra columns distinguish boards with different costs of
           // reaching them after one or two reductions in available space.
-          if constexpr (detail) {
+          if constexpr (detail && max_stock == 17) {
+            // Follow successive stock reductions on the cheap load profiles
+            // of the nine-peak control. These split ties only. No path is
+            // required to use one of these budgets or change points.
+            struct Drop { int source, budget, cut; };
+            constexpr Drop drops[] = {
+                {15, 12, 2}, {25, 11, 4}, {26, 10, 5}, {27, 9, 6},
+                {14, 12, 2}, {29, 11, 4}, {30, 10, 5}, {31, 9, 6},
+                {17, 15, 2}, {33, 13, 5}, {34, 12, 6}, {35, 11, 7},
+                {36, 10, 8}, {16, 14, 2}, {38, 12, 4}, {39, 11, 5},
+                {40, 10, 6}, {41, 9, 7}, {15, 14, 1}, {43, 12, 2},
+                {44, 11, 4}, {45, 10, 5}, {46, 9, 6}, {16, 15, 1},
+                {48, 14, 2}, {49, 12, 4}, {50, 11, 5}, {51, 10, 6},
+                {52, 9, 7}, {17, 16, 1}, {16, 12, 1}, {15, 11, 1},
+                {17, 16, 2}, {57, 15, 3}, {16, 11, 3}, {59, 9, 5},
+                {15, 11, 3}, {61, 9, 5}, {17, 14, 1}, {63, 12, 6},
+                {64, 11, 8}, {16, 13, 1}, {66, 11, 5}, {67, 10, 7},
+                {16, 15, 2}, {69, 11, 3}, {70, 9, 5}, {14, 13, 1},
+                {72, 11, 5}, {73, 10, 7}, {13, 11, 5}, {75, 10, 7},
+                {16, 12, 3}, {77, 8, 5}, {15, 12, 3}, {79, 8, 5},
+                {63, 12, 5}, {66, 11, 4}, {82, 10, 8}, {16, 15, 3},
+                {63, 12, 2}, {17, 15, 1}, {16, 12, 2}, {16, 11, 1},
+                {13, 11, 1}, {57, 14, 3}, {43, 12, 3},
+            };
+            static_assert(sizeof(drops) / sizeof(Drop) == 67);
+            int column = max_stock + 9;
+            for (auto d : drops) {
+              require(d.source + 1 < column, "missing earlier price");
+              refine(column++, d.source, d.budget, d.cut);
+            }
+          } else if constexpr (detail) {
             struct Drop { int source, budget, cut; };
             constexpr Drop drops[] = {
                 {15, 12, 2}, {15, 10, 5}, {16, 12, 4},
@@ -586,26 +616,31 @@ int read_int(const char *arg, int lower, int upper) {
 int main(int argc, char **argv) try {
   bool control = argc == 5 && string(argv[4]) == "--audit-refined";
   bool detail = argc == 5 && string(argv[4]) == "--audit-ten";
-  audit = detail || control || (argc == 5 && string(argv[4]) == "--audit");
+  bool chained = argc == 5 && string(argv[4]) == "--audit-chained";
+  audit = chained || detail || control || (argc == 5 && string(argv[4]) == "--audit");
   if (argc != 4 && !audit)
     throw invalid_argument("expected height (2..6), slots (4..16), width "
                            "(1..min(9,slots-1)) [--audit | --audit-refined] or 6 16 10 --audit-ten"
-                           " or 6 17 8 --audit or 6 17 9 --audit-refined");
+                           " or 6 17 8 --audit or 6 17 9 --audit-refined or --audit-chained");
   int height = read_int(argv[1], 2, 6);
   cap = read_int(argv[2], 4, absolute_max);
   width = read_int(argv[3], 1, min(detail ? max_width : 9, cap - 1));
+  if (chained && !(height == 6 && cap == 17 && width == 9))
+    throw invalid_argument("--audit-chained requires 6 17 9");
   if (cap == 17 && !(height == 6 && ((width == 8 && argc == 5 && string(argv[4]) == "--audit") ||
-                                     (width == 9 && control))))
-    throw invalid_argument("stock 17 requires 6 17 8 --audit or 6 17 9 --audit-refined");
+                                     (width == 9 && (control || chained)))))
+    throw invalid_argument("stock 17 requires 6 17 8 --audit or 6 17 9 --audit-refined or --audit-chained");
   if (detail && !(height == 6 && cap == 16 && width == 10))
     throw invalid_argument("--audit-ten requires 6 16 10");
   if (control && !(height == 6 && ((cap == 15 && width == 8) ||
                                   ((cap == 16 || cap == 17) && width == 9))))
     throw invalid_argument("--audit-refined requires 6 15 8, 6 16 9 or 6 17 9");
-  refined = detail || control || (cap == 15 && width == 9);
+  refined = chained || detail || control || (cap == 15 && width == 9);
   Graph g{{0, 0, {1}}, {1, 1, {0}}};
   for (int h = 1; h < height; h++)
-    if (cap == 17)
+    if (chained && h == 5)
+      g = combine<true, 17>(g, 5, h);
+    else if (cap == 17)
       g = combine<false, 17>(g, h == 5 ? 5 : 2, h);
     else if (detail && h == 5)
       g = combine<true>(g, 5, h);

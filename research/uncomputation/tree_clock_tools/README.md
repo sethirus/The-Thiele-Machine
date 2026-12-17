@@ -1053,6 +1053,16 @@ three facts for each stock size.
 3. Each listed price is a lower bound on every branch walk meeting
    its limits, finishing load and time cutoff.
 
+[CheckedPrices.priced11 and priced12](checked/CheckedPrices.v)
+reduce the third premise to local inequalities on a potential for
+each ticket. Coq checks the ordering of all 84 and 72 lists and
+compresses consecutive equal limits. The first limit stays even
+when it equals the whole stock. A walk can leave the empty board
+and come back before its last climb. A separate initial stage lets
+that prefix run at full stock before taking the first limit at
+load zero. The price starts at zero there. Telescoping the checks
+along the walk bounds the quoted price by its length.
+
 The C++ replay reconstructs the child grids, checks the local drawers,
 and counts distinct sorted finishes against an independent shape count.
 For prices it checks every projected edge and supply change, then

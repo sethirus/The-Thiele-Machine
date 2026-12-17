@@ -69,7 +69,8 @@ def test_height_five_checked_clocks(clock, stock, expected):
 
 
 @pytest.mark.parametrize("args", [("6", "15", "10", "--audit-ten"), ("6", "16", "9", "--audit-ten"),
-                                  ("6", "17", "4"), ("6", "17", "8"), ("6", "17", "9", "--audit"),
+                                  ("6", "16", "9", "--audit-chained"), ("6", "17", "8", "--audit-chained"),
+                                  ("5", "17", "9", "--audit-chained"), ("6", "17", "4"), ("6", "17", "8"), ("6", "17", "9", "--audit"),
                                   ("5", "17", "8", "--audit"), ("6", "17", "8", "--audit-refined"),
                                   ("6", "14", "10"), ("3", "5", "4", "--audit-refined"), ("3", "4", "4"),
                                   ("3", "5", "0"), ("6j", "10", "4")])
@@ -143,3 +144,32 @@ lower 507"""
                     report.replace("lower 507", "lower 505"), report.splitlines()[-1]):
         with pytest.raises(ValueError):
             compare(damaged, "eight peaks", text)
+
+
+def test_seventeen_checks_every_final_load():
+    from research.uncomputation.tree_clock_tools.check_seventeen import compare
+
+    report = """height 1 cells 6 cards 6 arcs 10
+height 2 cells 42 cards 36 arcs 108
+height 3 cells 1332 cards 365 arcs 1654
+height 4 cells 119880 cards 13437 arcs 108036
+height 5 cells 106952355 cards 2129295 arcs 27431962
+retained offers 298380660
+load 1 659
+load 2 597
+load 3 541
+load 4 491
+load 5 483
+load 6 483
+load 7 483
+load 8 483
+checked cards, offers and conflicts
+lower 483"""
+    assert compare("chained", report) == 483
+    for bad in [report.replace("load 8 483", "load 8 481"),
+                report.replace("298380660", "298380661"),
+                report.replace("checked cards, offers and conflicts\n", "")]:
+        with pytest.raises(ValueError):
+            compare("chained", bad)
+    with pytest.raises(ValueError):
+        compare(9, report)

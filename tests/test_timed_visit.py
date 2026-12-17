@@ -11,8 +11,11 @@ VISIT = "research/uncomputation/tree_clock_tools/checked/TimedVisit.v"
 
 @pytest.mark.per_test_timeout(120)
 def test_timed_visit_kernel(tmp_path):
-    modules = []
-    for source, count in [("monograph/checks/ch22_tree_walk.v", 6), (VISIT, 2)]:
+    from research.uncomputation.tree_clock_tools.checked.certification import build_meter
+
+    build_meter(tmp_path)
+    modules = ["UniversalCertificationCost"]
+    for source, count in [("monograph/checks/ch22_tree_walk.v", 6), (VISIT, 3)]:
         path = Path(shutil.copy(ROOT / source, tmp_path))
         modules.append(path.stem)
         report = subprocess.check_output(["coqc", "-q", "-noglob", path.name],

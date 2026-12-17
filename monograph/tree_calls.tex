@@ -120,5 +120,51 @@ alone when all four inputs are one. That rules out the five.
 So either some input gets two reads, where the circle argument
 already gives $4n-4$, or at most four inputs get three and the
 rest need at least four. Again we get $4n-4$. This last count
-uses a finite computer search. At height two I still have twelve
-moves between the lower bound and a program I can run.
+uses a finite computer search. At height two we need at least 24
+moves. Can we improve on 36?
+
+\paragraph{Let the child leave a bit behind.}
+Look at the four rows of the program again. The fourth toggle
+restores $y$. The answer is already in $t$, the target bit.
+Leave off that toggle. Now $x$ is back, and $y$ still carries
+the right child's answer added to whatever was there before.
+
+Here is how I use that unfinished job. A full call adds the answer
+to $t$ and restores $x,y$. A short call adds the same answer to
+$t$, restores $x$, and adds the right child's answer to $y$.
+At a leaf both calls simply toggle the target by the leaf bit.
+At a fork use these instructions in the four gaps after the table
+reads. I give the bits in order, target first.
+\[
+\begin{array}{c|cc}
+ &\text{full call}&\text{short call}\\ \hline
+1&\text{short left }(x,y,t)&\text{short left }(x,y,t)\\
+2&\text{short right }(y,x,t)&\text{full right }(y,x,t)\\
+3&\text{short left }(x,y,t)&\text{short left }(x,y,t)\\
+4&\text{short right }(y,x,t)&\text{stop}
+\end{array}
+\]
+Why can I leave anything on $t$? Each table read adds to $t$
+without looking at it. It sees precisely the two arguments it
+saw before. Each short left call leaves the same extra bit on
+$t$, independent of what it finds in any of the registers. The two
+extras cancel. In a full call the two right extras cancel too.
+In a short call I need the full right call in the second gap since
+I won't be back to cancel its extra. That proves both promises
+by induction, even on three bits lent to me full.
+
+Write $C_h,P_h$ for the lengths of these full and short programs.
+Both start at one. The four gaps give
+\[
+ C_{h+1}=4+4P_h,\qquad P_{h+1}=4+2P_h+C_h.
+\]
+So $C_{h+2}=2C_{h+1}+4C_h+12$. The first six full lengths are
+$1,8,32,108,356,1156$. In particular the old whole-call minimum
+fails as soon as we can leave a bit behind at height two.
+We now have 24 through 32 there. I don't know the exact minimum.
+
+The saving grows with the tree. Put $U_h=5C_h+12$ and
+$z=1+\sqrt5$. Then $U_{h+2}=2U_{h+1}+4U_h$, and $z^h$ satisfies
+the same rule. Since $U_0=17$, $U_1=52$ and $3<z<4$, induction
+gives $13z^h\le U_h\le18z^h$. The new program grows like
+$(1+\sqrt5)^h$ where whole calls took order $4^h$.
