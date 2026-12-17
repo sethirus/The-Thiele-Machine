@@ -68,6 +68,54 @@ Averaging over particle labels with fixed probabilities and composing
 with unitary evolution both preserve the identity. A centre selected
 and kept as a record is a different experiment.
 
+## Which side of the kick carries the old momentum?
+
+Take a particle with three momentum coordinates. A kick adds a vector
+$Q$ to its old momentum $p$. Give $Q$ probability density $g(Q+cp)$,
+where $g$ is a normalized nonnegative density, for example the Gaussian
+above centred at zero. Equivalently, choose $Z$ with density $g$ and
+send $p$ to $(1-c)p+Z$. With $c=0$ this only adds noise. With $c=1/2$
+two starts that get the same $Z$ end up half as far apart in each
+coordinate.
+
+Here is a test of the state map. Let $w$ be any nonnegative test
+function of integral one. It can be the squared modulus of a unit
+wave function. Write $p$ for the momentum at the point of testing.
+A filter multiplies by $\sqrt{g(Q+cp)}$ before moving the momentum.
+For the operator interpretation take $g$ bounded. If $K_Q$ is this
+filter followed by translation, averaging $K_Q^* K_Q$ tests trace
+preservation. Averaging $K_Q K_Q^*$ tests the identity on the state
+side. In the second product the filter saw momentum $p-Q$.
+
+For $c\ne1$ the two weak tests give
+
+$$
+\begin{aligned}
+\int dQ\int dp\; g(Q+cp)w(p)&=1,\\
+\int dQ\int dp\; g(Q+c(p-Q))w(p)&=|1-c|^{-3}.
+\end{aligned}
+$$
+
+Exchange the two nonnegative integrals. In the first integral translate
+$Q$. In the second translate and rescale it, since the argument of
+$g$ is $(1-c)Q+cp$. The volume factor is the inverse cube of the
+absolute scale. With no damping both tests give one. With half the
+momentum retained they give one and eight. The eight describes
+concentration of the initially constant density. Probability stays
+normalized for every normalized input. There is no uniform probability
+law on all of momentum space.
+
+[Cooling.kickOrders](Cooling.lean) checks both integrals, including the
+Jacobian. The proof covers expanding and reflected scales as well.
+`kickContrast` proves strict concentration for $0<c<1$, and `halfKick`
+checks the Gaussian example. For a density written with argument
+$(1+k)Q+2kp$ and normalization $(1+k)^3$, absorb the positive scale
+$1+k$ into $g$ and set $c=2k/(1+k)$. For $0<k<1$ the factor becomes
+$((1+k)/(1-k))^3$. The singular case $c=1$ is excluded. These
+calculations concern one specified family of kicks. Matching a cited
+collapse generator requires checking the actual filter, coefficients,
+rate and any terms coupling different particles.
+
 ## What is still owed
 
 The single GRW jump leaves the continuous spontaneous localization

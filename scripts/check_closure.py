@@ -6003,9 +6003,9 @@ REVIEWS = {
         "310c29ad4b8dbb920e40c73695eff3a1c5071fea92e4d94ac328a7d4dd328ca4",
         {
             **WRITTEN,
-            "research/frame/Cooling.lean": "b68f42fc0d1ab0abb9f44ff887ce30743ac5e2b4a19c92360f60b4f84091b23f",
-            "research/frame/cooling.md": "33f1ebddff4e7f321646158cdbb775ce77b971a71c5c25d6fbf707118a711e59",
-            "research/frame/check_cooling.py": "0d9aa85db541cf6bf82c4bd7f484c86ce697812583016e4d00a917bd4984a12c",
+            "research/frame/Cooling.lean": "b0fe072f4ce2ea4dd5cd8ea44c010d6cd7f0f89427492148219fcc6c3a1b016b",
+            "research/frame/cooling.md": "3165b0d629bfbcf1d25a28050bfc66247d01303ec81f9c280dfbe3c3d51cbd4d",
+            "research/frame/check_cooling.py": "9b741c368f4d0c2ee1f623d371f571c4a86359f029e2e8512d1b497b42a0dc90",
             "monograph/checks/lean/lean-toolchain": "26df5f74b79af0cd9e298b6583993699a54938d047ba1919428da80d3ae80c6e",
             "monograph/checks/lean/lake-manifest.json": "aaa8b340faf0af37e64120294bf217d7b83751b213ecf5fd92af4821ede788c6",
         },

@@ -49,7 +49,8 @@ def proof():
     out = check_output(["lake", "env", "lean", str(src)],
                        cwd=ROOT / "monograph/checks/lean", text=True)
     names = ("identityTest", "normal", "infinite", "limit", "finite", "averaged", "imbalance",
-             "line", "three", "continuousAverage", "averagedFilter")
+             "line", "three", "continuousAverage", "averagedFilter",
+             "kickAverage", "kickOrders", "kickContrast", "halfKick")
     expected = []
     for name in names:
         axioms = ("propext, Quot.sound" if name == "averaged"

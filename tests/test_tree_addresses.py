@@ -173,3 +173,32 @@ def test_quoted_tree_in_address_order():
         assert (None if node is None else node[0]) == data.get(key)
     with pytest.raises(ValueError, match="consecutive"):
         packed_column({1: 0, 3: 1}, 0)
+
+
+def test_reduce_only_removes_proved_menu_rows():
+    import pytest
+    from research.uncomputation.tree_clock_tools.checked import check_addresses as checker
+    from research.uncomputation.tree_clock_tools.checked import visit_tables
+
+    for stock, count, selected, first_left in [
+        (11, 84, ["Price999", "Price7bbb"], "(195,[10;9;9])"),
+        (12, 72, ["Price12_7aaaa", "Price12_6aaaa", "Price12_69aaa"], "(175,[11;10;10;9;6])"),
+    ]:
+        prefix = "Price" if stock == 11 else "Price12_"
+        menu = (visit_tables.HERE / f"visit{stock}.txt").read_text().splitlines()
+        names = [prefix + s.split()[2] for s in menu if s.startswith("price ")]
+        part = checker.aggregate(stock, selected)
+        assert part == checker.aggregate(stock, selected[::-1])
+        assert part.count("apply retain.") == count - len(selected)
+        assert part.count(".walk_bound.") == len(selected)
+        assert f"paid remaining -> paid Replay{stock}.prices" in part
+        assert first_left in part and "Theorem all_rows" not in part
+        for name in selected:
+            assert f"exact {name}.walk_bound." in part
+        for wrong in [[], selected * 2, [prefix + "1"], ["Price12_999"]]:
+            with pytest.raises(ValueError):
+                checker.aggregate(stock, wrong)
+        full = checker.aggregate(stock, names)
+        assert "Definition remaining : list ticket := []" in full
+        assert f"Theorem all_rows : paid Replay{stock}.prices." in full
+        assert "apply retain." not in full and full.count(".walk_bound.") == count

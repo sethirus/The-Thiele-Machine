@@ -1301,6 +1301,25 @@ price back to a legal branch walk from the empty board, through
 [the encoder](checked/IndexCards.v). Each applies only at the stated
 final count and under the stated supply limits.
 
+How do these separate results fit into the lower bound?
+[The aggregation proof](checked/check_addresses.py) goes through
+the **price** list in order. For a selected row Coq requires a proof
+of its actual walk bound, including the count, order of supply changes
+and time. For every other row it keeps exactly that price as a premise.
+The result is an implication from the outstanding list to
+`VisitBranch.lower` on the original list. For example, checking 999
+and 7bbb leaves 82 of the 84 rows for eleven places. Changing the
+outstanding 195 for 99a to 194 makes the proof fail. The 185 offered
+for 999 cannot stand in for the price of 197 either.
+
+To request every price, replace the individual selections by
+`--all-prices`. Keep `--eleven "$d/rows11"` for eleven places and
+omit it for twelve. The full replay requires a separate proof for
+each stock. Only with an empty outstanding list does the generator
+also ask Coq to prove the unconditional menu bound. This is a large
+computation. The graph and drawer premises of `VisitBranch.first11`
+and `VisitBranch.first12` are still separate.
+
 [FinishRows.coverage](checked/FinishCards.v) generates candidate
 finishes from the required number of occupied places. Put the lighter
 branch first. If the two branches have the same load, keep both orders.

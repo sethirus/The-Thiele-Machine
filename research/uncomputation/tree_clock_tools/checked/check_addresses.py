@@ -6,11 +6,13 @@ from tempfile import TemporaryDirectory
 
 if __package__:
     from . import check_eleven_raises, large_sides, price_rows, twelve_slots
+    from .visit_tables import CASES
     from .check_supply import compile_modules
     from .check_ten import compile_module
     from .check_twelve import pieces
 else:
     import check_eleven_raises, large_sides, price_rows, twelve_slots
+    from visit_tables import CASES
     from check_supply import compile_modules
     from check_ten import compile_module
     from check_twelve import pieces
@@ -40,6 +42,66 @@ def proofs(names):
     return "\n".join(lines) + "\n"
 
 
+def aggregate(stock, modules):
+    """Reduce the exact VisitBranch premise to the unproved rows in menu order."""
+    if stock not in (11, 12):
+        raise ValueError("Expected eleven or twelve places")
+    prefix = "Price" if stock == 11 else "Price12_"
+    menu = Path(__file__).with_name(f"visit{stock}.txt").read_text().splitlines()
+    keys = [line.split()[2] for line in menu if line.startswith("price ")]
+    if len(keys) != CASES[stock][2]:
+        raise ValueError("Missing price rows")
+    wanted = set(modules)
+    if (not wanted or len(modules) != len(wanted) or len(keys) != len(set(keys))
+            or not wanted <= {prefix + key for key in keys}):
+        raise ValueError("Expected distinct modules from this stock's price menu")
+    cap = 251 if stock == 11 else 227
+    steps, missing = [], []
+    for key in keys:
+        module = prefix + key
+        if module in wanted:
+            steps.append(f" apply discharge. exact {module}.walk_bound.")
+        else:
+            value, limits = price_rows.ticket("D" + key, stock)
+            missing.append(f"({value},[{';'.join(map(str, limits))}])")
+            steps.append(" apply retain.")
+    complete = "" if missing else f"""Theorem all_rows : paid Replay{stock}.prices.
+Proof. apply reduce. intros i z t xs T U L C k p I. inversion I. Qed.
+Print Assumptions all_rows.
+"""
+    return f"""From Coq Require Import List.
+Require Import ch22_tree_floors TreeView Drawer VisitPairs VisitCut VisitBranch.
+Require {' '.join(sorted(wanted))}.
+Import ListNotations.
+Local Notation paid := (VisitBranch.lower 5 {stock} {cap}).
+Definition obligation (r:ticket) :=
+ forall i z t xs, VisitCut.trip {stock} (view 5 i empty) z t xs ->
+ top z=true -> length (snd r)=load z -> obey xs (snd r) -> fst r<=t.
+Lemma discharge (r:ticket) a b :
+ obligation r -> (paid a -> paid b) -> paid a -> paid (r::b).
+Proof.
+ intros H K A i z t xs T U L C k p [E|I] D O.
+ - subst r. exact (H i z t xs T U D O).
+ - exact (K A i z t xs T U L C k p I D O).
+Qed.
+Lemma retain (r:ticket) a b :
+ (paid a -> paid b) -> paid (r::a) -> paid (r::b).
+Proof.
+ intros K A i z t xs T U L C k p [E|I] D O.
+ - exact (A i z t xs T U L C k p (or_introl E) D O).
+ - refine (K _ i z t xs T U L C k p I D O).
+   intros j w u ys V W X Y l q J. exact (A j w u ys V W X Y l q (or_intror J)).
+Qed.
+Definition remaining : list ticket := [{';'.join(missing)}].
+Theorem reduce : paid remaining -> paid Replay{stock}.prices.
+Proof.
+{chr(10).join(steps)}
+ exact (fun h=>h).
+Qed.
+{complete}Print Assumptions reduce.
+"""
+
+
 def addresses(work, stock, names, prices=()):
     compile_module(work, f"Address{stock}", 3 if stock == 12 else 2)
     goal = "Address12"
@@ -49,6 +111,12 @@ def addresses(work, stock, names, prices=()):
         compile_module(work, goal, 1, True)
     for name in prices:
         compile_module(work, name, 4, True)
+    if prices:
+        menu = f"Menu{stock}"
+        code = aggregate(stock, prices)
+        (work / (menu + ".v")).write_text(code)
+        compile_module(work, menu, 2 if len(prices) == CASES[stock][2] else 1, True)
+        prices = [*prices, menu]
     print("Rechecking", goal, "and dependencies", flush=True)
     run(["coqchk", "-silent", "-bytecode-compiler", "yes",
          goal, "RejectAddress", "CardDistances", "CardQuotes", "FinishCards", *prices],
@@ -110,6 +178,16 @@ if __name__ == "__main__":
                      help="Also check a graph price column group, e.g. D999, with --eleven.")
     cli.add_argument("--price12", action="append", default=[], metavar="SCHEDULE",
                      help="Also prove a twelve-place walk bound, e.g. D69aaa. Repeat to check more.")
+    cli.add_argument("--all-prices", action="store_true",
+                     help="Prove every row in the selected price menu and their joint bound.")
     args = cli.parse_args()
+    if args.all_prices:
+        if args.price or args.price12:
+            cli.error("Use --all-prices alone or with --eleven ROWS")
+        stock = 11 if args.eleven is not None else 12
+        selected = args.price if stock == 11 else args.price12
+        selected.extend("D" + line.split()[2] for line in
+                        Path(__file__).with_name(f"visit{stock}.txt").read_text().splitlines()
+                        if line.startswith("price "))
     with TemporaryDirectory(prefix="tree-addresses-") as directory:
         replay(Path(directory), args.eleven, args.price, args.price12)

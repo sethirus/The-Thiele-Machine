@@ -154,3 +154,74 @@ end
 #print axioms Cooling.three
 #print axioms Cooling.continuousAverage
 #print axioms Cooling.averagedFilter
+
+-- A kick Q is drawn with density g (Q + c • p) at incoming momentum p.
+-- For the other order, p is the outgoing momentum; evaluate at p-Q.
+namespace Cooling
+variable {g w : Space → ℝ≥0∞}
+
+theorem kickAverage (hg : Measurable g) (mass : (∫⁻ Q, g Q) = 1)
+    (hw : Measurable w) (a : ℝ) (ha : a ≠ 0) (c : ℝ) :
+    (∫⁻ Q, ∫⁻ p, g (a • Q + c • p) * w p) =
+    ENNReal.ofReal |(a^3)⁻¹| * ∫⁻ p, w p := by
+  have m : Measurable (Function.uncurry (fun Q p => g (a • Q + c • p) * w p)) := by
+    unfold Function.uncurry
+    fun_prop
+  letI : (volume : Measure Space).IsAddHaarMeasure := by
+    unfold Space
+    rw [Measure.volume_eq_prod, Measure.volume_eq_prod]
+    infer_instance
+  have dim : Module.finrank ℝ Space = 3 := by
+    simp [Space, Module.finrank_prod]
+  rw [lintegral_lintegral_swap m.aemeasurable, ← lintegral_const_mul _ hw]
+  apply lintegral_congr
+  intro p
+  let f : Space → ℝ≥0∞ := fun x => g (x + c • p)
+  have mf : Measurable f := hg.comp (measurable_id.add_const _)
+  rw [lintegral_mul_const _ (show Measurable (fun Q => g (a • Q + c • p)) by fun_prop)]
+  change (∫⁻ Q, f (a • Q)) * w p = _
+  rw [← lintegral_map mf (show Measurable (fun Q : Space => a • Q) by fun_prop),
+    Measure.map_addHaar_smul volume ha, lintegral_smul_measure, dim, smul_eq_mul]
+  unfold f
+  rw [lintegral_add_right_eq_self, mass, mul_one]
+
+theorem kickOrders (hg : Measurable g) (mass : (∫⁻ Q, g Q) = 1)
+    (hw : Measurable w) (unit : (∫⁻ p, w p) = 1) (c : ℝ) (hc : c ≠ 1) :
+    (∫⁻ Q, ∫⁻ p, g (Q + c • p) * w p) = 1 ∧
+    (∫⁻ Q, ∫⁻ p, g (Q + c • (p - Q)) * w p) = ENNReal.ofReal |((1-c)^3)⁻¹| := by
+  constructor
+  · simpa [unit] using kickAverage hg mass hw 1 one_ne_zero c
+  · have e (Q p : Space) : Q + c • (p-Q) = (1-c) • Q + c • p := by
+      rw [smul_sub, sub_smul, one_smul, sub_add_eq_add_sub, add_sub_assoc]
+    simp_rw [e]
+    rw [kickAverage hg mass hw _ (sub_ne_zero.mpr (Ne.symm hc)), unit, mul_one]
+
+theorem kickContrast (hg : Measurable g) (mass : (∫⁻ Q, g Q) = 1)
+    (hw : Measurable w) (unit : (∫⁻ p, w p) = 1) {c : ℝ} (pos : 0 < c) (hc : c < 1) :
+    1 < ∫⁻ Q, ∫⁻ p, g (Q + c • (p - Q)) * w p := by
+  have h : 0 < 1-c := sub_pos.mpr hc
+  rw [(kickOrders hg mass hw unit c hc.ne).2, ENNReal.one_lt_ofReal,
+      abs_of_pos (by positivity), one_lt_inv₀ (by positivity)]
+  exact pow_lt_one₀ h.le (by linarith) (by decide)
+
+end Cooling
+#print axioms Cooling.kickAverage
+#print axioms Cooling.kickOrders
+#print axioms Cooling.kickContrast
+
+namespace Cooling
+
+-- The incoming identity test is independent of b. The other order
+-- changes by a factor of eight when half the momentum is retained.
+theorem halfKick {b : ℝ} (hb : 0 < b) {w : Space → ℝ≥0∞}
+    (hw : Measurable w) (unit : (∫⁻ p, w p) = 1) :
+    (∫⁻ Q, ∫⁻ p, density b 0 (Q + (1/2:ℝ) • p) * w p) = 1 ∧
+    (∫⁻ Q, ∫⁻ p, density b 0 (Q + (1/2:ℝ) • (p-Q)) * w p) = 8 := by
+  have m : Measurable (density b 0) := by unfold density bell; fun_prop
+  have h := kickOrders m (three hb 0) hw unit (1/2) (by norm_num)
+  refine ⟨h.1, ?_⟩
+  rw [h.2, show |((1-(1/2:ℝ))^3)⁻¹| = 8 by norm_num]
+  norm_num
+
+end Cooling
+#print axioms Cooling.halfKick
