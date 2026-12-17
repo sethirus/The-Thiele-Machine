@@ -1,0 +1,82 @@
+{
+  "dictionary": {
+    "link": "https://github.com/python/cpython/blob/b494f5935c92951e75597bfe1c8b1f3112fec270/Objects/dictobject.c",
+    "sha256": "05a05bee018d64d8f4369d818a0aaa9888ddf561377ab68e0f157d8da13dfcfd",
+    "lines": {
+      "247": "static uint64_t pydict_global_version = 0;",
+      "249": "#define DICT_NEXT_VERSION() (++pydict_global_version)",
+      "1141": "DK_ENTRIES(mp->ma_keys)[ix].me_value = value;",
+      "1143": "mp->ma_version_tag = DICT_NEXT_VERSION();"
+    }
+  },
+  "guard": {
+    "link": "https://github.com/python/peps/blob/28335deee7de38c3aca2e76054e42355fc751917/peps/pep-0509.rst",
+    "sha256": "b4ecdcbe321ee8716f206240bde56ba408218b9753e44fdb7c17e1c9b86a606a",
+    "lines": {
+      "4": "Status: Superseded",
+      "291": "overflow, the version is wrapped to ``0`` (and then continues to be",
+      "294": "After an integer overflow, a guard can succeed whereas the watched",
+      "295": "dictionary key was modified. The bug only occurs at a guard check if",
+      "296": "there are exactly ``2 ** 64`` dictionary creations or modifications"
+    }
+  },
+  "recycle": {
+    "link": "https://github.com/python/cpython/blob/b494f5935c92951e75597bfe1c8b1f3112fec270/Objects/typeobject.c",
+    "sha256": "618211529d6629ad22ede3c0e7e440766e0c601e3dda1dabc932ffe4525ceb72",
+    "lines": {
+      "231": "entry->version = 0;",
+      "240": "entry->value = NULL;",
+      "244": "PyType_Modified(&PyBaseObject_Type);",
+      "420": "type->tp_version_tag = next_version_tag++;",
+      "423": "if (type->tp_version_tag == 0) {",
+      "425": "type_cache_clear(cache, 1);",
+      "426": "return 0;"
+    }
+  },
+  "flag": {
+    "link": "https://github.com/python/cpython/blob/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Include/object.h",
+    "sha256": "33157179d385765172a160ce10e769196d3d8edf7a01ba3819c3259b57ffaee6",
+    "lines": {
+      "532": "#define Py_TPFLAGS_VALID_VERSION_TAG  (1UL << 19)"
+    }
+  },
+  "type": {
+    "link": "https://github.com/python/cpython/blob/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Objects/typeobject.c",
+    "sha256": "401ed870bd11bc957ff5a6774067b93a55b37a85ff743734dd366b904db09f50",
+    "lines": {
+      "760": "PyType_Modified(PyTypeObject *type)",
+      "884": "assign_version_tag(PyInterpreterState *interp, PyTypeObject *type)",
+      "792": "PyType_Modified(subclass);",
+      "814": "type->tp_flags &= ~Py_TPFLAGS_VALID_VERSION_TAG;",
+      "815": "type->tp_version_tag = 0; /* 0 is not a valid version tag */",
+      "891": "if (_PyType_HasFeature(type, Py_TPFLAGS_VALID_VERSION_TAG)) {",
+      "892": "return 1;",
+      "900": "if (NEXT_GLOBAL_VERSION_TAG > _Py_MAX_GLOBAL_TYPE_VERSION_TAG) {",
+      "909": "if (NEXT_VERSION_TAG(interp) == 0) {",
+      "911": "return 0;",
+      "913": "type->tp_version_tag = NEXT_VERSION_TAG(interp)++;",
+      "924": "type->tp_flags |= Py_TPFLAGS_VALID_VERSION_TAG;",
+      "4728": "if (entry->version == type->tp_version_tag &&",
+      "4729": "entry->name == name) {",
+      "4741": "res = find_name_in_mro(type, name, &error);",
+      "4758": "if (MCACHE_CACHEABLE_NAME(name) && assign_version_tag(interp, type)) {",
+      "4761": "entry->version = type->tp_version_tag;",
+      "4762": "entry->value = res;  /* borrowed */",
+      "4930": "res = _PyObject_GenericSetAttrWithDict((PyObject *)type, name, value, NULL);",
+      "4937": "PyType_Modified(type);"
+    }
+  },
+  "value": {
+    "link": "https://github.com/python/cpython/blob/0fb18b02c8ad56299d6a2910be0bab8ad601ef24/Modules/_functoolsmodule.c",
+    "sha256": "4658d65ae6f4d57722377bd3a9e557ba24b8c5556fc96d509424fb56a74fa1dd",
+    "lines": {
+      "896": "PyObject *key = lru_cache_make_key(self->kwd_mark, args, kwds, self->typed);",
+      "904": "result = _PyDict_GetItem_KnownHash(self->cache, key, hash);",
+      "909": "return result;",
+      "916": "result = PyObject_Call(self->func, args, kwds);",
+      "921": "if (_PyDict_SetItem_KnownHash(self->cache, key, result, hash) < 0) {",
+      "1184": "if (maxsize_O == Py_None) {",
+      "1185": "wrapper = infinite_lru_cache_wrapper;"
+    }
+  }
+}

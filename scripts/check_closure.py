@@ -1471,9 +1471,9 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "ec9196323a808cda0e85c79e8798cb72ae7eb9b8a2703f691aa74598b49b1dd3",
+    BOOK: "09814c52278bb317a1913eccc85337dece47d645802df1fd66cb5a2320bf22a6",
     SPEC: "dd2924ecb796e01381237ebac75d881beddf8602b4898e1d582acd71d99f7836",
-    MAP: "f5be1b3d3290beca038ce5c27c96d215a037e8c57ae89dc3b839d3fcd1e7b182",
+    MAP: "1c5dfa60a0102b0253b7cf103c86f3ef391f0aa9fcf3d27352caff235e6d3799",
 }
 
 BOUNDED_LADDER = "X:thiele_machine_math_spec:spec:bounded-ladder"
@@ -5849,6 +5849,18 @@ REVIEWS = {
         replay_record_sources,
         requires=("L-64", "L-65", "X:thiele_machine_math_spec:spec:fee-bond-budget"),
     ),
+    "L-56b": Review(
+        "56b96ec7b75cf23272b541d90ad23c10b5d1834e8d5208790de475153f13b163",
+        {
+            **WRITTEN,
+            "research/frame/record_sources/cache.md": "ff6a7d2089caa8b4c2cba2a03da2be60ec237d94ede5b461acbac7c32f953280",
+            "research/frame/record_sources/cache.py": "2f589824dd0e6a093497769b426bd5a4d408df8dd8575a39c7c5e1505d3a1b83",
+            "research/frame/record_sources/cache.json": "14fd41b36fa5054d98d31b6481c70e59760d5b93bcb334039869c673166cc601",
+            "research/frame/record_sources/verify.py": "ab371d3e0b2306b53cf81d9ff6a54fc0bb5caac9e0564d850284d065cc9248b2",
+        },
+        BatchReplay("research/frame/record_sources/cache.py", "L-56b"),
+        requires=("L-55", "L-56", "L-57"),
+    ),
     "L-63b": Review(
         "bd04246b3c446fb0fe0cc9fba14e5ad8b6521702dee2889cd98c2d9a3bd9df9a",
         {
@@ -5949,6 +5961,7 @@ REVIEWS = {
 
 # These obligations require distinct evidence in addition to the common reserve.
 RESEARCH_DEPENDENCIES = {
+    "L-56b": {"L-55", "L-56", "L-57"},
     "L-63c": {BOUNDED_LADDER},
     CREDITS: set(CREDIT_CHECKS),
     "L-60d": {"L-64", "L-65", "X:thiele_machine_math_spec:spec:fee-bond-budget"},

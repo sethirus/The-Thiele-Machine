@@ -12,6 +12,7 @@ Exit code: 0 if every citation resolves, 1 otherwise.
 """
 from __future__ import annotations
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -429,6 +430,19 @@ def opcode_to_constructor(token: str) -> str:
     return "instr_" + token.lower()
 
 
+def cited_type_function(tex_path: Path, line: int, name: str) -> bool:
+    """Only resolve C functions inside the linked CPython source entry."""
+    if name not in {"assign_version_tag", "PyType_Modified"}:
+        return False
+    text = tex_path.read_text(encoding="utf-8").splitlines()[line - 1]
+    if "https://github.com/python/cpython/blob/v3.12.0/Objects/typeobject.c" not in text:
+        return False
+    record = REPO / "research/frame/record_sources/cache.json"
+    src = json.loads(record.read_text(encoding="utf-8"))["type"]
+    return (src["link"].endswith("/Objects/typeobject.c")
+            and any(row.startswith(name + "(") for row in src["lines"].values()))
+
+
 def audit(tex_path: Path, decls, files_by_name):
     cites = extract_citations(tex_path)
 
@@ -471,7 +485,7 @@ def audit(tex_path: Path, decls, files_by_name):
         else:  # ident
             if token in NON_COQ_TOKENS:
                 continue
-            if token in decls:
+            if token in decls or cited_type_function(tex_path, line, token):
                 ident_hits += 1
                 continue
             missing_idents.append((token, line))

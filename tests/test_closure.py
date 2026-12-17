@@ -2603,3 +2603,14 @@ def test_revision_budgets_distinguish_fixed_and_computable_bounds(monkeypatch):
     assert "research/frame/Revisions.lean" in check.files
     with pytest.raises(ValueError, match="L-63b: missing"):
         check.replay(gate.ROOT, {check.replay.script: {"L-63c"}})
+
+
+def test_cache_version_evidence_is_release_specific(monkeypatch):
+    from research.frame.record_sources import cache
+
+    cache.sources()
+    cache.boundaries()
+    monkeypatch.setitem(cache.SOURCES["type"][-1], 911, "type_cache_clear(cache, 1)")
+    with pytest.raises(ValueError, match="Source evidence differs for type"):
+        cache.sources()
+    assert gate.REVIEWS["L-56b"].requires == ("L-55", "L-56", "L-57")

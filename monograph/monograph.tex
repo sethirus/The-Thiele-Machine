@@ -2805,6 +2805,14 @@ In the fourth design, label the slip with the \emph{value}. ``6 is even'' will s
 
 Donald Michie, at the University of Edinburgh, described a related arrangement in \emph{Nature} in April 1968. A ``memo function'' had a ``rule part'' that worked an answer out and a ``rote part'' that held answers already found. Do the sum once, write the input and its answer in the table, then look for that same input next time. This is now called \emph{memoization}. The name grew out of Michie's term. It works for a calculation like seven times eight because giving it the same inputs gives it the same answer.
 
+Can one machine go through more than one door? Try Python. Put the number 4 on a card where a whole family can read it. In Python the family is a class and its subclasses. The children can look up the number on the parent's card. Ask one child to read it and pass the number to a second clerk who keeps a table of answers to \emph{Is this even?} Now change the parent's card to 5, then back to 4, then write 4 again. Ask after each write.
+
+In CPython 3.12 the ordinary class lookup can use a version number. Changing the parent's entry invalidates the number on the parent and the child. I watched both validity flags go down even on that last write of 4 over 4. Each lookup brought them back up. That's the third door. The second clerk used Python's unbounded memo table with just the integer as the key. He worked twice, once for 4 and once for 5. The last two answers for 4 were waiting for him. That's the fourth door.
+
+What if a machine runs out of numbers? In CPython 3.10, when the class counter came round to zero, the code cleared the cache before reusing numbers. In 3.12, for the kind of class I used, the counter stays at zero and refuses a fresh number. A class that still has a valid number can keep using it. There's the second door, with that qualification. I read those branches in the code. My four lookups didn't take the counter round.
+
+For the first door look at a different counter. CPython 3.10 used an unsigned 64-bit counter to stamp dictionaries. Victor Stinner pointed out what could go wrong if a guard trusted a matching stamp. After a full turn, a changed dictionary could pass. That's the risk in the rule. I haven't seen a Python program give a wrong answer that way.
+
 \subsection{Running all four}
 
 I gave the four machines the same twenty thousand instruction lists so that a lucky deal wouldn't decide between them. Each list starts fresh with 0 in the holder. It has forty instructions. On each draw the chance of WRITE is twenty in a hundred. If drawn, WRITE picks one of the six numbers 0 to 5 with equal chances. CHECK has a chance of fifteen in a hundred, and the other sixty-five in a hundred are ASK. The first machine has four edition labels it can reuse, 0 to 3. The second has those same four labels and then has to give up its shortcut.
@@ -8504,6 +8512,10 @@ The headings follow the chapters, including the sources for the longer arguments
 \par\medskip
 
 \noindent Maged M. Michael and Michael L. Scott (1996). Simple, fast, and practical non-blocking and blocking concurrent queue algorithms. Proceedings of the Fifteenth Annual ACM Symposium on Principles of Distributed Computing (PODC '96), pp. 267--275. \href{https://doi.org/10.1145/248052.248106}{DOI: 10.1145/248052.248106}. A value can change from A to B and back to A between two looks. A counter that advances with each change can tell the two visits apart while its count stays distinct. If the count wraps right back to the old reading, that evidence is gone.
+\par\medskip
+
+\noindent Victor Stinner (2016). \href{https://peps.python.org/pep-0509/}{PEP 509, Add a private version to dict}, since superseded. See the discussion of integer overflow. Compare the CPython 3.10.0 source for \href{https://github.com/python/cpython/blob/v3.10.0/Objects/dictobject.c}{dictionary stamps} and \href{https://github.com/python/cpython/blob/v3.10.0/Objects/typeobject.c}{class versions} with the 3.12.0 code for \href{https://github.com/python/cpython/blob/v3.12.0/Objects/typeobject.c}{class versions} and \href{https://github.com/python/cpython/blob/v3.12.0/Modules/_functoolsmodule.c}{memo tables}. Follow \texttt{assign\_version\_tag} and \texttt{PyType\_Modified}. The four lookups used CPython 3.12.14 and \texttt{lru\_cache(maxsize=None)}.
+
 \par\medskip
 
 \noindent Donald Michie (1968). ``Memo'' Functions and Machine Learning. Nature 218, 6 April 1968, pp. 19--22. \href{https://doi.org/10.1038/218019a0}{DOI: 10.1038/218019a0}. The rule part and the rote part, and each evaluation by rule adding a fresh entry to the rote.

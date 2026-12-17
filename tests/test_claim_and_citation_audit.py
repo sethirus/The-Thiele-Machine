@@ -230,3 +230,16 @@ def test_tpm_quote_model_records_its_scope_and_final_spec_pin():
     assert "real protocol" not in source
     assert "starts at zero" not in source
     assert "Boot-time attestation" not in source
+
+
+def test_type_tag_functions_require_the_matching_c_source(tmp_path, monkeypatch):
+    record = Path("research/frame/record_sources/cache.json")
+    (tmp_path / record.parent).mkdir(parents=True)
+    (tmp_path / record).write_bytes((ROOT / record).read_bytes())
+    monkeypatch.setattr(citations, "REPO", tmp_path)
+    src = tmp_path / "example.tex"
+    src.write_text(r"\texttt{assign\_version\_tag}" "\n"
+                   r"\href{https://github.com/python/cpython/blob/v3.12.0/Objects/typeobject.c}"
+                   r"{class versions} \texttt{PyType\_Modified} \texttt{PyType\_Modify}" "\n")
+    audit = citations.audit(src, {}, {})
+    assert audit["missing_idents"] == [("assign_version_tag", 1), ("PyType_Modify", 2)]
