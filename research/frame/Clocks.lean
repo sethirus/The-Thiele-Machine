@@ -1,3 +1,4 @@
+import Lean.Util.CollectAxioms
 import Schedule
 import Lifetime
 
@@ -60,3 +61,21 @@ theorem common {p : Prob} (hp : 0 < (p:ℝ)) (half : (p:ℝ) < 1/2)
 #print axioms limit
 #print axioms common
 end Clocks
+
+-- Trace each ceiling separately. A single use in a combined theorem
+-- would not show whether the other application still used the law.
+open Lean in
+run_cmd do
+  let env ← getEnv
+  for (result, dependencies) in [
+      (``Clocks.common, [``Schedule.both, ``Clocks.limit, ``Lifetime.order]),
+      (``Clocks.limit, [``Alarm.clock]),
+      (``Alarm.clock, [``TwoBudgets.logarithmic]),
+      (``Lifetime.order, [``Charge.upper]),
+      (``Charge.upper, [``Joined.upper]),
+      (``Joined.upper, [``Joined.ceiling]),
+      (``Joined.ceiling, [``TwoBudgets.logarithmic])] do
+    let (_, proof) := ((CollectAxioms.collect result).run env).run {}
+    for dep in dependencies do
+      unless proof.visited.contains dep do
+        throwError "missing application of {dep} in {result}"

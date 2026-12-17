@@ -1,3 +1,6 @@
+(* SCOPE NOTE: standalone proof scope. The objects here are lists of review IDs.
+   This proves coverage of the supplied mapping. Each mapped result
+   needs its own mathematical proof. *)
 (* A passage needs all its direct reviews, including one tied to its
    source file. Which list of direct reviews suffices for every passage?
    This does not decide whether the human mapping is mathematically apt. *)

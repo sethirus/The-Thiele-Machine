@@ -1,3 +1,6 @@
+(* SCOPE NOTE: standalone proof scope. These inequalities concern two numerical
+   sequences. The split hypotheses must be checked separately before
+   applying them to a tree with charged erasures. *)
 (* Two consecutive savings can be compared without assuming that the
    middle optimum can itself be split. The first feasible child budgets
    may differ, and the calculation uses no values below either one. *)

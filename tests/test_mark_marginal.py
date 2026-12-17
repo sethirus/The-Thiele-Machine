@@ -1,8 +1,5 @@
 """The finite scans and the two-endpoint implication have different scopes."""
-from ast import literal_eval
 from pathlib import Path
-import subprocess
-import sys
 
 import pytest
 
@@ -20,10 +17,11 @@ def test_marginals_do_not_subtract_impossible_entries(monkeypatch):
         list(triples([4, INF]))
 
 
-def test_saved_mark_windows():
-    result = subprocess.check_output([sys.executable, "-c",
-        "from check_marginal import audit; print(audit())"], cwd=HERE, text=True)
-    totals = literal_eval(result)
+def test_saved_mark_windows(monkeypatch):
+    monkeypatch.syspath_prepend(str(HERE))
+    from check_marginal import audit
+
+    totals = audit()
     assert totals["return tables"] == 232
     assert totals["budgets"] == 256
     assert totals["splits"] == 206

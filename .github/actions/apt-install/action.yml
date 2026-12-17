@@ -37,8 +37,8 @@ runs:
       env:
         PACKAGES: ${{ steps.key.outputs.list }}
       run: |
-        sudo apt-get update
-        sudo apt-get install -y --no-install-recommends \
+        sudo apt-get -o Acquire::Retries=4 -o APT::Update::Error-Mode=any update
+        sudo apt-get -o Acquire::Retries=4 install -y --no-install-recommends \
           -o Dir::Cache::Archives="$HOME/.apt-archives" \
           -o APT::Keep-Downloaded-Packages=true \
           $PACKAGES

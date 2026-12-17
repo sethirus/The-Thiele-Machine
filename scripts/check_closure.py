@@ -1644,7 +1644,7 @@ BUTTON_EVIDENCE = {
 
 OUTSIDE_EVIDENCE = {
     **BUTTON_EVIDENCE,
-    "monograph/button_room.tex": "14a4c6f86aceb8146ecf466e50fcb094d337bd67b23a4f1333f414fbd1bdcacb",
+    "monograph/button_room.tex": "ba46d41e59a2d8506e1d9f27579a16b45fc9c152ef7b07a9a688183bba9bec72",
     "research/frame/button_room.md": "8b72bf66d1ae20dd76a46f16bcb94f7648018beb6e6fa04b8b273ff22b7dd064",
     "research/frame/OutsideRoom.lean": "c2763c32755862374d04ffefd1b9eb8e914966919352276b1aa91d2118f62b62",
     "research/frame/ButtonLaw.v": "740f81024785ca90331d167de8f87fa8926d470949d297742b83884b17d8f997",
@@ -3552,8 +3552,8 @@ COPY_EVIDENCE = {
 
 OBSERVATION_FILES = {
     **WRITTEN,
-    "README.md": "63f78f3075b0de5698e41e4a354aa45ce2d416e978dee520fca878118054b27e",
-    "TECHNICAL_DISCLOSURE.md": "4fcc8a71ee6abc9d038c36edf556306d55f193b11d4835c19e10d2c456224d3c",
+    "README.md": "860460c1ec70ebd22372d7c6bb27f47392db886de59d22d38e32e78ddd7847cf",
+    "TECHNICAL_DISCLOSURE.md": "4dfd6ba02da66e63eb0f8f1d229fb4f493963cd487fe8208ff96bb3c0e7120fb",
     "monograph/checks/ch19_worth_keeping.py": "4b2dce6546142b8bb8230791815f588d080f5cac96514a62f7eabee0d9a64dbf",
     "research/pointer/amendment-1.md": "56c83381c65a8e26eac6d37fb23e9604511db2c928e946406e5ef251c72f3cd3",
     "research/pointer/amendment-2.md": "1a31c314f4640d7c482364b5897446aab519df66898af79084fe7572e4baf8df",
@@ -3979,7 +3979,7 @@ STOCK_EVIDENCE = {
     "monograph/checks/ch22_tree_walk.v": "a08d36aad81046af0aca35dbbf0d80ea423d37f6024d1a71bd9c31003ad71926",
     "research/uncomputation/tree_clock_tools/checked/TimedVisit.v": "fa4f19af2576ddc3628f9fac38165c05276da4b26ce0127dc5c650fed121b77f",
     "research/frame/TreeStocks.v": "b3fb13361e1926872c0f2c6f5a74cfc56277f45cf8bab5bd4156d50a37121772",
-    "research/frame/EarlierTree.v": "03bcc5bcbd82d8dd5a823c57367b1b04ab86d540cafc526fee16d2ffc1b6b35b",
+    "research/frame/EarlierTree.v": "6710a0f80519e88e3e80b1a24ea0864fd10ec733cd6fda56f139728088358fd5",
     "research/frame/TreeTimes.v": "0fb10eac7ee5aa72e5d7b5c924dde10fd7575fd518bb065919be75b0297ac8e5",
     "research/frame/check_tree_stocks.py": "b408e691d0de840739e197e36a9a46c35600d5ab27171c09b126c1722bbc9216",
     "research/frame/tree_stocks.md": "f0c500ea2063d3cb509b67349651e3aa3993d3d778c4af7ac85e461febfa2ffc",
@@ -4472,7 +4472,7 @@ REVIEWS = {
             "tests/test_alarm_schedule.py": "b9fb82342da0d0f02962490540d69b483d1302a544b4a38fd069f4765f2c28d3",
             "research/frame/Alarm.lean": "82ebeebc03f6e3f19ecaf717ae64fd0aba80eabecf09aa08b8586f823faa988a",
             "research/frame/Schedule.lean": "fbea2f74d50ccbff9e22225c271b8ff5f7530c4ddd2a2a755e72c7abcf70f6ea",
-            "research/frame/Clocks.lean": "aaaa4800d8c6db7a5e38245b1041f1bc59759c1776fd6d6509a8cd721e88af6a",
+            "research/frame/Clocks.lean": "9acaebfc89127234f523d7c50108d84c4df42af41ddcc894370ba27b62e572fe",
         },
         replay_synthesis,
         requires=("FRAME", "MIRROR", "PHASE-GENERAL"),
@@ -6243,7 +6243,7 @@ REVIEWS = {
         "1bd382fc4d6c22ed656c2fd81391cca827ca92c7ab1b4ce5200f15179f4d5f3b",
         {
             **WRITTEN,
-            "research/papers/Crosswalk.v": "5f7e0b654408646c056b0ae67c837f711c83df60337f4787cf12786e97bc7080",
+            "research/papers/Crosswalk.v": "5fbb813cef22accdecf786edb7977c023ac23cb664faa6d48e3b3bd34c346712",
             "research/papers/review-map.md": "08c2ef1a9514fcd6d554d531e2ba0534114452594bac1b93ebfff6921d26cdae",
             "research/papers/room_time_erasure.tex": "3b3873537526e0a55494d11ba1856dfba906d499559144ff0122c413cef518d2",
             "research/papers/sealed_dephasing.tex": "714c13094384bc74e24eb30efb991e22fd4ca33c540ae8b07dc359e3bc0271bc",

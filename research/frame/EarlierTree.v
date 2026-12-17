@@ -1,3 +1,6 @@
+(* SCOPE NOTE: standalone proof scope. This arithmetic implication starts with a
+   published recurrence. The legality of moves and the supply of places
+   are separate questions under TreeStocks and TreeTimes. *)
 (* Theorem 17, Komarath--Sarma--Sawlani, April 2016, p. 10.
    H counts vertices along a branch. t H counts configurations.
    Enlarge the bracket to all smaller heights. C covers any finite

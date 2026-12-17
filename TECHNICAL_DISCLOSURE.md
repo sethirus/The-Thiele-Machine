@@ -467,6 +467,8 @@ The [borrowed-memory result](monograph/borrowed_word.tex) compares the chance of
 
 **Under review.** With independent depolarization on every wire and a fixed supply every tick, [91q](monograph/delivery_ages.tex) bounds the logarithm of optimal echo depth per fresh wire. The authors' December revision of *Fresh Qubits, Not Size, Set the Memory of Noisy Quantum Systems* gives the matching construction. [91s and 91t](research/frame/collective_rate.md) compare the bounds and propose a direct finite-width proof for their construction. The manuscript attributes the reversible rank compression to Baumann, Stein and Linnhoff-Popien. This comparison concerns distinguishable histories. Concept 29 concerns a Bell test under dephasing. Independent verification of the rate argument and its relationship to prior work remains open.
 
+For the [finite comparison on S9](research/frame/weak_rate.md#what-does-this-change-for-five-incoming-wires), fix five fresh input qubits per step, retention 0.9 and tolerance 0.01. [FiveWires.device](research/frame/FiveWires.lean) bounds echo depth by 2^95 for every finite working width. The draft's estimate was about 2^245. Both are upper bounds. The construction in that draft supplies a lower bound exceeding a million steps.
+
 ## Prior Art Timeline
 
 | Date | Event |

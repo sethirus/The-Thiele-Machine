@@ -88,3 +88,23 @@ def test_front_pages_do_not_speak_of_the_book():
         found = sorted({m.group(0).lower() for m in re.finditer(
             r"monograph|\bbooks?\b|\bchapters?\b|no free insight|\bafterword\b", seen, re.IGNORECASE)})
         assert not found, f"{name} mentions the book: {found}"
+
+
+def test_public_examples_match_their_endpoints():
+    import re
+    from research.frame.button_room import example
+
+    paper = (ROOT / "research/papers/sealed_dephasing.tex").read_text()
+    match = re.search(r"0\.90 & [\d.]+ & ([\d,]+) & ([\d,]+)", paper)
+    assert match and match.groups() == ("45,718", "45,694")
+    assert [example(second, 1).lifetime(21) for second in (False, True)] == [10, 3]
+    for name in ("README.md", "THIELE_MACHINE.txt"):
+        text = normalized(ROOT / name)
+        assert re.search(r"21 settings.{0,270}ten presses.{0,40}three\.", text)
+        assert re.search(r"1,000.{0,100}1%.{0,220}90%.{0,150}45,718.{0,130}45,694", text)
+    proof = normalized(ROOT / "research/frame/FiveWires.lean")
+    assert "depth M (9/10) (1/100) ≤ 2^95" in proof
+    for name in ("README.md", "THIELE_MACHINE.txt", "TECHNICAL_DISCLOSURE.md"):
+        text = normalized(ROOT / name)
+        for phrase in ("retention 0.9", "tolerance 0.01", "2^245", "2^95", "million steps"):
+            assert phrase in text

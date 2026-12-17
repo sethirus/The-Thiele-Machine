@@ -1,3 +1,6 @@
+(* SCOPE NOTE: standalone proof scope. This proof starts with HeatFloorProof's Gibbs bath,
+   additive energy and a probability distribution. The heat inequality and
+   the correlated counterexample have no transition price as a premise. *)
 (** A finite classical cycle, with the work receiver inside the accounting.
     Energies at the endpoints add, with the same levels at both ends.
     Only the bath starts thermal. Entropies are in nats. *)

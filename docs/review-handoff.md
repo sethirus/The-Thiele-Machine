@@ -12,6 +12,23 @@ comes from `make closure-status`. The hard gate remains
 [Paper crosswalk](../research/papers/review-map.md) ·
 [Original requirements](../PROJECT_INDEX.md#tier-1)
 
+## What depends on what?
+
+[Clocks.common](../research/frame/Clocks.lean) now checks separate
+proof paths for the alarm and the sealed memory. Both paths must
+reach TwoBudgets.logarithmic. A fresh replay checked 47 Lean modules
+through the joint statement. A negative control asked for a path from
+Alarm.clock to Lifetime.order. Lean rejected the missing dependency
+even though both assumption reports still passed. See the [third application](../research/frame/collective_rate.md#which-shared-theorem-is-doing-the-work)
+for the new use of that inequality in the fresh-wire problem.
+
+Four Coq files explain their independent arithmetic or list checks.
+The rebuilt proofs for [EarlierTree](../research/frame/EarlierTree.v),
+[OneBath](../research/frame/OneBath.v),
+[Marginal](../research/uncomputation/tree_marks/Marginal.v) and
+[Crosswalk](../research/papers/Crosswalk.v) passed coqchk.
+Neither a dependency scan nor this replay establishes priority.
+
 ## Newly registered
 
 [JOINT-TEST](../research/frame/JointFloor.lean) proves the bound in
@@ -146,7 +163,10 @@ and magnetic polymers. The full texts for DESK-GROWTH and DESK-RESERVE
 remain open. At 4ffdbf5 arXiv returned HTTP 403 on the two older PDFs
 including on retry. The university pages at Cornell, Chalmers, UPC and
 Toronto also failed. Verify exact hypotheses and priority before
-drawing conclusions from the abstracts.
+drawing conclusions from the abstracts. A December 17 search found a
+[UCLouvain link](https://perso.uclouvain.be/vincent.blondel/publications/09BN.pdf)
+for Blondel and Nesterov. The PDF also returned HTTP 403 on retry.
+A bibliography entry alone cannot settle the hypotheses.
 
 The direct links for L-22 returned HTTP 403 on December 17. The
 [deed review](../research/frame/record_sources/deeds.md) now checks the
@@ -190,7 +210,10 @@ numbers, proofs and replays in any rearrangement. The new build retains 969 and 
 I checked the one-sentence methods note on page 4, the shorter abstract
 and contents on pages 1–6 of the specification, and the new two-input
 argument across pages 804–805 and 249–250 respectively. The two paper
-builds have unchanged text. These spot checks leave PRINT open.
+builds have unchanged text. After a further edit I checked the ten-press
+table and the end of the rising-run proof on book pages 347–350 and
+specification pages 163–164. Neither change added pages. Both papers
+rendered identically at 105 dpi. These spot checks leave PRINT open.
 
 T30c in the ledger on page 489 uses the clean endpoint. The printed
 sequence on page 724 and in the specification on page 211 agrees with
