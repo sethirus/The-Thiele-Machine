@@ -125,6 +125,10 @@ exercise interval boundaries and the example above for m = 20.
 
 ## Priority still to check
 
+[The comparison with rooted tree counts](stationary.md) gives the exact
+ratio for this family and a second family at the fractional cutoff of
+two. It checks the probability and integer conventions separately.
+
 The open-place equalities have another reading. From each open
 place, give probability one half to each of the two lists that
 contain it. After normalizing the open counts by their sum, the

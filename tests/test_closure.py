@@ -2231,6 +2231,14 @@ def test_echo_rates_require_the_actual_physical_trial(key):
         proof.replay(gate.ROOT, {"research/frame/check_read.py": {"L-91q", "L-91r"}})
 
 
+def test_desk_reserve_comparison_is_part_of_the_replay():
+    for key in ("L-92i", "X:thiele_machine_math_spec:spec:desk-reserve"):
+        assert {"research/frame/TwoSettings.lean", "research/frame/growth/stationary.py",
+                "research/frame/growth/stationary.md", "research/frame/growth/stationary.json",
+                "research/frame/record_sources/verify.py", "tests/test_stationary.py"
+                } <= gate.REVIEWS[key].files.keys()
+
+
 def test_strict_threshold_requires_its_own_replay():
     key = "X:thiele_machine_math_spec:spec:desk-threshold"
     proof = gate.REVIEWS[key]

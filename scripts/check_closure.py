@@ -1583,13 +1583,13 @@ DESK_LIMIT_EVIDENCE = {
     "research/frame/growth/certificate.py": "eff5d4a5105804a22a6603e66fb5f301acb0c726794ab786f23b4a10f62cc1dd",
     "research/frame/growth/certificate.md": "40c6c30fe56f332b3daeb4b1902f76ddb1ab8e7220fa77e3af31370932cf3243",
     "research/frame/growth/reserve.py": "127943b4bc5ca4dd55b274e5d9779e566e0c1ac2841c4c47d97e906e892b0f9a",
-    "research/frame/growth/reserve.md": "a06c5ee2888e2a384bec6027635bceb73078b928361404d4b389d77ea31e992d",
+    "research/frame/growth/reserve.md": "b5a1d5d7bd547edfc3c1a82c90c1ede94dab8ca5df9a691d8220876905395f5f",
     "tests/test_desk_certificates.py": "107911a794d5a28b74ae328af76ea928d7e7f26ed93d599676649a6e7d616c77",
     "monograph/quantum_desk.tex": "2b296ed58ffa9e47bed8cf61741ae0a29d5b639f818e4ffb010efb6deb4c8df0",
     "monograph/desk_loss.tex": "cf86fdea649dbec0304acfca73482af7c7cdc58979436a006829f761eaf8cf93",
     "monograph/desk_forever.tex": "f1b4af2fd896595fc309e4dd681793f18de3b2a4ec244f23cf230aae97ce640d",
     "monograph/desk_rate.tex": "4453d67e63e7d58e89b5b74a8a1a0fc1c547bbb8213985bfcea0720f551eeb26",
-    "research/frame/check_desk_limits.py": "27e46ec536803d1eca8f6893ce79cc05d227259ddf94fd1d1ffc00e81fc05a73",
+    "research/frame/check_desk_limits.py": "dfe330ff8b044930822dd54dbb19e6a154b1c1ba257fa1abac26ae8bdc8ce29a",
     "research/frame/DeskCounts.v": "21db9b142952ac54f39473473811956d0ee9c56a0c8dd5d4f08918ef45e35c06",
     "research/frame/QuantumDesk.lean": "2635023cb325c6d7c901e0a0999c02a1d2787c34e3c0a59466f95e1a326f5dcc",
     "research/frame/DeskLoss.lean": "935047a151bc0e0de80786903773ff29a2a9f53f426f6781894b4f7720629aa2",
@@ -1601,6 +1601,12 @@ DESK_LIMIT_EVIDENCE = {
     "tests/test_book_ledger.py": "491d1d6dc8f10901976ea32e8388111cd4caf35bc604fe46048d2e194b8bf79c",
     "tests/test_desk_limits.py": "734fee4cf4f851c76d96055c3480bd786625616d2bb335583282daa71e78d75e",
     "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
+    "research/frame/TwoSettings.lean": "a88c6607d928496726df278d45ef6e891aa0cab628b78ce942f07acaa208182d",
+    "research/frame/growth/stationary.md": "ba8fcf5317e7203fb8507f67e95200aece50b37ee3d523d277cd7da3f68a356e",
+    "research/frame/growth/stationary.json": "9a40b1b8826f3b25c30b7f990ef7b14490cf5621f732aab51b7d1acb8427750a",
+    "research/frame/growth/stationary.py": "0b2d637b795b21cbfd818389a525b3e0e224d9b8f5ac1e515ef97d4a03fac50f",
+    "research/frame/record_sources/verify.py": "ab371d3e0b2306b53cf81d9ff6a54fc0bb5caac9e0564d850284d065cc9248b2",
+    "tests/test_stationary.py": "e41bd90702817cf4530cbffcb7a9ba98773ee06741fb320ddb2f786c30f675ac",
 }
 
 DESK_LIMIT_SCOPES = {

@@ -43,6 +43,7 @@ REPORTS = {
     "DeskSeries": ("collect", "weighted", "best", "constant"),
     "DeskPole": ("upper", "lower", "order", "unique", "rule"),
     "ReserveGap": ("formula", "small", "attain", "minimum"),
+    "TwoSettings": ("attainTwo", "minimumTwo"),
     "ReserveDesk": ("reading", "machine", "lower", "construct", "fractions", "gap"),
 }
 
@@ -87,7 +88,7 @@ def replay(tmp):
         print(result.stdout, end="", flush=True)
     subprocess.run([sys.executable, "-m", "pytest", "-q", "--strict-backends", "--require-passes",
                     "tests/test_book_ledger.py", "tests/test_desk_limits.py",
-                    "tests/test_desk_certificates.py", "tests/test_desk_threshold.py"], check=True, cwd=ROOT)
+                    "tests/test_stationary.py", "tests/test_desk_certificates.py", "tests/test_desk_threshold.py"], check=True, cwd=ROOT)
     print("X:thiele_machine_math_spec:spec:desk-threshold")
     print("X:thiele_machine_math_spec:spec:desk-spectrum")
     print("X:thiele_machine_math_spec:spec:desk-degree")

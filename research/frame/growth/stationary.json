@@ -1,0 +1,29 @@
+{
+  "tree": {
+    "link": "https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Probability/MarkovChain/OcinneidePerturbation.lean",
+    "sha256": "47ce983aeb56e71d016825b9b75d68e5c40607098371d6fb00435175bd344db2",
+    "lines": {
+      "275": "f r = r ∧ ∀ x : S, ∃ k : ℕ, f^[k] x = r",
+      "296": "∏ x ∈ univ.erase r, P x (f x)",
+      "309": "exact ∑ f : {f : S → S // IsInArborescence r f}, arborescenceWeight P r f.1",
+      "529": "theorem isStationaryMeasure_treeWeightSum [Fintype S] [DecidableEq S] {P : Matrix S S ℝ}",
+      "553": "theorem treeWeightSum_pos_of_isIrreducible [Fintype S] [DecidableEq S] {P : Matrix S S ℝ}",
+      "618": "theorem stationary_eq_treeWeightSum_div [Fintype S] [DecidableEq S] {P : Matrix S S ℝ}",
+      "619": "{π : S → ℝ} (hP : IsStochasticMatrix P) (hIrr : P.IsIrreducible)",
+      "620": "(hstat : IsStationaryMeasure P π) (hprob : IsProbDist π) (r : S) :",
+      "621": "π r = treeWeightSum P r / ∑ s : S, treeWeightSum P s := by"
+    }
+  },
+  "sand": {
+    "link": "https://github.com/sagemath/sage/blob/6a8ccf05caaac271b2da4cbd3f5403535e0292e6/src/sage/sandpiles/sandpile.py",
+    "sha256": "148de75b26d466da53bc8672524f43c305bd611a51933e99b5b051eae92e5f30",
+    "lines": {
+      "1955": "ker = self.laplacian().left_kernel().basis()",
+      "2015": "Let `\\tau` be the nonnegative generator of the kernel of the transpose of",
+      "2016": "the Laplacian, and let `\\tau_s` be its sink component, then the sandpile",
+      "2020": "sage: s.laplacian().left_kernel()",
+      "2021": "Free module of degree 3 and rank 1 over Integer Ring",
+      "2023": "[14  5  8]"
+    }
+  }
+}
