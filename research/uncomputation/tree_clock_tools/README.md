@@ -1115,7 +1115,7 @@ search. The two runs gave the following counts.
 [Distances.v](checked/Distances.v) proves why checking the stronger
 bound only at raised destinations suffices. [BoardSwap.v](checked/BoardSwap.v)
 handles child order. The two graph replays supply the indexed joins. The drawer contents,
-the price tables, the eleven-place corrections and the remaining
+the price tables and the remaining
 address and price premises below still need numerical kernel checks. BoardPrice.eleven and BoardPrice.twelve
 are conditional on those inputs. The C++ run
 alone cannot close T35-DIST.
@@ -1203,11 +1203,55 @@ python3 checked/check_eleven_raises.py "$d/rows11"
 [The replay](checked/check_eleven_raises.py) checks the export digest,
 recomputes which requests to send, compiles all schedules and checks
 the proofs again with coqchk. The digest identifies the input.
-The proof still needs child exchanges to preserve addresses and
-Receipts.accurate to establish the address and price of each
-requested predecessor. The graph distances, coverage of possible
-finishes and the drawer tests must also be proved before the lower
-bound of 369 follows.
+### Checking each address and price separately
+
+A quote can be large enough at the wrong address. To find that error
+[Address.checked](checked/Address.v) reads the actual board of each
+request through the ordered grid. It compares the binary result with
+the quoted address before using the price at that stage. A missing
+entry, extra quote or short list fails. For example, interchanging
+two equally priced cards still pays all the local bills. The
+[negative test](checked/RejectAddress.v) rejects that interchange.
+
+[Address12](checked/Address12.v) proves symmetry on each level of the
+actual grid and checks all 3,106 twelve-place addresses. Its conclusion
+requires the price comparison alone for each of the 40 correction lists.
+[Address11](checked/Address11.v) gives the corresponding implication for
+the indexed requests. The large replay generates a proof for each of
+the 66 lists and checks them together in Locations11. Run the first
+two commands below to check the prices independently from the C++
+search. The last two rebuild the much larger kernel checks, one stock
+at a time. Use the exports above, keeping the temporary directory.
+
+```sh
+python3 checked/price_rows.py 11 "$d/cards11" "$d/rows11"
+python3 checked/price_rows.py 12 "$d/cards" checked/raises12.txt
+python3 checked/check_addresses.py
+python3 checked/check_addresses.py --eleven "$d/rows11"
+```
+
+For a selected eleven-place price table append `--price D999` to
+the final command. That requests the graph inequalities and ordered
+price comparisons for the schedule 9, 9, 9. Running without this
+option checks the addresses only.
+
+The independent calculation uses a priority queue at each change of
+supply. It seeds the next queue with all previous distances allowed
+to cross at that load. It matched 5,577,054 exported predecessor
+prices in eleven places and 4,082 in twelve, including repeats and
+free changes. These counts include comparisons already settled by
+a correction.
+
+[CardDistances.sound](checked/CardDistances.v) proves that successful
+binary checks imply the original distance test over all numerical
+addresses. Address zero reads card one under the original conversion.
+Holes read zero even when the price table contains an entry there.
+[CardQuotes.certify](checked/CardQuotes.v) checks the price at the
+stage of the request. It rejects a charge taken from the wrong stage
+when that stage alone pays enough. The proofs justify these tests
+in general. The complete price columns, initial and finishing tests
+and drawer checks still require numerical kernel verification before
+the lower bounds of 369 and 344 follow.
 
 ### Which tickets does the visit search need?
 
