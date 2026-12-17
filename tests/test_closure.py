@@ -1783,6 +1783,8 @@ def test_parallel_replays_are_disjoint_complete_and_cannot_sign_off(monkeypatch,
         assert "No closure verdict" in capsys.readouterr().out
         if part == "five":
             assert tuple(visits) == gate.FIVE_CLOCK
+        if part == "reservoir":
+            assert tuple(visits[start:]) == gate.RESERVOIR_JOB
         if part in gate.TREE_JOBS:
             assert visits[start:] == [gate.TREE_JOBS[part]]
     assert sorted(visits) == sorted(entries)
@@ -2035,6 +2037,7 @@ def test_progress_workflow_runs_every_partition_and_requires_all_results():
     needs = re.search(r"^    needs: \[(.+)\]$", jobs["verify-summary"], re.M)[1].split(", ")
     assert gate.replay_partition("FUTURE-ROW") == "book"
     for name, part in (("five-register-replay", "five"), ("book-lean", "book"),
+                       ("reservoir-replay", "reservoir"),
                        ("tree-replay", '"${{ matrix.partition }}"')):
         assert name in needs
         assert f"--mode replay --partition {part}" in jobs[name]
@@ -2042,6 +2045,19 @@ def test_progress_workflow_runs_every_partition_and_requires_all_results():
     del missing["TREE-TWELVE"]
     with pytest.raises(ValueError, match="incomplete tree registration"):
         gate.check(gate.ROOT, missing, "replay", "tree-12")
+
+
+def test_reservoir_job_keeps_the_shared_proof_replay_together():
+    group = tuple(key for key, review in gate.REVIEWS.items()
+                  if isinstance(review.replay, gate.BatchReplay)
+                  and review.replay.script == "research/frame/check_read.py")
+    assert group == gate.RESERVOIR_JOB
+    assert len(group) == 8
+    for missing in group:
+        reviews = dict(gate.REVIEWS)
+        del reviews[missing]
+        with pytest.raises(ValueError, match="incomplete reservoir registration"):
+            gate.check(gate.ROOT, reviews, "replay", "reservoir")
 
 
 def test_registered_observations_replay_offline():

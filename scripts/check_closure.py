@@ -6375,12 +6375,18 @@ TREE_JOBS = {"tree-9": "TREE-NINE", "tree-10": "TREE-TEN",
              "tree-11": "TREE-ELEVEN", "tree-12": "TREE-TWELVE",
              "tree-thresholds": PAPER_THRESHOLDS, "tree-marks": "MARK-CLOCK",
              "tree-meeting": "TREE-MEETING"}
-PARTITIONS = ("five", "book", *TREE_JOBS)
+# Keep the entire shared Lean rebuild in one process. It reports all
+# eight obligations together and cannot grant a closure verdict.
+RESERVOIR_JOB = ("L-91o", "RESERVOIR-LIMIT", "L-91p", "L-91q", "L-91r",
+                 "L-91s", "L-91t", "RATE-LIMIT")
+PARTITIONS = ("five", "book", "reservoir", *TREE_JOBS)
 
 
 def replay_partition(key):
     if key in FIVE_CLOCK:
         return "five"
+    if key in RESERVOIR_JOB:
+        return "reservoir"
     return next((job for job, item in TREE_JOBS.items() if item == key), "book")
 
 
@@ -6392,6 +6398,8 @@ def check(root: Path, reviews: dict[str, Review], mode: str, partition=None) -> 
             raise ValueError("incomplete clock registration")
         if not set(TREE_JOBS.values()) <= reviews.keys():
             raise ValueError("incomplete tree registration")
+        if not set(RESERVOIR_JOB) <= reviews.keys():
+            raise ValueError("incomplete reservoir registration")
         print(f"Partial CI replay ({partition}). All partitions are required. No final sign-off.")
     items = inventory(root)
     validate(root, items, reviews)

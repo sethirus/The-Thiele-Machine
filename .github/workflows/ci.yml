@@ -492,14 +492,16 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - name: Make room for the pinned Lean toolchain and Mathlib
+      - &lean-space
+        name: Make room for the pinned Lean toolchain and Mathlib
         # This proof job uses over 12 GiB before Lake builds the book.
         # The Android SDK on the disposable Ubuntu image is unused here.
         run: |
           sudo rm -rf /usr/local/lib/android/sdk
           df -h .
           echo "::add-matcher::.github/ci-errors.json"
-      - name: Install the Lean toolchain manager
+      - &lean-install
+        name: Install the Lean toolchain manager
         uses: leanprover/lean-action@v1
         with:
           lake-package-directory: monograph/checks/lean
@@ -508,13 +510,15 @@ jobs:
           use-mathlib-cache: "false"
           use-github-cache: "false"
 
-      - name: Load the book's pinned Lean version
+      - &lean-pin
+        name: Load the book's pinned Lean version
         working-directory: monograph/checks/lean
         run: |
           lean --version
           lake --version
 
-      - name: Fetch the pinned Mathlib build
+      - &lean-cache
+        name: Fetch the pinned Mathlib build
         working-directory: monograph/checks/lean
         run: |
           # Try the lean-action mirror, then the default from the pinned
@@ -572,6 +576,27 @@ jobs:
             python scripts/check_closure.py --mode replay --partition book | tee -a "$GITHUB_STEP_SUMMARY"
           fi
 
+  # These proofs import Lean and Mathlib directly. They share one
+  # temporary proof directory, separate from the book's build.
+  reservoir-replay:
+    name: Reservoir proofs (Lean)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - *lean-space
+      - *lean-install
+      - *lean-pin
+      - *lean-cache
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the numerical and ledger checks
+        run: python -m pip install -r requirements.txt
+      - name: Rebuild reservoir proofs and verify each registered result
+        run: |
+          set -eo pipefail
+          python scripts/check_closure.py --mode replay --partition reservoir | tee -a "$GITHUB_STEP_SUMMARY"
+
   # Dependency audit (independent)
   dependencies:
     name: Dependency security scan
@@ -598,7 +623,7 @@ jobs:
   verify-summary:
     name: Verification Summary
     runs-on: ubuntu-24.04
-    needs: [build-coq, proof-check, proof-repro-gate, python-tests, five-register-replay, tree-replay, book-build, book-lean, dependencies]
+    needs: [build-coq, proof-check, proof-repro-gate, python-tests, five-register-replay, tree-replay, book-build, book-lean, reservoir-replay, dependencies]
     if: always()
     steps:
       - name: Check job results
@@ -617,12 +642,13 @@ jobs:
           | Five-register replay (Coq kernel) | ${{ needs.five-register-replay.result }} |
           | Tree kernels (9–12 places, thresholds, marked clocks and shared endpoints) | ${{ needs.tree-replay.result }} |
           | Book proofs (Lean) | ${{ needs.book-lean.result }} |
+          | Reservoir proofs (Lean) | ${{ needs.reservoir-replay.result }} |
           | Book build | ${{ needs.book-build.result }} |
           | Dependency Scan | ${{ needs.dependencies.result }} |
 
           Critical path: build-coq → proof-check, in parallel with
           proof-repro-gate, python-tests, five-register-replay, tree-replay, book-build,
-          book-lean, dependencies.
+          book-lean, reservoir-replay, dependencies.
 
           The nightly CI (Full) adds the full kernel-conversion vacuity sweep.
           EOF
