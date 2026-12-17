@@ -1567,26 +1567,28 @@ the other it’s over a blank. Your snapshot has to include where the coin is. I
                be translated into one another to compute the same number functions. The sizes of
                the numbers and the supply of tape have no fixed upper limit in that result. It says
                nothing about the two jobs taking the same number of ticks.
-                   Try giving me two instructions: “double a number” and “do the instruction I
-               give you twice.” Give the first to the second and start with 3. Out comes 6, then
-               12. A function is a rule for getting an output from an input. Here one rule took
-               another rule as its input. The logician Alonzo Church built a way to compute by
-               writing and applying rules like those. What would it mean for a strip of marks to do
-               what Church’s rules do? Agree first on how each machine will represent a number.
-               Then give them the same starting number in their respective forms. Whenever
-               one gives an answer the other must give that answer too, and where one gives no
+                   Try giving me two instructions: “double a number” and “do the instruction I give
+               you twice.” Give the first to the second and start with 3. Out comes 6, then 12. A
+               function is a rule for getting an output from an input. Here one rule took another
+               rule as its input. The logician Alonzo Church built a way to compute by writing
+               and applying rules like those. What would it mean for a strip of marks to do what
+               Church’s rules do? Agree first on how each machine will represent a number. Then
+               give them the same starting number in their respective forms. Whenever one gives
+               an answer the other must give that answer too, and where one gives no answer
                                                                                 1.3 Try to break it   49
 
 
-answer neither may invent one. Turing sketched that match in the appendix to his
-1936 paper. It matches what you can get out. Counting the pencil strokes along
-the way is another question. You can check a smaller point right here. Write the
-whole expression down. Pick a rule for which part to work on next. Now you have
-something in front of you and a rule for the next step, just as you did with the coin.
-For example, in “double the result of doubling 3,” the inner doubling is a place you
-can do work. Church’s formal system, the lambda calculus, specifies how to replace
-an expression when you apply a rule. A separate choice specifies which available
-replacement to make first.
+neither may invent one. Turing sketched the match in the appendix to his 1936
+paper and gave the machine tables in 1937, both times for rules that give an answer
+at every number. Neither paper treats an input on which no answer comes. It
+matches what you can get out. Counting the pencil strokes along the way is another
+question. You can check a smaller point right here. Write the whole expression
+down. Pick a rule for which part to work on next. Now you have something in front
+of you and a rule for the next step, just as you did with the coin. For example, in
+“double the result of doubling 3,” the inner doubling is a place you can do work.
+Church’s formal system, the lambda calculus, specifies how to replace an expression
+when you apply a rule. A separate choice specifies which available replacement to
+make first.
     Here’s where I nearly took one step too many. You and I can write down all the
 rules of the tape and all of Church’s rules, so somebody can prove a claim about
 both. Who’s got a complete list of everything a person could ever do by following an
@@ -1604,7 +1606,6 @@ description is a question about nature, and chapter twenty-three returns to it.
 
 
 1.3 Try to break it
-
 Now the question that actually mattered to me. Chapter zero showed that when
 the counter settled on 5, two arrows had to meet, unless it used fresh paper forever.
 That was one little counter. Is it true of every machine with this shape?
@@ -1617,11 +1618,11 @@ dot it starts from. That’s the one rule: every state has exactly one next stat
 been on.
     Do it a few times, with different drawings and different starts. Stop the first time
 your pencil touches a dot you’ve listed before. With ten dots it has to happen by the
-time you’ve written eleven entries. Later we’ll also allow a supply of dots with no
-end. Up to that first repeat, what can the next arrow do?
 50   1 Any machine that steps
 
 
+               time you’ve written eleven entries. Later we’ll also allow a supply of dots with no
+               end. Up to that first repeat, what can the next arrow do?
                    It lands on a dot that isn’t on your list yet. A new one.
                    It lands on the dot you started from. Now you’re going around in a circle, and
                since every dot has only one arrow out, you’ll go around that same circle forever.
@@ -1653,15 +1654,12 @@ end. Up to that first repeat, what can the next arrow do?
                   And notice what you never had to know: how many dots there were. Ten dots or
                a billion or an endless sheet, it’s the same three cases. What you did need was that
                every dot has exactly one arrow out. Hold on to that, because it’s about to matter.
+                                                                      1.4 Now ask it about keeping   51
 
 
-               1.4 Now ask it about keeping
-
-               Go back to your dots. Color the dot you start on white. Pick some other dots and
-               color them black, and make one rule about the coloring: no arrow is allowed to go
-                                                                        1.5 The machine that stops   51
-
-
+1.4 Now ask it about keeping
+Go back to your dots. Color the dot you start on white. Pick some other dots and
+color them black, and make one rule about the coloring: no arrow is allowed to go
 from a black dot to a white one. Once you’re on black, you stay on black. That’s
 “settled stays settled.” White is not done, black is done.
     For this test we need a run that actually gets from white to black. If yours never
@@ -1698,12 +1696,12 @@ arrow, from working to stopped, and no arrow out of stopped.
 Did two arrows meet? No, there’s only one arrow. Did it use up new dots forever?
 No, it stopped. We reached a final answered state. The earlier proof had required a
 further step from every state, and our drawing has no such step from black.
-   Give the machine one more tick: what does a stopped machine do on the next
-tick? One way to give that question an answer is to keep reporting the last state.
-Then the machine has a next state even when the report no longer changes. So
 52   1 Any machine that steps
 
 
+                  Give the machine one more tick: what does a stopped machine do on the next
+               tick? One way to give that question an answer is to keep reporting the last state.
+               Then the machine has a next state even when the report no longer changes. So
                give stopped an arrow back to itself. Now look again. Working points to stopped.
                Stopped points to stopped. Two arrows, one dot. The merge is back.
                   What if you don’t want it to stay put? Point stopped at a new dot, “parked,” and
@@ -1740,13 +1738,13 @@ Then the machine has a next state even when the report no longer changes. So
                Davis seems to be the first to have called it “the halting problem,” in 1958. That’s
                from the same paper by Hamkins and Nenu, who went back to Turing’s 1936 paper
                and checked, line by line.
-                   That gives us two different pieces of news a tape can keep. In the version we ran
-               at our table, the rule card reached STOP. From then on we could say the run had
-               halted. In Turing’s digit-producing example, each answer digit, once printed, stood
-               while the machine worked on the next one. A useful answer could already be on the
                                                                   1.6 What Turing actually proved   53
 
 
+    That gives us two different pieces of news a tape can keep. In the version we ran
+at our table, the rule card reached STOP. From then on we could say the run had
+halted. In Turing’s digit-producing example, each answer digit, once printed, stood
+while the machine worked on the next one. A useful answer could already be on the
 tape while the work was still going on. Chapter twenty-three comes back to that
 distinction.
     Put it together. Take a Turing machine on an input where it actually stops. The
@@ -11765,7 +11763,7 @@ If you see the circled pile of two, which starting positions could have sent you
 308   20 Heat
 
 
-                   Try one new arrival among a thousand YES positions. The first bound is about
+                    Try one new arrival among a thousand YES positions. The first bound is about
                 0.0014 bits. The second is 2/1001, about 0.002. We can reach that second number
                 exactly: leave every old YES in place and send the newcomer to one of them. Only
                 the pair loses a bit, and we reach it with chance 2/1001. Whenever there are no
@@ -11773,18 +11771,18 @@ If you see the circled pile of two, which starting positions could have sent you
                 newcomer. To reach the first bound instead we need equal output chances. If k is a
                 multiple of m, leave each old YES in place and send equally many newcomers to
                 each. Count the piles: they’re all the same size.
-                   We picked equally likely starts for those bounds. What if we choose the prepa-
+                    We picked equally likely starts for those bounds. What if we choose the prepa-
                 ration to show how much the move can lose? A finite permanent rise forces at
                 least one pair of arrows to meet. Put half the chance on each of that pair and zero
                 everywhere else. Before the move there is one fair bit to discover. After it, both
                 cards show the same finish. The loss for this preparation is exactly one bit however
                 many other YES positions the machine has.
-                   I nearly put the coin on the wrong pair. Number four cards. Only 1 says NO.
+                    I nearly put the coin on the wrong pair. Number four cards. Only 1 says NO.
                 Send 1 to 2 and 2 to 3, and leave 3 and 4 alone. Who changed their answer? Card
                 1. Who got mixed up with somebody else? Cards 2 and 3. If I promise to start on
                 NO, you’ve already named my card. In that trial the move raises the flag and takes
                 away precisely zero bits of uncertainty.
-                   Here is the physical assumption I use when I turn those bits into a heat bound.
+                    Here is the physical assumption I use when I turn those bits into a heat bound.
                 Specify the physical memory and its preparation. Use a symmetric memory, where
                 the physical alternatives are alike apart from the labels that carry the information.
                 Start a heat bath in thermal equilibrium at absolute temperature T > 0, indepen-
@@ -11794,15 +11792,16 @@ If you see the circled pile of two, which starting positions could have sent you
                 has finished its job. Individual trials can fall below this bound. Drawing arrows
                 gives me the loss on a specified distribution. To use the heat bound I still have to
                 show the physical memory fits those conditions.
-                   What if one of the two wells is bigger? Then a logical zero and a logical one
+                    What if one of the two wells is bigger? Then a logical zero and a logical one
                 can offer the physical memory different amounts of room. Owen Maroney worked
                 out in 2009 how that changes the accounting. In 2016 Momčilo Gavrilov and John
-                Bechhoefer measured the work of erasing a bit in an asymmetric double well and
-                found values below kT ln 2. Their work measurement and our bound on heat are
-                quantities we must distinguish. Under those thermal assumptions each unit of
-                physical uncertainty actually lost, in natural-logarithm units, still puts a lower bound
-                of kT on average heat. The physical uncertainty removed by erasing a logical bit
-                can change with the wells.
+                Bechhoefer measured the work of erasing a bit in an asymmetric double well. It
+                came out below kT ln 2 when the reset went to the larger well and above it when
+                the reset went to the smaller. Their work measurement and our bound on heat
+                are quantities we must distinguish. Under those thermal assumptions each unit
+                of physical uncertainty actually lost, in natural-logarithm units, still puts a lower
+                bound of kT on average heat. The physical uncertainty removed by erasing a logical
+                bit can change with the wells.
                                                                      20.7 Where the floor comes from   309
 
 
@@ -12630,8 +12629,10 @@ the left for the question, then across for what the experimenters measured.
                          get (1.45 − ln 2)/0.35 ≃ 2.16, just outside two. Gaudenzi,
                          Burzurí, Maegawa, van der Zant and Luis (2018) studied
                          molecular spins at one kelvin.
-  What if one well is    Gavrilov and Bechhoefer (2016) made the two sides of the
-  bigger?                trap physically unequal. Their average erasure work fell below
+  What if one well is    Gavrilov and Bechhoefer (2016) made the two sides of the trap
+  bigger?                physically unequal. Resetting to the larger well, at a size ratio
+                         of two, their slow-limit average work was (0.25 ± 0.07)kT,
+                         below kT ln 2. Resetting to the smaller well took more than
                          kT ln 2. The familiar logical one-bit value assumes the physical
                          alternatives are symmetric.
 328   20 Heat
@@ -12653,11 +12654,12 @@ the left for the question, then across for what the experimenters measured.
                   in spin?                 lar momentum. I found no laboratory erasure demonstrating
                                            payment in that quantity instead of heat or work.
                   What did more time       Bérut, Petrosyan and Ciliberto (2015) analyzed the 2012 bead
-                  buy?                     measurements. They fitted the mean heat to kT ln 2 + B/τ,
-                                           where τ is the allowed time in seconds and B = 8.15 kT ·
-                                           s. Double the time and the second term halves. Allow the
-                                           constant to be fitted too and it comes out at 0.72 kT. In the
-                                           fitted curve the extra term tends to zero as the time grows.
+                  buy?                     measurements. They fitted the mean heat of the trials that
+                                           ended in the chosen well to kT ln 2 + B/τ, where τ is the time
+                                           in seconds given to the tilt and B = 8.15 kT · s. Double the
+                                           time and the second term halves. Allow the constant to be
+                                           fitted too and it comes out at 0.72 kT. In the fitted curve the
+                                           extra term tends to zero as the time grows.
                   How long does the        The same paper estimates a typical wait of about 3,000 seconds
                   bead stay put?           for the bead to cross a barrier above 8 kT. At 2.2 kT the wait
                                            was about ten seconds. A barrier can hold the bead in one well
@@ -12671,6 +12673,7 @@ the left for the question, then across for what the experimenters measured.
 
 
                 20.14 Why the rule sits on the raise
+
                 Put the endless strip from Chapter 2 back on the table. Imagine it writes YES for the
                 first time and keeps every old square, so somebody can still tell the histories apart.
                 A price list that bills only for two histories running together would enter zero. My
@@ -12679,10 +12682,10 @@ the left for the question, then across for what the experimenters measured.
                     Now turn the example around. Give a device a light that can be on or off and tell
                 it to switch the light off either way. Both starts lead to off. The price on mergers
                 charges one. My toll for raising a kept YES enters zero: the light went down or
-                stayed down. Prepare the two inputs equally often in a symmetric thermal memory
                                                                 20.14 Why the rule sits on the raise   329
 
 
+stayed down. Prepare the two inputs equally often in a symmetric thermal memory
 and a full reset still loses a bit. The physical heat bound applies to that loss whatever
 I wrote in the notebook. And if we drive the device at a particular speed, we need
 its dynamics to say what extra heat that costs.
@@ -18704,13 +18707,16 @@ symmetric memory
                 reset gave a slow-limit average work estimate of         named in the chapter);
                 (0.71 ± 0.03)kT, near kT ln 2. The chapter               the reading of the loop
                 compares glass beads, magnetic bits and molecular through the third
-                spins, with the reported errors. Unequal wells gave condition is mine
-                a smaller work figure. Dago and Bellon’s feedback
-                loop used information about the memory. Their
-                reported work lay below the room-temperature
-                benchmark and near the floor at the loop’s effective
-                temperature. In the laboratory reports I found, the
-                payment measured was heat or work
+                spins, with the reported error for each figure that      condition is mine
+                has one. With unequal wells a reset to the larger
+                well gave a smaller work figure and a reset to the
+                smaller well a larger one. Dago and Bellon’s
+                feedback loop used information about the memory.
+                Their reported work lay below the
+                room-temperature benchmark and near the floor at
+                the loop’s effective temperature. In the laboratory
+                reports I found, the payment measured was heat or
+                work
                 74. Let m states already say YES and let one             shown                     20
                 instruction keep them there and bring k additional
                 states in, with both counts positive. Give all m + k
@@ -18735,16 +18741,16 @@ symmetric memory
                 instruction keeps every old YES state there, two
                 starts with positive chance must meet in that finite
                 set. The resulting uncertainty loss is strictly positive
-                78. I use ordinary thermodynamics when I call the chosen (my position)             20
-                physical uncertainty loss a heat bill. That’s what
-                Earman and Norton called the sound side of their
-                dilemma: a derivation using a thermodynamic
-                premise can be valid, and thermodynamics is
-                already doing work in it
                                                                                      The claim ledger   475
 
 
 Claim                                                   Kind                   Chapter
+78. I use ordinary thermodynamics when I call the       chosen (my position)   20
+physical uncertainty loss a heat bill. That’s what
+Earman and Norton called the sound side of their
+dilemma: a derivation using a thermodynamic
+premise can be valid, and thermodynamics is
+already doing work in it
 79. Use one fixed device to send K different inputs     shown, under the stated 20
 to the same output. Under the chapter’s entropy         physics
 accounting and the second law, at least one input
@@ -38428,7 +38434,6 @@ Distinguished Professor Emeritus János Aczél. Notice at uwaterloo.ca. Aczél a
 
 
                 Chapter 20. Heat
-
                 Valia Allori, Sheldon Goldstein, Roderich Tumulka and Nino Zanghí. On the Common
                 Structure of Bohmian Mechanics and the Ghirardi–Rimini–Weber Theory. arXiv:
                 quant-ph/0603027. In the account of the wave function process, take the square root
@@ -38447,18 +38452,19 @@ Distinguished Professor Emeritus János Aczél. Notice at uwaterloo.ca. Aczél a
                 thermodynamics: experimental verification of Landauer’s erasure principle. Journal
                 of Statistical Mechanics: Theory and Experiment, P06015. DOI: 10.1088/1742-
                 5468/2015/06/P06015; arXiv: 1503.06537. The long version, with the protocol
-                in full, the fit ⟨ Q⟩ = kT ln 2 + B/τ with B = 8.15 kT · s, and the hopping times of
-                about 3,000 seconds above an 8 kT barrier and about ten seconds at 2.2 kT.
+                in full, the fit of the mean heat over the trials that end in the chosen well to
+                kT ln 2 + B/τ with B = 8.15 kT · s, and the hopping times of about 3,000 seconds
+                above an 8 kT barrier and about ten seconds at 2.2 kT.
                 Alexander B. Boyd, Dibyendu Mandal and James P. Crutchfield (2018). Thermo-
                 dynamics of Modularity: Structural Costs Beyond the Landauer Bound. Physical
                 Review X 8, 031036. arXiv: 1708.03030. Read in the arXiv text. The cost of running
                 a device as parts that work apart is the tie between a part and the rest that the part’s
                 step destroys; the sentence quoted is on p. 4.
-                Salambô Dago and Ludovic Bellon (2026). Shifting erasure cost below the Landauer
-                bound with a demon-biased thermal bath. Physical Review Letters 137, 147101.
-                                                                                         Sources   953
+                                                                                           Sources   953
 
 
+Salambô Dago and Ludovic Bellon (2026). Shifting erasure cost below the Landauer
+bound with a demon-biased thermal bath. Physical Review Letters 137, 147101.
 DOI: 10.1103/rw6w-bskc. Read in its preprint, arXiv: 2602.06560, titled “Fooling
 the Landauer bound with a demon biased thermal bath”; the published version
 wasn’t read. A symmetric memory erased in full for 0.53 ± 0.005 kT of work on
@@ -38478,11 +38484,15 @@ and Wolf say an equality equivalent to theirs “has been derived” there befor
 Rocco Gaudenzi, Enrique Burzurí, Satoru Maegawa, Herre S. J. van der Zant and
 Fernando Luis (2018). Quantum Landauer erasure with a molecular nanomagnet.
 Nature Physics 14, pp. 565–568. DOI: 10.1038/s41567-018-0070-7. Landauer’s
-floor on a register of molecular spins at one kelvin.
+floor on a register of molecular spins at one kelvin. Read in its preprint, arXiv:
+1703.04607, version 2, titled “Quantum-enhanced Landauer erasure and storage”;
+the published version wasn’t read.
 Momčilo Gavrilov and John Bechhoefer (2016). Erasure without Work in an
 Asymmetric Double-Well Potential. Physical Review Letters 117, 200601. DOI:
 10.1103/PhysRevLett.117.200601. Average erasure work below kT ln 2 when the
-two wells are not alike.
+bit is reset to the larger of two unequal wells, and above it when reset to the smaller.
+Read in its preprint, arXiv: 1607.02458, version 2; the published version wasn’t
+read.
 Stephen W. Hawking (1976). Breakdown of predictability in gravitational collapse.
 Physical Review D 14(10), pp. 2460–2473. DOI: 10.1103/PhysRevD.14.2460. In his
 1976 account, Hawking argued that collapse followed by evaporation could take a
@@ -38490,16 +38500,16 @@ pure starting state to a mixed state because “part of the information about th
 of the system is lost down the hole.” Known here only from its abstract.
 Stephen W. Hawking (2005). Information loss in black holes. Physical Review D 72,
 084013. DOI: 10.1103/PhysRevD.72.084013; arXiv: hep-th/0507171. The abstract
-ends, “Elementary quantum gravity interactions do not lose information or quantum
-coherence.”
-Anson Ho, Ege Erdil and Tamay Besiroglu (2023). Limits to the Energy Efficiency of
-CMOS Microprocessors. arXiv: 2312.08595. Table I: switching a CMOS gate, 100 aJ
-to 100 fJ.
-Jeongmin Hong, Brian Lambson, Scott Dhuey and Jeffrey Bokor (2016). Experimen-
-tal test of Landauer’s principle in single-bit operations on nanomagnetic memory bits.
 954   Sources
 
 
+                ends, “Elementary quantum gravity interactions do not lose information or quantum
+                coherence.”
+                Anson Ho, Ege Erdil and Tamay Besiroglu (2023). Limits to the Energy Efficiency of
+                CMOS Microprocessors. arXiv: 2312.08595. Table I: switching a CMOS gate, 100 aJ
+                to 100 fJ.
+                Jeongmin Hong, Brian Lambson, Scott Dhuey and Jeffrey Bokor (2016). Experimen-
+                tal test of Landauer’s principle in single-bit operations on nanomagnetic memory bits.
                 Science Advances 2(3), e1501492. DOI: 10.1126/sciadv.1501492. Their five-trial
                 estimate for dissipation in magnetic bits was (1.45 ± 0.35)kT. The benchmark for
                 erasing one fair bit under Landauer’s conditions is kT ln 2, about 0.69 kT.
@@ -38530,16 +38540,16 @@ tal test of Landauer’s principle in single-bit operations on nanomagnetic memo
                 and velocities. For the motion Liouville considers with force independent of velocity,
                 the patch can change shape while keeping its volume. For one equation it’s stated
                 on p. 343, with that condition, and proved by p. 345; for many equations at once,
-                written as rates of change, the condition on p. 349 is that the changes of each rate
-                with its own variable add up to zero, which holds for positions and velocities when
-                the forces are independent of velocity.
-                Gonzalo Manzano, Gülce Kardeş, Édgar Roldán and David H. Wolpert (2024).
-                Thermodynamics of Computations with Absolute Irreversibility, Unidirectional Tran-
-                sitions, and Stochastic Computation Times. Physical Review X 14, 021026. DOI:
-                10.1103/PhysRevX.14.021026.
                                                                                             Sources   955
 
 
+written as rates of change, the condition on p. 349 is that the changes of each rate
+with its own variable add up to zero, which holds for positions and velocities when
+the forces are independent of velocity.
+Gonzalo Manzano, Gülce Kardeş, Édgar Roldán and David H. Wolpert (2024).
+Thermodynamics of Computations with Absolute Irreversibility, Unidirectional Tran-
+sitions, and Stochastic Computation Times. Physical Review X 14, 021026. DOI:
+10.1103/PhysRevX.14.021026.
 O. J. E. Maroney (2009). Generalizing Landauer’s Principle. Physical Review E 79,
 031105. DOI: 10.1103/PhysRevE.79.031105; arXiv: quant-ph/0702094v3. Written
 at the Perimeter Institute; the general form of the principle, and the floor for a
@@ -38571,15 +38581,15 @@ faro and S. C. Fletcher (eds.), Physical Perspectives on Computation, Computa-
 tional Perspectives on Physics, Cambridge University Press, pp. 240–256. DOI:
 10.1017/9781316759745.012; PhilSci-Archive 14808. The demon exorcised with
 Liouville’s theorem alone.
-John D. Norton (2025). The simply uninformed thermodynamics of erasure. Philos-
-ophy of Physics 3(1), 3. DOI: 10.31389/pop.154. Section 7 is titled “Information
-Entropy is not Gibbs Thermodynamic Entropy: the Fallacy.”
-John D. Norton (2026). Too good to be true: entropy, information, computation,
-and the uninformed thermodynamics of erasure. Philosophy of Science, published
-online 22 May 2026; manuscript dated 2025. DOI: 10.1017/psa.2026.10221. The
 956   Sources
 
 
+                John D. Norton (2025). The simply uninformed thermodynamics of erasure. Philos-
+                ophy of Physics 3(1), 3. DOI: 10.31389/pop.154. Section 7 is titled “Information
+                Entropy is not Gibbs Thermodynamic Entropy: the Fallacy.”
+                John D. Norton (2026). Too good to be true: entropy, information, computation,
+                and the uninformed thermodynamics of erasure. Philosophy of Science, published
+                online 22 May 2026; manuscript dated 2025. DOI: 10.1017/psa.2026.10221. The
                 careful literature “almost invariably accepts the sound horn,” and what works there
                 is relabelled ordinary thermodynamics.
                 Juan M. R. Parrondo, Jordan M. Horowitz and Takahiro Sagawa (2015). Ther-
@@ -38612,14 +38622,14 @@ online 22 May 2026; manuscript dated 2025. DOI: 10.1017/psa.2026.10221. The
                 bead a set distance in a set time.
                 J. Schnakenberg (1976). Network theory of microscopic and macroscopic behavior
                 of master equation systems. Reviews of Modern Physics 48(4), pp. 571–585.
-                DOI: 10.1103/RevModPhys.48.571. The entropy produced by a system that jumps
-                between states. Cited from its bibliographic record only, not read.
-                Udo Seifert (2012). Stochastic thermodynamics, fluctuation theorems and molecular
-                machines. Reports on Progress in Physics 75(12), 126001. DOI: 10.1088/0034-
-                4885/75/12/126001; arXiv: 1205.4176. For a jump between two states, compare
                                                                                         Sources   957
 
 
+DOI: 10.1103/RevModPhys.48.571. The entropy produced by a system that jumps
+between states. Cited from its bibliographic record only, not read.
+Udo Seifert (2012). Stochastic thermodynamics, fluctuation theorems and molecular
+machines. Reports on Progress in Physics 75(12), 126001. DOI: 10.1088/0034-
+4885/75/12/126001; arXiv: 1205.4176. For a jump between two states, compare
 its rate with the rate of the reverse jump. Local detailed balance is the physical
 assumption that ties this ratio to the entropy exchanged with the surroundings.
 Claude E. Shannon, interviewed by Robert Price (1982). Oral history, 28 July
@@ -38652,14 +38662,14 @@ source; not read in the original.
 Joan A. Vaccaro and Stephen M. Barnett (2011). Information erasure without an
 energy cost. Proceedings of the Royal Society A 467(2130), pp. 1770–1778. DOI:
 10.1098/rspa.2010.0577; arXiv: 1004.5330. “this energy cost can be reduced to
-zero by paying a cost in angular momentum or any other conserved quantity”; theory,
-with spins whose two states have the same energy.
-Suriyanarayanan Vaikuntanathan and Christopher Jarzynski (2009). Dissipation
-and lag in irreversible processes. EPL (Europhysics Letters) 87(6), 60005. DOI:
-10.1209/0295-5075/87/60005.
 958   Sources
 
 
+                zero by paying a cost in angular momentum or any other conserved quantity”; theory,
+                with spins whose two states have the same energy.
+                Suriyanarayanan Vaikuntanathan and Christopher Jarzynski (2009). Dissipation
+                and lag in irreversible processes. EPL (Europhysics Letters) 87(6), 60005. DOI:
+                10.1209/0295-5075/87/60005.
                 David H. Wolpert and Artemy Kolchinsky (2020). Thermodynamics of computing
                 with circuits. New Journal of Physics 22, 063047. DOI: 10.1088/1367-2630/ab82b8.
                 First posted in 2018 as Exact, complete expressions for the thermodynamic costs of
@@ -38694,15 +38704,15 @@ and lag in irreversible processes. EPL (Europhysics Letters) 87(6), 60005. DOI:
                 M. Baumann, J. Stein and C. Linnhoff-Popien (December 2026). Fresh Qubits, Not
                 Size, Set the Memory of Noisy Quantum Systems. Version 2, authors’ working draft,
                 dated December 11 on page one. I used page 2 for the echo definition and Theorem
-                1(iii), page 5 for the open rate question and supplement VI.A–D for the collective
-                construction, the Gaussian estimate and the order of limits. The two counts in 91s
-                and 91t use that construction. The finite vote calculation in 91t gives a specific size.
-                Authors’ December draft
-                Jacob D. Bekenstein (1981). Universal upper bound on the entropy-to-energy ratio
-                for bounded systems. Physical Review D 23(2), pp. 287–298. DOI: 10.1103/Phys-
-                                                                                        Sources   959
+                                                                                           Sources   959
 
 
+1(iii), page 5 for the open rate question and supplement VI.A–D for the collective
+construction, the Gaussian estimate and the order of limits. The two counts in 91s
+and 91t use that construction. The finite vote calculation in 91t gives a specific size.
+Authors’ December draft
+Jacob D. Bekenstein (1981). Universal upper bound on the entropy-to-energy ratio
+for bounded systems. Physical Review D 23(2), pp. 287–298. DOI: 10.1103/Phys-
 RevD.23.287. The bound ties entropy to energy and size under its own physical
 assumptions; it isn’t a measured count of a device’s states.
 John S. Bell (1990). Against “measurement”. Physics World 3(8), pp. 33–41. DOI:
@@ -38734,15 +38744,15 @@ Sebastian Burckhardt, Alexey Gotsman, Hongseok Yang and Marek Zawirski (2014).
 Replicated Data Types: Specification, Verification, Optimality. POPL 2014. Complete
 version at microsoft.com/research, the one read. Lower bounds on the extra state a
 copy carries: of the order of n for a counter on n copies (Theorem 15) and of n times
-the logarithm of the number of updates for a set that allows removals (Theorem 17),
-from runs built so that the copies’ states “must be distinct.”
-Georg Cantor (1883). Sur divers théorèmes de la théorie des ensembles de points
-situés dans un espace continu à n dimensions. Première communication. Acta
-Mathematica 2, pp. 409–414. Cited through Tserunyan’s notes, not read in the
-original.
 960   Sources
 
 
+                the logarithm of the number of updates for a set that allows removals (Theorem 17),
+                from runs built so that the copies’ states “must be distinct.”
+                Georg Cantor (1883). Sur divers théorèmes de la théorie des ensembles de points
+                situés dans un espace continu à n dimensions. Première communication. Acta
+                Mathematica 2, pp. 409–414. Cited through Tserunyan’s notes, not read in the
+                original.
                 Matteo Carlesso, Sandro Donadi, Luca Ferialdi, Mauro Paternostro, Hendrik Ulbricht
                 and Angelo Bassi (2022). Present status and future challenges of non-interferometric
                 tests of collapse models. Nature Physics 18(3), pp. 243–250. DOI: 10.1038/s41567-
@@ -38773,17 +38783,17 @@ original.
                 21, pp. 3409–3478. arXiv: 1807.08838. Read in the arXiv text for Lemma 1.1,
                 Lemma 1.2(ii) and Proposition 2.7, which together give the per-tick share of the
                 coherence with a reference system included.
-                Hendrik A. Kramers (1940). Brownian motion in a field of force and the diffusion
-                model of chemical reactions. Physica 7(4), pp. 284–304. DOI: 10.1016/S0031-
-                8914(40)90098-2; scan at jeti.uni-freiburg.de, H_A_Kramers_1940, in the Internet
-                Archive. A particle caught in a hole behind a barrier of height Q, kicked about by a
-                surrounding medium at temperature T, escapes over the barrier with “the chance
-                in unit time” proportional to e−Q/T , which is never zero, in eq. (17) on p. 293 and
-                eq. (25) on p. 295. His T has Boltzmann’s constant set to 1 (p. 286), he takes Q
-                large compared with T (p. 291), and he leaves quantum effects out (p. 292). For the
                                                                                          Sources   961
 
 
+Hendrik A. Kramers (1940). Brownian motion in a field of force and the diffusion
+model of chemical reactions. Physica 7(4), pp. 284–304. DOI: 10.1016/S0031-
+8914(40)90098-2; scan at jeti.uni-freiburg.de, H_A_Kramers_1940, in the Internet
+Archive. A particle caught in a hole behind a barrier of height Q, kicked about by a
+surrounding medium at temperature T, escapes over the barrier with “the chance
+in unit time” proportional to e−Q/T , which is never zero, in eq. (17) on p. 293 and
+eq. (25) on p. 295. His T has Boltzmann’s constant set to 1 (p. 286), he takes Q
+large compared with T (p. 291), and he leaves quantum effects out (p. 292). For the
 limit of strong friction used in Chapter 21, see Benjamin M. Friedrich and Benjamin
 Wolba, Lecture Notes on Stochastic Processes, section on the Kramers escape rate.
                                                                             √
@@ -38815,16 +38825,16 @@ Ville Salo and Ilkka Törmä (2014). Complexity of Conjugacy, Factoring and Embe
 ding for Countable Sofic Shifts of Rank 2. arXiv: 1408.6695. Read in the arXiv text
 for Lemma 3, which gives the number of rounds for a countable space of lists that
 run on in both directions as one more than a count read off its description.
-Anush Tserunyan (n.d.). Introduction to Descriptive Set Theory. Lecture notes,
-McGill University. PDF at math.mcgill.ca, dst_lectures. Theorem 4.4, which the
-notes call Cantor–Bendixson, Definition 4.6, taking away the points that stand alone
-and doing it again, and Theorem 4.7.
-Andrea Vinante, Rima Mezzena, Paolo Falferi, Matteo Carlesso and Angelo
-Bassi (2017). Improved noninterferometric test of collapse models using ultra-
-cold cantilevers. Physical Review Letters 119, 110401. DOI: 10.1103/Phys-
 962   Sources
 
 
+                Anush Tserunyan (n.d.). Introduction to Descriptive Set Theory. Lecture notes,
+                McGill University. PDF at math.mcgill.ca, dst_lectures. Theorem 4.4, which the
+                notes call Cantor–Bendixson, Definition 4.6, taking away the points that stand alone
+                and doing it again, and Theorem 4.7.
+                Andrea Vinante, Rima Mezzena, Paolo Falferi, Matteo Carlesso and Angelo
+                Bassi (2017). Improved noninterferometric test of collapse models using ultra-
+                cold cantilevers. Physical Review Letters 119, 110401. DOI: 10.1103/Phys-
                 RevLett.119.110401. A cantilever at millikelvin with a force noise of unknown
                 origin, compatible with the heating one collapse model predicts.
                 John Archibald Wheeler (1989). Information, Physics, Quantum: The Search for
@@ -38856,12 +38866,14 @@ cold cantilevers. Physical Review Letters 119, 110401. DOI: 10.1103/Phys-
                 and LaRacuente’s Lemma 2.15, which were not read.
                 What does that give our box? Corollary 2.9 gives the modified logarithmic Sobolev
                 inequality with constant 2K. Gao, Junge and LaRacuente’s Proposition 2.7 turns that
-                into exponential decay at rate 2K for the entropy above the dephased state. Here
-                K = 1. For a tick with phase-flip probability p, the coherence on one qubit picks up
-                a factor 1 − 2p. The entropy estimate leaves at most (1 − 2p)2 of the starting excess
-                for the whole box. At least 1 − (1 − 2p)2 = 4p(1 − p) goes in that tick, even when
-                a reference system is kept.
                                                                                           Sources   963
+
+
+into exponential decay at rate 2K for the entropy above the dephased state. Here
+K = 1. For a tick with phase-flip probability p, the coherence on one qubit picks up
+a factor 1 − 2p. The entropy estimate leaves at most (1 − 2p)2 of the starting excess
+for the whole box. At least 1 − (1 − 2p)2 = 4p(1 − p) goes in that tick, even when
+a reference system is kept.
 
 
 Chapter 22. Time, space and the toll
@@ -38895,17 +38907,17 @@ Lengauer and Tarjan’s theorem; section 5, for Cook’s h + 2 and the remark th
 pyramid is a binary tree with vertices identified; and Lemma 5.5, the play down
 the right-hand edge of a tree that shows the pebbles are enough, which chapter
 twenty-two rebuilds, counts and referees. The other proofs not checked line by line.
-Michael Codish, Luís Cruz-Filipe, Michael Frank and Peter Schneider-Kamp (2014).
-Twenty-five comparators is optimal when sorting nine inputs (and twenty-nine
-for ten). arXiv: 1405.5754. Read in the arXiv text (version 3) for the abstract
-and section 2, which say Floyd and Knuth gave sorting networks of the fewest
-comparators for up to eight inputs and proved them the fewest, and for the table
-there, which has 19 for eight inputs.
-James Cook and Ian Mertz (2024). Tree evaluation is in space O(log n · log log n).
-Proceedings of the 56th Annual ACM Symposium on Theory of Computing (STOC
 964   Sources
 
 
+                Michael Codish, Luís Cruz-Filipe, Michael Frank and Peter Schneider-Kamp (2014).
+                Twenty-five comparators is optimal when sorting nine inputs (and twenty-nine
+                for ten). arXiv: 1405.5754. Read in the arXiv text (version 3) for the abstract
+                and section 2, which say Floyd and Knuth gave sorting networks of the fewest
+                comparators for up to eight inputs and proved them the fewest, and for the table
+                there, which has 19 for eight inputs.
+                James Cook and Ian Mertz (2024). Tree evaluation is in space O(log n · log log n).
+                Proceedings of the 56th Annual ACM Symposium on Theory of Computing (STOC
                 2024), pp. 1268–1278. DOI: 10.1145/3618260.3649664; ECCC: TR23-174. Read
                 in the full version from ECCC, which describes itself as an expanded version of the
                 STOC paper. Definition 2.3: a register program cleanly computes f into a register if,
@@ -38936,18 +38948,18 @@ Proceedings of the 56th Annual ACM Symposium on Theory of Computing (STOC
                 read in the original.
                 Michael P. Frank and M. Josephine Ammer (2017). Relativized Separation of
                 Reversible and Irreversible Space-Time Complexity Classes. arXiv: 1708.08480; the
-                arXiv note says versions dated 1997 to 2001 were on the web before. Known here
-                from its abstract: they conjecture that Bennett’s reduction is the best there is for
-                iterating a one-way function, and give “an oracle-relativized proof of the separation,
-                and of a lower bound on space for linear-time reversible simulations.” I haven’t read
-                the paper.
-                John R. Gilbert, Thomas Lengauer and Robert Endre Tarjan (1980). The pebbling
-                problem is complete in polynomial space. SIAM Journal on Computing 9(3), pp.
-                513–524. Cited through Chan, Lauria, Nordström and Vinyals, not read in the
-                original.
                                                                                             Sources   965
 
 
+arXiv note says versions dated 1997 to 2001 were on the web before. Known here
+from its abstract: they conjecture that Bennett’s reduction is the best there is for
+iterating a one-way function, and give “an oracle-relativized proof of the separation,
+and of a lower bound on space for linear-time reversible simulations.” I haven’t read
+the paper.
+John R. Gilbert, Thomas Lengauer and Robert Endre Tarjan (1980). The pebbling
+problem is complete in polynomial space. SIAM Journal on Computing 9(3), pp.
+513–524. Cited through Chan, Lauria, Nordström and Vinyals, not read in the
+original.
 Emanuel Knill (1995). An analysis of Bennett’s pebble game. Los Alamos report
 LACES 68Q-95-31. arXiv: math/9508218. Read in the arXiv text for Theorem 2.1,
 the recursion for the fewest moves that leave one pebble on node n with S pebbles,
@@ -38978,18 +38990,18 @@ with p pebbles, and Corollary 3.7, that about n1/k pebbles give a clean linear-t
 run. His pebbles pay for the first node, which this chapter’s square 0 does not, so his
 p is this chapter’s S + 1. Read also for section 4 on complete binary trees: Lemma
 4.3, that leaving only the root pebbled on the tree one level taller takes two pebbles
-more than a run that pebbles the root and clears the tree, and Theorem 4.9, that
-both take the height plus a number that grows like the iterated logarithm.
-Klaus-Jörn Lange, Pierre McKenzie and Alain Tapp (2000). Reversible space equals
-deterministic space. Journal of Computer and System Sciences 60(2), pp. 354–367.
-DOI: 10.1006/jcss.1999.1672. Known here by its title and through Buhrman, Tromp
-and Vitányi’s account of it; not read.
-Ming Li, John Tromp and Paul Vitányi (1998). Reversible simulation of irre-
-versible computation. Physica D 120(1–2), pp. 168–176. DOI: 10.1016/S0167-
-2789(98)00052-9; arXiv: quant-ph/9703009, there titled Reversible simulation of
 966   Sources
 
 
+                more than a run that pebbles the root and clears the tree, and Theorem 4.9, that
+                both take the height plus a number that grows like the iterated logarithm.
+                Klaus-Jörn Lange, Pierre McKenzie and Alain Tapp (2000). Reversible space equals
+                deterministic space. Journal of Computer and System Sciences 60(2), pp. 354–367.
+                DOI: 10.1006/jcss.1999.1672. Known here by its title and through Buhrman, Tromp
+                and Vitányi’s account of it; not read.
+                Ming Li, John Tromp and Paul Vitányi (1998). Reversible simulation of irre-
+                versible computation. Physica D 120(1–2), pp. 168–176. DOI: 10.1016/S0167-
+                2789(98)00052-9; arXiv: quant-ph/9703009, there titled Reversible simulation of
                 irreversible computation by pebble games. Read in the arXiv text (version 3) for
                 the game of section 6, with the fixed pebble on node 0 and a pebble placed on or
                 removed from node i + 1 only while node i is occupied, Theorem 1 and its proof, that
@@ -39020,18 +39032,18 @@ versible computation. Physica D 120(1–2), pp. 168–176. DOI: 10.1016/S0167-
                 λ and is attained by repeating one strictly reversible block followed by one erasure.
                 The paper defines the fewest erasures of a winning schedule, notes it is zero up to
                 2S−1 and at least one beyond, and plots it, but gives no closed form.
-                Tetsuo Yokoyama (2026). The exact growth rate of space-optimal reversible pebbling
-                on chains. arXiv: 2609.15062. Read in the arXiv text for Theorem 1.2, that at the
-                clean endpoint n = 2 p−1 with p pebbles, the fewest moves grow like n1.3317... ,
-                against Bennett’s nlog2 3 , and section 4.4, the recursion for the fewest moves that
-                first reach a node without cleaning up. The paper reports its results checked in Lean
-                4; I did not run that check.
-                Tetsuo Yokoyama (November 2026). Erasure-budgeted clean chain pebbling, in his
-                reversible-pebbling proof collection. I checked the statements of the clean-distance
-                and fastest-clean-play theorems in the published Lean source. He writes the greatest
                                                                                           Sources   967
 
 
+Tetsuo Yokoyama (2026). The exact growth rate of space-optimal reversible pebbling
+on chains. arXiv: 2609.15062. Read in the arXiv text for Theorem 1.2, that at the
+clean endpoint n = 2 p−1 with p pebbles, the fewest moves grow like n1.3317... ,
+against Bennett’s nlog2 3 , and section 4.4, the recursion for the fewest moves that
+first reach a node without cleaning up. The paper reports its results checked in Lean
+4; I did not run that check.
+Tetsuo Yokoyama (November 2026). Erasure-budgeted clean chain pebbling, in his
+reversible-pebbling proof collection. I checked the statements of the clean-distance
+and fastest-clean-play theorems in the published Lean source. He writes the greatest
 clean distance as (e + 2)2 p−2 for p ≥ 2 pennies and e erasures. Multiply out the
 brackets: that’s our 2S−1 + M2S−2 with the same finishing rule. Both leave one
 penny alone at the far end. A play allowed to stop with other pennies still down
@@ -39053,7 +39065,6 @@ genuine quantum feature.”
 
 
 Chapter 23. What’s shown, what’s chosen, what’s argued
-
 Elie M. Adam (2019). Generativity and Interactional Effects: an Overview. arXiv:
 1911.10406. Read in the arXiv text. Definition 3 (p. 6) calls an order-preserving
 observation map a veil. Definition 4 gives you two orders in which to try things. First
@@ -39063,18 +39074,18 @@ up the first way. The thesis it draws on was not read.
 Pablo Arrighi and Gilles Dowek (2012). The physical Church-Turing thesis and the
 principles of quantum theory. International Journal of Foundations of Computer Sci-
 ence 23(5), pp. 1131–1145. DOI: 10.1142/S0129054112500153; arXiv: 1102.1612.
-Gandy’s argument laid out from homogeneity of space and time, bounded density
-and velocity of information, and a quiet background outside a finite region.
-Xavier Coiteux-Roy and Stefan Wolf (2022). Key Agreement and Oblivious Transfer
-from Free-Energy Limitations. arXiv: 2206.01501. Read in the arXiv text, pp. 8–14.
-Definition 1 (p. 8) is a logically reversible Turing machine with an “initially blank
-free-energy tape” among its tapes, and Definition 2 measures what a run consumes
-by how far along that tape its last 1 sits.
-Anne Condon, David Doty, Niels Kornerup, David Soloveichik and David Wolpert
-(2026). The Thermodynamic Complexity of Circuits. arXiv: 2610.33193. Read in
 968   Sources
 
 
+                Gandy’s argument laid out from homogeneity of space and time, bounded density
+                and velocity of information, and a quiet background outside a finite region.
+                Xavier Coiteux-Roy and Stefan Wolf (2022). Key Agreement and Oblivious Transfer
+                from Free-Energy Limitations. arXiv: 2206.01501. Read in the arXiv text, pp. 8–14.
+                Definition 1 (p. 8) is a logically reversible Turing machine with an “initially blank
+                free-energy tape” among its tapes, and Definition 2 measures what a run consumes
+                by how far along that tape its last 1 sits.
+                Anne Condon, David Doty, Niels Kornerup, David Soloveichik and David Wolpert
+                (2026). The Thermodynamic Complexity of Circuits. arXiv: 2610.33193. Read in
                 the arXiv text (version 1). Each gate has a heat function giving its expected heat on
                 each input. A heat function is valid when the entropy produced is never negative on
                 any distribution of that gate’s inputs (p. 10), and Lemma 3.1 derives the best one for
@@ -39103,18 +39114,18 @@ Anne Condon, David Doty, Niels Kornerup, David Soloveichik and David Wolpert
                 Douglas Harper (n.d.). Online Etymology Dictionary, entry “ledger”. etymon-
                 line.com, ledger. A large book that lay in one place, around 1400; the account-book
                 sense from the 1580s.
-                Clay Mathematics Institute (n.d.). The Millennium Prize Problems. claymath.org,
-                Millennium Problems. Announced at a meeting in Paris on 24 May 2000, a million
-                dollars each; P versus NP is listed as unsolved and Navier–Stokes as active.
-                Ming Li and Paul Vitányi (1996). Reversibility and adiabatic computation: trading
-                time and space for energy. Proceedings of the Royal Society of London A 452, pp.
-                769–789. DOI: 10.1098/rspa.1996.0039; arXiv: quant-ph/9703022. One unit of
-                price for each bit erased or taken in irreversibly, and nothing for reversible steps.
-                Stefan Wolf (2018). Second Thoughts on the Second Law. In Adventures Between
-                Lower Bounds and Higher Altitudes, Lecture Notes in Computer Science 11011,
-                                                                                           Sources   969
+                                                                                         Sources   969
 
 
+Clay Mathematics Institute (n.d.). The Millennium Prize Problems. claymath.org,
+Millennium Problems. Announced at a meeting in Paris on 24 May 2000, a million
+dollars each; P versus NP is listed as unsolved and Navier–Stokes as active.
+Ming Li and Paul Vitányi (1996). Reversibility and adiabatic computation: trading
+time and space for energy. Proceedings of the Royal Society of London A 452, pp.
+769–789. DOI: 10.1098/rspa.1996.0039; arXiv: quant-ph/9703022. One unit of
+price for each bit erased or taken in irreversibly, and nothing for reversible steps.
+Stefan Wolf (2018). Second Thoughts on the Second Law. In Adventures Between
+Lower Bounds and Higher Altitudes, Lecture Notes in Computer Science 11011,
 Springer. arXiv: 1810.05276. Read in the arXiv text. On p. 6 the tape of the
 universal machine “is assumed to be finite,” since there would be infinite work value
 on it otherwise.
@@ -39145,18 +39156,18 @@ POPL 2014. Author’s copy at cl.cam.ac.uk, lvish-popl. Imagine two people addin
 names to the same list. Seeing your name on it already tells me you’re included.
 Seeing every name on it today still doesn’t tell me that nobody else will join. Freeze
 the list so no one can add to it, and now I can answer a different question: who,
-exactly, is on it? In the authors’ words, once a cell is frozen, “it becomes possible to
-discover the exact value of the LVar.”
-Robert K. Merton (1957). Priorities in Scientific Discovery: A Chapter in the
-Sociology of Science. American Sociological Review 22(6), pp. 635–659. DOI:
-10.2307/2089193. What happens when two people find the same thing and each
-has a reason to think they got there first? Those are the fights Merton studied.
-Stephen M. Stigler (1980). Stigler’s Law of Eponymy. Transactions of the New
-York Academy of Sciences 39(1 Series II), pp. 147–157. DOI: 10.1111/j.2164-
-0947.1980.tb02775.x. An eponym is somebody’s name attached to a thing. Stigler’s
 970   Sources
 
 
+                exactly, is on it? In the authors’ words, once a cell is frozen, “it becomes possible to
+                discover the exact value of the LVar.”
+                Robert K. Merton (1957). Priorities in Scientific Discovery: A Chapter in the
+                Sociology of Science. American Sociological Review 22(6), pp. 635–659. DOI:
+                10.2307/2089193. What happens when two people find the same thing and each
+                has a reason to think they got there first? Those are the fights Merton studied.
+                Stephen M. Stigler (1980). Stigler’s Law of Eponymy. Transactions of the New
+                York Academy of Sciences 39(1 Series II), pp. 147–157. DOI: 10.1111/j.2164-
+                0947.1980.tb02775.x. An eponym is somebody’s name attached to a thing. Stigler’s
                 joke was that a discovery never gets named after the person who first found it. And
                 who did he say gave him the idea for Stigler’s law? Merton.
 

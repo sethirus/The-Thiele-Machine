@@ -136,7 +136,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "bd75b4621b2097fe6812b028f9ff0e83b4ec088ed3a29e0a6ddb4765f7962113"
+INVENTORY_DIGEST = "c9638f41ae07da0d20ae8384327b240c2e7fdcf2c9971788bbf1b6604ef0f8ff"
 
 
 @dataclass(frozen=True)
@@ -1543,9 +1543,9 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "5eb738b73fa80aaa86c5f167bfe3e48538ad69dce125bdc3c21e8da48bdc9e3a",
+    BOOK: "d57bc3b71a46e8d09c579d04d1f797dce9d80031fcae33767b501aed80574247",
     SPEC: "83570a5699ea1da77938a4d10769d8c26979a69551ef2b5cec7414f09b64bb7d",
-    MAP: "d0fa61bd8395fc0043a252e98bf4b31d7ce983f88475eb77ee5b79f30bbb236b",
+    MAP: "5a462c2cfc43de970d4c2843cff34713d89088b82b8639937bd56480e7379fcd",
 }
 
 OUTCOME_LABEL = "X:thiele_machine_math_spec:spec:outcome-label"
@@ -4027,6 +4027,17 @@ def replay_collapse(key: str, root: Path) -> str:
     return key
 
 
+RESET_REVIEW = "research/papers/reviews/reset_experiments"
+
+
+def replay_reset_reports(root: Path) -> str:
+    # The validator exits with an error while any row or book sentence lacks support in the reports read.
+    subprocess.run([sys.executable, f"{RESET_REVIEW}/verify.py"], cwd=root, check=True)
+    room_cases(root, "tests/test_reset_experiments_review.py",
+               "tests/test_book_checks.py::test_python_check_finds_no_failure[ch20_heat.py]")
+    return "L-73g"
+
+
 REVIEWS = {
     # Check this independent route before the long certificate searches.
     "PHASE-CODE": Review(
@@ -6446,6 +6457,18 @@ REVIEWS = {
             "monograph/checks/ch21_keeping.py": "8775a119deea67efde22c105b1dca653c35bb9b9705ed3378f2816aea5fe2f10",
         },
         partial(replay_collapse, "L-108b"), requires=("L-108",),
+    ),
+    "L-73g": Review(
+        "800091c4fd5af10242913d8efbe8115db7b9114f51b372fcd5c9a3068a5d6f9e",
+        {
+            **WRITTEN,
+            "research/papers/reviews/reset_experiments/README.md": "e3ce8eca9820fcce21c1a358708769e236cbdb0a5e540ece7a0d34fa76e1fe7b",
+            "research/papers/reviews/reset_experiments/passages.json": "45768606c86bb5d659fb4ee3af1058ea92733291a29c7baa775d387b28f2df69",
+            "research/papers/reviews/reset_experiments/verify.py": "21f8123e1f697ad29a7c3bd9440299ff3109506b43c88588c5fee9934d5e87a1",
+            "tests/test_reset_experiments_review.py": "821d5c1a88709a7df05170be770d78f6e9b5db5bf9d2832649b22410686c1db0",
+            "monograph/checks/ch20_heat.py": "c7e2a298d0f044dd9601471668531df110ee49d161a6edd27761f636b804f4f8",
+        },
+        replay_reset_reports,
     ),
 }
 

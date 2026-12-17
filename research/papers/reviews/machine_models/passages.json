@@ -1,0 +1,530 @@
+{
+  "obligation": "L-3a",
+  "read_on": "2026-12-17",
+  "ledger": "monograph/checks/proof_map.md",
+  "sources": {
+    "turing1937": {
+      "citation": "A. M. Turing, Computability and λ-definability, The Journal of Symbolic Logic 2(4), December 1937, pp. 153–163",
+      "link": "https://github.com/kylehg/church-turing/blob/0cbb0a49636612ad8efd71d41677ef19fb9b2cf1/reading/computability-and-lambda-definability.pdf",
+      "version": "JSTOR scan of the journal pages, cover sheet dated March 19, 2007; 12 PDF pages; no text layer after the cover",
+      "sha256": "20cb138b28a1ed1f9864ed41add3ec17d105b7ca11d09ef37804a4ee7f3e7701",
+      "read": "all eleven journal pages, as page images",
+      "text_layer": false,
+      "statements": {
+        "T37.aim": {
+          "where": "p. 153, first paragraph",
+          "pdf_page": 2,
+          "fragment": "computable functions introduced by the author are identical with the λ-definable functions of Church"
+        },
+        "T37.route": {
+          "where": "p. 153, first paragraph",
+          "pdf_page": 2,
+          "fragment": "every λ-definable function is computable and that every computable function is general recursive"
+        },
+        "T37.kleene": {
+          "where": "p. 153, first paragraph and footnote 4",
+          "pdf_page": 2,
+          "fragment": "an already available proof that every general recursive function is λ-definable"
+        },
+        "T37.church": {
+          "where": "p. 153, last paragraph",
+          "pdf_page": 2,
+          "fragment": "provides a justification for Church's calculus"
+        },
+        "T37.subst": {
+          "where": "p. 154, clause (ii)",
+          "pdf_page": 3,
+          "fragment": "N is obtained by substituting Y for V throughout X"
+        },
+        "T37.total": {
+          "where": "pp. 154–155, end of section 1",
+          "pdf_page": 3,
+          "fragment": "A function f(n) of the natural numbers, taking natural numbers as values"
+        },
+        "T37.sequence": {
+          "where": "p. 160, section 4",
+          "pdf_page": 9,
+          "fragment": "f(n) figures 1 between the nth and the (n+1)th 0, and f(0) figures before the first 0, is computable"
+        },
+        "T37.informal": {
+          "where": "p. 161, after the table",
+          "pdf_page": 10,
+          "fragment": "No attempt is being made to give a formal proof that this machine has the properties claimed for it"
+        },
+        "T37.recursive": {
+          "where": "p. 161, section 5",
+          "pdf_page": 10,
+          "fragment": "every computable function f(n) of the natural numbers, taking natural numbers as values, is general recursive"
+        }
+      }
+    },
+    "turing1936": {
+      "citation": "A. M. Turing, On computable numbers, with an application to the Entscheidungsproblem, Proceedings of the London Mathematical Society, series 2, 42 (1936–37), pp. 230–265",
+      "link": "https://github.com/kylehg/church-turing/blob/0cbb0a49636612ad8efd71d41677ef19fb9b2cf1/reading/on-computable-numbers-with-an-application-to-the-entscheidungsproblem.pdf",
+      "version": "scan of the journal pages with a recognized text layer; 36 PDF pages",
+      "sha256": "a126650c315e998ba96ea8248a60bde0afe60fec3e810acfc2b6c70d3b0e9f36",
+      "read": "pp. 230–231 and the appendix, pp. 263–265",
+      "text_layer": true,
+      "statements": {
+        "T36.intro": {
+          "where": "p. 231",
+          "pdf_page": 2,
+          "fragment": "is outlined in an appendix to the"
+        },
+        "T36.outline": {
+          "where": "p. 263, appendix, added 28 August 1936",
+          "pdf_page": 34,
+          "fragment": "computable and its converse are proved below in outline"
+        },
+        "T36.every": {
+          "where": "p. 264",
+          "pdf_page": 35,
+          "fragment": "consequently the n-th section will eventually be"
+        }
+      }
+    },
+    "church1936": {
+      "citation": "Alonzo Church, An unsolvable problem of elementary number theory, American Journal of Mathematics 58(2), April 1936, pp. 345–363",
+      "link": "https://github.com/smallyunet/valuable-paper-backup/blob/1ca213cab149a7c892248c4c508ebda29de8fd55/%5BAuthor%5D%20A.lonzo.Church/An%20Unsolvable%20Problem%20of%20Elementary%20Number%20Theory.pdf",
+      "version": "JSTOR scan with a recognized text layer; 20 PDF pages",
+      "sha256": "3e683416eaeb934d0a8daee9739f0211ba395e6e0973ac24c2b9588c330a7c25",
+      "read": "pp. 345–348 and p. 355",
+      "text_layer": true,
+      "statements": {
+        "C36.joint": {
+          "where": "p. 346, footnote",
+          "pdf_page": 3,
+          "fragment": "definability is due jointly to the present author and"
+        },
+        "C36.subst": {
+          "where": "p. 347",
+          "pdf_page": 4,
+          "fragment": "is used to stand for the result of substituting N"
+        },
+        "C36.conv": {
+          "where": "p. 347",
+          "pdf_page": 4,
+          "fragment": "Any finite sequence of these operations is called a conversion"
+        },
+        "C36.total": {
+          "where": "p. 348",
+          "pdf_page": 5,
+          "fragment": "the dependent variable is contained in the class of positive integers"
+        }
+      }
+    },
+    "coq_equivalence": {
+      "citation": "Coq Library of Undecidability Proofs, theories/Synthetic/Models_Equivalent.v",
+      "link": "https://github.com/uds-psl/coq-library-undecidability/blob/8880e198bdc44cba1bd901f1fee701a95fc440ae/theories/Synthetic/Models_Equivalent.v",
+      "version": "revision 8880e198bdc44cba1bd901f1fee701a95fc440ae",
+      "sha256": "2d512d859c0198e29fb2bc0becebaf8350605bf7f1f9dd03e89686ced9303403",
+      "read": "whole file, 43 lines",
+      "text_layer": true,
+      "statements": {
+        "CQ.equiv": {
+          "where": "lines 23–31",
+          "line": 23,
+          "fragment": "Theorem equivalence {k} (R : Vector.t nat k -> nat -> Prop) :"
+        }
+      }
+    },
+    "coq_registers": {
+      "citation": "Coq Library of Undecidability Proofs, theories/MinskyMachines/MM.v",
+      "link": "https://github.com/uds-psl/coq-library-undecidability/blob/8880e198bdc44cba1bd901f1fee701a95fc440ae/theories/MinskyMachines/MM.v",
+      "version": "revision 8880e198bdc44cba1bd901f1fee701a95fc440ae",
+      "sha256": "c84bac84d1fc8075977fc7900fe009bef17b07e207c79ce0a8961a3a3bcce70a",
+      "read": "lines 1–85",
+      "text_layer": true,
+      "statements": {
+        "CQ.mm": {
+          "where": "lines 23–27",
+          "line": 26,
+          "fragment": "2/ DEC x k : decrement register x by 1 if x > 0"
+        },
+        "CQ.state": {
+          "where": "line 51",
+          "line": 51,
+          "fragment": "Definition mm_state := (nat*vec nat n)%type."
+        }
+      }
+    },
+    "coq_tape": {
+      "citation": "Coq Library of Undecidability Proofs, theories/TM/TM.v",
+      "link": "https://github.com/uds-psl/coq-library-undecidability/blob/8880e198bdc44cba1bd901f1fee701a95fc440ae/theories/TM/TM.v",
+      "version": "revision 8880e198bdc44cba1bd901f1fee701a95fc440ae",
+      "sha256": "877239a833ae1669fbfe3ace21afe1985a9a02a31cc0b08ae64a9bce3f59920b",
+      "read": "lines 150–166",
+      "text_layer": true,
+      "statements": {
+        "CQ.tm": {
+          "where": "lines 159–166",
+          "line": 159,
+          "fragment": "Definition TM_computable {k} (R : Vector.t nat k -> nat -> Prop) :="
+        }
+      }
+    },
+    "coq_terms": {
+      "citation": "Coq Library of Undecidability Proofs, theories/L/L.v",
+      "link": "https://github.com/uds-psl/coq-library-undecidability/blob/8880e198bdc44cba1bd901f1fee701a95fc440ae/theories/L/L.v",
+      "version": "revision 8880e198bdc44cba1bd901f1fee701a95fc440ae",
+      "sha256": "bad0fcf3799662793ffdc3590c8962341c2c2da61c80c14d5b57ba47ee81b39b",
+      "read": "lines 40–53",
+      "text_layer": true,
+      "statements": {
+        "CQ.l": {
+          "where": "lines 43–46",
+          "line": 43,
+          "fragment": "Definition L_computable {k} (R : Vector.t nat k -> nat -> Prop) :="
+        }
+      }
+    },
+    "copeland": {
+      "citation": "B. Jack Copeland, The Church-Turing Thesis, Stanford Encyclopedia of Philosophy, Spring 2024 archive edition (substantive revision December 18, 2023)",
+      "link": "https://plato.stanford.edu/archives/spr2024/entries/church-turing/",
+      "version": "Spring 2024 archive edition; a secondary source",
+      "sha256": "a7799e8f69a63541f2ccc06859d65d703839d03f78758a9856d6c93e42624479",
+      "read": "section 4.1",
+      "text_layer": true,
+      "statements": {
+        "SEP.registers": {
+          "where": "section 4.1, The inductive and equivalence arguments",
+          "fragment": "analyses in terms of register machines (Shepherdson"
+        }
+      }
+    },
+    "book": {
+      "citation": "The book's Sources entries for the two papers named in the row",
+      "link": "monograph/monograph.tex",
+      "version": "working tree at the base named in the README",
+      "sha256": null,
+      "read": "the two entries",
+      "text_layer": true,
+      "statements": {
+        "BOOK.ss": {
+          "where": "Sources, Chapter 1",
+          "fragment": "J. C. Shepherdson and H. E. Sturgis (1963). Computability of Recursive Functions."
+        },
+        "BOOK.t37": {
+          "where": "Sources, Chapter 1",
+          "fragment": "Alan M. Turing (1937). Computability and $\\lambda$-definability."
+        }
+      }
+    },
+    "shepherdson1963": {
+      "citation": "J. C. Shepherdson and H. E. Sturgis, Computability of recursive functions, Journal of the ACM 10(2), April 1963, pp. 217–255",
+      "link": "https://doi.org/10.1145/321160.321170",
+      "version": "publisher's version of record; title, authors, volume, issue, pages and date confirmed in the Crossref record",
+      "sha256": null,
+      "read": false,
+      "reason": "On December 17, 2026 the ACM Digital Library answered the PDF request with HTTP 403 and a browser challenge page. No other copy was found: Semantic Scholar's file host returned an empty HTTP 202, CORE and zbMATH Open hold no full text or review, and two web searches found only the publisher's copy.",
+      "statements": {}
+    }
+  },
+  "rows": {
+    "reviewed": {
+      "text": "| 3a | 1 | A register holds a whole number. A register machine operates on such numbers. Alonzo Church gave rules for computing by substituting expressions, called lambda calculus. With unbounded working room these models and Turing's tape compute the same partial functions: they can return the same answer on each input where an answer is due and can run forever on the others | cited |  |  | no proof needed; Shepherdson and Sturgis proved it for machines with registers, and Turing, in 1937, for Church's lambda calculus, both in Sources |",
+      "sha256": "65c332996ee31f2952837c797be1fcb01b7b1617f17729a2ddbba03fdc89dcce",
+      "prefix": "| 3a | 1 | ",
+      "middle": " | cited |  |  | ",
+      "suffix": " |",
+      "claim": [
+        {
+          "id": "c1",
+          "text": "A register holds a whole number.",
+          "verdict": "supported with qualification",
+          "statements": [
+            "CQ.mm",
+            "CQ.state"
+          ],
+          "unread": [],
+          "note": "A definition. The registers of the two-instruction model hold natural numbers. The 1963 paper's own definition was not read."
+        },
+        {
+          "id": "c2",
+          "text": "A register machine operates on such numbers.",
+          "verdict": "supported with qualification",
+          "statements": [
+            "CQ.mm"
+          ],
+          "unread": [],
+          "note": "A definition. Chapter 1 lists add one, test for zero, subtract one and jump, which is the instruction set at this location. The 1963 paper's own instruction set was not read."
+        },
+        {
+          "id": "c3",
+          "text": "Alonzo Church gave rules for computing by substituting expressions, called lambda calculus.",
+          "verdict": "supported with qualification",
+          "statements": [
+            "C36.subst",
+            "C36.conv",
+            "C36.joint",
+            "T37.church",
+            "T37.subst"
+          ],
+          "unread": [],
+          "note": "Church's 1936 words are conversion and lambda-definability, and his footnote credits the notion jointly to himself and Kleene. Turing writes of Church's calculus."
+        },
+        {
+          "id": "c4",
+          "text": "With unbounded working room these models and Turing's tape compute the same partial functions: they can return the same answer on each input where an answer is due and can run forever on the others",
+          "verdict": "supported with qualification",
+          "statements": [
+            "CQ.equiv",
+            "CQ.tm",
+            "CQ.l",
+            "CQ.mm"
+          ],
+          "unread": [],
+          "note": "As mathematics the sentence is the cycle of implications at this location, stated for a relation between inputs and one output, so an input may have no output. The statement was read; the build is the one recorded in research/frame/record_sources/machines.md and was not run again. No time bound is claimed. The two historical sources named in the row do not state it in this form; see e2 and e3."
+        }
+      ],
+      "evidence": [
+        {
+          "id": "e1",
+          "text": "no proof needed;",
+          "verdict": "supported with qualification",
+          "statements": [
+            "CQ.equiv"
+          ],
+          "unread": [],
+          "note": "True of a result that is cited. The clause on inputs with no answer is not in the 1937 paper, so it needs its own source or proof. The formal comparison supplies one."
+        },
+        {
+          "id": "e2",
+          "text": "Shepherdson and Sturgis proved it for machines with registers,",
+          "verdict": "not verified",
+          "statements": [
+            "SEP.registers"
+          ],
+          "unread": [
+            "shepherdson1963"
+          ],
+          "note": "The paper could not be read, so no theorem number or page is given. A secondary source the book lists names it for register machines among the equivalent formalisms."
+        },
+        {
+          "id": "e3",
+          "text": "and Turing, in 1937, for Church's lambda calculus,",
+          "verdict": "not supported as written",
+          "statements": [
+            "T37.aim",
+            "T37.route",
+            "T37.kleene",
+            "T37.total",
+            "T37.sequence",
+            "T37.informal",
+            "T37.recursive",
+            "T36.outline",
+            "T36.every",
+            "C36.total"
+          ],
+          "unread": [],
+          "note": "The 1937 paper treats functions with a natural-number value at every natural number. It shows lambda-definable implies computable and computable implies general recursive, takes general recursive implies lambda-definable from Kleene (1936), and says on p. 161 that no formal proof of the machine's properties is attempted. It has no statement about inputs on which no answer comes."
+        },
+        {
+          "id": "e4",
+          "text": "both in Sources",
+          "verdict": "supported",
+          "statements": [
+            "BOOK.ss",
+            "BOOK.t37"
+          ],
+          "unread": [],
+          "note": "Both entries are in the book's Sources."
+        }
+      ]
+    },
+    "replacement": {
+      "text": "| 3a | 1 | A register holds a whole number. A register machine operates on such numbers. Alonzo Church gave rules for computing by substituting expressions, called lambda calculus. With unbounded working room these models and Turing's tape compute the same partial functions: they can return the same answer on each input where an answer is due and can run forever on the others | cited |  |  | no proof needed for the cited part; Turing, in 1937, proved the match with Church's lambda calculus for functions that have a value at every number, using Kleene's 1936 result for one direction and leaving the check of his machine informal (p. 161); Shepherdson and Sturgis are cited for machines with registers; both in Sources. The form with unanswered inputs is the three-model comparison in research/frame/record_sources/machines.md |",
+      "sha256": "58dce66f615149f7dd937839624ccd2fa7b229d79c184aa13407c032f9ff4a5e",
+      "prefix": "| 3a | 1 | ",
+      "middle": " | cited |  |  | ",
+      "suffix": " |",
+      "claim": [
+        {
+          "id": "c1",
+          "text": "A register holds a whole number.",
+          "verdict": "supported with qualification",
+          "statements": [
+            "CQ.mm",
+            "CQ.state"
+          ],
+          "unread": [],
+          "note": "A definition. The registers of the two-instruction model hold natural numbers. The 1963 paper's own definition was not read."
+        },
+        {
+          "id": "c2",
+          "text": "A register machine operates on such numbers.",
+          "verdict": "supported with qualification",
+          "statements": [
+            "CQ.mm"
+          ],
+          "unread": [],
+          "note": "A definition. Chapter 1 lists add one, test for zero, subtract one and jump, which is the instruction set at this location. The 1963 paper's own instruction set was not read."
+        },
+        {
+          "id": "c3",
+          "text": "Alonzo Church gave rules for computing by substituting expressions, called lambda calculus.",
+          "verdict": "supported with qualification",
+          "statements": [
+            "C36.subst",
+            "C36.conv",
+            "C36.joint",
+            "T37.church",
+            "T37.subst"
+          ],
+          "unread": [],
+          "note": "Church's 1936 words are conversion and lambda-definability, and his footnote credits the notion jointly to himself and Kleene. Turing writes of Church's calculus."
+        },
+        {
+          "id": "c4",
+          "text": "With unbounded working room these models and Turing's tape compute the same partial functions: they can return the same answer on each input where an answer is due and can run forever on the others",
+          "verdict": "supported with qualification",
+          "statements": [
+            "CQ.equiv",
+            "CQ.tm",
+            "CQ.l",
+            "CQ.mm"
+          ],
+          "unread": [],
+          "note": "As mathematics the sentence is the cycle of implications at this location, stated for a relation between inputs and one output, so an input may have no output. The statement was read; the build is the one recorded in research/frame/record_sources/machines.md and was not run again. No time bound is claimed. The two historical sources named in the row do not state it in this form; see e2 and e3."
+        }
+      ],
+      "evidence": [
+        {
+          "id": "r1",
+          "text": "no proof needed for the cited part;",
+          "verdict": "supported",
+          "statements": [
+            "CQ.equiv"
+          ],
+          "unread": [],
+          "note": "The cited part is the 1937 result; the rest is assigned to the formal comparison in r5."
+        },
+        {
+          "id": "r2",
+          "text": "Turing, in 1937, proved the match with Church's lambda calculus for functions that have a value at every number, using Kleene's 1936 result for one direction and leaving the check of his machine informal (p. 161);",
+          "verdict": "supported",
+          "statements": [
+            "T37.aim",
+            "T37.route",
+            "T37.kleene",
+            "T37.total",
+            "T37.sequence",
+            "T37.informal",
+            "T37.recursive"
+          ],
+          "unread": [],
+          "note": "Each clause is at the locations listed."
+        },
+        {
+          "id": "r3",
+          "text": "Shepherdson and Sturgis are cited for machines with registers;",
+          "verdict": "not verified",
+          "statements": [
+            "SEP.registers"
+          ],
+          "unread": [
+            "shepherdson1963"
+          ],
+          "note": "States only that the paper is cited. Its content stays unchecked until the text is read."
+        },
+        {
+          "id": "r4",
+          "text": "both in Sources.",
+          "verdict": "supported",
+          "statements": [
+            "BOOK.ss",
+            "BOOK.t37"
+          ],
+          "unread": [],
+          "note": "Both entries are in the book's Sources."
+        },
+        {
+          "id": "r5",
+          "text": "The form with unanswered inputs is the three-model comparison in research/frame/record_sources/machines.md",
+          "verdict": "supported with qualification",
+          "statements": [
+            "CQ.equiv",
+            "CQ.tm",
+            "CQ.l",
+            "CQ.mm"
+          ],
+          "unread": [],
+          "note": "Statement read at the pinned revision. The build is the one recorded in machines.md."
+        }
+      ]
+    }
+  },
+  "book": [
+    {
+      "id": "B1",
+      "where": "Chapter 1, How far does that go?",
+      "text": "Register programs and Turing machines can be translated into one another to compute the same number functions.",
+      "verdict": "supported with qualification",
+      "statements": [
+        "CQ.equiv",
+        "CQ.mm"
+      ],
+      "note": "Holds for the two-instruction register model in the formal comparison, for partial functions. The 1963 paper was not read."
+    },
+    {
+      "id": "B2",
+      "where": "Chapter 1, How far does that go?",
+      "text": "Turing sketched that match in the appendix to his 1936 paper.",
+      "replacement": "Turing sketched the match in the appendix to his 1936 paper and gave the machine tables in 1937, both times for rules that give an answer at every number. Neither paper treats an input on which no answer comes.",
+      "verdict": "not supported as written",
+      "statements": [
+        "T36.outline",
+        "T36.every",
+        "T36.intro",
+        "T37.total"
+      ],
+      "note": "The preceding sentence includes inputs on which neither machine answers. The appendix outlines both directions for sequences every figure of which is defined."
+    },
+    {
+      "id": "B3",
+      "where": "Sources, Chapter 1, Shepherdson and Sturgis",
+      "text": "Machines with registers instead of a tape compute the same things Turing's machine does.",
+      "verdict": "not verified",
+      "statements": [
+        "SEP.registers"
+      ],
+      "note": "The paper was not read."
+    },
+    {
+      "id": "B4",
+      "where": "Sources, Chapter 1, Turing (1937)",
+      "text": "Turing gives the machine tables. On p.~161 he explains what he leaves informal.",
+      "verdict": "supported",
+      "statements": [
+        "T37.informal",
+        "T37.sequence"
+      ],
+      "note": "Tables on pp. 155–161."
+    },
+    {
+      "id": "B5",
+      "where": "Chapter 24, Things I had to learn first",
+      "text": "Its agreement with a Turing machine is about the answer for each input, including which inputs never give an answer.",
+      "verdict": "supported with qualification",
+      "statements": [
+        "CQ.equiv",
+        "CQ.l",
+        "CQ.tm",
+        "C36.total",
+        "T37.total"
+      ],
+      "note": "True of the formal comparison, which fixes weak call-by-value evaluation. In the pages read, Church (1936) and Turing (1937) compare functions that have a value at every argument."
+    },
+    {
+      "id": "B6",
+      "where": "Sources, Chapter 1, Turing (1936–1937)",
+      "text": "The appendix compares this way of specifying a calculation with Church's.",
+      "verdict": "supported",
+      "statements": [
+        "T36.outline",
+        "T36.intro"
+      ],
+      "note": "pp. 263–265."
+    }
+  ]
+}

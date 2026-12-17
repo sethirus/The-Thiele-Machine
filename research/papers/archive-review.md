@@ -1,7 +1,7 @@
 # Checking the arXiv identifiers in Sources
 
-On December 17, 2026, the book contained 100 arXiv identifiers in
-Sources. All 100 were located in archived metadata, including the
+On December 17, 2026, the book contained 102 arXiv identifiers in
+Sources. All 102 were located in archived metadata, including the
 seven September and October preprints in the [source review](source-check.md).
 These are snapshots of arXiv records. A snapshot can preserve a different
 version from the one quoted in the book. It cannot authenticate the
@@ -9,7 +9,7 @@ wording or page numbers of the final paper.
 
 The [annual archive](https://github.com/staeiou/arxiv_archive/tree/f043eb1d71da6ed2fb9eac63ab8707359ff606ea/processed_data/20200101/per_year)
 supplies the 20 entries before 2011. The [monthly files](https://github.com/guanqun-yang/ArxivDB/tree/c980950f9ecebf80cb972b8deb5954ed14b2e725/data)
-supply the other 80. To reproduce, use a temporary cache with about
+supply the other 82. To reproduce, use a temporary cache with about
 1 GB free and the GitHub CLI. Keep the cache outside the repository.
 
 ```sh
