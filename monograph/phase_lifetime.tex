@@ -300,12 +300,17 @@ cannot exceed its average value. We get
 \]
 For $T\ge\sqrt n$ the logarithm on the left is at least
 $(\ln n)/4$ once $n$ is large enough. Smaller $T$ already fit the
-claimed ceiling. The constants are poor for small boxes. The earlier
-linear test is still useful there.
+claimed ceiling. The constants are poor. For a flip chance of one in ten and a
+required pass chance of nine in ten this ceiling starts near
+$n=2^{24600}$. For any box that could be built, the earlier linear
+test is the one that binds.
 
 \paragraph{Can we last that long?}
-Ben-Or, Gottesman and Hassidim suggested this scale of time. Here
-is a construction with a majority vote. Take an odd number $l$
+Ben-Or, Gottesman and Hassidim suggested this scale of time, with
+gates on one or two wires at a time. Here is a construction with a
+majority vote. It uses one operation on the whole box each tick, so
+it reaches the time in the model of the ceiling and leaves their
+narrower set of gates open. Take an odd number $l$
 of wires to vote. Leave the rest in ordinary zeros, which survive
 every sign flip. On the voting wires encode the plus direction
 as all plus and the minus direction as all minus. Encode

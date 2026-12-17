@@ -5494,7 +5494,9 @@ G = pi Gi the entropy increase over the average is pi D(Gi ∥G). This lies betw
 
 the entropy of the weights since G ≥ pi Gi and log preserves order (use a positive regularization
 at zero). Apply the lower bound after washing and the upper one before washing. Thus
-                                     wC(J/w) ≤ 4a(C(ρ) + ln 2).
+
+                                       wC(J/w) ≤ 4a(C(ρ) + ln 2).
+
 Apply (*) to J/w and read the two-label test. Its binary comparison, multiplied by w, is at least
 r ln(w/v) − w ln 2, by expanding it and omitting −(w − r) ln(1 − v/w), nonnegative (zero for
 r = w). This gives
@@ -5510,20 +5512,24 @@ with λ = 4p(1 − p). The uniform state is fixed by every allowed intermediate 
 comparison with it shows that entropy cannot fall between layers. Thus the sum of the starting
 coherences is at most (n+1) ln 2/λ. All the losses of m together are at most 1/2. The exponential
 is convex. For T > 0 its value at the average cannot exceed its average value. We get
-                                    B(n + 1) ln 2                     B(n + 1) ln 2
-                                               
-                2 ≥ T A exp                            T ln(2AT ) ≤
+
+                                      B(n + 1) ln 2                     B(n + 1) ln 2
+                                                 
+                2 ≥ T A exp                              T ln(2AT ) ≤
                 1
-                                  −               ,                                 .
-                                        λT                                 λ
-           √
+                                  −                 ,                                 .
+                                          λT                                 λ
+          √
 For T ≥ n the logarithm on the left is at least (ln n)/4 once n is large enough. Smaller T
-already fit the claimed ceiling. The constants are poor for small boxes. The earlier linear test is
-still useful there.
+already fit the claimed ceiling. The constants are poor. For a flip chance of one in ten and a
+required pass chance of nine in ten this ceiling starts near n = 224600 . For any box that could be
+built, the earlier linear test is the one that binds.
 
 
-Can we last that long? Ben-Or, Gottesman and Hassidim suggested this scale of time. Here
-is a construction with a majority vote. Take an odd number l of wires to vote. Leave the rest in
+Can we last that long? Ben-Or, Gottesman and Hassidim suggested this scale of time, with
+gates on one or two wires at a time. Here is a construction with a majority vote. It uses one
+operation on the whole box each tick, so it reaches the time in the model of the ceiling and
+leaves their narrower set of gates open. Take an odd number l of wires to vote. Leave the rest in
 ordinary zeros, which survive every sign flip. On the voting wires encode the plus direction as
 all plus and the minus direction as all minus. Encode a superposition by the same linear rule. A
 sign flip in the ordinary basis exchanges plus and minus.
@@ -5532,14 +5538,17 @@ have to keep alongside it so I can go backwards? The middle position. Minus, plu
 me the same note and the opposite answer. The note tells me nothing about which of the two
 answers I had.
 
-                          Three directions      Keep   Note to keep too
-                              +−+                +         middle
-                              −+−                −         middle
-                              +++                +           none
-                              −−−                −           none
 
-                                                 100
-For l places send each string to its majority and the set of minority positions. There are 2l−1 such
+
+                                                   100
+                           Three directions    Keep    Note to keep too
+                               +−+              +          middle
+                               −+−              −          middle
+                               +++              +            none
+                               −−−              −            none
+
+
+For l places send each string to its majority and the set of minority positions. There are 2l−1 such
 sets, one for each complementary pair. Use l − 1 wires to label them in the ordinary basis. This
 bijection between orthonormal bases is a unitary. For any fixed flip pattern the note is identical
 on both encoded directions. The majority wire therefore carries the whole input, including its
@@ -5577,7 +5586,8 @@ notes and waiting zeros stay put.
 But give the box two wires. Encode the two labels of the input as |00⟩ and (|01⟩ √       + |10⟩)/ 2,
 writing 0 and 1 on the box for plus and minus. The encoded Bell vector has entries 1/ 2, 1/2, 1/2
 in positions 0, 5, 6 when we count from zero with the safe label first. Let X ′ be X with the √   last
-box label exchanged on rows and columns. √      The   entry in row  0, column  5 of XX   ′ is 1/(4 2)
+box label exchanged on rows and columns. √      The entry in row 0, column 5 of XX is 1/(4 2)
+                                                                                         ′
 
 through position 0. For X ′ X it’s 1/(8 2) through position 5. Tables diagonal in the same basis
 would commute. That’s why we went to the trouble of keeping a little less of each part.

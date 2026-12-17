@@ -1543,7 +1543,7 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "8764477840212e18cf2b11580d770feccfd119875f4e0326baf9ebceb634e9f7",
+    BOOK: "41037be160af52c58a576919339e5e1b0741be3d2d62b1edf2d09efb389b7836",
     SPEC: "83570a5699ea1da77938a4d10769d8c26979a69551ef2b5cec7414f09b64bb7d",
     MAP: "7714ba5b9f18bc976e7dfb7c92783c83be434030d4cebfbd5ebe951dac0de409",
 }
@@ -1821,7 +1821,7 @@ ROOM_EVIDENCE = {
     "tests/test_book_ledger.py": "491d1d6dc8f10901976ea32e8388111cd4caf35bc604fe46048d2e194b8bf79c",
     "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
     "monograph/figs/ch21-room.tex": "bec0c2cd006a5d8963e2c84196d9b6f2bfbd976d17a34bf04f00a2680df77fd4",
-    "research/papers/sealed_dephasing.tex": "714c13094384bc74e24eb30efb991e22fd4ca33c540ae8b07dc359e3bc0271bc",
+    "research/papers/sealed_dephasing.tex": "6d40fb02da074664901bc95724e81a75164218e9424f1e8446d0e87a557cf77c",
     "monograph/checks/lean/lakefile.toml": "a4bf8da17d2a68aded91c526f864899f95afe8174a6fb213aa6548ec60142d41",
     "monograph/checks/lean/lake-manifest.json": "aaa8b340faf0af37e64120294bf217d7b83751b213ecf5fd92af4821ede788c6",
     "monograph/checks/lean/lean-toolchain": "26df5f74b79af0cd9e298b6583993699a54938d047ba1919428da80d3ae80c6e",
@@ -2102,7 +2102,7 @@ CHAIR_EVIDENCE = {
 PHASE_COMMON = {
     **WRITTEN,
     **{name: pin for name, pin in ROOM_EVIDENCE.items() if name.startswith(LEAN + "/")},
-    "monograph/phase_lifetime.tex": "1e44908e2bf25b16c9da45e0c9db9f60d3be134e4a277a722cd6510694611a0b",
+    "monograph/phase_lifetime.tex": "b90d4289e023d855769e32f1c5be54e82d68033267b9b96eddb1da4b24301ac6",
     "research/frame/check_two_budgets.py": "2e9511b18426cc23c257dcd50b9fc8cba2262734d39531798395b3426c98707e",
     "tests/test_phase_lifetime.py": "f9a2dded57d5cbb93c73df304126794f1f5e8dc3a82b4b5cb33c8b4b61e0146e",
     "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
@@ -4591,7 +4591,7 @@ REVIEWS = {
             "tests/test_book_checks.py": "ed61302d8d5a424ae1562b11692145e70261eca7f8b1ff5f75920af26b5c0530",
             "tests/test_room_budget.py": "f6f7ce4ec8f60717667d849ec7bf71e803bbb7268e886fc3fd2f491a4a6d1f81",
             "tests/conftest.py": "f6ee292b3b13e5e3edc328a163430e0fc7d6e06bde711b256fb247ae80a55522",
-            "research/papers/sealed_dephasing.tex": "714c13094384bc74e24eb30efb991e22fd4ca33c540ae8b07dc359e3bc0271bc",
+            "research/papers/sealed_dephasing.tex": "6d40fb02da074664901bc95724e81a75164218e9424f1e8446d0e87a557cf77c",
         },
         replay_memory_claim,
         requires=("MEMORY",),
@@ -6301,7 +6301,7 @@ REVIEWS = {
             "research/frame/JointFloor.lean": "a1d36eb109e1446077a63def921bc38afc2359171966c128671e3825a44ed67f",
             "research/frame/check_joint_floor.py": "1cc026c19fffdb65022c7618810d23953896c8acc2239c08176fae0bc816d1bc",
             "research/frame/check_two_budgets.py": "2e9511b18426cc23c257dcd50b9fc8cba2262734d39531798395b3426c98707e",
-            "research/papers/sealed_dephasing.tex": "714c13094384bc74e24eb30efb991e22fd4ca33c540ae8b07dc359e3bc0271bc",
+            "research/papers/sealed_dephasing.tex": "6d40fb02da074664901bc95724e81a75164218e9424f1e8446d0e87a557cf77c",
             "tests/test_joint_floor.py": "065af00a12ec56c22b8c79745129fd4ad02b8e0852729af58f0048befeff5ddd",
             "tests/test_sealed_paper.py": "8d5b203d16af400092c79a181d48ef288bae8c127782455cc7a6c57ac6e58ea3",
         },
@@ -6314,7 +6314,7 @@ REVIEWS = {
             "research/papers/Crosswalk.v": "5fbb813cef22accdecf786edb7977c023ac23cb664faa6d48e3b3bd34c346712",
             "research/papers/review-map.md": "a6640911f519676210d0e604bf7c56bf1407a94a060a0d77e2240b135047208c",
             "research/papers/room_time_erasure.tex": "01e0b4c4ea183cb2d2a1bb228422078bd682bb0e8f536f7d87b9646744f3989c",
-            "research/papers/sealed_dephasing.tex": "714c13094384bc74e24eb30efb991e22fd4ca33c540ae8b07dc359e3bc0271bc",
+            "research/papers/sealed_dephasing.tex": "6d40fb02da074664901bc95724e81a75164218e9424f1e8446d0e87a557cf77c",
             "research/papers/source-check.md": "cd0eeb5c7cf2bef9d4c53047f6f3fecd19a0e50a04ab89cec896ce34fcf96c0d",
             "scripts/paper_scope.py": "a71a4504e06877f4a607d22cb6c8ebd64c4ddd06a18a3034f5ddd3c278566e00",
             "tests/test_joint_floor.py": "065af00a12ec56c22b8c79745129fd4ad02b8e0852729af58f0048befeff5ddd",
