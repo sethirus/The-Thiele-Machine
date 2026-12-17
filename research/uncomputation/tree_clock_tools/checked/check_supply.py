@@ -7,10 +7,12 @@ from tempfile import TemporaryDirectory
 if __package__:
     from .certification import build_meter
     from .grid_code import example
+    from .local_raises import source as sparse_source
     from .visit_tables import CASES, source
 else:
     from certification import build_meter
     from grid_code import example
+    from local_raises import source as sparse_source
     from visit_tables import CASES, source
 
 
@@ -19,7 +21,8 @@ def main():
                "Weave": 3, "Supply": 3, "Offers": 6, "Drawer": 4, "VisitCards": 4,
                "Distances": 7, "BoardSwap": 4, "VisitPairs": 4,
                **{f"Replay{stock}": 1 for stock in CASES}, "VisitCut": 4,
-               "VisitBranch": 4, "CheckedPrices": 3, "Raised": 4, "GridCode": 1, "IndexCards": 1, "SmallGrid": 3}
+               "VisitBranch": 4, "CheckedPrices": 3, "Raised": 4, "GridCode": 1, "IndexCards": 1,
+               "SmallGrid": 3, "SwapCode": 3, "LocalRaises": 5, "Cert12": 5}
     here = Path(__file__).resolve().parent
     with TemporaryDirectory(prefix="tree-supply-") as work:
         build_meter(work)
@@ -29,6 +32,8 @@ def main():
             target = Path(work) / src.name
             if name.startswith("Replay"):
                 target.write_text(source(int(name[6:])))
+            elif name == "Cert12":
+                target.write_text(sparse_source())
             elif name == "SmallGrid":
                 target.write_text(example())
             else:
@@ -39,7 +44,7 @@ def main():
                 raise RuntimeError(f"Unexpected assumptions in {src.name}\n{result.stdout}")
         run(["coqchk", "-silent", "-bytecode-compiler", "yes", *sources],
             cwd=work, check=True)
-    print("Checked supply changes, projection, price rules, board corrections, both pair tables and conditional first-visit bounds.\nThe graph and price inputs still require numerical certification.")
+    print("Checked supply changes, projection, price rules, board corrections, both pair tables and conditional first-visit bounds.\nThe 184 corrections for twelve places use 3106 projected price bounds. Their addresses and values, the drawer checks and the eleven-place corrections remain open.")
 
 
 if __name__ == "__main__":

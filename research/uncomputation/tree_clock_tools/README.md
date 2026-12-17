@@ -1115,10 +1115,62 @@ search. The two runs gave the following counts.
 [Distances.v](checked/Distances.v) proves why checking the stronger
 bound only at raised destinations suffices. [BoardSwap.v](checked/BoardSwap.v)
 handles child order. The two graph replays supply the indexed joins. The drawer contents,
-the price tables and the individual board corrections still need
-numerical kernel checks. BoardPrice.eleven and BoardPrice.twelve
+the price tables, the eleven-place corrections and the remaining
+address and price premises below still need numerical kernel checks. BoardPrice.eleven and BoardPrice.twelve
 are conditional on those inputs. The C++ run
 alone cannot close T35-DIST.
+
+### Which board corrections can stand alone?
+
+The card under a board is its address in the projected graph. A
+correction on the actual board may exceed the price at that address.
+For twelve places, [the extracted data](checked/raises12.txt) give the
+corrections and the graph's local answers, before any correction.
+The first column distinguishes those two kinds of records. The next
+three give the limit list (hexadecimal, first limit at the right),
+the number of changes still possible and the heap bits (hexadecimal,
+root in the low bit). A lift record ends with the proposed price.
+A base record ends with the address and its distance.
+
+[LocalCosts.verify](checked/LocalRaises.v) reconstructs both branches
+at every fork, both possible exchanges, every legal toggle and each
+applicable free change in supply. On a move into a board priced at d,
+its predecessor needs at least d−1. On a free change it needs d.
+If the correction on the predecessor suffices, stop there. Otherwise
+send the exact board, stage and required lower bound to the graph.
+The initial zero-load change in CheckedPrices remains in this calculation.
+
+The [generated proof](checked/local_raises.py) counts 14 schedules that
+need no base prices to check the sparse condition. This still assumes
+that child exchanges preserve the addresses, as implied by the
+[swapped entry test](checked/SwapCode.v). The other 26 schedules
+leave 3,106 requests, counting repeats. Twenty leave 32 apiece and
+six leave 411 apiece. The remaining 976 comparisons among the 4,076
+ordinary moves and six supply changes are covered by the corrections.
+For every one of those 26 lists the kernel refuses setting the first
+price to zero and refuses dropping it. The test for a missing price
+does not apply to the 14 empty lists.
+
+A list that passes proves the inequalities **conditional on**
+Receipts.accurate. For each remaining request that means the exact
+computed board must have the quoted address, and the projected
+price at that stage and address must cover the quoted lower bound.
+The proof does not assume that the distance search found shortest paths.
+The graph checks, initial and finishing tests are separate obligations.
+
+Run `python3 checked/check_supply.py` here for the kernel replay.
+To regenerate the local data in an empty temporary directory use
+
+```sh
+d=$(mktemp -d)
+python3 -c 'from visit_search import write_cards
+import sys
+with open(sys.argv[1],"wb") as out: write_cards(out,12)' "$d/cards"
+sha256sum "$d/cards"
+c++ -O3 -std=c++17 -Wall -Wextra -Werror checked/raised_rows.cpp -o "$d/export"
+"$d/export" 12 checked/visit12.txt < "$d/cards" > "$d/rows"
+cmp checked/raises12.txt "$d/rows"
+```
 
 ### Which tickets does the visit search need?
 

@@ -192,3 +192,41 @@ def test_same_count_different_board_prices():
     assert [distance[i] for i in (1, 2, 4)] == [5, 1, 1]
     # Raising the lone-root price by a move breaks both incoming inequalities.
     assert {x for x in distance if (x ^ 1) in (2, 4) and 6 > price(x) + 1} == {3, 5}
+
+
+def test_all_raised_twelve_rows():
+    from collections import Counter
+    from research.uncomputation.tree_clock_tools.checked import local_raises as cert
+
+    text = (cert.HERE / "raises12.txt").read_text()
+    rows, base = cert.parse(text)
+    assert cert.generate(text)[1] == (40, 184, 4076, 6, 3106)
+    sizes = Counter()
+    for key, table in rows.items():
+        limits = [int(c, 16) for c in reversed(key)]
+        due, _ = cert.quotes(limits, table, base[key])
+        sizes[len(due)] += 1
+    assert sizes == {0: 14, 32: 20, 411: 6}
+
+
+def test_incoming_price_mutations():
+    import pytest
+    from research.uncomputation.tree_clock_tools.checked import local_raises as cert
+
+    text = (cert.HERE / "raises12.txt").read_text()
+    marker = "base 69aaa 0 80006023 75796 176"
+    assert marker in text
+    with pytest.raises(ValueError, match="Predecessor too cheap"):
+        cert.generate(text.replace(marker, marker[:-3] + "175"))
+    with pytest.raises(KeyError):
+        cert.generate(text.replace(marker + "\n", ""))
+    with pytest.raises(ValueError, match="Duplicated orbit"):
+        cert.generate(text + "lift 69aaa 0 6023 177\n")
+
+
+def test_raise_export_requires_a_graph(tmp_path):
+    exe = tmp_path / "export"
+    subprocess.run(["c++", "-std=c++17", "-Wall", "-Wextra", "-Werror",
+                    TOOLS / "checked/raised_rows.cpp", "-o", exe], check=True)
+    assert subprocess.run([exe, "9", TOOLS / "checked/visit12.txt"],
+                          input=b"").returncode == 2
