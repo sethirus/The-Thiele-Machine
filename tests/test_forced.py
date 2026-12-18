@@ -87,6 +87,14 @@ CHANGES = {
         "(forall s, g s < k) /\\ forall a b, step a i = step b i -> g a = g b -> a = b.",
         "(forall s, g s < k) /\\ forall a b, step a i = step b i -> g a = g b -> True.",
     ),
+    "a stop that can be undone": (
+        "Hypothesis stays : forall s i, stopped s = true -> stopped (go s i) = true.",
+        "Hypothesis stays : forall s i, stopped s = true -> stopped s = true.",
+    ),
+    "a machine that never stops": (
+        "starts s /\\ stopped s = false /\\ stopped (ax_run (X:=stopping) tr s) = true.",
+        "starts s /\\ stopped s = false.",
+    ),
     "a clock that stands still": (
         "(fun n _ => S n)", "(fun n _ => n)",
     ),
@@ -129,4 +137,22 @@ def test_the_ticket_count_on_every_small_machine():
                     for g in every(range(k), repeat=n)
                 )
                 assert covered == (fan <= k)
+
+
+def test_on_every_small_machine_stopping_merges():
+    """Independent of Coq: every machine on up to 4 states with one move and
+    every stay-put test for stopped.  If a run goes from not stopped to
+    stopped, the move sends two states to one."""
+    from itertools import product as every
+
+    found = 0
+    for n in (2, 3, 4):
+        for move in every(range(n), repeat=n):
+            for stopped in every((False, True), repeat=n):
+                if any(stopped[s] and not stopped[move[s]] for s in range(n)):
+                    continue
+                if any(not stopped[s] and stopped[move[s]] for s in range(n)):
+                    found += 1
+                    assert len(set(move)) < n
+    assert found > 100
 

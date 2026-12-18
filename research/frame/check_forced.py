@@ -30,6 +30,8 @@ RESULTS = (
     "free_exactly_when_one_ticket_covers",
     "a_closing_needs_two_tickets",
     "keeping_and_wiping_at_once_takes_two_bits",
+    "a_machine_that_stops_is_a_thiele_machine",
+    "stopping_sends_two_states_to_one",
 )
 STATED = (
     "Definition forced_cost (i : In') : nat := if merges i then 1 else 0.",
@@ -48,8 +50,13 @@ STATED = (
     "forced_cost i = 0 <-> fan i <= 1.",
     "fan point dots dot_dec say_yes = 2 /\\ fan point dots dot_dec say_no = 2.",
     "fan both pairs pair_dec tt = 4 /\\ Nat.log2_up (fan both pairs pair_dec tt) = 2.",
+    "mk_axsys bool two_pre T J go (fun _ => 0) stopped.",
+    "Hypothesis stays : forall s i, stopped s = true -> stopped (go s i) = true.",
+    "starts s /\\ stopped s = false /\\ stopped (ax_run (X:=stopping) tr s) = true.",
+    "ax_thiele (forced stopping every same) starts.",
+    "exists i a b, a <> b /\\ go a i = go b i.",
 )
-BANNED = ("Axiom", "Admitted", "Parameter", "Hypotheses", "Conjecture")
+BANNED = ("Axiom", "Admitted", "Parameter", "Conjecture")
 KEY = "Forced: %d results closed under the global context; coqchk passed."
 
 

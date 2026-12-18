@@ -423,6 +423,50 @@ Proof.
     unfold bp_le. simpl. discriminate.
 Qed.
 
+(** Any machine that stops.  Take any states and moves at all, and any
+    yes-or-no test for "stopped" that stays yes once it is yes.  Write
+    nothing on the card.  If some permitted start is not stopped and
+    some run from it stops, the machine is a Thiele machine at its
+    table's price, and one of its moves sends two states to one. *)
+
+Section Stops.
+
+Variables (T J : Type) (go : T -> J -> T) (stopped : T -> bool).
+Variable starts : T -> Prop.
+
+Definition stopping : AxSys bool two_pre :=
+  mk_axsys bool two_pre T J go (fun _ => 0) stopped.
+
+Variable every : list T.
+Hypothesis finite : ax_finite stopping every.
+Variable same : forall a b : T, {a = b} + {a <> b}.
+
+Hypothesis stays : forall s i, stopped s = true -> stopped (go s i) = true.
+Hypothesis stops : exists s tr,
+  starts s /\ stopped s = false /\ stopped (ax_run (X:=stopping) tr s) = true.
+
+Theorem a_machine_that_stops_is_a_thiele_machine :
+  ax_thiele (forced stopping every same) starts.
+Proof.
+  apply (a_kept_rising_reading_is_enough bool two_pre stopping every finite same).
+  - intros s i. apply two_le. apply stays.
+  - destruct stops as [s [tr [start [before after]]]]. exists s, tr.
+    split; [exact start|]. intros le.
+    pose proof (proj1 (two_le _ _) le after) as bad. simpl in bad. congruence.
+Qed.
+
+Theorem stopping_sends_two_states_to_one :
+  exists i a b, a <> b /\ go a i = go b i.
+Proof.
+  destruct (thiele_has_a_priced_move bool two_pre (forced stopping every same) starts
+              a_machine_that_stops_is_a_thiele_machine) as [i priced].
+  exists i. simpl in priced. unfold forced_cost in priced.
+  destruct (merges bool two_pre stopping every same i) eqn:E; [|lia].
+  apply (merges_spec bool two_pre stopping every finite same) in E. exact E.
+Qed.
+
+End Stops.
+
 (** A clock in endless room: the reading rises at every tick and no two
     states ever merge. *)
 
@@ -454,3 +498,5 @@ Print Assumptions the_tickets_a_press_needs.
 Print Assumptions free_exactly_when_one_ticket_covers.
 Print Assumptions a_closing_needs_two_tickets.
 Print Assumptions keeping_and_wiping_at_once_takes_two_bits.
+Print Assumptions a_machine_that_stops_is_a_thiele_machine.
+Print Assumptions stopping_sends_two_states_to_one.

@@ -27,6 +27,8 @@ global context ([check_forced.py](check_forced.py)).
 | `free_exactly_when_one_ticket_covers` | The table's price is 0 exactly when one ticket covers the press. |
 | `a_closing_needs_two_tickets` | Each closing move of the point needs two tickets, which is one bit. |
 | `keeping_and_wiping_at_once_takes_two_bits` | A Thiele machine with one move that keeps the answer and wipes a scratch bit. The toll asks for 1. The table asks for four tickets, which is two bits. |
+| `a_machine_that_stops_is_a_thiele_machine` | Take any finite states and moves and any test for "stopped" that stays yes once it is yes. If a permitted start is not stopped and some run from it stops, the machine is a Thiele machine at its table's price. Nothing is written on its card. |
+| `stopping_sends_two_states_to_one` | Such a machine has a move that sends two different states to one. |
 | `a_rise_with_no_merge_takes_a_new_place` | With no bound on room: if a move raises the reading and merges nothing, no two presses of it land on the same state. |
 | `the_clock_takes_a_new_place_every_tick` | A counter is the example. Its reading rises at every tick, it merges nothing, and it never reuses a number. |
 
