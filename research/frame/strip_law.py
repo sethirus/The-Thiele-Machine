@@ -119,6 +119,27 @@ def room(slots, squares, presses, tickets, starts=None):
     return wheel
 
 
+def growth_class(slots, squares, paid=True):
+    """The marked-walk rule of row 92j on the same table, one ticket a press.
+
+    Returns the degree of the outside room, or None when a marked cycle
+    forces it to keep doubling.
+    """
+    from .button_room import Desk
+    from .growth.paths import classify
+
+    every, buttons = table(slots, squares)
+    place = {b: i for i, b in enumerate(every)}
+    rows = tuple(
+        tuple(place[move[b]] for b in every)
+        for (kind, _), move in buttons.items()
+        if paid or kind == FREE
+    )
+    desk = Desk(len(every), frozenset({place[frozenset()]}), rows, (1,) * len(rows))
+    found = classify(desk)
+    return found.degree, len(found.marks)
+
+
 LOSSLESS = {FREE: 1, PAID: 1}
 ONE_BIT = {FREE: 1, PAID: 2}
 NO_LOSS_12 = [1, 1, 1, 1, 2, 3, 4, 6, 9, 13, 19, 29, 45]

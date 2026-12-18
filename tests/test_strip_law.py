@@ -61,3 +61,12 @@ def test_the_verdict_can_come_out_the_other_way(cases):
         3: dict(cases[3], **{"no loss": [1, 2, 3]}),
     }
     assert law.verdict(moved)
+
+
+def test_the_growth_rule_reads_the_same_table():
+    """Row 92j on the strip: free moves need no room, paid lifts need more forever."""
+    for slots, squares in ((2, 6), (3, 7)):
+        assert law.growth_class(slots, squares, paid=False) == (0, 0)
+        degree, marks = law.growth_class(slots, squares)
+        assert degree is None and marks > 0
+

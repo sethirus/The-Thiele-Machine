@@ -171,3 +171,16 @@ and one ticket pays for it. It is the same answer for every slot count,
 from the empty board or from every board. How far the pennies get
 comes from the strip's own rule, a penny goes down only beside its
 left neighbour, and the room rule never reads that.
+
+The other desk rules read the same table and do return exact answers,
+to their own question. The marked-walk rule of row 92j finds no mark
+among the free moves, so the free moves need no outside room however
+long they run. With the paid lifts at one ticket it finds a marked
+cycle, so keeping every button string without loss needs room that
+keeps doubling. With two slots and three squares the exact base from
+the pole rule is the real root of x³ − x² − 1, about 1.4656, and with
+one more ticket on each paid lift the base is 1. These rules answer
+what it costs to keep every play without loss. The wall answers how
+far the best single play gets on a budget of marks. No rule in the book
+answers that second question for an arbitrary table.
+
