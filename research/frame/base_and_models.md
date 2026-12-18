@@ -146,3 +146,28 @@ One difference from the games remains and is part of the comparison. The
 games' places start empty. These programs' places start holding
 anything and are handed back as they were, which is a stronger promise,
 and they take longer.
+
+## The room rule fed the strip game
+
+Row 92d is the one rule in the book that takes any finite desk's own
+table and returns a size, the outside room. [strip_law.py](strip_law.py)
+feeds it the strip game's table, the one in [RootStrip.v](RootStrip.v),
+for 2, 3 and 4 slots. The test fixed before the run: the rule returns
+the wall if some number it gives moves with the slots and the marks as
+the wall does.
+
+It does not.
+
+| Slots | Wall for 0, 1, 2, 3 marks | Room after 0 to 12 presses, no loss allowed | Room with one bit per paid lift |
+|---|---|---|---|
+| 2 | 3, 4, 5, 6 | 1, 1, 1, 1, 2, 3, 4, 6, 9, 13, 19, 29, 45 | 1 |
+| 3 | 7, 9, 11, 13 | the same | 1 |
+| 4 | 15, 19, 23 | the same | 1 |
+
+A search of every board finds the wall in each case. Every free move
+is one to one on the boards, and a paid lift sends exactly two boards
+to one. So the rule says what the base says: a paid lift loses one bit,
+and one ticket pays for it. It is the same answer for every slot count,
+from the empty board or from every board. How far the pennies get
+comes from the strip's own rule, a penny goes down only beside its
+left neighbour, and the room rule never reads that.
