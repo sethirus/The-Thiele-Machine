@@ -47,3 +47,31 @@ move is one to one.
   new is that the rule is a premise about which moves are allowed
   ([opaque_registers.md](opaque_registers.md)).
 - Neither edition prints any of this.
+
+## A memory, the right way up
+
+[CopyMemory.v](CopyMemory.v) puts the simplest memory in this picture: one bit
+kept as three copies, with noise that flips copies. Eight results replay
+closed under the global context ([check_copy_memory.py](check_copy_memory.py)).
+
+| Result | What it says |
+|---|---|
+| `noise_on_the_whole_is_lossless` | The copies beside the outside bits that flip them lose nothing together. Noise is the outside coming in, not a loss. |
+| `noise_hides_the_start` | Seen alone, any two starting copies can end the same for some noise. |
+| `the_stored_bit_does_not_stay` | The bit read by majority can fall and can rise. So a memory is not a Thiele machine: its reading does not stay. |
+| `correction_sends_four_to_one` | Setting all copies to the majority sends four states to one, which is two bits. |
+| `correction_needs_four_blank_outside_states` | By `blank_room_covers_the_merge`, each correction needs four blank outside states. |
+| `four_blank_outside_states_are_enough` | By `fresh_room_is_enough`, four are enough. |
+| `correction_repairs_one_flip` | Correction returns the stored bit after any one flip. |
+| `two_flips_are_beyond_one_correction` | Two flips turn it into the other bit. |
+
+So a memory fits the closed world without renaming anything. Noise
+brings the outside in. Keeping the bit is a merge, and the merge needs
+blank room from outside at every round: two bits for three copies, the
+same two bits the code's two parity checks hold.
+[test_copy_memory.py](../../tests/test_copy_memory.py) checks without Coq that n
+copies need n − 1 bits a round for n = 1, 3, 5 and 7.
+
+This is a classical memory with one round of correction. The quantum
+memory bounds of Appendix H, the sealed box and the box with supplies,
+are proved in Lean on their own terms and are not joined to this file.
