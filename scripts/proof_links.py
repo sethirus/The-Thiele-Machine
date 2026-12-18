@@ -38,6 +38,7 @@ SUPPLEMENTS = {
     FRAME + "Forced.v": ("ROOT",),
     FRAME + "Closed.v": ("ROOT",),
     FRAME + "ClosedNoisy.v": ("ROOT",),
+    FRAME + "OnePress.lean": ("ROOT",),
     FRAME + "CopyMemory.v": ("ROOT",),
     FRAME + "RootStrip.v": ("ROOT-STRIP",),
     FRAME + "StripPrice.v": ("ROOT-STRIP",),

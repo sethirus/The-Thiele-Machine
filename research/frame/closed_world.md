@@ -41,7 +41,15 @@ move is one to one.
   note, so no comparison with them is claimed.
 - The results are for finite machines and for one press. The room law
   of row 92d, for every string of presses, is proved in Lean
-  ([OutsideRoom.lean](OutsideRoom.lean)) and not joined to this file.
+  ([OutsideRoom.lean](OutsideRoom.lean)). [OnePress.lean](OnePress.lean)
+  joins its first press to the ticket count here: started from every
+  state, with one press and one row of outside room, the law holds
+  exactly when no button sends more states to one state than it has
+  ticket choices (`one_press_needs_the_fan`, Lean's standard axioms only,
+  replayed by [check_one_press.py](check_one_press.py)). That is the
+  count `the_tickets_a_press_needs` proves in Forced.v. The two are in
+  different provers, so the match is between statements, not one formal
+  proof.
 - Noise and quantum steps are joined in the next section. The quantum
   memory lifetimes of Appendix H are not.
 - The sizes of the games still come from each game's own rule. What is
