@@ -52,7 +52,8 @@ The room rule of row 92d agrees on each table tried. On the point,
 one ticket on a closing move needs outside room 1, 1, 2, 3, … and two
 tickets need room 1. On the strip game the free moves are one to one
 and a paid lift sends exactly two boards to one
-([strip_law.py](strip_law.py), 2, 3 and 4 slots).
+([strip_law.py](strip_law.py), 2, 3 and 4 slots). The last section
+proves this on good boards for any number of slots.
 
 ## What is not worked out
 
@@ -60,10 +61,12 @@ and a paid lift sends exactly two boards to one
   every string of presses, and its proof is in Lean
   ([OutsideRoom.lean](OutsideRoom.lean)). The two are not joined in one
   formal statement.
-- For the strip, tree and register games the card's price equals the
+- For the strip game the comparison of the card with the table is
+  proved at every size ([StripPrice.v](StripPrice.v), see the section
+  below). For the tree and register games the card's price equals the
   table's price on every board counted, and the two programs in
   [Kept.lean](../uncomputation/algebraic/Kept.lean) prove it. A proof
-  for the three games at every size is not written.
+  for those two games at every size is not written.
 - In endless room a rise may cost a new place and no merge. One
   definition that charges for either is not written. The two-way
   string of row P18i, where every state also has a predecessor, is not
@@ -73,3 +76,45 @@ and a paid lift sends exactly two boards to one
   proves. They do not claim the measure is new.
 - Neither edition prints any of this, and the definition in the book
   is unchanged.
+
+## The strip game at every size
+
+[StripPrice.v](StripPrice.v) compares the price written on each move of
+the strip game with the price its table forces, for any number of slots
+and any answer square. The boards compared are the good ones: squares
+listed in strictly rising order, every square at least 1, and no more
+pennies than slots. Every board met in a play from the empty board is
+good. Eleven results replay closed under the global context
+([check_strip_price.py](check_strip_price.py)).
+
+| Result | What it says |
+|---|---|
+| `a_free_move_merges_no_good_boards` | Placing a penny and lifting one whose left neighbour is held are one to one on good boards. |
+| `off_the_good_boards_a_free_move_merges` | The condition is needed. The list `[1; 1]` names a square twice, and the free move on square 1 sends it and `[1]` to the same board. |
+| `good_boards_stay_good` | No move leaves the good boards. |
+| `a_paid_lift_merges` | With at least one slot and a square from 2 up, a paid lift sends two different good boards to one. |
+| `a_paid_lift_merges_only_pairs` | Two good boards that a paid lift sends to one are the same board, or one is the other with the lifted penny taken off. |
+| `a_paid_lift_sends_no_three_to_one` | Of three good boards that a paid lift sends to one, two are the same. |
+| `the_card_price_is_the_table_price` | On the machine `strip`: a move with 0 on its card is one to one on good states, and a move with 1 on its card that changes some good state sends two different good states to one. |
+| `the_table_prices_exactly_the_priced_moves_that_act` | A move sends two different good states to one exactly when its card says 1 and it changes some good state. |
+| `a_lift_acts_from_square_two` | A paid lift changes some good state exactly when there is a slot and the square is 2 or more. |
+| `commit_acts_when_the_answer_fits` | Commit changes some good state exactly when there is a slot and the answer square is 1 or more. |
+| `the_card_charges_an_idle_lift` | A paid lift of square 0 or 1 has 1 on its card and changes no state. |
+
+So the card and the table agree on every move that does anything. They
+differ only on moves that do nothing. The card still says 1 on a paid
+lift of square 0 or 1, on every paid lift and on Commit when there are
+no slots, and on Commit when the answer square is 0. The table says 0
+on each of these.
+
+Three limits. The pair of boards a paid lift merges is shown among the
+good boards. It is not proved that both boards are met in a play from
+the empty board. A count in
+[test_strip_price.py](../../tests/test_strip_price.py) finds that with
+one slot a play meets only `[]` and `[1]` and no paid lift changes
+either, and that with 2, 3 or 4 slots every paid lift from square 2 up
+changes some board a play meets. The table's price is stated here
+directly as "sends two different good states to one". It is not joined
+to `forced_cost` of Forced.v, which is defined for a machine with a
+finite list of states, and the strip has no bound on its squares. The
+tree and register games are not treated.

@@ -37,6 +37,7 @@ SUPPLEMENTS = {
     FRAME + "Root.v": ("ROOT",),
     FRAME + "Forced.v": ("ROOT",),
     FRAME + "RootStrip.v": ("ROOT-STRIP",),
+    FRAME + "StripPrice.v": ("ROOT-STRIP",),
     FRAME + "RootGraph.v": ("ROOT-TREE",),
     FRAME + "RootTree.v": ("ROOT-TREE",),
     FRAME + "RootTreeAll.v": ("ROOT-TREE",),
