@@ -42,11 +42,41 @@ move is one to one.
 - The results are for finite machines and for one press. The room law
   of row 92d, for every string of presses, is proved in Lean
   ([OutsideRoom.lean](OutsideRoom.lean)) and not joined to this file.
-- Noise and quantum memory are not treated here.
+- Noise and quantum steps are joined in the next section. The quantum
+  memory lifetimes of Appendix H are not.
 - The sizes of the games still come from each game's own rule. What is
   new is that the rule is a premise about which moves are allowed
   ([opaque_registers.md](opaque_registers.md)).
 - Neither edition prints any of this.
+
+## With noise, and with quantum steps
+
+[ClosedNoisy.v](ClosedNoisy.v) shows that the closed world of this note,
+the noisy closed world of the spec and the quantum one are one theorem
+seen three ways. Five results replay ([check_closed_noisy.py](check_closed_noisy.py)).
+They use the standard library's axioms for the real numbers and
+classical logic, the same ones the cited noisy and quantum theorems use.
+
+| Result | What it says |
+|---|---|
+| `a_lossless_move_is_a_step` | The table of any move, 1 where it goes and 0 elsewhere, is a table of chances: every row sums to one. |
+| `a_lossless_move_keeps_even` | If the move loses nothing, every column sums to one too. The even spread stays even. |
+| `a_lossless_move_cannot_raise` | Through the spec's noisy theorem (`entry_needs_infinite_yes` in [ThesisConsequences.v](ThesisConsequences.v)): in a finite world whose reading stays, a move that loses nothing never raises the reading. |
+| `the_closed_world_through_noise` | So the first result of Closed.v follows from the noisy theorem. |
+| `a_table_is_a_diagonal_channel` | A table of chances on a finite set gives a linear, positive, unital map from diagonal inputs to the weight on a part. The quantum theorem (`positive_unital_no_entry` in [QuantumVisits.v](QuantumVisits.v)) then forbids entry into a part that is never left. So the noisy theorem on a finite set follows from the quantum one. |
+
+So the chain runs: a world that loses nothing is the 0/1 case of a world
+whose chances keep the even spread, and that is the diagonal case of a
+quantum step that keeps the identity. In each, a closed finite world
+settles nothing. [test_closed_noisy.py](../../tests/test_closed_noisy.py)
+checks without Coq that the 0/1 tables keeping the even spread are
+exactly those of moves that lose nothing (every move on up to four
+states), and that small tables keeping the even spread never enter a
+part they never leave.
+
+The quantum theorem here is the coordinate statement of QuantumVisits.v.
+How long a sealed quantum memory keeps a distinction (Appendix H) is a
+different question, about how fast, not whether, and is not joined.
 
 ## A memory, the right way up
 
