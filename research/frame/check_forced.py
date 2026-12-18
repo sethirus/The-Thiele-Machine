@@ -38,6 +38,7 @@ RESULTS = (
     "a_rise_is_a_question_answered",
     "a_machine_settles_exactly_when_a_question_does",
     "a_thiele_machine_is_a_machine_that_holds_a_point",
+    "halting_sends_two_states_to_one_in_any_room",
 )
 STATED = (
     "Definition forced_cost (i : In') : nat := if merges i then 1 else 0.",
@@ -68,6 +69,9 @@ STATED = (
     "ax_distinction X starts <-> exists a, ax_distinction (ax_view X a) starts.",
     "(ax_thiele (forced X all eq_dec) starts <->\n"
     "   exists a, ax_thiele (forced (ax_view X a) all eq_dec) starts).",
+    "Hypothesis put : forall s i, halted s = true -> go s i = s.",
+    "halted s = false -> halted (goes tr s) = true ->\n"
+    "  exists i a b, a <> b /\\ go a i = go b i.",
 )
 BANNED = ("Axiom", "Admitted", "Parameter", "Conjecture")
 KEY = "Forced: %d results closed under the global context; coqchk passed."

@@ -35,6 +35,7 @@ global context ([check_forced.py](check_forced.py)).
 | `a_rise_is_a_question_answered` | Every move that raises the reading turns one such answer from no to yes. |
 | `a_machine_settles_exactly_when_a_question_does` | Some run raises the reading exactly when some run turns one such answer from no to yes. |
 | `a_thiele_machine_is_a_machine_that_holds_a_point` | A finite machine whose reading stays is a Thiele machine at its table's price exactly when one of its yes-or-no questions is one. |
+| `halting_sends_two_states_to_one_in_any_room` | With no bound on the states: if halted states stay where they are and a run goes from not halted to halted, the halting move sends two different states to one. This covers a machine with an endless tape. |
 | `a_rise_with_no_merge_takes_a_new_place` | With no bound on room: if a move raises the reading and merges nothing, no two presses of it land on the same state. |
 | `the_clock_takes_a_new_place_every_tick` | A counter is the example. Its reading rises at every tick, it merges nothing, and it never reuses a number. |
 

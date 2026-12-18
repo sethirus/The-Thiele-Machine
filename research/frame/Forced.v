@@ -571,6 +571,38 @@ Qed.
 
 End Stops.
 
+(** Halting in any room.  No bound on the states is used here.  Take
+    any states and moves and a test for "halted" whose halted states
+    stay where they are.  If a run goes from not halted to halted, the
+    move that halts it sends two different states to one: the state it
+    halted from, and the halted state itself. *)
+
+Section Halts.
+
+Variables (T J : Type) (go : T -> J -> T) (halted : T -> bool).
+Hypothesis put : forall s i, halted s = true -> go s i = s.
+
+Fixpoint goes (tr : list J) (s : T) : T :=
+  match tr with
+  | [] => s
+  | i :: tr => goes tr (go s i)
+  end.
+
+Theorem halting_sends_two_states_to_one_in_any_room (s : T) (tr : list J) :
+  halted s = false -> halted (goes tr s) = true ->
+  exists i a b, a <> b /\ go a i = go b i.
+Proof.
+  revert s. induction tr as [|i tr IH]; intros s before after.
+  - simpl in after. congruence.
+  - simpl in after. destruct (halted (go s i)) eqn:E.
+    + exists i, s, (go s i). split.
+      * intros same. rewrite <- same in E. congruence.
+      * symmetry. apply put. exact E.
+    + exact (IH (go s i) E after).
+Qed.
+
+End Halts.
+
 (** A clock in endless room: the reading rises at every tick and no two
     states ever merge. *)
 
@@ -610,3 +642,4 @@ Print Assumptions a_question_keeps_its_answer.
 Print Assumptions a_rise_is_a_question_answered.
 Print Assumptions a_machine_settles_exactly_when_a_question_does.
 Print Assumptions a_thiele_machine_is_a_machine_that_holds_a_point.
+Print Assumptions halting_sends_two_states_to_one_in_any_room.

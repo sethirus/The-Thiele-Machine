@@ -107,6 +107,10 @@ CHANGES = {
         "   exists a, ax_thiele (forced (ax_view X a) all eq_dec) starts).",
         "   True).",
     ),
+    "a halt that need not stay put": (
+        "Hypothesis put : forall s i, halted s = true -> go s i = s.",
+        "Hypothesis put : forall s i, halted s = true -> halted (go s i) = true.",
+    ),
     "a clock that stands still": (
         "(fun n _ => S n)", "(fun n _ => n)",
     ),
