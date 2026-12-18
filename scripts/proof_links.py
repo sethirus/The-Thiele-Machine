@@ -35,6 +35,7 @@ SUPPLEMENTS = {
     FRAME + "advance/Kept.lean": ("ADVANCE",),
     FRAME + "Connected.lean": ("BREAKTHROUGH",),
     FRAME + "Root.v": ("ROOT",),
+    FRAME + "Forced.v": ("ROOT",),
     FRAME + "RootStrip.v": ("ROOT-STRIP",),
     FRAME + "RootGraph.v": ("ROOT-TREE",),
     FRAME + "RootTree.v": ("ROOT-TREE",),

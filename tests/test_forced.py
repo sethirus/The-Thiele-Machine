@@ -1,0 +1,107 @@
+"""The price a table forces: replay, a count over every small machine, and
+changed sources that must not compile."""
+
+from itertools import product
+from pathlib import Path
+
+import pytest
+
+from research.frame import check_forced, check_root
+
+pytestmark = pytest.mark.per_test_timeout(1800)
+
+
+def machines(n, k):
+    """Every machine on n states with k moves and a reading in 0..n-1."""
+    for table in product(range(n), repeat=n * k):
+        step = [table[s * k:(s + 1) * k] for s in range(n)]
+        for reading in product(range(n), repeat=n):
+            yield step, reading
+
+
+def merges(step, n, i):
+    return len({step[s][i] for s in range(n)}) < n
+
+
+def test_on_every_small_machine_a_rising_move_merges():
+    """Independent of Coq: all machines with up to 3 states and 2 moves."""
+    seen = rising = 0
+    for n, k in ((1, 1), (2, 1), (2, 2), (3, 1), (3, 2)):
+        for step, reading in machines(n, k):
+            if not all(reading[s] <= reading[t] for s, row in enumerate(step) for t in row):
+                continue
+            seen += 1
+            for i in range(k):
+                if any(reading[s] < reading[step[s][i]] for s in range(n)):
+                    rising += 1
+                    assert merges(step, n, i)
+    assert seen > 1000 and rising > 100
+
+
+def test_the_toll_alone_leaves_some_merges_free():
+    """A two-move machine whose second move merges and raises nothing."""
+    step = [(2, 0), (3, 0), (2, 2), (3, 2)]  # states (record, scratch) as 2r + s
+    reading = [0, 0, 1, 1]
+    assert all(reading[s] <= reading[t] for s, row in enumerate(step) for t in row)
+    assert merges(step, 4, 1)
+    assert not any(reading[s] < reading[step[s][1]] for s in range(4))
+
+
+def test_the_source_states_what_the_check_pins():
+    check_forced.stated(check_forced.source())
+    with pytest.raises(RuntimeError):
+        check_forced.stated(check_forced.source().replace(
+            "if merges i then 1 else 0", "if merges i then 0 else 0"))
+    with pytest.raises(RuntimeError):
+        check_forced.stated(check_forced.source() + "\nAxiom free : False.\n")
+
+
+CHANGES = {
+    "a price of nothing": (
+        "Definition forced_cost (i : In') : nat := if merges i then 1 else 0.",
+        "Definition forced_cost (i : In') : nat := 0.",
+    ),
+    "a rise that may merge": (
+        "ax_grows (X:=X) -> ax_step_injective X i -> ax_exits (X:=X) s i ->\n"
+        "  forall a b, a < b -> press i a s <> press i b s.",
+        "ax_grows (X:=X) -> ax_exits (X:=X) s i ->\n"
+        "  forall a b, a < b -> press i a s <> press i b s.",
+    ),
+    "a price strictly under every card": (
+        "  forall i, forced_cost i <= c i.",
+        "  forall i, forced_cost i < c i.",
+    ),
+    "a point that can be asked again": (
+        "  | d => d\n  end.\n\nDefinition answered",
+        "  | d => blank\n  end.\n\nDefinition answered",
+    ),
+    "a wipe that loses nothing": (
+        "  | wipe => (fst s, false)",
+        "  | wipe => (fst s, snd s)",
+    ),
+    "a clock that stands still": (
+        "(fun n _ => S n)", "(fun n _ => n)",
+    ),
+}
+
+
+@pytest.fixture(scope="module")
+def kernel(tmp_path_factory):
+    tmp = tmp_path_factory.mktemp("forced")
+    return tmp, check_root.prepare(tmp)
+
+
+def test_replay(kernel, capsys):
+    tmp, coqc = kernel
+    check_forced.check(tmp, coqc)
+    assert capsys.readouterr().out.strip() == check_forced.KEY % len(check_forced.RESULTS)
+
+
+@pytest.mark.parametrize("name", sorted(CHANGES))
+def test_a_changed_source_does_not_compile(kernel, name):
+    tmp, coqc = kernel
+    old, new = CHANGES[name]
+    text = check_forced.source()
+    assert text.count(old) == 1, name
+    code, report = check_forced.compile_forced(tmp, coqc, text.replace(old, new))
+    assert code != 0, (name, report[-400:])

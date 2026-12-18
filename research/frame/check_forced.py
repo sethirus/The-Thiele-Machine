@@ -1,0 +1,85 @@
+"""Replay Forced.v: the price a machine's own table forces.
+
+The file reads the price off the table (1 on a move that sends two
+states to one, 0 otherwise) and proves that in finite room this price
+is a toll, is the least price covering every merge, and falls on a
+wipe the toll leaves free.  Without the bound on room a rise with no
+merge takes a new place at every press.
+"""
+
+import subprocess
+import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from . import check_root
+
+HERE = Path(__file__).resolve().parent
+RESULTS = (
+    "a_rise_with_no_merge_takes_a_new_place",
+    "a_kept_rising_reading_is_enough",
+    "forced_is_the_least_price",
+    "the_card_covers_the_table_on_rises",
+    "the_point_needs_no_price_on_its_card",
+    "with_the_card_as_written_the_point_is_not_one",
+    "the_toll_lets_a_wipe_go_free",
+    "the_table_prices_the_wipe",
+    "the_clock_takes_a_new_place_every_tick",
+)
+STATED = (
+    "Definition forced_cost (i : In') : nat := if merges i then 1 else 0.",
+    "ax_grows (X:=X) -> ax_distinction X starts -> ax_thiele forced starts.",
+    "ax_merging_priced (mk_axsys A P St In' step c read) <->\n"
+    "  forall i, forced_cost i <= c i.",
+    "ax_grows (X:=X) -> ax_step_injective X i -> ax_exits (X:=X) s i ->\n"
+    "  forall a b, a < b -> press i a s <> press i b s.",
+    "mk_axsys bool two_pre dot shut settle (fun _ => 0) answered.",
+    "ax_thiele (forced point dots dot_dec) (fun d => d = blank).",
+    "~ ax_thiele point (fun d => d = blank).",
+    "ax_cost bool two_pre wiping wipe = 0.",
+    "forced_cost wiping pairs pair_dec wipe = 1 /\\",
+)
+BANNED = ("Axiom", "Admitted", "Parameter", "Hypotheses", "Conjecture")
+KEY = "Forced: %d results closed under the global context; coqchk passed."
+
+
+def source():
+    return (HERE / "Forced.v").read_text(encoding="utf-8")
+
+
+def stated(text):
+    asked = tuple(line.split()[2].rstrip(".") for line in text.splitlines()
+                  if line.startswith("Print Assumptions "))
+    if asked != RESULTS:
+        raise RuntimeError(f"results asked about: {asked}")
+    for word in BANNED:
+        if word in text:
+            raise RuntimeError(f"the source declares an assumption: {word}")
+    for piece in STATED:
+        if piece not in text:
+            raise RuntimeError(f"statement changed: {piece}")
+
+
+def compile_forced(tmp, coqc, text):
+    (tmp / "Forced.v").write_text(text, encoding="utf-8")
+    done = subprocess.run([*coqc, "Forced.v"], cwd=tmp, text=True,
+                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    return done.returncode, done.stdout
+
+
+def check(tmp, coqc=None):
+    text = source()
+    stated(text)
+    coqc = coqc or check_root.prepare(tmp)
+    code, report = compile_forced(tmp, coqc, text)
+    if code or report.splitlines() != ["Closed under the global context"] * len(RESULTS):
+        raise RuntimeError(report)
+    subprocess.run(["coqchk", "-silent", "-R", "kernel", "Kernel", "Forced"],
+                   cwd=tmp, check=True)
+    print(KEY % len(RESULTS), flush=True)
+
+
+if __name__ == "__main__":
+    with TemporaryDirectory(prefix="forced-") as directory:
+        check(Path(directory))
+    sys.exit(0)
