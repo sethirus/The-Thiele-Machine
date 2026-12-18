@@ -95,5 +95,18 @@ def test_listing_reader():
     assert check.marks(data, listing) == ["Root.raise_merges", "ch22_toll.reach_wall"]
 
 
+def test_the_note_puts_each_result_on_its_recorded_side():
+    data = check.record()
+    note = (check.HERE / "base_and_models.md").read_text(encoding="utf-8")
+    base, rest = note.split("## What reaches the base")[1].split("## Sizes")
+    sizes = rest.split("## Models that are not built as machines")[0]
+    for name in data["base"]:
+        short = "`" + name.split(".")[1] + "`"
+        assert short in base and short not in sizes, name
+    for name in data["own"]:
+        short = "`" + name.split(".")[1] + "`"
+        assert short in sizes and short not in base, name
+
+
 def test_replay():
     assert check.main([]) == 0
