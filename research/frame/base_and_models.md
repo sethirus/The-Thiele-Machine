@@ -117,10 +117,32 @@ to hold. That is the point: the walls and floors are facts about pennies
 and sums, and the definition of a Thiele machine says nothing about
 either.
 
-## What is still missing
+## The two programs as machines
 
-The three-bit and two-bit programs are proved as programs. They are not
-yet built as Thiele machines with a kept record and a priced keeping
-move, as the strip, the tree and the registers are. Until they are, the
-table above shows that each rule is needed for its size, and not that a
-member of the definition breaks it.
+[Kept.lean](../uncomputation/algebraic/Kept.lean) builds both programs as
+Thiele machines the way the three games are built. A worker has a board
+and moves on it. Beside the board sits a record, open or kept. The
+record is the reading. Keep is the only priced move and the only one
+that can raise the reading, and it raises it only when the board holds
+the answer.
+
+- `member`: any worker that can reach a board holding the answer is a
+  member, and its run that keeps the answer has total price one.
+- `keep_merges`: Keep sends the open state and the kept state to one.
+- `tree`: the three-bit program is a member for a tree of any height,
+  any tables and any starting contents. Every move on the three bits is
+  one to one.
+- `chain`: the two-bit program is a member for a chain of any length,
+  any tables and any starting contents. Every move on the two bits is
+  one to one.
+
+So for each rule there is a member of the definition that drops the
+rule and passes the size. [The check](../uncomputation/algebraic/check_kept.py)
+compiles the definition, both programs and Kept.lean from source.
+[The tests](../../tests/test_kept.py) go through every state and move of
+the three-bit worker and reject five weakened sources.
+
+One difference from the games remains and is part of the comparison. The
+games' places start empty. These programs' places start holding
+anything and are handed back as they were, which is a stronger promise,
+and they take longer.

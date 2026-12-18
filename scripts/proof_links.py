@@ -41,6 +41,7 @@ SUPPLEMENTS = {
     FRAME + "RootTreeAll.v": ("ROOT-TREE",),
     FRAME + "RootMix.v": ("ROOT-MIX",),
     FRAME + "RootMixFive.v": ("ROOT-MIX",),
+    "research/uncomputation/algebraic/Kept.lean": ("ROOT-PARTS",),
     FRAME + "Machine.lean": ("ROOT-LEAN",),
     "research/uncomputation/tree_marks/Marginal.v": ("MARK-SPEED",),
     **{CLOCKS + name + ".v": ("T35-DIST",) for name in
