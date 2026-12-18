@@ -37,4 +37,4 @@ every target.
   [mix_price.md](mix_price.md), by a different argument.
 - The sizes of the tree's prices are still the game's own theorems; this
   file is about where the price falls, not how large a total is.
-- Neither edition prints any of this.
+- Both editions print this: ledger row T36d and the spec's Proposition `spec:card-is-table`.

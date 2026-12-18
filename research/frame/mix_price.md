@@ -35,4 +35,4 @@ changed sources.
 - The size of the register wall and the arrival times (89, 97 and 105
   instructions) are still the game's own theorems; this file is about where
   the price falls, not how large a total is.
-- Neither edition prints any of this.
+- Both editions print this: ledger row T36d and the spec's Proposition `spec:card-is-table`.

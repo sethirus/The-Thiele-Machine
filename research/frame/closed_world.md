@@ -55,7 +55,7 @@ move is one to one.
 - The sizes of the games still come from each game's own rule. What is
   new is that the rule is a premise about which moves are allowed
   ([opaque_registers.md](opaque_registers.md)).
-- Neither edition prints any of this.
+- Both editions print this: the book in the appendix section "Where the price comes from" and ledger rows P28, P28b and P28e; the spec as Propositions `spec:closed-world`, `spec:tickets` and `spec:closed-noisy`.
 
 ## With noise, and with quantum steps
 

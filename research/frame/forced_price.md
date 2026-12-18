@@ -87,8 +87,10 @@ proves this on good boards for any number of slots.
 - Pricing a merge is Landauer's measure of a logically irreversible
   step. The results here make the definition agree with what Chapter 0
   proves. They do not claim the measure is new.
-- Neither edition prints any of this, and the definition in the book
-  is unchanged.
+- Both editions print this (book ledger rows P28b, P28c and P28d; the
+  spec's `spec:tickets`, `spec:table-price`, `spec:definition-follows`
+  and `spec:holds-a-point`). The definition in the book is unchanged:
+  the results sit beside it as theorems about it.
 
 ## The strip game at every size
 

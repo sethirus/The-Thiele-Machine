@@ -450,6 +450,122 @@ For (c), $|Y|+1$ starts land in at most $|Y|$ places. For a colliding pair, equa
 
 The price list in Definition~\ref{def:thiele} is an accounting choice. Neither the collision count nor the number of distinguishable finishes changes if its positive unit changes. The physical Thiele thesis asks whether the complete dynamics preserve an even spread under the measure appropriate to the system. For a finite deterministic endomap this implies a permutation, since the uniform mass at each finish counts its preimages. A random update can preserve uniform mass without retaining the old input in its output. For example, returning a fair coin independently of either input does so. Recoverability in (c) uses the explicitly lossless whole. Deriving an average heat floor further requires the thermal preparation and update conditions of Chapter 20.
 
+\subsection{Where the price comes from}\label{spec:price-source}
+
+Fix a finite state set $S$ and instructions $I$ with update $\step$. For $i\in I$ and $y\in S$ write $\step_i^{-1}(y)=\{s:\step(s,i)=y\}$ and $\mathrm{fan}(i)=\max_y|\step_i^{-1}(y)|$. Say $i$ \emph{merges} when $\mathrm{fan}(i)\ge2$. All statements of this subsection are proved in Coq closed under the global context unless noted, in \texttt{research/\allowbreak{}frame/\allowbreak{}Closed.v}, \texttt{research/\allowbreak{}frame/\allowbreak{}Forced.v}, \texttt{research/\allowbreak{}frame/\allowbreak{}ClosedNoisy.v}, \texttt{research/\allowbreak{}frame/\allowbreak{}Root.v}, \texttt{research/\allowbreak{}frame/\allowbreak{}RootStrip.v}, \texttt{research/\allowbreak{}frame/\allowbreak{}RootGraph.v}, \texttt{research/\allowbreak{}frame/\allowbreak{}RootTree.v}, \texttt{research/\allowbreak{}frame/\allowbreak{}RootMix.v}, \texttt{research/\allowbreak{}frame/\allowbreak{}StripPrice.v}, \texttt{research/\allowbreak{}frame/\allowbreak{}GraphPrice.v} and \texttt{research/\allowbreak{}frame/\allowbreak{}MixPrice.v}.
+
+\begin{proposition}[A closed finite world settles nothing]\label{spec:closed-world} \kind{shown}
+\begin{enumerate}[label=(\alph*)]
+\item If $S$ is finite, no instruction merges and $\rd$ never falls, then $\rd(\step(s,i))\le\rd(s)$ for all $s,i$.
+\item Let $W=S\times E$ with $E$ finite and $\mathrm{Step}(i):W\to W$ injective, with $\pi_S(\mathrm{Step}(i)(s,e))=\step(s,i)$ for all $e$. Then $\step(\cdot,i)$ is injective.
+\item With $E=\N$ every $\step(\cdot,i)$ on a finite $S$ is the visible part of an injective map on $S\times\N$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) An injective map on a finite set is a permutation, so $s$ returns to itself under powers of $\step(\cdot,i)$; a strict rise followed by no fall would give $\rd(s)<\rd(s)$. (b) If $\step(s,i)=\step(t,i)$ with $s\ne t$, the injective maps $e\mapsto\mathrm{Step}(i)(s,e)$ and $e\mapsto\mathrm{Step}(i)(t,e)$ send $E$ into the same fibre $\{\step(s,i)\}\times E$ with disjoint images, impossible for finite $E$. (c) Number the states of each fibre and write the number into the outside: \texttt{every\_\allowbreak{}machine\_\allowbreak{}is\_\allowbreak{}part\_\allowbreak{}of\_\allowbreak{}a\_\allowbreak{}lossless\_\allowbreak{}world}. The three parts are \texttt{a\_\allowbreak{}closed\_\allowbreak{}world\_\allowbreak{}settles\_\allowbreak{}nothing} and \texttt{a\_\allowbreak{}finite\_\allowbreak{}lossless\_\allowbreak{}whole\_\allowbreak{}does\_\allowbreak{}not\_\allowbreak{}merge} in \texttt{research/\allowbreak{}frame/\allowbreak{}Closed.v}.
+\end{proof}
+
+\begin{proposition}[Tickets for one press]\label{spec:tickets} \kind{shown}
+A ticket map $g:S\to\{0,\dots,k-1\}$ \emph{covers} $i$ when $s\mapsto(\step(s,i),g(s))$ is injective. Some ticket map covers $i$ with $k$ tickets iff $\mathrm{fan}(i)\le k$. One ticket covers $i$ iff $i$ does not merge. If the outside starts blank and the whole is injective, the outside has at least $\mathrm{fan}(i)$ states, and blank room of exactly that size suffices. An instruction that raises a reading that never falls on finite $S$ needs at least two.
+\end{proposition}
+
+\begin{proof}
+Tickets inside one fibre must differ, and numbering each fibre gives a cover: \texttt{the\_\allowbreak{}tickets\_\allowbreak{}a\_\allowbreak{}press\_\allowbreak{}needs}, \texttt{free\_\allowbreak{}exactly\_\allowbreak{}when\_\allowbreak{}one\_\allowbreak{}ticket\_\allowbreak{}covers}. The outside statements are \texttt{blank\_\allowbreak{}room\_\allowbreak{}covers\_\allowbreak{}the\_\allowbreak{}merge}, \texttt{fresh\_\allowbreak{}room\_\allowbreak{}is\_\allowbreak{}enough} and \texttt{a\_\allowbreak{}rise\_\allowbreak{}needs\_\allowbreak{}two\_\allowbreak{}blank\_\allowbreak{}outside\_\allowbreak{}states}; the last uses part (a) of Proposition~\ref{spec:closed-world}.
+\end{proof}
+
+\begin{definition}[The table's price]\label{spec:table-price} \kind{chosen}
+$\cost_T(i)=1$ if $i$ merges and $\cost_T(i)=0$ otherwise.
+\end{definition}
+
+\begin{theorem}[The definition follows from the world]\label{spec:definition-follows} \kind{shown}
+Let $S$ be finite and let $\rd$ satisfy clauses (i) and (ii) of Definition~\ref{def:thiele} for starts $S_0$.
+\begin{enumerate}[label=(\alph*)]
+\item With $\cost=\cost_T$ the data form a Thiele machine. No price is supplied.
+\item A price list charges every merging instruction iff it is at least $\cost_T$ everywhere.
+\item In a finite Thiele machine every instruction that raises the reading has $\cost_T=1$ and $\cost\ge1$.
+\item On the point of Section~\ref{spec:point}, $\cost_T$ charges each closing $1$ and each closing needs two tickets. With $\cost=0$ the point fails Definition~\ref{def:thiele}, and with $\cost_T$ it meets it.
+\item There is a Thiele machine with an instruction that merges, raises nothing and costs $0$; $\cost_T$ charges it $1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+On finite $S$ a raising instruction merges by Proposition~\ref{spec:closed-world}(a), which gives (a) and (c); (b) is immediate from the definition. Coq: \texttt{the\_\allowbreak{}definition\_\allowbreak{}follows\_\allowbreak{}from\_\allowbreak{}the\_\allowbreak{}world} (\texttt{research/\allowbreak{}frame/\allowbreak{}Closed.v}); \texttt{a\_\allowbreak{}kept\_\allowbreak{}rising\_\allowbreak{}reading\_\allowbreak{}is\_\allowbreak{}enough}, \texttt{forced\_\allowbreak{}is\_\allowbreak{}the\_\allowbreak{}least\_\allowbreak{}price}, \texttt{the\_\allowbreak{}card\_\allowbreak{}covers\_\allowbreak{}the\_\allowbreak{}table\_\allowbreak{}on\_\allowbreak{}rises}, \texttt{the\_\allowbreak{}table\_\allowbreak{}prices\_\allowbreak{}each\_\allowbreak{}closing\_\allowbreak{}at\_\allowbreak{}one}, \texttt{a\_\allowbreak{}closing\_\allowbreak{}needs\_\allowbreak{}two\_\allowbreak{}tickets}, \texttt{the\_\allowbreak{}point\_\allowbreak{}needs\_\allowbreak{}no\_\allowbreak{}price\_\allowbreak{}on\_\allowbreak{}its\_\allowbreak{}card}, \texttt{with\_\allowbreak{}the\_\allowbreak{}card\_\allowbreak{}as\_\allowbreak{}written\_\allowbreak{}the\_\allowbreak{}point\_\allowbreak{}is\_\allowbreak{}not\_\allowbreak{}one}, \texttt{the\_\allowbreak{}toll\_\allowbreak{}lets\_\allowbreak{}a\_\allowbreak{}wipe\_\allowbreak{}go\_\allowbreak{}free} and \texttt{the\_\allowbreak{}table\_\allowbreak{}prices\_\allowbreak{}the\_\allowbreak{}wipe} (\texttt{research/\allowbreak{}frame/\allowbreak{}Forced.v}).
+\end{proof}
+
+\begin{remark}
+Part (e) is the case of the three positions blank, once and twice of Section~\ref{spec:ch19}: the toll leaves the price of smooth from once free, and $\cost_T$ fixes it at one. The toll prices a rise and $\cost_T$ prices a merge. On finite $S$ every rise is a merge, not conversely.
+\end{remark}
+
+\begin{proposition}[A machine holds a point]\label{spec:holds-a-point} \kind{shown}
+For $a$ in the reading's range let $Q_a(s)$ be the answer to $a\le\rd(s)$. If $\rd$ never falls, each $Q_a$ that holds keeps holding, and every raising step turns some $Q_a$ from false to true. On finite $S$ with $\rd$ never falling, the data with $\cost_T$ form a Thiele machine iff some run from $S_0$ turns some $Q_a$ from false to true. If a predicate $H$ on a finite $S$ holds forever once it holds and some run from an allowed start with $\neg H$ reaches $H$, the machine read by $H$ is a Thiele machine at $\cost_T$, and some instruction merges.
+\end{proposition}
+
+\begin{proof}
+Coq: \texttt{a\_\allowbreak{}question\_\allowbreak{}keeps\_\allowbreak{}its\_\allowbreak{}answer}, \texttt{a\_\allowbreak{}rise\_\allowbreak{}is\_\allowbreak{}a\_\allowbreak{}question\_\allowbreak{}answered}, \texttt{a\_\allowbreak{}machine\_\allowbreak{}settles\_\allowbreak{}exactly\_\allowbreak{}when\_\allowbreak{}a\_\allowbreak{}question\_\allowbreak{}does}, \texttt{a\_\allowbreak{}thiele\_\allowbreak{}machine\_\allowbreak{}is\_\allowbreak{}a\_\allowbreak{}machine\_\allowbreak{}that\_\allowbreak{}holds\_\allowbreak{}a\_\allowbreak{}point}, \texttt{a\_\allowbreak{}machine\_\allowbreak{}that\_\allowbreak{}stops\_\allowbreak{}is\_\allowbreak{}a\_\allowbreak{}thiele\_\allowbreak{}machine} and \texttt{stopping\_\allowbreak{}sends\_\allowbreak{}two\_\allowbreak{}states\_\allowbreak{}to\_\allowbreak{}one} (\texttt{research/\allowbreak{}frame/\allowbreak{}Forced.v}).
+\end{proof}
+
+\begin{proposition}[Noise and quantum steps]\label{spec:closed-noisy} \kind{shown}
+For $i\in I$ let $T_i(s,t)=1$ if $\step(s,i)=t$ and $0$ otherwise. Each row of $T_i$ sums to one. If $i$ does not merge, each column does too, and by the noisy form of the thesis $i$ cannot raise a reading that never falls on finite $S$. A row-stochastic table on a finite set defines a linear, positive, unital map from diagonal inputs to the weight on a part, so the quantum no-entry theorem implies the noisy one.
+\end{proposition}
+
+\begin{proof}
+Coq, on the standard library's real-number axioms and classical logic: \texttt{a\_\allowbreak{}lossless\_\allowbreak{}move\_\allowbreak{}is\_\allowbreak{}a\_\allowbreak{}step}, \texttt{a\_\allowbreak{}lossless\_\allowbreak{}move\_\allowbreak{}keeps\_\allowbreak{}even}, \texttt{a\_\allowbreak{}lossless\_\allowbreak{}move\_\allowbreak{}cannot\_\allowbreak{}raise}, \texttt{the\_\allowbreak{}closed\_\allowbreak{}world\_\allowbreak{}through\_\allowbreak{}noise} and \texttt{a\_\allowbreak{}table\_\allowbreak{}is\_\allowbreak{}a\_\allowbreak{}diagonal\_\allowbreak{}channel} (\texttt{research/\allowbreak{}frame/\allowbreak{}ClosedNoisy.v}), through \texttt{entry\_\allowbreak{}needs\_\allowbreak{}infinite\_\allowbreak{}yes} and \texttt{positive\_\allowbreak{}unital\_\allowbreak{}no\_\allowbreak{}entry}.
+\end{proof}
+
+\begin{theorem}[The root]\label{spec:root} \kind{shown}
+Let $(S,S_0,I,\step,\rd,\cost)$ be a Thiele machine, with any reading and any instructions.
+\begin{enumerate}[label=(\alph*)]
+\item If $\rd(\run(w,x))\not\le\rd(x)$ then $\run(u,\run(w,x))\ne x$ for every $u$.
+\item A finite set of states that contains $S_0$ and is closed under every instruction contains $s$ and $i$ with $i$ raising $\rd$ at $s$, $\cost(i)\ge1$, and two states of the set sent to one by $i$.
+\item If no instruction merges, there are $x\in S_0$ and a word $w$ such that, for every $T$, the states $x$, $\run(w,x)$, \dots, $\run(w^T,x)$ are pairwise different.
+\end{enumerate}
+Each premise is needed: a counter $n\mapsto n+1$ with the reading ``has it ticked'' merges nothing and settles, so (b) needs a finite set; the two-state latch merges and stays within two states, so (c) needs that nothing merges.
+\end{theorem}
+
+\begin{proof}
+(a) follows from monotonicity along $u$. For (b) take a raising step on a run from $S_0$; it stays in the set, and an instruction injective on a finite closed set permutes it, contradicting (a). For (c) iterate a raising word; by (a) and injectivity the iterates differ. Coq: \texttt{no\_\allowbreak{}return}, \texttt{raise\_\allowbreak{}merges}, \texttt{toll\_\allowbreak{}on\_\allowbreak{}the\_\allowbreak{}merge}, \texttt{no\_\allowbreak{}finite\_\allowbreak{}room}, \texttt{room\_\allowbreak{}for\_\allowbreak{}turns} and \texttt{root} (\texttt{research/\allowbreak{}frame/\allowbreak{}Root.v}); the counter is \texttt{the\_\allowbreak{}clock\_\allowbreak{}merges\_\allowbreak{}nothing} and \texttt{the\_\allowbreak{}clock\_\allowbreak{}takes\_\allowbreak{}a\_\allowbreak{}new\_\allowbreak{}place\_\allowbreak{}every\_\allowbreak{}tick} (\texttt{research/\allowbreak{}frame/\allowbreak{}Forced.v}).
+\end{proof}
+
+\begin{remark}[The Lean form]
+\texttt{research/\allowbreak{}frame/\allowbreak{}Machine.lean} restates Definition~\ref{def:thiele} and Theorem~\ref{spec:root} in Lean, clause by clause: state set and instructions (\textsf{State}, \textsf{Instr}), update (\textsf{step}), prices in $\N$ (\textsf{cost}), reading into a preorder (\textsf{read}), runs and bills (\textsf{run}, \textsf{total}), the raising step (\textsf{Exits}), the toll (\textsf{Toll}), clause (i) (\textsf{Grows}), clause (ii) (\textsf{Distinction}) and membership (\textsf{Member}). The Coq kernel gives its order by a Boolean test, and the Lean form takes any preorder. A finite set of states in Lean stands for a list without repeats in Coq.
+\end{remark}
+
+\begin{theorem}[The games as machines]\label{spec:games-as-machines} \kind{shown}
+Build each game of Section~\ref{spec:ch22} with its kept record, from the game's own moves.
+\begin{enumerate}[label=(\alph*)]
+\item The strip is a Thiele machine whenever the square can be settled. Plays and runs correspond with equal bills one way and no larger bill the other, so the settle wall and the reach wall bound the total price and are attained. The paid lifts and Commit are its only priced moves and each merges two states.
+\item The penny game on any dependency graph, with the answer at a chosen place copied into the record by a priced Commit, is a member whenever some play covers that place. A floor on the marks of plays covering a place is a floor on the total price of runs covering it. For complete trees of height $1\le h\le133$ the game is a member, and for $h\ge5$ a run reaching the root costs at least $h-5$ and a run keeping the answer at least $h-4$.
+\item The registers with a priced Keep are a member whenever some run holds the answer. The mixing wall bounds every sum of registers by the total price and is attained, and the same wall one mark lower bounds the answers kept. Five registers hold answer 29 after 89 free instructions.
+\end{enumerate}
+In each, a reading of the whole state that never falls is raised only by a priced move.
+\end{theorem}
+
+\begin{proof}
+Coq: \texttt{strip\_\allowbreak{}member}, \texttt{strip\_\allowbreak{}ceiling}, \texttt{strip\_\allowbreak{}attained}, \texttt{reach\_\allowbreak{}ceiling}, \texttt{reach\_\allowbreak{}attained}, \texttt{commit\_\allowbreak{}merges\_\allowbreak{}by\_\allowbreak{}the\_\allowbreak{}root}, \texttt{every\_\allowbreak{}kept\_\allowbreak{}reading\_\allowbreak{}is\_\allowbreak{}paid} (\texttt{research/\allowbreak{}frame/\allowbreak{}RootStrip.v}); \texttt{graph\_\allowbreak{}member}, \texttt{floor\_\allowbreak{}transfers}, \texttt{gevery\_\allowbreak{}kept\_\allowbreak{}reading\_\allowbreak{}is\_\allowbreak{}paid} (\texttt{research/\allowbreak{}frame/\allowbreak{}RootGraph.v}); \texttt{tree\_\allowbreak{}member}, \texttt{tree\_\allowbreak{}reach\_\allowbreak{}floor}, \texttt{tree\_\allowbreak{}settle\_\allowbreak{}floor} (\texttt{research/\allowbreak{}frame/\allowbreak{}RootTree.v}); \texttt{mix\_\allowbreak{}member}, \texttt{mix\_\allowbreak{}ceiling}, \texttt{mix\_\allowbreak{}attained}, \texttt{keep\_\allowbreak{}ceiling}, \texttt{keep\_\allowbreak{}attained}, \texttt{the\_\allowbreak{}89\_\allowbreak{}move\_\allowbreak{}run} (\texttt{research/\allowbreak{}frame/\allowbreak{}RootMix.v}).
+\end{proof}
+
+\begin{proposition}[The card is the table]\label{spec:card-is-table} \kind{shown}
+On the strip, and on the penny game of any graph in which no place is its own predecessor, a move sends two different good states to one iff its card says one and it changes some good state. On the registers a move sends two different states to one iff its card says one. Erase merges iff its register exists, and Keep iff there is a register. A paid lift of square $0$ or $1$ on the strip has card one and changes nothing.
+\end{proposition}
+
+\begin{proof}
+Free moves undo themselves on good boards; a paid lift or a Commit that changes a good board merges it with its image. Coq: \texttt{the\_\allowbreak{}card\_\allowbreak{}price\_\allowbreak{}is\_\allowbreak{}the\_\allowbreak{}table\_\allowbreak{}price}, \texttt{the\_\allowbreak{}table\_\allowbreak{}prices\_\allowbreak{}exactly\_\allowbreak{}the\_\allowbreak{}priced\_\allowbreak{}moves\_\allowbreak{}that\_\allowbreak{}act}, \texttt{the\_\allowbreak{}card\_\allowbreak{}charges\_\allowbreak{}an\_\allowbreak{}idle\_\allowbreak{}lift} (\texttt{research/\allowbreak{}frame/\allowbreak{}StripPrice.v}); \texttt{the\_\allowbreak{}tree\_\allowbreak{}card\_\allowbreak{}is\_\allowbreak{}its\_\allowbreak{}table} (\texttt{research/\allowbreak{}frame/\allowbreak{}GraphPrice.v}); \texttt{the\_\allowbreak{}mix\_\allowbreak{}card\_\allowbreak{}is\_\allowbreak{}its\_\allowbreak{}table}, \texttt{erase\_\allowbreak{}merges\_\allowbreak{}exactly\_\allowbreak{}inside}, \texttt{keep\_\allowbreak{}merges\_\allowbreak{}with\_\allowbreak{}a\_\allowbreak{}register} (\texttt{research/\allowbreak{}frame/\allowbreak{}MixPrice.v}).
+\end{proof}
+
+\begin{remark}[What the root gives and what each game adds]\label{spec:base-and-models}
+The root gives each game its membership, where the merges fall and the extra one for the record. The sizes come from each game's own rule, as the table records. Each row names a Thiele machine that drops the rule and passes the size.
+\begin{center}
+\begin{tabular}{p{0.22\textwidth}p{0.3\textwidth}p{0.38\textwidth}}
+Game & Its own rule & A member that drops it\\\hline
+Strip & a square holds one whole answer & the registers: with $M\ge1$ marks they reach as far as pennies with $M+1$\\
+Complete tree & a penny holds one whole answer & Ben-Or and Cleve's three-bit program reaches the root of every height with no erasure\\
+Registers & sums of whole answers only & a two-bit program walks a chain of every length with no erasure\\
+\end{tabular}
+\end{center}
+Feeding the strip's own table to the room law of Theorem~\ref{spec:button-room} gives the same output for two, three and four slots, so that law does not return the wall either. The two programs are built as machines and proved members in \texttt{research/\allowbreak{}uncomputation/\allowbreak{}algebraic/\allowbreak{}Kept.lean}.
+\end{remark}
+
 \begin{example}[The same input-output function with and without a check]
 Let $f$ sort every finite list of integers into nondecreasing order. One procedure returns $f(x)$. A second computes $y=f(x)$, compares every neighboring pair of $y$ and returns $y$ unchanged. Both terminate and return the very same list for every $x$. On $x=(7,2,4)$ only the second performs this extra comparison pass. Any reader receiving only $x$ and the returned list has identical evidence in the two trials and therefore cannot decide which performed the pass. The descriptions of the procedures, or a trustworthy record of the pass, provide additional evidence. This example separates input-output equality from the history of a check; it requires no claim of a noncomputable function.
 \end{example}
