@@ -23,6 +23,10 @@ global context ([check_forced.py](check_forced.py)).
 | `the_table_prices_the_wipe` | The table prices that wipe at 1, the same as the keeping move. |
 | `the_point_needs_no_price_on_its_card` | The point with 0 written on both closing moves is a Thiele machine at the table's price, and the table prices each closing at 1. |
 | `with_the_card_as_written_the_point_is_not_one` | With 0 on the card and the definition as it stands, the same point is not a Thiele machine. |
+| `the_tickets_a_press_needs` | Hand out a numbered ticket at each press so that the new state and the ticket tell which state the press began in. That can be done with k tickets exactly when the move sends at most k states to any one state. |
+| `free_exactly_when_one_ticket_covers` | The table's price is 0 exactly when one ticket covers the press. |
+| `a_closing_needs_two_tickets` | Each closing move of the point needs two tickets, which is one bit. |
+| `keeping_and_wiping_at_once_takes_two_bits` | A Thiele machine with one move that keeps the answer and wipes a scratch bit. The toll asks for 1. The table asks for four tickets, which is two bits. |
 | `a_rise_with_no_merge_takes_a_new_place` | With no bound on room: if a move raises the reading and merges nothing, no two presses of it land on the same state. |
 | `the_clock_takes_a_new_place_every_tick` | A counter is the example. Its reading rises at every tick, it merges nothing, and it never reuses a number. |
 
@@ -43,9 +47,10 @@ and a paid lift sends exactly two boards to one
 
 ## What is not worked out
 
-- The table's price here is 0 or 1. A move that sends many states to
-  one loses more than one bit. The count of bits and its link to the
-  ticket counts of row 92d are not stated in Coq.
+- The ticket count is proved here for one press. Row 92d is about
+  every string of presses, and its proof is in Lean
+  ([OutsideRoom.lean](OutsideRoom.lean)). The two are not joined in one
+  formal statement.
 - For the strip, tree and register games the card's price equals the
   table's price on every board counted, and the two programs in
   [Kept.lean](../uncomputation/algebraic/Kept.lean) prove it. A proof

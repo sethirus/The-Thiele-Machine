@@ -3,8 +3,9 @@
 The file reads the price off the table (1 on a move that sends two
 states to one, 0 otherwise) and proves that in finite room this price
 is a toll, is the least price covering every merge, and falls on a
-wipe the toll leaves free.  Without the bound on room a rise with no
-merge takes a new place at every press.
+wipe the toll leaves free.  The least number of tickets that covers a
+press is the most states the move sends to one.  Without the bound on
+room a rise with no merge takes a new place at every press.
 """
 
 import subprocess
@@ -25,6 +26,10 @@ RESULTS = (
     "the_toll_lets_a_wipe_go_free",
     "the_table_prices_the_wipe",
     "the_clock_takes_a_new_place_every_tick",
+    "the_tickets_a_press_needs",
+    "free_exactly_when_one_ticket_covers",
+    "a_closing_needs_two_tickets",
+    "keeping_and_wiping_at_once_takes_two_bits",
 )
 STATED = (
     "Definition forced_cost (i : In') : nat := if merges i then 1 else 0.",
@@ -38,6 +43,11 @@ STATED = (
     "~ ax_thiele point (fun d => d = blank).",
     "ax_cost bool two_pre wiping wipe = 0.",
     "forced_cost wiping pairs pair_dec wipe = 1 /\\",
+    "(forall s, g s < k) /\\ forall a b, step a i = step b i -> g a = g b -> a = b.",
+    "(exists g, covers i k g) <-> fan i <= k.",
+    "forced_cost i = 0 <-> fan i <= 1.",
+    "fan point dots dot_dec say_yes = 2 /\\ fan point dots dot_dec say_no = 2.",
+    "fan both pairs pair_dec tt = 4 /\\ Nat.log2_up (fan both pairs pair_dec tt) = 2.",
 )
 BANNED = ("Axiom", "Admitted", "Parameter", "Hypotheses", "Conjecture")
 KEY = "Forced: %d results closed under the global context; coqchk passed."

@@ -79,6 +79,14 @@ CHANGES = {
         "  | wipe => (fst s, false)",
         "  | wipe => (fst s, snd s)",
     ),
+    "one ticket short": (
+        "(exists g, covers i k g) <-> fan i <= k.",
+        "(exists g, covers i k g) <-> fan i <= S k.",
+    ),
+    "tickets that need not tell the start": (
+        "(forall s, g s < k) /\\ forall a b, step a i = step b i -> g a = g b -> a = b.",
+        "(forall s, g s < k) /\\ forall a b, step a i = step b i -> g a = g b -> True.",
+    ),
     "a clock that stands still": (
         "(fun n _ => S n)", "(fun n _ => n)",
     ),
@@ -105,3 +113,20 @@ def test_a_changed_source_does_not_compile(kernel, name):
     assert text.count(old) == 1, name
     code, report = check_forced.compile_forced(tmp, coqc, text.replace(old, new))
     assert code != 0, (name, report[-400:])
+
+
+def test_the_ticket_count_on_every_small_machine():
+    """Independent of Coq: tickets cover a press exactly when there are
+    at least as many as the largest number of states sent to one."""
+    from itertools import product as every
+
+    for n in (1, 2, 3):
+        for move in every(range(n), repeat=n):
+            fan = max(move.count(y) for y in range(n))
+            for k in range(1, n + 1):
+                covered = any(
+                    len({(move[s], g[s]) for s in range(n)}) == n
+                    for g in every(range(k), repeat=n)
+                )
+                assert covered == (fan <= k)
+

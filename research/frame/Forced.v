@@ -173,6 +173,127 @@ Proof.
   - exact (toll s i up).
 Qed.
 
+
+(** How many tickets a press needs.  A ticket is a number handed out at
+    the press.  The tickets cover the move when the new state and the
+    ticket together tell which state the press began in. *)
+
+Definition covers (i : In') (k : nat) (g : St -> nat) : Prop :=
+  (forall s, g s < k) /\ forall a b, step a i = step b i -> g a = g b -> a = b.
+
+Definition lands (i : In') (y : St) (s : St) : bool :=
+  if eq_dec (step s i) y then true else false.
+
+(** The states a move sends to one given state. *)
+Definition fiber (i : In') (y : St) : list St := filter (lands i y) all.
+
+(** The most states the move sends to any one state. *)
+Definition fan (i : In') : nat :=
+  fold_right Nat.max 0 (map (fun y => length (fiber i y)) all).
+
+Lemma fiber_spec (i : In') (y s : St) : In s (fiber i y) <-> step s i = y.
+Proof.
+  unfold fiber, lands. rewrite filter_In. split.
+  - intros [_ H]. destruct (eq_dec (step s i) y); [assumption | discriminate].
+  - intros e. split; [apply finite|]. destruct (eq_dec (step s i) y); [reflexivity | contradiction].
+Qed.
+
+Lemma fiber_nodup (i : In') (y : St) : NoDup (fiber i y).
+Proof. apply NoDup_filter. apply finite. Qed.
+
+Lemma max_above (f : St -> nat) (l : list St) (y : St) :
+  In y l -> f y <= fold_right Nat.max 0 (map f l).
+Proof.
+  induction l as [|x l IH]; simpl; [contradiction|].
+  intros [e | inl]; [subst; lia | specialize (IH inl); lia].
+Qed.
+
+Lemma max_below (f : St -> nat) (l : list St) (k : nat) :
+  (forall y, In y l -> f y <= k) -> fold_right Nat.max 0 (map f l) <= k.
+Proof.
+  induction l as [|x l IH]; simpl; intros below; [lia|].
+  pose proof (below x (or_introl eq_refl)).
+  assert (fold_right Nat.max 0 (map f l) <= k) by (apply IH; intros; apply below; now right).
+  lia.
+Qed.
+
+Lemma map_nodup_on (g : St -> nat) (l : list St) :
+  NoDup l -> (forall a b, In a l -> In b l -> g a = g b -> a = b) ->
+  NoDup (map g l).
+Proof.
+  induction 1 as [|x l notin nodup IH]; intros apart; simpl; constructor.
+  - intros inmap. apply in_map_iff in inmap. destruct inmap as [z [same inz]].
+    apply notin. rewrite <- (apart z x); [exact inz | now right | now left | exact same].
+  - apply IH. intros a b ina inb. apply apart; now right.
+Qed.
+
+Fixpoint pos (s : St) (l : list St) : nat :=
+  match l with
+  | [] => 0
+  | x :: l => if eq_dec s x then 0 else S (pos s l)
+  end.
+
+Lemma pos_small (s : St) (l : list St) : In s l -> pos s l < length l.
+Proof.
+  induction l as [|x l IH]; simpl; [contradiction|].
+  intros inl. destruct (eq_dec s x); [lia|].
+  destruct inl as [e | inl]; [congruence|]. specialize (IH inl). lia.
+Qed.
+
+Lemma pos_apart (a b : St) (l : list St) :
+  In a l -> In b l -> pos a l = pos b l -> a = b.
+Proof.
+  induction l as [|x l IH]; simpl; [contradiction|].
+  intros ina inb. destruct (eq_dec a x) as [ea|na]; destruct (eq_dec b x) as [eb|nb];
+    try congruence; try discriminate.
+  intros same. injection same as same.
+  destruct ina as [e|ina]; [congruence|]. destruct inb as [e|inb]; [congruence|].
+  exact (IH ina inb same).
+Qed.
+
+(** The least number of tickets that covers a press is the most states
+    the move sends to one state. *)
+Theorem the_tickets_a_press_needs (i : In') (k : nat) :
+  (exists g, covers i k g) <-> fan i <= k.
+Proof.
+  split.
+  - intros [g [small apart]]. unfold fan. apply max_below. intros y _.
+    assert (nodup : NoDup (map g (fiber i y))).
+    { apply map_nodup_on; [apply fiber_nodup|].
+      intros a b ina inb. apply fiber_spec in ina. apply fiber_spec in inb.
+      apply apart. congruence. }
+    assert (inside : incl (map g (fiber i y)) (seq 0 k)).
+    { intros n inn. apply in_map_iff in inn. destruct inn as [s [e _]].
+      apply in_seq. specialize (small s). lia. }
+    pose proof (NoDup_incl_length nodup inside) as len.
+    rewrite map_length, seq_length in len. exact len.
+  - intros enough. exists (fun s => pos s (fiber i (step s i))). split.
+    + intros s.
+      assert (own : In s (fiber i (step s i))) by (now apply fiber_spec).
+      pose proof (pos_small s _ own).
+      pose proof (max_above (fun y => length (fiber i y)) all (step s i)
+                    (proj2 finite (step s i))).
+      unfold fan in enough. lia.
+    + intros a b same samepos. rewrite same in samepos.
+      apply (pos_apart a b (fiber i (step b i))); [| |exact samepos].
+      * apply fiber_spec. exact same.
+      * now apply fiber_spec.
+Qed.
+
+(** The table's price is 0 exactly when one ticket covers the press. *)
+Theorem free_exactly_when_one_ticket_covers (i : In') :
+  forced_cost i = 0 <-> fan i <= 1.
+Proof.
+  rewrite <- the_tickets_a_press_needs. unfold forced_cost. split.
+  - destruct (merges i) eqn:E; [discriminate|]. intros _.
+    apply merges_false in E. exists (fun _ => 0). split; [lia|].
+    intros a b same _. exact (E a b same).
+  - intros [g [small apart]]. destruct (merges i) eqn:E; [|reflexivity].
+    apply merges_spec in E. destruct E as [a [b [ne same]]].
+    exfalso. apply ne. apply (apart a b same).
+    pose proof (small a). pose proof (small b). lia.
+Qed.
+
 End Finite.
 
 End Room.
@@ -180,6 +301,7 @@ End Room.
 Arguments press {A P} X i n s.
 Arguments forced {A P} X all eq_dec.
 Arguments forced_cost {A P} X all eq_dec i.
+Arguments fan {A P} X all eq_dec i.
 
 (** The point: one place, one question, no price on the card. *)
 
@@ -216,6 +338,10 @@ Proof. intros [] []; reflexivity. Qed.
 Theorem the_table_prices_each_closing_at_one :
   forced_cost point dots dot_dec say_yes = 1 /\
   forced_cost point dots dot_dec say_no = 1.
+Proof. split; reflexivity. Qed.
+
+Theorem a_closing_needs_two_tickets :
+  fan point dots dot_dec say_yes = 2 /\ fan point dots dot_dec say_no = 2.
 Proof. split; reflexivity. Qed.
 
 Theorem the_point_needs_no_price_on_its_card :
@@ -277,6 +403,26 @@ Theorem the_table_prices_the_wipe :
   forced_cost wiping pairs pair_dec keep = 1.
 Proof. split; reflexivity. Qed.
 
+(** One move that keeps the answer and wipes the scratch bit sends four
+    states to one.  The toll asks for 1.  The table asks for four
+    tickets, which is two bits. *)
+
+Definition both_step (s : bool * bool) (_ : unit) : bool * bool := (true, false).
+
+Definition both : AxSys bool two_pre :=
+  mk_axsys bool two_pre (bool * bool) unit both_step (fun _ => 1) fst.
+
+Theorem keeping_and_wiping_at_once_takes_two_bits :
+  ax_thiele both (fun s => fst s = false) /\
+  fan both pairs pair_dec tt = 4 /\ Nat.log2_up (fan both pairs pair_dec tt) = 2.
+Proof.
+  split; [|split; reflexivity]. split; [|split].
+  - intros s i _. simpl. lia.
+  - intros [[] b] []; reflexivity.
+  - exists (false, false), [tt]. split; [reflexivity|].
+    unfold bp_le. simpl. discriminate.
+Qed.
+
 (** A clock in endless room: the reading rises at every tick and no two
     states ever merge. *)
 
@@ -304,3 +450,7 @@ Print Assumptions with_the_card_as_written_the_point_is_not_one.
 Print Assumptions the_toll_lets_a_wipe_go_free.
 Print Assumptions the_table_prices_the_wipe.
 Print Assumptions the_clock_takes_a_new_place_every_tick.
+Print Assumptions the_tickets_a_press_needs.
+Print Assumptions free_exactly_when_one_ticket_covers.
+Print Assumptions a_closing_needs_two_tickets.
+Print Assumptions keeping_and_wiping_at_once_takes_two_bits.
