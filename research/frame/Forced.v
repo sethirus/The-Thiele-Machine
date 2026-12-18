@@ -575,7 +575,10 @@ End Stops.
     any states and moves and a test for "halted" whose halted states
     stay where they are.  If a run goes from not halted to halted, the
     move that halts it sends two different states to one: the state it
-    halted from, and the halted state itself. *)
+    halted from, and the halted state itself.  The premise is the
+    stay-put convention of ledger rows 5, P14 and P15.  A machine whose
+    halted state has no next step, or one that keeps counting after it
+    halts, is outside this result. *)
 
 Section Halts.
 
