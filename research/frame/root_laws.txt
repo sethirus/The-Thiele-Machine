@@ -1,0 +1,72 @@
+strip_law
+     : (forall sp N B : nat,
+        ch22_settle.settles sp B N ->
+        AxThiele.ax_thiele (RootStrip.strip sp N) RootStrip.strip_start) /\
+       (forall (sp N : nat) (c : list nat),
+        List.In N c ->
+        ~
+        Root.keeps_apart (RootStrip.strip sp N) ((c, false) :: (c, true) :: nil) ch22_settle.Commit) /\
+       (forall (sp N : nat) (A : Type) (Q : AxCore.BPre A) (rho : list nat * bool -> A),
+        AxCore.ax_grows ->
+        forall (c : list nat) (r : bool) (x : AxCore.ax_instr A Q (RootStrip.reread sp N A Q rho)),
+        ch22_toll.good sp c -> AxCore.ax_exits (c, r) x -> RootStrip.strip_cost x >= 1) /\
+       (forall sp N : nat,
+        2 <= sp ->
+        forall (tr : list (AxCore.ax_instr bool AxCore.two_pre (RootStrip.strip sp N)))
+          (c : list nat) (r : bool) (k : nat),
+        AxCore.ax_run tr (nil, false) = (c, r) ->
+        List.In k c ->
+        k <= PeanoNat.Nat.pow 2 sp - 1 + AxCore.ax_total tr * PeanoNat.Nat.pow 2 (sp - 2)) /\
+       (forall sp N : nat,
+        2 <= sp ->
+        forall tr : list (AxCore.ax_instr bool AxCore.two_pre (RootStrip.strip sp N)),
+        AxCore.ax_run tr (nil, false) = (nil, true) ->
+        N <= ch22_settle.settle_wall sp (AxCore.ax_total tr))
+tree_law
+     : (forall h : nat, 1 <= h <= 133 -> AxThiele.ax_thiele (RootTree.tree h) RootGraph.graph_start) /\
+       (forall (preds : nat -> list nat) (sp target : nat) (c : list nat),
+        List.In target c ->
+        ~
+        Root.keeps_apart (RootGraph.graph preds sp target) ((c, false) :: (c, true) :: nil)
+          ch22_settle.Commit) /\
+       (forall (h : nat) (A : Type) (Q : AxCore.BPre A) (rho : list nat * bool -> A),
+        AxCore.ax_grows ->
+        forall (D : list nat) (r : bool)
+          (x : AxCore.ax_instr A Q (RootGraph.greread (ch22_toll.tpreds h) (h + 2) 1 A Q rho)),
+        RootGraph.ggood (ch22_toll.tpreds h) (h + 2) D ->
+        AxCore.ax_exits (D, r) x -> RootGraph.graph_cost x >= 1) /\
+       (forall h : nat,
+        5 <= h ->
+        forall (tr : list (AxCore.ax_instr bool AxCore.two_pre (RootTree.tree h))) 
+          (D : list nat) (r : bool),
+        AxCore.ax_run tr (nil, false) = (D, r) -> List.In 1 D -> 1 + (h - 6) <= AxCore.ax_total tr) /\
+       (forall h : nat,
+        5 <= h ->
+        forall (tr : list (AxCore.ax_instr bool AxCore.two_pre (RootTree.tree h))) (D : list nat),
+        AxCore.ax_run tr (nil, false) = (D, true) -> 2 + (h - 6) <= AxCore.ax_total tr)
+mix_law
+     : (forall target n : nat,
+        (exists (M : nat) (R : list BinNums.N),
+           ch22_mixexact.run n M R /\ List.In (ch22_mixexact.e target) R) ->
+        AxThiele.ax_thiele (RootMix.mix target) (RootMix.mix_start n)) /\
+       (forall (target : nat) (R : list BinNums.N),
+        List.In (ch22_mixexact.e target) R ->
+        ~ Root.keeps_apart (RootMix.mix target) ((R, false) :: (R, true) :: nil) RootMix.Keep) /\
+       (forall (target : nat) (A : Type) (Q : AxCore.BPre A) (rho : list BinNums.N * bool -> A),
+        AxCore.ax_grows ->
+        forall (R : list BinNums.N) (r : bool)
+          (x : AxCore.ax_instr A Q (RootMix.mix_reread target A Q rho)),
+        AxCore.ax_exits (R, r) x -> RootMix.mix_cost x >= 1) /\
+       (forall (target s : nat)
+          (tr : list (AxCore.ax_instr bool AxCore.two_pre (RootMix.mix target)))
+          (R : list BinNums.N) (r : bool) (k : nat),
+        AxCore.ax_run tr (List.repeat BinNums.N0 (S (S s)), false) = (R, r) ->
+        ch22_mixexact.span R (ch22_mixexact.e k) -> k <= ch22_mixexact.wall s (AxCore.ax_total tr)) /\
+       (forall (target s : nat)
+          (tr : list (AxCore.ax_instr bool AxCore.two_pre (RootMix.mix target)))
+          (R : list BinNums.N),
+        AxCore.ax_run tr (List.repeat BinNums.N0 (S (S s)), false) = (R, true) ->
+        1 <= AxCore.ax_total tr /\ target <= ch22_mixexact.wall s (AxCore.ax_total tr - 1))
+Closed under the global context
+Closed under the global context
+Closed under the global context
