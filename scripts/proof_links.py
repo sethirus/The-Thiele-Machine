@@ -41,6 +41,7 @@ SUPPLEMENTS = {
     FRAME + "RootTreeAll.v": ("ROOT-TREE",),
     FRAME + "RootMix.v": ("ROOT-MIX",),
     FRAME + "RootMixFive.v": ("ROOT-MIX",),
+    FRAME + "Machine.lean": ("ROOT-LEAN",),
     "research/uncomputation/tree_marks/Marginal.v": ("MARK-SPEED",),
     **{CLOCKS + name + ".v": ("T35-DIST",) for name in
        ("Address", "Address11", "Address12", "CardDistances", "CardQuotes",
