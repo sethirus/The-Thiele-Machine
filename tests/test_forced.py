@@ -95,6 +95,10 @@ CHANGES = {
         "starts s /\\ stopped s = false /\\ stopped (ax_run (X:=stopping) tr s) = true.",
         "starts s /\\ stopped s = false.",
     ),
+    "a fresh start one ticket short": (
+        "((exists g, covers i k g) <-> length all <= k).",
+        "((exists g, covers i k g) <-> length all <= S k).",
+    ),
     "a clock that stands still": (
         "(fun n _ => S n)", "(fun n _ => n)",
     ),

@@ -294,6 +294,41 @@ Proof.
     pose proof (small a). pose proof (small b). lia.
 Qed.
 
+(** Setting a machine up.  A move that puts the machine in its start
+    state whatever state it was in sends every state to one.  It needs
+    a ticket for every state of the room. *)
+
+Lemma filter_short (f : St -> bool) (l : list St) : length (filter f l) <= length l.
+Proof. induction l as [|x l IH]; simpl; [lia|]. destruct (f x); simpl; lia. Qed.
+
+Lemma filter_all (f : St -> bool) (l : list St) :
+  (forall x, f x = true) -> filter f l = l.
+Proof.
+  intros yes. induction l as [|x l IH]; simpl; [reflexivity|].
+  rewrite yes, IH. reflexivity.
+Qed.
+
+Theorem a_fresh_start_sends_the_whole_room_to_one (i : In') (s0 : St) :
+  (forall s, step s i = s0) -> fan i = length all.
+Proof.
+  intros reset. apply Nat.le_antisymm.
+  - unfold fan. apply max_below. intros y _. apply filter_short.
+  - assert (whole : fiber i s0 = all).
+    { unfold fiber. apply filter_all. intros s. unfold lands.
+      destruct (eq_dec (step s i) s0) as [|ne]; [reflexivity|].
+      exfalso. apply ne. apply reset. }
+    pose proof (max_above (fun y => length (fiber i y)) all s0 (proj2 finite s0)) as top.
+    simpl in top. rewrite whole in top. exact top.
+Qed.
+
+Theorem a_fresh_start_needs_a_ticket_for_every_state (i : In') (s0 : St) (k : nat) :
+  (forall s, step s i = s0) ->
+  ((exists g, covers i k g) <-> length all <= k).
+Proof.
+  intros reset. rewrite the_tickets_a_press_needs.
+  rewrite (a_fresh_start_sends_the_whole_room_to_one i s0 reset). reflexivity.
+Qed.
+
 End Finite.
 
 End Room.
@@ -500,3 +535,5 @@ Print Assumptions a_closing_needs_two_tickets.
 Print Assumptions keeping_and_wiping_at_once_takes_two_bits.
 Print Assumptions a_machine_that_stops_is_a_thiele_machine.
 Print Assumptions stopping_sends_two_states_to_one.
+Print Assumptions a_fresh_start_sends_the_whole_room_to_one.
+Print Assumptions a_fresh_start_needs_a_ticket_for_every_state.

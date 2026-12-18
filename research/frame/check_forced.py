@@ -32,6 +32,8 @@ RESULTS = (
     "keeping_and_wiping_at_once_takes_two_bits",
     "a_machine_that_stops_is_a_thiele_machine",
     "stopping_sends_two_states_to_one",
+    "a_fresh_start_sends_the_whole_room_to_one",
+    "a_fresh_start_needs_a_ticket_for_every_state",
 )
 STATED = (
     "Definition forced_cost (i : In') : nat := if merges i then 1 else 0.",
@@ -55,6 +57,8 @@ STATED = (
     "starts s /\\ stopped s = false /\\ stopped (ax_run (X:=stopping) tr s) = true.",
     "ax_thiele (forced stopping every same) starts.",
     "exists i a b, a <> b /\\ go a i = go b i.",
+    "(forall s, step s i = s0) -> fan i = length all.",
+    "((exists g, covers i k g) <-> length all <= k).",
 )
 BANNED = ("Axiom", "Admitted", "Parameter", "Conjecture")
 KEY = "Forced: %d results closed under the global context; coqchk passed."

@@ -29,8 +29,15 @@ global context ([check_forced.py](check_forced.py)).
 | `keeping_and_wiping_at_once_takes_two_bits` | A Thiele machine with one move that keeps the answer and wipes a scratch bit. The toll asks for 1. The table asks for four tickets, which is two bits. |
 | `a_machine_that_stops_is_a_thiele_machine` | Take any finite states and moves and any test for "stopped" that stays yes once it is yes. If a permitted start is not stopped and some run from it stops, the machine is a Thiele machine at its table's price. Nothing is written on its card. |
 | `stopping_sends_two_states_to_one` | Such a machine has a move that sends two different states to one. |
+| `a_fresh_start_sends_the_whole_room_to_one` | A move that puts the machine in its start state whatever state it was in sends every state of the room to one. |
+| `a_fresh_start_needs_a_ticket_for_every_state` | Such a move is covered by k tickets exactly when k is at least the number of states in the room. |
 | `a_rise_with_no_merge_takes_a_new_place` | With no bound on room: if a move raises the reading and merges nothing, no two presses of it land on the same state. |
 | `the_clock_takes_a_new_place_every_tick` | A counter is the example. Its reading rises at every tick, it merges nothing, and it never reuses a number. |
+
+The test in `a_machine_that_stops_is_a_thiele_machine` may be any
+yes-or-no test that stays yes. Read it as "has been set up" and the
+same theorem says that setting a computation up is a rise that is paid
+for like stopping one.
 
 ## What this changes
 
