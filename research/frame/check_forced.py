@@ -34,6 +34,10 @@ RESULTS = (
     "stopping_sends_two_states_to_one",
     "a_fresh_start_sends_the_whole_room_to_one",
     "a_fresh_start_needs_a_ticket_for_every_state",
+    "a_question_keeps_its_answer",
+    "a_rise_is_a_question_answered",
+    "a_machine_settles_exactly_when_a_question_does",
+    "a_thiele_machine_is_a_machine_that_holds_a_point",
 )
 STATED = (
     "Definition forced_cost (i : In') : nat := if merges i then 1 else 0.",
@@ -59,6 +63,11 @@ STATED = (
     "exists i a b, a <> b /\\ go a i = go b i.",
     "(forall s, step s i = s0) -> fan i = length all.",
     "((exists g, covers i k g) <-> length all <= k).",
+    "ax_grows (X:=X) -> ax_grows (X:=ax_view X a).",
+    "ax_exits (X:=X) s i -> exists a, ax_exits (X:=ax_view X a) s i.",
+    "ax_distinction X starts <-> exists a, ax_distinction (ax_view X a) starts.",
+    "(ax_thiele (forced X all eq_dec) starts <->\n"
+    "   exists a, ax_thiele (forced (ax_view X a) all eq_dec) starts).",
 )
 BANNED = ("Axiom", "Admitted", "Parameter", "Conjecture")
 KEY = "Forced: %d results closed under the global context; coqchk passed."

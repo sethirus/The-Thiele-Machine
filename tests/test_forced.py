@@ -99,6 +99,14 @@ CHANGES = {
         "((exists g, covers i k g) <-> length all <= k).",
         "((exists g, covers i k g) <-> length all <= S k).",
     ),
+    "every question settles": (
+        "ax_distinction X starts <-> exists a, ax_distinction (ax_view X a) starts.",
+        "ax_distinction X starts <-> forall a, ax_distinction (ax_view X a) starts.",
+    ),
+    "a machine with no point": (
+        "   exists a, ax_thiele (forced (ax_view X a) all eq_dec) starts).",
+        "   True).",
+    ),
     "a clock that stands still": (
         "(fun n _ => S n)", "(fun n _ => n)",
     ),
@@ -159,4 +167,20 @@ def test_on_every_small_machine_stopping_merges():
                     found += 1
                     assert len(set(move)) < n
     assert found > 100
+
+
+def test_on_every_small_machine_the_reading_rises_exactly_when_a_question_does():
+    """Independent of Coq: readings in 0..n-1 on machines of up to 3 states."""
+    from itertools import product as every
+
+    for n, k in ((2, 1), (2, 2), (3, 1), (3, 2)):
+        for table in every(range(n), repeat=n * k):
+            step = [table[s * k:(s + 1) * k] for s in range(n)]
+            for reading in every(range(n), repeat=n):
+                rises = any(reading[s] < reading[t] for s, row in enumerate(step) for t in row)
+                asked = any(
+                    (reading[s] >= a) < (reading[t] >= a)
+                    for a in range(n) for s, row in enumerate(step) for t in row
+                )
+                assert rises == asked
 

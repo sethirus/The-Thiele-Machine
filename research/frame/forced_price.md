@@ -31,6 +31,10 @@ global context ([check_forced.py](check_forced.py)).
 | `stopping_sends_two_states_to_one` | Such a machine has a move that sends two different states to one. |
 | `a_fresh_start_sends_the_whole_room_to_one` | A move that puts the machine in its start state whatever state it was in sends every state of the room to one. |
 | `a_fresh_start_needs_a_ticket_for_every_state` | Such a move is covered by k tickets exactly when k is at least the number of states in the room. |
+| `a_question_keeps_its_answer` | Ask of a reading "is it at least a?". If the reading stays, that answer stays. |
+| `a_rise_is_a_question_answered` | Every move that raises the reading turns one such answer from no to yes. |
+| `a_machine_settles_exactly_when_a_question_does` | Some run raises the reading exactly when some run turns one such answer from no to yes. |
+| `a_thiele_machine_is_a_machine_that_holds_a_point` | A finite machine whose reading stays is a Thiele machine at its table's price exactly when one of its yes-or-no questions is one. |
 | `a_rise_with_no_merge_takes_a_new_place` | With no bound on room: if a move raises the reading and merges nothing, no two presses of it land on the same state. |
 | `the_clock_takes_a_new_place_every_tick` | A counter is the example. Its reading rises at every tick, it merges nothing, and it never reuses a number. |
 
@@ -38,6 +42,14 @@ The test in `a_machine_that_stops_is_a_thiele_machine` may be any
 yes-or-no test that stays yes. Read it as "has been set up" and the
 same theorem says that setting a computation up is a rise that is paid
 for like stopping one.
+
+A yes-or-no question that is answered once and stays answered is the
+point of Chapter 0. The kernel already proves that on a reading with
+no two equal levels the questions together fix the reading
+(`bp_thresholds_determine`), and that any machine that ever leaves a
+state is the visible part of a Thiele machine whose record cannot be
+worked out from what is visible (`moving_machine_is_a_shadow`,
+`shadow_hides_history`).
 
 ## What this changes
 

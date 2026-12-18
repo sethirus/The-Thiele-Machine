@@ -338,6 +338,75 @@ Arguments forced {A P} X all eq_dec.
 Arguments forced_cost {A P} X all eq_dec i.
 Arguments fan {A P} X all eq_dec i.
 
+(** Questions.  Ask of any reading "is it at least a?".  The answer is
+    yes or no.  A machine's reading stays exactly as each such answer
+    stays, and it rises exactly when one of them goes from no to yes.
+    So a machine is a Thiele machine exactly when it holds one question
+    that is answered and stays answered, which is the point. *)
+
+Section Questions.
+
+Variable A : Type.
+Variable P : BPre A.
+Variable X : AxSys A P.
+Variable starts : ax_state A P X -> Prop.
+
+Lemma view_run (a : A) (tr : list (ax_instr A P X)) (s : ax_state A P X) :
+  ax_run (X:=ax_view X a) tr s = ax_run (X:=X) tr s.
+Proof. revert s. induction tr as [|i tr IH]; intros s; [reflexivity|]. apply IH. Qed.
+
+Theorem a_question_keeps_its_answer (a : A) :
+  ax_grows (X:=X) -> ax_grows (X:=ax_view X a).
+Proof.
+  intros grows s i. apply (proj2 (two_le _ _)). simpl. intros yes.
+  eapply bp_le_trans; [exact yes | apply grows].
+Qed.
+
+Theorem a_rise_is_a_question_answered (s : ax_state A P X) (i : ax_instr A P X) :
+  ax_exits (X:=X) s i -> exists a, ax_exits (X:=ax_view X a) s i.
+Proof.
+  intros up. exists (ax_rec A P X (ax_step A P X s i)). intros le. apply up.
+  exact (proj1 (two_le _ _) le (bp_le_refl P _)).
+Qed.
+
+Theorem a_machine_settles_exactly_when_a_question_does :
+  ax_distinction X starts <-> exists a, ax_distinction (ax_view X a) starts.
+Proof.
+  split.
+  - intros [s [tr [start up]]].
+    exists (ax_rec A P X (ax_run (X:=X) tr s)), s, tr.
+    split; [exact start|]. intros le. apply up. rewrite view_run in le.
+    exact (proj1 (two_le _ _) le (bp_le_refl P _)).
+  - intros [a [s [tr [start up]]]]. exists s, tr. split; [exact start|].
+    intros le. apply up. rewrite view_run. apply (proj2 (two_le _ _)).
+    simpl. intros yes. eapply bp_le_trans; [exact yes | exact le].
+Qed.
+
+Variable all : list (ax_state A P X).
+Hypothesis finite : ax_finite X all.
+Variable eq_dec : forall a b : ax_state A P X, {a = b} + {a <> b}.
+
+Theorem a_thiele_machine_is_a_machine_that_holds_a_point :
+  ax_grows (X:=X) ->
+  (ax_thiele (forced X all eq_dec) starts <->
+   exists a, ax_thiele (forced (ax_view X a) all eq_dec) starts).
+Proof.
+  intros grows. split.
+  - intros [_ [_ [s [tr [start up]]]]]. rewrite forced_run in up.
+    destruct (proj1 a_machine_settles_exactly_when_a_question_does
+                (ex_intro _ s (ex_intro _ tr (conj start up)))) as [a settled].
+    exists a.
+    apply (a_kept_rising_reading_is_enough bool two_pre (ax_view X a) all finite eq_dec).
+    + apply a_question_keeps_its_answer. exact grows.
+    + exact settled.
+  - intros [a [_ [_ [s [tr [start up]]]]]]. rewrite forced_run in up.
+    apply (a_kept_rising_reading_is_enough A P X all finite eq_dec starts grows).
+    apply a_machine_settles_exactly_when_a_question_does.
+    exists a, s, tr. split; assumption.
+Qed.
+
+End Questions.
+
 (** The point: one place, one question, no price on the card. *)
 
 Inductive dot := blank | yes | no.
@@ -537,3 +606,7 @@ Print Assumptions a_machine_that_stops_is_a_thiele_machine.
 Print Assumptions stopping_sends_two_states_to_one.
 Print Assumptions a_fresh_start_sends_the_whole_room_to_one.
 Print Assumptions a_fresh_start_needs_a_ticket_for_every_state.
+Print Assumptions a_question_keeps_its_answer.
+Print Assumptions a_rise_is_a_question_answered.
+Print Assumptions a_machine_settles_exactly_when_a_question_does.
+Print Assumptions a_thiele_machine_is_a_machine_that_holds_a_point.
