@@ -11,7 +11,7 @@
                          is [price h] + 1. *)
 From Coq Require Import List Arith Lia.
 Require Import ch22_toll ch22_settle TreeHome TreePrices Jump.
-From Kernel Require Import AxCore AxMerge AxThiele.
+From Kernel Require Import AxCore AxMerge.
 Require Import RootGraph RootTree.
 Import ListNotations.
 

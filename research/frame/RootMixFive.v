@@ -11,7 +11,6 @@
                           have 89, 97 and 105 instructions. *)
 From Coq Require Import NArith List Arith.
 Require Import ch22_mixexact plain_five_replay.
-From Kernel Require Import AxCore AxMerge AxThiele.
 Require Import RootMix.
 
 Theorem five_register_runs (target : nat) :

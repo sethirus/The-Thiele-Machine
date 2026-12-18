@@ -39,7 +39,7 @@ def test_status_is_zero_only_when_every_clause_is_closed(tmp_path, monkeypatch):
     assert verify.main([]) == 0
     data["clauses"]["reserve-cutoff"].update(status="not verified", needs=["chung_2005"])
     (tmp_path / "sources.json").write_text(json.dumps(data))
-    # the write-up does not yet mark the reopened clause
+    # the write-up leaves the reopened clause unmarked
     with pytest.raises(ValueError, match="reserve-cutoff"):
         verify.main([])
     (tmp_path / "README.md").write_text(text + "\n`reserve-cutoff`: not verified\n")

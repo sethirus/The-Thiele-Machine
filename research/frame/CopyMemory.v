@@ -15,7 +15,7 @@
     measures.  Correction repairs any one flip. *)
 
 From Coq Require Import List Bool Lia Arith.
-From Kernel Require Import AxCore AxMerge AxThiele.
+From Kernel Require Import AxCore AxMerge.
 Require Import Forced Closed.
 Import ListNotations.
 

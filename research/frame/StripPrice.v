@@ -59,7 +59,7 @@
 From Coq Require Import List Arith Lia Bool PeanoNat.
 From Coq Require Import Sorting.Sorted.
 Require Import ch22_toll ch22_settle.
-From Kernel Require Import AxCore AxMerge AxThiele.
+From Kernel Require Import AxCore AxMerge.
 Require Import RootStrip.
 Import ListNotations.
 

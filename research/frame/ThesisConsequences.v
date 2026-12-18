@@ -71,6 +71,28 @@ Proof.
   apply Rle_antisym; [apply least, u'|apply least', u].
 Qed.
 
+(** The even spread is invariant under a step exactly when the step
+    keeps it even: every column of the table sums to one. *)
+Lemma step_keeps_even_invariant (l:list X) P :
+  NoDup l -> (forall x, In x l) -> (0<length l)%nat -> step P ->
+  let m:=INR (length l) in
+  keeps_even P <-> forall j, /m*rsum l (fun i=>P i j) = /m.
+Proof.
+  intros nd all pos [nn rows] m.
+  assert (even:keeps_even P <-> forall j, In j l -> rsum l (fun i=>P i j)=1).
+  { split.
+    - intros k j _. symmetry.
+      apply (listed_sum l (fun i=>P i j) nd all (fun i=>nn i j)), k.
+    - intros h j. apply (listed_sum l (fun i=>P i j) nd all (fun i=>nn i j)).
+      symmetry. apply h, all. }
+  assert (mpos:0<m) by (unfold m; apply lt_0_INR; exact pos).
+  rewrite even. split.
+  - intros h j. rewrite (h j (all j)). ring.
+  - intros h j _. apply (Rmult_eq_reg_l (/m)).
+    + rewrite (h j). ring.
+    + apply Rinv_neq_0_compat. lra.
+Qed.
+
 (** The sentence on what would contradict the thesis, on finitely many
     states, from spec:noisy(b). The finish q is one step from the even
     spread. Its collision sum exceeds the even value exactly when some

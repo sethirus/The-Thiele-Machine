@@ -280,14 +280,27 @@ Proof.
       * now apply fiber_spec.
 Qed.
 
+(** A list with no repeats, all of whose members are equal, has at
+    most one member. *)
+Lemma one_kind_at_most_once (l : list St) :
+  NoDup l -> (forall a b, In a l -> In b l -> a = b) -> length l <= 1.
+Proof.
+  destruct l as [|x [|y l]]; simpl; intros nd same; try lia.
+  exfalso. inversion nd as [|? ? notin]; subst.
+  apply notin. left. symmetry. apply same; simpl; auto.
+Qed.
+
 (** The table's price is 0 exactly when one ticket covers the press. *)
 Theorem free_exactly_when_one_ticket_covers (i : In') :
   forced_cost i = 0 <-> fan i <= 1.
 Proof.
   rewrite <- the_tickets_a_press_needs. unfold forced_cost. split.
   - destruct (merges i) eqn:E; [discriminate|]. intros _.
-    apply merges_false in E. exists (fun _ => 0). split; [lia|].
-    intros a b same _. exact (E a b same).
+    apply merges_false in E. apply the_tickets_a_press_needs.
+    apply max_below. intros y _.
+    apply one_kind_at_most_once; [apply fiber_nodup|].
+    intros a b ina inb. apply fiber_spec in ina. apply fiber_spec in inb.
+    apply E. congruence.
   - intros [g [small apart]]. destruct (merges i) eqn:E; [|reflexivity].
     apply merges_spec in E. destruct E as [a [b [ne same]]].
     exfalso. apply ne. apply (apart a b same).
