@@ -42,11 +42,6 @@ SUPPLEMENTS = {
     FRAME + "RootMix.v": ("ROOT-MIX",),
     FRAME + "RootMixFive.v": ("ROOT-MIX",),
     FRAME + "Machine.lean": ("ROOT-LEAN",),
-    FRAME + "AlarmMachine.lean": ("ROOT-ALARM",),
-    FRAME + "SealedMachine.lean": ("ROOT-MEMORY",),
-    FRAME + "RefillMachine.lean": ("ROOT-RESERVOIR",),
-    FRAME + "RootLaws.v": ("ROOT-LINK",),
-    FRAME + "Rooted.lean": ("ROOT-LINK",),
     "research/uncomputation/tree_marks/Marginal.v": ("MARK-SPEED",),
     **{CLOCKS + name + ".v": ("T35-DIST",) for name in
        ("Address", "Address11", "Address12", "CardDistances", "CardQuotes",

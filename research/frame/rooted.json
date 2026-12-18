@@ -1,255 +1,88 @@
 {
-  "question": "Which laws reach the definition of a member and a part of the root through their own proofs?",
-  "probes": {
-    "lean": "research/frame/Rooted.lean",
-    "coq": "research/frame/RootLaws.v with Print All Dependencies"
-  },
-  "definition": {
-    "lean": [
-      "System.Member"
-    ],
-    "coq": [
-      "AxThiele.ax_thiele"
-    ]
-  },
-  "root": {
-    "lean": [
-      "System.root",
-      "System.no_return",
-      "System.toll_on_the_merge",
-      "System.room_for_turns"
-    ],
-    "coq": [
-      "Root.raise_merges",
-      "Root.no_return",
-      "Root.toll_on_the_merge",
-      "Root.room_for_turns"
-    ]
-  },
-  "laws": {
-    "lean": [
-      "AlarmMachine.law",
-      "SealedMachine.law",
-      "RefillMachine.law"
-    ],
-    "coq": [
-      "RootLaws.strip_law",
-      "RootLaws.tree_law",
-      "RootLaws.mix_law"
-    ]
-  },
-  "planted": {
-    "lean": "Rooted.planted",
-    "coq": "RootLaws.planted"
-  },
-  "results": {
-    "lean": {
-      "AlarmMachine.law": [
-        "System.Member",
-        "System.Toll",
-        "System.Grows",
-        "System.Distinction",
-        "System.root",
-        "System.no_return",
-        "System.toll_on_the_merge",
-        "System.room_for_turns",
-        "Alarm.clock",
-        "Uniform.one",
-        "TwoBudgets.logarithmic"
-      ],
-      "SealedMachine.law": [
-        "System.Member",
-        "System.Toll",
-        "System.Grows",
-        "System.Distinction",
-        "System.root",
-        "System.no_return",
-        "System.toll_on_the_merge",
-        "System.room_for_turns",
-        "System.floor",
-        "Site.all",
-        "Lifetime.order",
-        "Linked.sealed_memory",
-        "PairTest.local_loss",
-        "Uniform.one",
-        "TwoBudgets.logarithmic"
-      ],
-      "RefillMachine.law": [
-        "System.Member",
-        "System.Toll",
-        "System.Grows",
-        "System.Distinction",
-        "System.root",
-        "System.no_return",
-        "System.toll_on_the_merge",
-        "System.room_for_turns",
-        "System.floor",
-        "Site.all",
-        "PairTest.local_loss",
-        "Refill.paid",
-        "Uniform.one",
-        "TwoBudgets.logarithmic"
-      ],
-      "AlarmMachine.member": [
-        "System.Member",
-        "System.Toll",
-        "System.Grows",
-        "System.Distinction"
-      ],
-      "AlarmMachine.clock": [
-        "Alarm.clock",
-        "Uniform.one",
-        "TwoBudgets.logarithmic"
-      ],
-      "AlarmMachine.checks_paid": [],
-      "SealedMachine.member": [
-        "System.Member",
-        "System.Toll",
-        "System.Grows",
-        "System.Distinction",
-        "Site.all"
-      ],
-      "SealedMachine.linear": [
-        "Site.all",
-        "Linked.sealed_memory"
-      ],
-      "SealedMachine.ceiling": [
-        "Site.all",
-        "Lifetime.order",
-        "PairTest.local_loss",
-        "Uniform.one",
-        "TwoBudgets.logarithmic"
-      ],
-      "SealedMachine.attained": [
-        "Site.all",
-        "Lifetime.order",
-        "PairTest.local_loss",
-        "Uniform.one",
-        "TwoBudgets.logarithmic"
-      ],
-      "RefillMachine.member": [
-        "System.Member",
-        "System.Toll",
-        "System.Grows",
-        "System.Distinction",
-        "PairTest.local_loss",
-        "Uniform.one"
-      ],
-      "RefillMachine.balance": [],
-      "RefillMachine.paid": [
-        "Site.all",
-        "PairTest.local_loss",
-        "Refill.paid",
-        "Uniform.one",
-        "TwoBudgets.logarithmic"
-      ],
-      "RefillMachine.deliveries_needed": [
-        "Site.all",
-        "PairTest.local_loss",
-        "Refill.paid",
-        "Uniform.one",
-        "TwoBudgets.logarithmic"
-      ],
-      "Rooted.planted": [
-        "Alarm.clock",
-        "Uniform.one",
-        "TwoBudgets.logarithmic"
-      ]
-    },
-    "coq": {
-      "RootLaws.strip_law": [
-        "AxThiele.ax_thiele",
-        "AxCore.ax_a2",
-        "AxCore.ax_grows",
-        "AxThiele.ax_distinction",
-        "Root.raise_merges",
-        "Root.no_return",
-        "ch22_toll.reach_wall",
-        "ch22_settle.settle_ceiling"
-      ],
-      "RootLaws.tree_law": [
-        "AxThiele.ax_thiele",
-        "AxCore.ax_a2",
-        "AxCore.ax_grows",
-        "AxThiele.ax_distinction",
-        "Root.raise_merges",
-        "Root.no_return",
-        "ch22_toll.LastPennyFloor"
-      ],
-      "RootLaws.mix_law": [
-        "AxThiele.ax_thiele",
-        "AxCore.ax_a2",
-        "AxCore.ax_grows",
-        "AxThiele.ax_distinction",
-        "Root.raise_merges",
-        "Root.no_return",
-        "ch22_mixexact.whole_answers_are_inside_the_reach"
-      ],
-      "RootStrip.strip_member": [
-        "AxThiele.ax_thiele",
-        "AxCore.ax_a2",
-        "AxCore.ax_grows",
-        "AxThiele.ax_distinction"
-      ],
-      "RootStrip.commit_merges_by_the_root": [
-        "AxCore.ax_grows",
-        "Root.raise_merges"
-      ],
-      "RootStrip.every_kept_reading_is_paid": [
-        "AxCore.ax_grows",
-        "Root.no_return"
-      ],
-      "RootStrip.reach_ceiling": [
-        "ch22_toll.reach_wall"
-      ],
-      "RootStrip.strip_ceiling": [
-        "ch22_toll.reach_wall",
-        "ch22_settle.settle_ceiling"
-      ],
-      "RootTree.tree_member": [
-        "AxThiele.ax_thiele",
-        "AxCore.ax_a2",
-        "AxCore.ax_grows",
-        "AxThiele.ax_distinction",
-        "ch22_toll.LastPennyFloor"
-      ],
-      "RootGraph.gcommit_merges_by_the_root": [
-        "AxCore.ax_grows",
-        "Root.raise_merges"
-      ],
-      "RootTree.tree_kept_reading_is_paid": [
-        "AxCore.ax_grows",
-        "Root.no_return"
-      ],
-      "RootTree.tree_reach_floor": [
-        "ch22_toll.LastPennyFloor"
-      ],
-      "RootTree.tree_settle_floor": [
-        "ch22_toll.LastPennyFloor"
-      ],
-      "RootMix.mix_member": [
-        "AxThiele.ax_thiele",
-        "AxCore.ax_a2",
-        "AxCore.ax_grows",
-        "AxThiele.ax_distinction"
-      ],
-      "RootMix.keep_merges_by_the_root": [
-        "AxCore.ax_grows",
-        "Root.raise_merges"
-      ],
-      "RootMix.mix_every_kept_reading_is_paid": [
-        "AxCore.ax_grows",
-        "Root.no_return"
-      ],
-      "RootMix.mix_ceiling": [
-        "ch22_mixexact.whole_answers_are_inside_the_reach"
-      ],
-      "RootMix.keep_ceiling": [
-        "ch22_mixexact.whole_answers_are_inside_the_reach"
-      ],
-      "RootLaws.planted": [
-        "ch22_toll.reach_wall"
-      ]
-    }
-  }
+ "question": "Which results about the three game machines rest on the machine's definition or on the root theorem, and which rest only on the game's own counting?",
+ "probe": "Print All Dependencies on each result, in Coq",
+ "definition": [
+  "AxThiele.ax_thiele",
+  "AxCore.ax_a2",
+  "AxCore.ax_grows",
+  "AxThiele.ax_distinction"
+ ],
+ "root": [
+  "Root.raise_merges",
+  "Root.no_return",
+  "Root.toll_on_the_merge",
+  "Root.room_for_turns"
+ ],
+ "counting": [
+  "ch22_toll.reach_wall",
+  "ch22_settle.settle_ceiling",
+  "ch22_toll.LastPennyFloor",
+  "ch22_mixexact.whole_answers_are_inside_the_reach"
+ ],
+ "base": {
+  "RootStrip.strip_member": [
+   "AxThiele.ax_thiele",
+   "AxCore.ax_a2",
+   "AxCore.ax_grows",
+   "AxThiele.ax_distinction"
+  ],
+  "RootStrip.commit_merges_by_the_root": [
+   "AxCore.ax_grows",
+   "Root.raise_merges"
+  ],
+  "RootStrip.every_kept_reading_is_paid": [
+   "AxCore.ax_grows",
+   "Root.no_return"
+  ],
+  "RootTree.tree_member": [
+   "AxThiele.ax_thiele",
+   "AxCore.ax_a2",
+   "AxCore.ax_grows",
+   "AxThiele.ax_distinction",
+   "ch22_toll.LastPennyFloor"
+  ],
+  "RootGraph.gcommit_merges_by_the_root": [
+   "AxCore.ax_grows",
+   "Root.raise_merges"
+  ],
+  "RootTree.tree_kept_reading_is_paid": [
+   "AxCore.ax_grows",
+   "Root.no_return"
+  ],
+  "RootMix.mix_member": [
+   "AxThiele.ax_thiele",
+   "AxCore.ax_a2",
+   "AxCore.ax_grows",
+   "AxThiele.ax_distinction"
+  ],
+  "RootMix.keep_merges_by_the_root": [
+   "AxCore.ax_grows",
+   "Root.raise_merges"
+  ],
+  "RootMix.mix_every_kept_reading_is_paid": [
+   "AxCore.ax_grows",
+   "Root.no_return"
+  ]
+ },
+ "own": {
+  "RootStrip.reach_ceiling": [
+   "ch22_toll.reach_wall"
+  ],
+  "RootStrip.strip_ceiling": [
+   "ch22_toll.reach_wall",
+   "ch22_settle.settle_ceiling"
+  ],
+  "RootTree.tree_reach_floor": [
+   "ch22_toll.LastPennyFloor"
+  ],
+  "RootTree.tree_settle_floor": [
+   "ch22_toll.LastPennyFloor"
+  ],
+  "RootMix.mix_ceiling": [
+   "ch22_mixexact.whole_answers_are_inside_the_reach"
+  ],
+  "RootMix.keep_ceiling": [
+   "ch22_mixexact.whole_answers_are_inside_the_reach"
+  ]
+ }
 }
