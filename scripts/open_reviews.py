@@ -125,7 +125,8 @@ def entry(key, item, url, sources):
 def render():
     items = gate.inventory(gate.ROOT)
     gate.validate(gate.ROOT, items, gate.REVIEWS)
-    rows = [(k, i) for k, i in items.items() if k not in gate.REVIEWS]
+    gone = gate.withdrawn(gate.ROOT, items)
+    rows = [(k, i) for k, i in items.items() if k not in gate.REVIEWS and k not in gone]
     sources = {path: (gate.ROOT / path).read_text(encoding="utf-8")
                for path in {i.source for _, i in rows}}
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=gate.ROOT, text=True).strip()

@@ -192,6 +192,19 @@ Read the first column as a permanent identifier. Links point to the strongest cu
 | EDITION | Delivery | [Release record](monograph/COMPANION_CHECKS.txt) | Reconcile version, actual release dates, prior tags, author, licenses, citations, proof receipts and artifact hashes. Prepare the exact tested revision for handoff. Require separate authorization for publication. |
 <!-- obligations:end -->
 
+### Withdrawn
+
+A named task can be withdrawn by the owner. Its row stays above with its wording. Each withdrawal gives the date, the commit that explains it and the reason. A printed statement or a ledger row cannot be withdrawn here; take the claim out of the book.
+
+<!-- withdrawn:start -->
+| ID | Date | Commit | Reason |
+|---|---|---|---|
+| ROOT-ALARM | 2026-12-18 | ce3c31a | The row could be met only by taking cumulative risk as the reading. Risk so far is not a record anyone keeps and relies on. Such a machine was built, judged a wrapper and removed. The clock stands in Alarm.lean on the alarm's own premise. |
+| ROOT-MEMORY | 2026-12-18 | ce3c31a | The row could be met only by taking entropy as the reading and the noise tick as the priced step. Noise destroying a memory is not a kept record, and the total price was the tick count under another name. The machine was built and removed. Both ceilings stand in Linked.lean and Lifetime.lean on their own premises. |
+| ROOT-RESERVOIR | 2026-12-18 | ce3c31a | The row could be met only by taking the damage to the pair as the reading. The machine built for it also let any channel count as a delivery, where the book's supply is a fresh blank or a wipe. It was removed and the claim made from it is withdrawn. The paid rate stands in Refill.lean. |
+| ROOT-LINK | 2026-12-18 | ce3c31a | The row asks that every headline theorem reach the definition and the root. The sizes do not: each rests on its model's own counting. The check now records which results reach the base and which do not, and fails when one changes side. |
+<!-- withdrawn:end -->
+
 ### Work log
 
 - December 13, starting at `6f538e81`. The earlier index missed post-handoff research. The four original Chapter 22 rows below retain their evidence. The new review covers each printed claim's full scope.

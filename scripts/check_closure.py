@@ -139,6 +139,35 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 INVENTORY_DIGEST = "585193bcd9cdc9e94c450e415eb00b4f0a1cc9400465d1042599bfbdb8f5aa79"
 
 
+# The owner can withdraw a named task. The row keeps its wording and stays
+# in the table. Every withdrawal is pinned here, so one cannot be added or
+# reworded without changing this line. Never withdraw a row to avoid a proof.
+WITHDRAWN_DIGEST = "52a9b06427d7204fbe096c1488cbadaa70ac94120d77e44aaedd07425cee3400"
+
+
+def withdrawn(root: Path, items: dict[str, Obligation]) -> dict[str, tuple[str, str, str]]:
+    index = (root / INDEX).read_text(encoding="utf-8")
+    if "<!-- withdrawn:start -->" not in index:
+        raise ValueError("Missing withdrawal table")
+    table = index.split("<!-- withdrawn:start -->")[1].split("<!-- withdrawn:end -->")[0].strip()
+    rows = table.splitlines()
+    if rows[:2] != ["| ID | Date | Commit | Reason |", "|---|---|---|---|"]:
+        raise ValueError("Missing withdrawal table header")
+    gone = {}
+    for row in rows[2:]:
+        match = re.fullmatch(
+            r"\| ([A-Z][A-Z0-9-]*) \| (\d{4}-\d{2}-\d{2}) \| ([0-9a-f]{7,40}) \| ([^|]{60,}) \|", row)
+        if not match:
+            raise ValueError(f"Malformed withdrawal: {row}")
+        key, date, commit, reason = match.groups()
+        if key in gone or key not in items or items[key].source == MAP or key.startswith(("L-", "X:")):
+            raise ValueError(f"Only a named task in the table can be withdrawn, once: {key}")
+        gone[key] = (date, commit, reason.strip())
+    if digest(table) != WITHDRAWN_DIGEST:
+        raise ValueError("Withdrawals changed. Review each one and pin the table.")
+    return gone
+
+
 @dataclass(frozen=True)
 class Review:
     scope_digest: str
@@ -6780,10 +6809,10 @@ def print_register(items: dict[str, Obligation], reviews: dict[str, Review]) -> 
                 print(item.scope + "\n")
 
 
-def review_counts(items, reviews):
+def review_counts(items, reviews, gone=()):
     """Separate repeat reviews of printed statements from research questions."""
     for track in ("Proof", "Evidence", "Delivery"):
-        keys = [key for key, item in items.items() if item.track == track]
+        keys = [key for key, item in items.items() if item.track == track and key not in gone]
         remaining = [key for key in keys if key not in reviews]
         ledger = sum(k.startswith("L-") for k in remaining)
         text = sum(k.startswith("X:") for k in remaining)
@@ -6829,13 +6858,17 @@ def check(root: Path, reviews: dict[str, Review], mode: str, partition=None) -> 
     if mode == "markdown":
         print_register(items, reviews)
         return 0
-    print(*review_counts(items, reviews), sep="\n")
+    gone = withdrawn(root, items)
+    if gone.keys() & reviews.keys():
+        raise ValueError("A withdrawn task cannot also be registered as reviewed")
+    print(*review_counts(items, reviews, gone), sep="\n")
     print("One result can occur in several places. These counts track reviews, not distinct theorems.")
-    pending = [key for key in items if key not in reviews]
+    pending = [key for key in items if key not in reviews and key not in gone]
     for track in ("Proof", "Evidence", "Delivery"):
         keys = [key for key in pending if items[key].track == track]
         print(f"{track} still awaiting review ({len(keys)}):", " ".join(keys))
-    print(f"{len(items)} obligations, {len(pending)} without reviews. Registered for replay:",
+    print(f"Withdrawn by the owner ({len(gone)}):", " ".join(gone))
+    print(f"{len(items)} obligations, {len(pending)} without reviews, {len(gone)} withdrawn. Registered for replay:",
           " ".join(reviews) or "none", flush=True)
     if mode == "status":
         print("Inventory only. No replays performed.")

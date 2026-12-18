@@ -101,9 +101,26 @@ with the games, with proofs, and where the connection stops. It does not
 make these models instances of the definition, and no bound above is
 claimed to follow from it.
 
+## Drop a game's rule and its size goes
+
+Each size rests on a rule of its game. The book already has, for each
+rule, a proved result that drops the rule and passes the size.
+
+| Rule dropped | The size it passes | The result |
+|---|---|---|
+| A penny holds one answer whole | Five pennies need 91 ticks for answer 29 | Five registers that may hold sums take 89 (ledger row T30b) |
+| A place starts empty and holds one finished value | Pennies need h + 2 places to reach the root of a tree of height h, however many marks they spend (row T20); with h + 2 the bill grows with the height (`tree_reach_floor`) | Three bits that start holding anything give the root of a tree of any height and erase nothing (`restore` in [Calls.lean](../uncomputation/algebraic/Calls.lean)) |
+| A register is used only when it holds whole answers or their sums | S registers that erase nothing reach no farther than answer 2^S − 1 (row T29, `mix_ceiling`) | Two bits that start holding anything follow a chain of one-bit tables of any length and erase nothing (`computes` and `uniform` in [BinaryChain.lean](../uncomputation/algebraic/chains/BinaryChain.lean)) |
+
+The last two pay in time, and they change what the places are allowed
+to hold. That is the point: the walls and floors are facts about pennies
+and sums, and the definition of a Thiele machine says nothing about
+either.
+
 ## What is still missing
 
-For the strip's rule the registers are a proved counterexample: a member
-that drops the rule and beats the bound. No such machine is given yet
-for the tree's rule or the registers' rule. Until each rule has one, the
-table shows where each size is proved and not that each rule is needed.
+The three-bit and two-bit programs are proved as programs. They are not
+yet built as Thiele machines with a kept record and a priced keeping
+move, as the strip, the tree and the registers are. Until they are, the
+table above shows that each rule is needed for its size, and not that a
+member of the definition breaks it.

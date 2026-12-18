@@ -40,7 +40,7 @@ handoff cannot establish that further work is impossible. If interrupted,
 save the last verified result and the next runnable step. Respect an
 explicit request to pause.
 
-An externally blocked register stays open. Final sign-off still requires
+An externally blocked register stays open. Only the owner withdraws a named task, in [the withdrawal table](../PROJECT_INDEX.md#withdrawn) with a date, a commit and a reason; the row keeps its wording, and a withdrawal is never a way round a proof. Final sign-off still requires
 zero open reviews, `make closure` and successful strict CI on the exact
 revision under review. Keep the original proof and evidence requirements
 in force throughout.

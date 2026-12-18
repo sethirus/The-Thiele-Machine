@@ -1948,7 +1948,8 @@ def test_open_review_view_preserves_every_key_and_source_clause():
 
     html = view.render()
     items = gate.inventory(gate.ROOT)
-    pending = {k: v for k, v in items.items() if k not in gate.REVIEWS}
+    gone = gate.withdrawn(gate.ROOT, items)
+    pending = {k: v for k, v in items.items() if k not in gate.REVIEWS and k not in gone}
     keys = re.findall(r"<strong>(.*?)</strong>", html)
     assert sorted(keys) == sorted(pending)
     plain = unescape(html)
@@ -2775,3 +2776,31 @@ def test_split_one_mark_replays_in_both_editions_and_leaves_exact_question_open(
             with pytest.raises(ValueError, match="missing split bound"):
                 review.replay(tmp_path)
         target.write_text(text)
+
+
+def test_withdrawn_tasks_keep_their_rows_and_name_a_real_commit():
+    items = gate.inventory(gate.ROOT)
+    gone = gate.withdrawn(gate.ROOT, items)
+    assert set(gone) == {"ROOT-ALARM", "ROOT-MEMORY", "ROOT-RESERVOIR", "ROOT-LINK"}
+    assert not gone.keys() & gate.REVIEWS.keys()
+    for key, (date, commit, reason) in gone.items():
+        assert items[key].track == "Proof" and items[key].scope
+        subprocess.check_call(["git", "merge-base", "--is-ancestor", commit, "HEAD"], cwd=gate.ROOT)
+        day = subprocess.check_output(["git", "show", "-s", "--format=%cs", commit], cwd=gate.ROOT, text=True).strip()
+        assert day <= date, key
+
+
+@pytest.mark.parametrize("old, new", [
+    ("| ROOT-ALARM | 2026-12-18 |", "| L-92d | 2026-12-18 |"),
+    ("| ROOT-ALARM | 2026-12-18 |", "| NO-SUCH-ROW | 2026-12-18 |"),
+    ("| ROOT-ALARM | 2026-12-18 |", "| ROOT-MEMORY | 2026-12-18 |"),
+    ("| ROOT-LINK | 2026-12-18 | ce3c31a |", "| ROOT-LINK | 2026-12-18 | ce3c31a | Too hard. |\n| BREAKTHROUGH | 2026-12-18 | ce3c31a |"),
+    ("Risk so far is not a record", "Risk is not a record"),
+    ("<!-- withdrawn:start -->", "<!-- withdrawn -->"),
+])
+def test_a_changed_withdrawal_table_is_refused(tmp_path, old, new):
+    index = (gate.ROOT / gate.INDEX).read_text(encoding="utf-8")
+    assert old in index
+    (tmp_path / gate.INDEX).write_text(index.replace(old, new, 1), encoding="utf-8")
+    with pytest.raises(ValueError):
+        gate.withdrawn(tmp_path, gate.inventory(gate.ROOT))
