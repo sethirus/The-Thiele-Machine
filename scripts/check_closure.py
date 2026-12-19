@@ -1572,7 +1572,7 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "232aa921754c36512c5cc75bc435f8942866ed0285290491de25a01362aed2f4",
+    BOOK: "3aa4f51a95600193eb4e87e65666cc04470cbeecd8c079eb49dd448831cba250",
     SPEC: "0eda52a95c85c7d5b45ed758e2fe2a4f32bf3a2b5fb638ed965ec078d4cd4231",
     MAP: "5f63890f8c7c56d8fe7ef15f66be6e4c54b7db0d16a815d02333a3fb0cb4bd58",
 }

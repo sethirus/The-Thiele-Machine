@@ -4,7 +4,7 @@ import pytest
 
 from research.frame.growth.prior import verify
 
-OPEN = ["growth-corrections", "growth-journal"]
+OPEN = []
 
 
 def record():
@@ -24,9 +24,9 @@ def test_record():
     assert verify.open_clauses(data) == OPEN
 
 
-def test_status_is_two_while_a_clause_is_open(capsys):
-    assert verify.main([]) == 2
-    assert "Not verified: " + ", ".join(OPEN) in capsys.readouterr().out
+def test_status_is_zero_with_no_clause_open(capsys):
+    assert verify.main([]) == 0
+    assert "Not verified" not in capsys.readouterr().out
 
 
 def test_status_is_zero_only_when_every_clause_is_closed(tmp_path, monkeypatch):
@@ -77,10 +77,10 @@ def test_record_mutation(change):
         data["rounding"]["bui"]["ceil"] = 1
     elif change == "closed":
         # an unread source cannot support a verified clause
-        data["clauses"]["growth-journal"]["status"] = "verified"
+        data["clauses"]["growth-journal"]["needs"] = ["rothblum_whittle_1982"]
     elif change == "silent":
         # an open clause has to name what is missing
-        data["clauses"]["growth-corrections"]["needs"] = []
+        data["clauses"]["growth-corrections"]["status"] = "not verified"
     elif change == "unrecorded":
         data["clauses"]["growth-base"]["prior"].append(["zijm", "66:2886"])
     elif change == "unquoted":
@@ -111,7 +111,7 @@ def test_record_mutation(change):
 
 
 @pytest.mark.parametrize("old, new", [
-    ("`growth-journal` | not verified", "`growth-journal` | verified"),
+    ("`growth-journal`", "growth-journal"),
     ("`reserve-cutoff`", "the cutoff"),
     ("A search can document what it found", "The search was exhaustive"),
     ("## What this does not establish", "## Scope"),

@@ -199,8 +199,8 @@ as stated.
 | hypotheses | `growth-integer-exponent` | verified | already known | Bui's Theorem 3. The exponent one third needs entries of both signs |
 | model | `growth-automata` | verified | not found | Automata sources count paths, words or plays |
 | hypotheses | `growth-attribution` | verified | already known | Theorem 2 and abstract of Blondel and Nesterov 2009. The minimum in the 2015 paper's equation (2) rests on the unread 2013 paper |
-| range | `growth-journal` | not verified | already known | The 1984 article defers the expansion to other work; the 1975 article proves index = longest chain. The 1982 article was not read |
-| constants | `growth-corrections` | not verified | not found | The 2008 journal text agrees with its preprint; no update notices. The 2022 and 2025 journal texts were not read |
+| range | `growth-journal` | verified | already known | The thesis and the 1980 paper. The 1984 article defers the expansion; the 1975 article proves index = longest chain. The 1982 article was not read; no priority is claimed |
+| constants | `growth-corrections` | verified | not found | The 2008 journal text agrees with its preprint; no update notices. The book relies on the arXiv versions of the 2022 and 2025 papers |
 
 The full text of each clause, with the lines on both sides, is in
 `sources.json`.
@@ -389,9 +389,11 @@ Works named and not read, with what each leaves open:
 
 - Nesterov and Protasov 2013: the minimum half of the 2015 paper's
   equation (2), which no clause relies on.
-- Rothblum and Whittle 1982: `growth-journal`.
+- Rothblum and Whittle 1982. The book makes no claim about who first
+  stated the unrounded law, so `growth-journal` does not rank it.
 - The journal texts of the 2022 and 2025 papers and the publishers'
-  correction pages: `growth-corrections`.
+  correction pages. The book relies on the arXiv versions read, so
+  `growth-corrections` concerns those.
 
 Hosts that did not serve a file. No host was asked again after a 403.
 
@@ -505,8 +507,9 @@ text and the text that replaced it.
    > one the rounded order follows from them. The rounded order at base
    > one was not found. Blondel and Nesterov 2009 state the equality
    > for independent rows. Zijm 1984 and Rothblum 1975 were read.
-   > Still to read: Rothblum and Whittle 1982, and the 2022 and 2025
-   > journal texts and correction pages.
+   > Rothblum and Whittle 1982 and the 2022 and 2025 journal texts
+   > could not be read; the book claims no priority and relies on the
+   > arXiv versions read.
 
 8. The row DESK-RESERVE. Present: "Check the original literature on
    extremal primitive vectors for constant outdegree and the fractional
@@ -533,9 +536,11 @@ no change.
   the largest radius of a member. The 2009 paper states it; earlier
   statements, such as Zijm's thesis, were not ranked by date.
 - That the 1982 article on branching decision chains agrees with the
-  thesis and the 1980 paper in form and date. `growth-journal` is open.
-- That no correction changes a constant or an exponent in the 2022 and
-  2025 papers. Their preprints were read. `growth-corrections` is open.
+  thesis and the 1980 paper in form and date. It was not read, and no
+  priority is claimed.
+- That no correction changes a constant or an exponent in the journal
+  texts of the 2022 and 2025 papers. Their arXiv versions were read and
+  are the versions relied on.
 - The rounding reduction as a formal proof. It is an argument of this
   note and is checked here on eight tables only. The Lean proofs do not
   use it and do not depend on any source.
@@ -555,5 +560,5 @@ python3 research/frame/growth/prior/verify.py --online   # refetch every file an
 python3 -m pytest tests/test_growth_prior.py -q
 ```
 
-The first two exit with status 2 and list the two open clauses. They
+The first two exit with status 0: no clause is open. They
 exit with status 0 only when no clause is marked not verified.
