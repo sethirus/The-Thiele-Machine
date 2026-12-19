@@ -17923,8 +17923,10 @@ and the quantum theorem gives the noisy one
                 two of the room’s states to one. If no button ever
                 sends two states to one, some word repeated T
                 times passes through more than T different states.
-                A clock that counts up forever merges nothing and
-                takes a new number at every tick
+                A switch whose reading can fall comes back, a
+                counter is a Thiele machine that merges nothing,
+                and the latch merges and stays in two states, so
+                each premise is needed
                 1. A Thiele machine has a reading of its possible       chosen (the definition)   0
                 states. Every allowed move keeps what that reading
                 has gained, and some run from an allowed start
@@ -17951,58 +17953,58 @@ and the quantum theorem gives the noisy one
                 they can return the same answer on each input
                 where an answer is due and can run forever on the
                 others
-                3c. Write down everything that fixes what happens shown                           1
-                next: the register values and the instruction about
-                to run, for instance. One update takes that whole
-                description to the next one. That is the pencil
-                counter’s pattern. For a lambda expression, specify
-                which available substitution to do next
-                                                                                      The claim ledger   457
+                                                                     The claim ledger   457
 
 
-Claim                                                Kind                        Chapter
-4. Follow the same step from each dot. Up to the shown                           1
+Claim                                                 Kind      Chapter
+3c. Write down everything that fixes what happens shown         1
+next: the register values and the instruction about
+to run, for instance. One update takes that whole
+description to the next one. That is the pencil
+counter’s pattern. For a lambda expression, specify
+which available substitution to do next
+4. Follow the same step from each dot. Up to the shown          1
 first repeated dot, every landing is new. If there is a
 first repeat, it is either the starting dot or a dot
 reached from two different predecessors
-5. If stopping means there is no next step at all,      shown                    1
+5. If stopping means there is no next step at all,      shown   1
 there is no arrow out of the stopped state to meet
 the last incoming arrow. Adding a STOPPED
 self-loop changes that convention
-6. Use the same rule every tick. Start before the       shown                    1
+6. Use the same rule every tick. Start before the       shown   1
 answer settles and carry on afterward. Either two
 different starts on this run have the same next state,
 or the run keeps visiting fresh states. Returning to
 the start would undo the settled answer
-7. Take Hilbert’s hotel. Number the rooms from          shown                    2
+7. Take Hilbert’s hotel. Number the rooms from          shown   2
 zero upward with no last room. Send each guest to
 the next room. No two guests meet. Start at zero
 and ask whether the number is at least one: after
 the first move the answer stays yes
-8. An instruction sends every DONE state back to shown                           2
+8. An instruction sends every DONE state back to shown          2
 DONE and one extra start there as well. If there are
 only finitely many DONE states, two of those starts
 must land together under that instruction
-9. Suppose the answer first becomes permanent on shown                           2
+9. Suppose the answer first becomes permanent on shown          2
 this run and there are K whole states that can hold
 it. Count that first display as holding entry one. By
 entry K + 1 you must have seen two different starts
 with the same next state. A chain through all K
 holding states, with its last state fixed, uses the
 whole allowance
-9b. Toss a fresh fair coin for each of N letters, a or cited model and           2
-b. Under Ouldridge and Wolpert’s cost formula, a        formula (Ouldridge and
-clockless box that remembers whether it has ever Wolpert), calculations
-seen a b loses about one additional bit on average proved here
-when a long run doubles in length (the total grows
-as log2 N plus a bounded term). A box that
-overwrites its answer with the last letter loses about
-a bit per letter. Give the first box the draw number
-and its total loss stays bounded as N grows
 458   The claim ledger
 
 
                 Claim                                                Kind                       Chapter
+                9b. Toss a fresh fair coin for each of N letters, a or cited model and          2
+                b. Under Ouldridge and Wolpert’s cost formula, a       formula (Ouldridge and
+                clockless box that remembers whether it has ever Wolpert), calculations
+                seen a b loses about one additional bit on average proved here
+                when a long run doubles in length (the total grows
+                as log2 N plus a bounded term). A box that
+                overwrites its answer with the last letter loses about
+                a bit per letter. Give the first box the draw number
+                and its total loss stays bounded as N grows
                 10. Repeat one lossless instruction on finitely many shown                      2, 3, 21
                 states and you come back to the starting state. Any
                 whole walk of such instructions can be undone in
@@ -18029,124 +18031,124 @@ and its total loss stays bounded as N grows
                 14. Every price list obeying Bennett’s rule must       shown                    3
                 charge each instruction with a merge. You can leave
                 every other instruction free and still obey the rule
-                14b. Take a finite machine with a kept yes-or-no       shown, and checked by    3
-                reading. Suppose at most two starts share any          machine on 1,976 small
-                finish of an instruction, and instructions that never cases, 714 of them
-                settle an answer have no merges. Then three lists machines of that kind;
-                agree: the smallest prices under the toll, the         the room given that
-                smallest under Bennett’s rule, and the outside bits nothing is ever lost
-                needed to recover any start after each instruction.
-                One on every instruction that can settle the answer.
-                Zero on the others
-                15. Why all three conditions? The endless strip has shown                       3
-                more room. The coin can give the YES back. The
-                stamp priced at zero merges two states for free.
-                Dropping any one condition leaves an example in
-                which the other two do not force the toll
                                                                                          The claim ledger   459
 
 
-Claim                                                      Kind                  Chapter
-16. Under the halving rule I charge enough                 chosen; shown         3
+Claim                                                Kind                        Chapter
+14b. Take a finite machine with a kept yes-or-no        shown, and checked by    3
+reading. Suppose at most two starts share any           machine on 1,976 small
+finish of an instruction, and instructions that never cases, 714 of them
+settle an answer have no merges. Then three lists machines of that kind;
+agree: the smallest prices under the toll, the          the room given that
+smallest under Bennett’s rule, and the outside bits nothing is ever lost
+needed to recover any start after each instruction.
+One on every instruction that can settle the answer.
+Zero on the others
+15. Why all three conditions? The endless strip has shown                        3
+more room. The coin can give the YES back. The
+stamp priced at zero merges two states for free.
+Dropping any one condition leaves an example in
+which the other two do not force the toll
+16. Under the halving rule I charge enough              chosen; shown            3
 yes-or-no answers to tell apart the biggest pile of
 starts at a finish. If m + k starts squeeze into m
 finishes, with at least one finish, some finish gets at
 least the average number of starts. At a price of p,
 the rule allows at most 2 p possible starts at any one
 finish, so m times 2 p must cover m + k
-17. I found the Thiele Machine rather than made it         belief                3
+17. I found the Thiele Machine rather than made it belief                        3
 up
-18. For these arguments I assume that a bounded            assumed; nobody has   3, 21
-piece of a real device can distinguish only finitely       measured where that
-many states. If it has to visit a fresh one every tick,    ceiling is
+18. For these arguments I assume that a bounded assumed; nobody has              3, 21
+piece of a real device can distinguish only finitely    measured where that
+many states. If it has to visit a fresh one every tick, ceiling is
 eventually it will use them up
-19. A cup that was already upright before the run          assumed               3, 14
+19. A cup that was already upright before the run assumed                        3, 14
 cannot by itself tell you its event happened during
 the run. To read the cup as news of this run, start it
 down
-20. Two states, NO and YES, and one instruction            shown                 4
+20. Two states, NO and YES, and one instruction         shown                    4
 taking both to YES suffice. Start at NO and set the
 price at one. With a single state there would be no
 change in reading to charge for
-20b. Try charging for a rise in every yes-or-no            shown                 4
+20b. Try charging for a rise in every yes-or-no         shown                    4
 question. Pick any step that changes the state. Ask
 whether the machine is at its new destination. That
 answer went from no to yes, so this version of the
 toll would charge for every change
-20c. On a kept yes-or-no reading, a free instruction       shown                 4
-can neither raise a no (the toll would charge it) nor
-lower a yes (that answer is kept). Read before and
-after. You get the same answer
-21. Count the steps on which the reading rose. The         shown                 4
-run costs at least that many units. To make the
-cheapest price list, give an instruction price one if it
-can cause a rise anywhere, zero otherwise. Lower
-any of the ones and you miss a rise that needs
-paying for
-22. A county recorder can charge by the page for           cited history; the    4
-filing a deed. Bring in a longer deed for the very         reading is mine
-same property and the number of pages changes.
-England taxed stamped paper too. I found charges
-for making and filing records. I found none set by
-which instruction could settle a new answer
 460   The claim ledger
 
 
-                Claim                                                     Kind    Chapter
-                23. Give each level of a record a cup. Its cup is up      shown   5
+                Claim                                                      Kind                 Chapter
+                20c. On a kept yes-or-no reading, a free instruction       shown                4
+                can neither raise a no (the toll would charge it) nor
+                lower a yes (that answer is kept). Read before and
+                after. You get the same answer
+                21. Count the steps on which the reading rose. The         shown                4
+                run costs at least that many units. To make the
+                cheapest price list, give an instruction price one if it
+                can cause a rise anywhere, zero otherwise. Lower
+                any of the ones and you miss a rise that needs
+                paying for
+                22. A county recorder can charge by the page for           cited history; the   4
+                filing a deed. Bring in a longer deed for the very         reading is mine
+                same property and the number of pages changes.
+                England taxed stamped paper too. I found charges
+                for making and filing records. I found none set by
+                which instruction could settle a new answer
+                23. Give each level of a record a cup. Its cup is up       shown                5
                 if the current level is at least that high. If two
                 different levels cannot both count as at least each
                 other, their rows of cups differ. On a finite straight
                 climb the bottom cup would always be up. Leave it
                 out: three stages need two cups, and in general you
                 need one fewer cup than stages
-                23b. Allow two different labels to count as level         shown   5
+                23b. Allow two different labels to count as level          shown                5
                 with each other in both directions. A move can
                 swap them every tick without changing a single
                 threshold cup. Calling the move free satisfies the
                 toll: even though the label changes, the reading
                 never strictly rises
-                24. Follow one step. If even one of its threshold         shown   5
+                24. Follow one step. If even one of its threshold          shown                5
                 cups goes from down to up, that instruction costs at
                 least one under the toll
-                24b. A latch has only two readings. It cannot tell        shown   5
+                24b. A latch has only two readings. It cannot tell         shown                5
                 bottom, middle and top apart. Nor will one fixed
                 target explain every upward move. Try a rule that
                 sends bottom to top but leaves middle alone. The
                 target would have to be top to explain the first
                 move, and then it would pull middle up too
-                24c. A climb of three strict steps takes at least three   shown   5
-                cups that can only turn up. You also need enough
-                different cup pictures for all the places. With three
-                incomparable choices above one bottom, two cups
-                can label the four places, but you need three for the
-                pictures to show exactly which places are above
-                which. Put two lower places below each of two
-                upper places instead. The two minimums are then
-                three and four
-                25. A reversible look can copy the answer onto a          shown   6
-                blank page without merging two whole starts.
-                Undo the copy with its source still there and the
-                page is blank again. Wiping an unknown written
-                page while keeping no other trace is the operation
-                the halving rule charges
-                                                                        The claim ledger   461
+                                                                     The claim ledger   461
 
 
-Claim                                                   Kind       Chapter
-26. List the possible machine states before a run          shown   6
+Claim                                                 Kind      Chapter
+24c. A climb of three strict steps takes at least three shown   5
+cups that can only turn up. You also need enough
+different cup pictures for all the places. With three
+incomparable choices above one bottom, two cups
+can label the four places, but you need three for the
+pictures to show exactly which places are above
+which. Put two lower places below each of two
+upper places instead. The two minimums are then
+three and four
+25. A reversible look can copy the answer onto a        shown   6
+blank page without merging two whole starts.
+Undo the copy with its source still there and the
+page is blank again. Wiping an unknown written
+page while keeping no other trace is the operation
+the halving rule charges
+26. List the possible machine states before a run       shown   6
 and the possible finishes afterward. Each unit of
 price under the halving rule allows at most a factor
 of two between the lists. A bill of three can shrink
 eight possible states to one, but cannot shrink nine
 to one
-26b. Make a ring U to V to W to U. Light a lamp            shown   6
+26b. Make a ring U to V to W to U. Light a lamp         shown   6
 only at W. Starts U and V look alike. One tick later
 only the run from V shows a lit lamp, and no two
 arrows have met. With only two states, if the lamp
 looks the same on both, it has no other way to look
 later
-26c. Run one fixed step rule from N different starts. shown        6
+26c. Run one fixed step rule from N different starts. shown     6
 Each reaches a finished state for the first time at
 tick T. Suppose distinct states at the same tick still
 differ after the next step, up to and including that
@@ -18155,32 +18157,32 @@ have two different waiting times left before its first
 finish. Count the pictures: N different states in
 each of T + 1 columns, including tick zero, with
 none shared between columns
-27. Give the possible starts their chances and use shown           6
-the same instructions on every run. The uncertainty
-in the start splits into what the finish still
-distinguishes and what you still cannot recover
-when told that finish. Under the halving rule, the
-bill covers that second part in bits. If the bill is zero,
-the finish still contains everything a watcher of
-those steps could have learned about the start
-27a. Give one part of the machine two unknown              shown   6
-bits and start the rest blank. Can you clear the first
-part? Copy one bit to the blank part first, then clear
-both original bits. Of the two bits that disappeared
-from the first part, only one disappeared from the
-whole machine. In general its loss in halvings is at
-most the whole machine’s loss plus the halvings of
-distinguishable room now used elsewhere
-27b. Make a pile for each picture a window can             shown   7
-show. If every state in one pile gives the same
-answer, write that answer on its picture. Do that for
-every pile and the reader is always right. Two
-different answers in one pile make that impossible
 462   The claim ledger
 
 
-                Claim                                                    Kind                   Chapter
-                28. Give the clerk only the before-and-after             shown                  7
+                Claim                                                   Kind       Chapter
+                27. Give the possible starts their chances and use shown           6
+                the same instructions on every run. The uncertainty
+                in the start splits into what the finish still
+                distinguishes and what you still cannot recover
+                when told that finish. Under the halving rule, the
+                bill covers that second part in bits. If the bill is zero,
+                the finish still contains everything a watcher of
+                those steps could have learned about the start
+                27a. Give one part of the machine two unknown              shown   6
+                bits and start the rest blank. Can you clear the first
+                part? Copy one bit to the blank part first, then clear
+                both original bits. Of the two bits that disappeared
+                from the first part, only one disappeared from the
+                whole machine. In general its loss in halvings is at
+                most the whole machine’s loss plus the halvings of
+                distinguishable room now used elsewhere
+                27b. Make a pile for each picture a window can             shown   7
+                show. If every state in one pile gives the same
+                answer, write that answer on its picture. Do that for
+                every pile and the reader is always right. Two
+                different answers in one pile make that impossible
+                28. Give the clerk only the before-and-after               shown   7
                 pictures. If the same pair can come from a settling
                 step and a step that settles nothing, the clerk cannot
                 price both exactly. Charge one for each pair that
@@ -18189,35 +18191,35 @@ different answers in one pile make that impossible
                 but looked like a step that did. Any clerk who
                 charges for every real settlement must put at least
                 that much extra on the bill
-                28a. Start a light on. At each check leave it on only    shown                  7
+                28a. Start a light on. At each check leave it on only shown        7
                 if it was on and this check passes. One failure turns
                 it off for good. On now means every check passed.
                 A stamp that goes up at the first success and stays
                 there means at least one check passed
-                28b. One run earns a tick and another earns none.        shown                  7
+                28b. One run earns a tick and another earns none. shown            7
                 Hand the checker identical transcripts of the two.
                 Whichever verdict it gives must be wrong on one
                 run. Adding the same extra details to both
                 transcripts cannot separate them
-                29. Call a record established only if the check for      chosen (a condition)   8
-                that particular claim passed before the record went
-                up and none of the facts it checked changed in
-                between
-                30. Two sorters can finish with the same numbers         shown                  8
-                on display while only one has a check slip. A
-                window that shows just the numbers gives you the
-                same picture in both cases
-                31. Start with the check slip blank. If an               shown                  8
-                established tick is showing now, the check for that
-                claim passed before somebody put the tick there.
-                Nothing the check was about changed between the
-                check and the tick. Change the list afterward and
-                the tick still tells you that history. You would need
-                another look to learn whether the new list passes
                                                                                         The claim ledger   463
 
 
-Claim                                                Kind                        Chapter
+Claim                                                 Kind                       Chapter
+29. Call a record established only if the check for chosen (a condition)         8
+that particular claim passed before the record went
+up and none of the facts it checked changed in
+between
+30. Two sorters can finish with the same numbers shown                           8
+on display while only one has a check slip. A
+window that shows just the numbers gives you the
+same picture in both cases
+31. Start with the check slip blank. If an               shown                   8
+established tick is showing now, the check for that
+claim passed before somebody put the tick there.
+Nothing the check was about changed between the
+check and the tick. Change the list afterward and
+the tick still tells you that history. You would need
+another look to learn whether the new list passes
 32. Keep one list showing. Suppose three checks          shown                   8
 would pass on it and you can run or skip each one
 independently. There are eight different accounts of
@@ -18245,42 +18247,42 @@ and which changes you allow. A drawing and a row
 of objects can carry the same structure if those
 relationships survive the change from one to the
 other
-35. Group places that each count as at least as far shown (a textbook fact)      10
-along as the other. If two different groups can be
-compared, the comparison goes only one way.
-There can also be pairs with no comparison.
-Conversely, sorting places into groups and ordering
-the groups gives an order on the original places
-36. My first ruler counts the questions you need,        chosen ruler; shown     10
-then how many things a question looks at and how under it
-many answers it allows. One question about one
-thing with answers NO and YES is enough to tell
-two things apart. To keep YES, rule out the arrow
-from YES to NO. Count dots and then arrows
-between different dots instead: two dots and one
-crossing arrow are the smallest picture that can
-show a direction
 464   The claim ledger
 
 
-                Claim                                                  Kind                        Chapter
-                39. Write the starting count. For each instruction shown                           11
+                Claim                                              Kind                       Chapter
+                35. Group places that each count as at least as far shown (a textbook fact)   10
+                along as the other. If two different groups can be
+                compared, the comparison goes only one way.
+                There can also be pairs with no comparison.
+                Conversely, sorting places into groups and ordering
+                the groups gives an order on the original places
+                36. My first ruler counts the questions you need,       chosen ruler; shown   10
+                then how many things a question looks at and how under it
+                many answers it allows. One question about one
+                thing with answers NO and YES is enough to tell
+                two things apart. To keep YES, rule out the arrow
+                from YES to NO. Count dots and then arrows
+                between different dots instead: two dots and one
+                crossing arrow are the smallest picture that can
+                show a direction
+                39. Write the starting count. For each instruction shown                      11
                 add its price to the number already there. Once the
                 start and the price list are fixed, those additions
                 leave only one possible running total
-                40. Suppose that total is part of the machine’s own shown                          11
+                40. Suppose that total is part of the machine’s own shown                     11
                 state and one instruction has a positive price
                 wherever you press it. Press it again and again. You
                 get a different total every time, so finitely many
                 whole states cannot hold all the results
-                41. Ask to pay exactly for new raises of one kept       shown                      11, 23
+                41. Ask to pay exactly for new raises of one kept       shown                 11, 23
                 box. With a price per step, pay one when the box
                 goes up and zero otherwise. Now try a price per
                 instruction. Press the same raising instruction again
                 after the box is up. The first press needs price one
                 and the second needs zero. A single price cannot be
                 both
-                41b. Give the clerk only the instruction’s name.        shown                      7, 23
+                41b. Give the clerk only the instruction’s name.        shown                 7, 23
                 Require at least one on every raise. Cap the price at
                 one if that instruction can raise the box somewhere,
                 zero if it never can. The only list left charges one on
@@ -18288,35 +18290,35 @@ show a direction
                 precisely when its instruction could raise the box
                 elsewhere but this press didn’t. With one
                 instruction its price is the same every tick
-                42. Under Ethereum’s old fee rules, people could        cited (Ethereum’s          11
-                fill storage when gas was cheap and clear it for a      refunds); the reading is
-                refund when gas was dear. Gas is how the network mine
-                counts work for billing. The refund changes the bill
-                even though the earlier work was really done
-                42b. Draw the machine’s arrows. For each free           shown; the idea of a       11
-                instruction, also draw a return arrow for the           monotone cited
-                purpose of this test. If the reading never drops        (Coecke, Fritz and
-                along any drawn path, it never drops on an              Spekkens)
-                ordinary step. Across a free step it must agree in
-                both directions, so a rise requires payment.
-                Conversely, suppose the reading never drops on an
-                ordinary step and every rise costs at least one.
-                Reverse a free arrow: its two readings had to be
-                equal. Now no drawn path can lower the reading.
-                Coecke, Fritz and Spekkens use the word monotone
-                for a quantity whose changes respect the allowed
-                direction
-                                                                                  The claim ledger   465
+                                                                                     The claim ledger   465
 
 
-Claim                                                  Kind                 Chapter
-43. A grouping is safe for a question if every         shown                12
+Claim                                                Kind                       Chapter
+42. Under Ethereum’s old fee rules, people could     cited (Ethereum’s          11
+fill storage when gas was cheap and clear it for a   refunds); the reading is
+refund when gas was dear. Gas is how the network mine
+counts work for billing. The refund changes the bill
+even though the earlier work was really done
+42b. Draw the machine’s arrows. For each free        shown; the idea of a       11
+instruction, also draw a return arrow for the        monotone cited
+purpose of this test. If the reading never drops     (Coecke, Fritz and
+along any drawn path, it never drops on an           Spekkens)
+ordinary step. Across a free step it must agree in
+both directions, so a rise requires payment.
+Conversely, suppose the reading never drops on an
+ordinary step and every rise costs at least one.
+Reverse a free arrow: its two readings had to be
+equal. Now no drawn path can lower the reading.
+Coecke, Fritz and Spekkens use the word monotone
+for a quantity whose changes respect the allowed
+direction
+43. A grouping is safe for a question if every       shown                      12
 member of each group gives the same answer. Split
 those groups into smaller ones and all the old safe
 questions stay safe. Join even two members from
 different old groups and one old question can fail:
 ask whether the item belonged to the first old group
-44. Eight candidates need at least two yes-or-no       shown                12
+44. Eight candidates need at least two yes-or-no     shown                      12
 questions if every ending is to have room for at
 most two candidates. One question makes only two
 endings. In general, d questions along the longest
@@ -18328,115 +18330,115 @@ second bound works step by step. If each narrowing
 test costs at least one and leaves at least one
 candidate out of every 2k on average, at most k
 halvings per paid unit can disappear
-46. When I call a step an insight here, I mean that    chosen meaning; shown 13
-it made a new distinction stay in the record. The      for the price
+46. When I call a step an insight here, I mean that chosen meaning; shown       13
+it made a new distinction stay in the record. The    for the price
 toll then puts a price of at least one on its
 instruction
-47. Press RAISE on a blank box and pay its price. It   shown                13
-can go up and stay up before anyone has run a
-check. The three rules for a Thiele machine allow
-that example
-48. Suppose a box starts down, looks only at the       shown                14
-machine’s step and its own flag, and stays up once
-raised. Mark the steps that would raise it from
-down. A cup turned up at the first such event gives
-exactly the same answers
-48b. Give a two-state cell both SET and RESET. If      shown                14
-neither instruction may lower its reading, down
-must read at least as high as up and up at least as
-high as down. There is no strict rise. Cut RESET,
-read down below up, and SET raises the cell once.
-Both starts now finish up
 466   The claim ledger
 
 
-                Claim                                                 Kind                     Chapter
-                48c. Feed the cell independent, equally likely          cited formula          2, 14
+                Claim                                               Kind                     Chapter
+                47. Press RAISE on a blank box and pay its price. It shown                   13
+                can go up and stay up before anyone has run a
+                check. The three rules for a Thiele machine allow
+                that example
+                48. Suppose a box starts down, looks only at the      shown                  14
+                machine’s step and its own flag, and stays up once
+                raised. Mark the steps that would raise it from
+                down. A cup turned up at the first such event gives
+                exactly the same answers
+                48b. Give a two-state cell both SET and RESET. If shown                      14
+                neither instruction may lower its reading, down
+                must read at least as high as up and up at least as
+                high as down. There is no strict rise. Cut RESET,
+                read down below up, and SET raises the cell once.
+                Both starts now finish up
+                48c. Feed the cell independent, equally likely        cited formula          2, 14
                 letters. With SET and RESET, it remembers the last (Ouldridge and
-                letter. Under Ouldridge and Wolpert’s formula, a        Wolpert), costs and
-                mechanism seeing only the current cell and              readings proved here
+                letter. Under Ouldridge and Wolpert’s formula, a      Wolpert), costs and
+                mechanism seeing only the current cell and            readings proved here
                 incoming letter loses about one bit per letter over a
                 long run. Cut RESET. The first SET raises the cell
                 permanently, if it comes. For the clockless
                 mechanism the total average loss over N letters
                 grows like the base-two logarithm of N plus a
                 bounded term
-                49. Choose the event that turns up a cup. Add one shown                        14
+                49. Choose the event that turns up a cup. Add one shown                      14
                 to every instruction price and the same steps still
                 turn up the cup. Now try a random box pulled from
                 down to up with chance one half, and another with
                 chance two thirds. Charge one for the rise in both.
                 The prices do not tell you which box you have
-                50a. Start every number’s guess at no. A program shown                         14
+                50a. Start every number’s guess at no. A program shown                       14
                 may change it to yes once. If a program lists the
                 members of a set, change the guess for a number
                 when you see it listed. Going the other way, give
                 every number more turns at guessing and list it the
                 first time its guess says yes. These are exactly the
                 sets a program can list
-                50b. Start the event cup down. Up tells you the         shown                  14
-                event already happened. Find the cup down on
-                Tuesday and you know it has not happened by
-                Tuesday. The cup alone gives no verdict about
-                Wednesday
-                51. Take a finite machine whose record never falls. shown                      15
-                Cover the record and suppose the remaining part
-                still runs the same instruction on its own, with
-                distinct starts giving distinct finishes there. If that
-                instruction raises a cup somewhere, two different
-                whole starts must land together somewhere. They
-                must already have looked alike under the cover:
-                different bare starts would still look different after
-                that instruction
-                                                                                        The claim ledger   467
+                                                                         The claim ledger   467
 
 
-Claim                                                    Kind                   Chapter
-51b. Look at all the starts an instruction sends to      shown                  3, 15
+Claim                                                  Kind      Chapter
+50b. Start the event cup down. Up tells you the         shown    14
+event already happened. Find the cup down on
+Tuesday and you know it has not happened by
+Tuesday. The cup alone gives no verdict about
+Wednesday
+51. Take a finite machine whose record never falls. shown        15
+Cover the record and suppose the remaining part
+still runs the same instruction on its own, with
+distinct starts giving distinct finishes there. If that
+instruction raises a cup somewhere, two different
+whole starts must land together somewhere. They
+must already have looked alike under the cover:
+different bare starts would still look different after
+that instruction
+51b. Look at all the starts an instruction sends to     shown    3, 15
 one finish. At price three it can send at most eight
 there under the halving rule. More generally, at
 price p the limit is 2 p at each finish. That limit is
 enough too: count the allowed starts over all the
 finishes of any finite trial. This test works even for
 an infinite machine
-52. A window may hide the current cup positions          shown                  15
+52. A window may hide the current cup positions shown            15
 yet show whether a cup just went up. A clerk who
 can tell a raise from every other step can charge
 exactly for the raises
-52b. What if the same visible before-and-after pair      shown                  7, 15
+52b. What if the same visible before-and-after pair shown        7, 15
 can never stand for both a raise and a nonraise? An
 exact bill follows if the clerk can decide which pairs
 come from raises. With finite lists of states and
 instructions, make the table by trying every step,
 provided you can test two views for equality
-53. I believe nature keeps something like this           belief                 15
+53. I believe nature keeps something like this          belief   15
 record alongside what we can see of its machines
-54. Give every write a fresh edition number. Start       shown                  16
+54. Give every write a fresh edition number. Start shown         16
 with no ticks. Put a tick beside an edition only
 when its value passes the check, and take the
 shortcut only on an edition bearing its own tick. A
 later write can never borrow that tick, so the
 shortcut is sound
-55. Let edition numbers alternate zero, one, zero.       shown                  16
-Start with value zero and check that it is even.
-Write one, then three. Ask whether three is even.
-Its edition is zero again, and the old tick for zero
-can give the wrong answer
-55b. Try the same 20,000 programs, each making           shown on those         16
-forty moves on a number from zero through five.          programs, by running
-Always doing the work took 25,992 steps per              every one of them
-program on average. Reusing edition numbers took
-17,027 but gave 37,564 wrong answers across all
-the programs. Four editions to spend took 22,529.
-Clearing the flag at every write took 20,082.
-Keeping a box for each checked value took 17,997
-and used at most three boxes on these trials. Those
-last three gave no wrong answers
 468   The claim ledger
 
 
-                Claim                                                Kind                       Chapter
-                56. Let a guard see only E boxes, each allowed to shown for the budget;         16
+                Claim                                                Kind                      Chapter
+                55. Let edition numbers alternate zero, one, zero. shown                       16
+                Start with value zero and check that it is even.
+                Write one, then three. Ask whether three is even.
+                Its edition is zero again, and the old tick for zero
+                can give the wrong answer
+                55b. Try the same 20,000 programs, each making shown on those                  16
+                forty moves on a number from zero through five.       programs, by running
+                Always doing the work took 25,992 steps per           every one of them
+                program on average. Reusing edition numbers took
+                17,027 but gave 37,564 wrong answers across all
+                the programs. Four editions to spend took 22,529.
+                Clearing the flag at every write took 20,082.
+                Keeping a box for each checked value took 17,997
+                and used at most three boxes on these trials. Those
+                last three gave no wrong answers
+                56. Let a guard see only E boxes, each allowed to shown for the budget;        16
                 turn up once. Use the same rule for unlocking each the sorting of what lies
                 time. In each round write a passing value, check      outside into the other
                 and ask, then write a failing value and ask again. If two doors is chosen
@@ -18444,57 +18446,57 @@ last three gave no wrong answers
                 rounds can unlock at the first ask. The other cases named)
                 have different equipment: memory you can reset,
                 or a guard who can distinguish the values
-                56b. A cache keeps work for another visit. A          cited history; the        16, 23
+                56b. A cache keeps work for another visit. A          cited history; the       16, 23
                 version counter can tell it when the stored work      reading is mine
                 belongs to an older write. A table can keep a
                 separate answer for each value. Chapter 16
                 matches actual examples to the four ways of paying
                 for a shortcut. A single system can use more than
                 one of them
-                57. With k passing values, suppose any subset can shown                         16
+                57. With k passing values, suppose any subset can shown                        16
                 have been checked. To allow exactly those values
                 through, the guard must distinguish 2k histories.
                 One box per value gives all those settings
-                58. Start with value zero and compare two flags,      shown                     16
+                58. Start with value zero and compare two flags,      shown                    16
                 one down and one up. A write that flips the value
                 and clears the flag makes both finishes identical.
                 Now start with value one and the same two possible
                 flags. A passing check puts both flags up. Each
                 instruction merges two whole starts
-                58a. Let a lower and an upper Thiele machine keep shown                         16
-                their own records. A lower instruction acts
-                downstairs. An upper instruction acts upstairs only
-                if the lower record gives permission. Read both
-                records together. Neither falls, each instruction
-                keeps its price, and a run that raises the lower
-                record already raises the pair. If the lower run
-                opens the gate, an upper instruction that could
-                raise its record from its start can now do so. This
-                pair is itself a Thiele machine
-                58b. I choose a yes-or-no question on the lower       chosen (a condition put   16
-                record to control the upper instructions. As the      on the pair)
-                record climbs that answer may change from no to
-                yes. It cannot go back
-                                                                      The claim ledger   469
+                                                                                     The claim ledger   469
 
 
-Claim                                                    Kind    Chapter
-58c. Once the lower answer is yes, lower moves           shown   16
+Claim                                                   Kind                   Chapter
+58a. Let a lower and an upper Thiele machine keep       shown                  16
+their own records. A lower instruction acts
+downstairs. An upper instruction acts upstairs only
+if the lower record gives permission. Read both
+records together. Neither falls, each instruction
+keeps its price, and a run that raises the lower
+record already raises the pair. If the lower run
+opens the gate, an upper instruction that could
+raise its record from its start can now do so. This
+pair is itself a Thiele machine
+58b. I choose a yes-or-no question on the lower         chosen (a condition put 16
+record to control the upper instructions. As the        on the pair)
+record climbs that answer may change from no to
+yes. It cannot go back
+58c. Once the lower answer is yes, lower moves          shown                  16
 keep it yes. Upper moves leave the lower machine
 alone. Those are all the pair’s moves, so the gate
 stays open
-58d. Watch an upper change. The lower answer             shown   16
+58d. Watch an upper change. The lower answer            shown                  16
 had to be yes before the upper instruction took
 effect. Try that upper instruction while the answer
 is no and no state changes. You still pay the
 instruction’s listed price
-58e. Start with the lower gate closed. To finish         shown   16
+58e. Start with the lower gate closed. To finish        shown                  16
 with a strictly raised upper record, first raise the
 lower record enough to open the gate. That costs at
 least one. An upper raise costs at least one more.
 With one paid turn of a counter at each level, two is
 attainable
-58f. Stack any finite number of copies. Each copy        shown   16
+58f. Stack any finite number of copies. Each copy       shown                  16
 above the bottom waits on the same kind of gate
 below. Suppose all the gates from the bottom
 through your chosen level start closed. To open the
@@ -18503,25 +18505,25 @@ on each of those levels. If one copy can open its
 gate from a particular start, start all copies there
 and replay that run at each level, bottom first. The
 total is its price times the number of levels used
-58g. Suppose every run opening the lower gate            shown   16
-from your closed start costs at least c. Start the
-upper reading at no too. To turn that kept upper
-reading to yes you must pay the lower bill and at
-least one more upstairs. The same argument works
-when the levels are different machines. With three
-closed gates the bill for a yes at the top is at least
-three
-58h. Suppose opening the gate freezes the whole          shown   16
-lower record, not just its answer to the gate
-question. An upper instruction that takes effect and
-reads that record then sees the value still there at
-the end. Merely keeping the gate open would allow
-other parts of the lower record to change
 470   The claim ledger
 
 
-                Claim                                                   Kind                    Chapter
-                60. Give a program judge a question about what a        shown                   17
+                Claim                                                    Kind                    Chapter
+                58g. Suppose every run opening the lower gate            shown                   16
+                from your closed start costs at least c. Start the
+                upper reading at no too. To turn that kept upper
+                reading to yes you must pay the lower bill and at
+                least one more upstairs. The same argument works
+                when the levels are different machines. With three
+                closed gates the bill for a yes at the top is at least
+                three
+                58h. Suppose opening the gate freezes the whole          shown                   16
+                lower record, not just its answer to the gate
+                question. An upper instruction that takes effect and
+                reads that record then sees the value still there at
+                the end. Merely keeping the gate open would allow
+                other parts of the lower record to change
+                60. Give a program judge a question about what a         shown                   17
                 program does on its inputs. Require the same
                 verdict for programs with the same behavior, a
                 passing example and a failing example, and a judge
@@ -18530,53 +18532,53 @@ other parts of the lower record to change
                 runs, no such judge works for every program. This
                 includes a question about a sound shortcut when it
                 meets those conditions
-                62. Start the flag down. Could its first established    shown                   17
+                62. Start the flag down. Could its first established     shown                   17
                 tick come from a check that passes only while the
                 flag is up? The check had to pass before that first
                 tick, when the flag was still down. The same
                 obstruction applies to a claim true only while the
                 flag is up, if the checker never passes a false claim
-                63. I stop the chain of reasons with an argument        chosen (where I stop    17
-                you can inspect from outside the machine. Check         the chain of reasons)
+                63. I stop the chain of reasons with an argument         chosen (where I stop    17
+                you can inspect from outside the machine. Check          the chain of reasons)
                 what the checker does, what the start guarantees
                 and what every allowed move preserves
-                63a. After any finite stretch of a history, suppose     shown                   17
+                63a. After any finite stretch of a history, suppose      shown                   17
                 the record still has a higher permitted next step.
                 Make a second history by copying everything you
                 saw and taking that step on the next tick. Any test
                 that accepted on just the copied stretch gives both
                 histories the same yes
-                63b. A general guesser cannot tell you that its most    cited (Putnam,          17
-                recent change of mind was its last. Give a clerk the    Shoenfield, Post,
-                stopping answers for programs at the level below. It    Ershov)
-                can decide the questions that level can answer by
-                guesses that eventually settle. Ershov’s other ladder
-                counts permitted changes. Extend its budgets
-                beyond whole numbers using effectively described
-                orders, and together its levels recover the questions
-                answered by settling guesses
-                63c. P asks for a quick way to find the yes-or-no       cited; open             17
-                answer. NP lets a yes answer come with a short
-                certificate you can check quickly. Here quickly
-                means in time bounded by a polynomial in the
-                input length. The polynomial hierarchy starts with
-                that question about a certificate: does one exist?
-                This first level on the existence side is NP. If P
-                equals NP, every fixed level collapses to P. If they
-                differ, NP already exceeds P. Nobody knows which.
-                                                                                      The claim ledger   471
+                                                                                     The claim ledger   471
 
 
-Claim                                                Kind                        Chapter
-63d. A lower record can settle and still give the      shown for the pair, the   17
-upper machine its next instruction’s permission.       row and the record of
+Claim                                                Kind                       Chapter
+63b. A general guesser cannot tell you that its most cited (Putnam,             17
+recent change of mind was its last. Give a clerk the Shoenfield, Post,
+stopping answers for programs at the level below. It Ershov)
+can decide the questions that level can answer by
+guesses that eventually settle. Ershov’s other ladder
+counts permitted changes. Extend its budgets
+beyond whole numbers using effectively described
+orders, and together its levels recover the questions
+answered by settling guesses
+63c. P asks for a quick way to find the yes-or-no     cited; open               17
+answer. NP lets a yes answer come with a short
+certificate you can check quickly. Here quickly
+means in time bounded by a polynomial in the
+input length. The polynomial hierarchy starts with
+that question about a certificate: does one exist?
+This first level on the existence side is NP. If P
+equals NP, every fixed level collapses to P. If they
+differ, NP already exceeds P. Nobody knows which.
+63d. A lower record can settle and still give the     shown for the pair, the   17
+upper machine its next instruction’s permission.      row and the record of
 The pair and tower in Chapter 16 and the records in chapters sixteen and
-Chapter 21 show how that works in the                  twenty-one, as their
+Chapter 21 show how that works in the                 twenty-one, as their
 constructions we made. Row 63e gives the precise rows say; belief beyond
-test for treating the lower states as one point        them
+test for treating the lower states as one point       them
 upstairs. I see the pattern more widely in nature.
 That last reach is my belief
-63e. Exchange any two lower envelopes with the shown                             16
+63e. Exchange any two lower envelopes with the shown                            16
 gate open. If every upper reading, available button
 and possible visible landing stays the same, the
 envelopes give one point at each upper state.
@@ -18584,7 +18586,7 @@ Conversely a differing landing breaks this grouping.
 Empty all the envelopes to one reusable state under
 a lossless rule and each possible old card needs a
 different outside finish
-63f. On a finite board with a visible stop and tick, shown                       16
+63f. On a finite board with a visible stop and tick, shown                      16
 allow every arrow and cap the number of old
 setting and arrow pairs sharing a finish by K.
 Adding the incoming counts, dividing by K and
@@ -18592,22 +18594,22 @@ rounding up gives the exact drawer size at each
 stop. A fixed drawer lasts forever exactly when
 positive weights on the stops reachable from
 reachable cycles satisfy the incoming bounds
-64. Before comparing the systems I chose three         chosen, fixed before      18
-prices. A fee is due when you write. A bond is yours looking
-to lose if a later condition is met. A budget spends a
-ticket from a supply. A wall makes some action
-unavailable or hard. Hitting one does not, by itself,
-put a charge on your bill
-65. Using the same test on the four copies             shown on the copies       18
-examined and the fifth system as described, I found
-one fee on the record-making write: the Ethereum
-storage charge. The others have different ways to
-make records stick
 472   The claim ledger
 
 
-                Claim                                                Kind                       Chapter
-                60b. Suppose a fee on each write uses only what its shown                       18
+                Claim                                              Kind                       Chapter
+                64. Before comparing the systems I chose three         chosen, fixed before   18
+                prices. A fee is due when you write. A bond is yours looking
+                to lose if a later condition is met. A budget spends a
+                ticket from a supply. A wall makes some action
+                unavailable or hard. Hitting one does not, by itself,
+                put a charge on your bill
+                65. Using the same test on the four copies             shown on the copies    18
+                examined and the fifth system as described, I found
+                one fee on the record-making write: the Ethereum
+                storage charge. The others have different ways to
+                make records stick
+                60b. Suppose a fee on each write uses only what its shown                     18
                 own reader can see. Two readers can receive
                 different histories while each sees a history that
                 makes sense on its own. The two local bills are
@@ -18617,14 +18619,14 @@ make records stick
                 charge at least one on the identical write an honest
                 reader sees too. A local fee cannot pick out a
                 contradiction visible only by comparing them
-                60c. A valid signature tells each reader who signed shown                       18
+                60c. A valid signature tells each reader who signed shown                     18
                 a history. Two signed histories that disagree can
                 supply checkable evidence to someone holding both.
                 A trusted counter that binds each position to one
                 entry prevents competing entries at that position
                 only while it keeps its count across uses. Even one
                 reset removes that guarantee
-                60d. Ask two questions about a public record. Who cited (the systems); the      18
+                60d. Ask two questions about a public record. Who cited (the systems); the    18
                 gets room to write? What happens if readers receive reading is mine
                 conflicting accounts? Fees and budgets can ration
                 room. Bonds and technical barriers can discourage
@@ -18632,29 +18634,29 @@ make records stick
                 Bitcoin’s work requirement, the admission rules for
                 certificate logs and a deposit held for as long as a
                 record stays each complicate that neat division
-                66. On a finite chip, collect all the states that       shown                   18
+                66. On a finite chip, collect all the states that      shown                  18
                 already say YES. Suppose a write keeps those inside
                 the collection and also brings in one blank state.
                 There are now more starts than YES finishes. Two
                 different starts must share a finish on the YES side.
                 One of those starts may have been blank
-                67. A record can tell me the sensor reported rain. shown                        18
-                To infer that it rained outside, I also need a reason
-                to trust that sensor, where it was and what it
-                measured
-                69b. Ethereum copies the base fee and uses it to        cited (EIP-1559); the   19
-                price the next block. With a base fee of 800 and a reading is mine
-                half-full target, a full block takes the fee to 900, an
-                empty one to 700. The rule rounds the change
-                down to whole units, with a minimum increase of
-                one above target. People copy and use this number
-                even though it can fall again. Copying and use
-                alone do not single out an established record
-                                                                              The claim ledger   473
+                                                                                       The claim ledger   473
 
 
-Claim                                               Kind                 Chapter
-70. Call an event a pointer if it passes the           shown             19
+Claim                                                     Kind                    Chapter
+67. A record can tell me the sensor reported rain.        shown                   18
+To infer that it rained outside, I also need a reason
+to trust that sensor, where it was and what it
+measured
+69b. Ethereum copies the base fee and uses it to          cited (EIP-1559); the   19
+price the next block. With a base fee of 800 and a        reading is mine
+half-full target, a full block takes the fee to 900, an
+empty one to 700. The rule rounds the change
+down to whole units, with a minimum increase of
+one above target. People copy and use this number
+even though it can fall again. Copying and use
+alone do not single out an established record
+70. Call an event a pointer if it passes the              shown                   19
 copying-and-use test and, whenever it happens on a
 reachable state, every other event passing that test
 happens too. If A and B both qualify, try a state
@@ -18662,7 +18664,7 @@ where A happens: B has to happen there. Exchange
 their names and you get the other direction. They
 agree everywhere reachable. The test need not
 produce any pointer
-71. The pointer thesis: the established record is the thesis             19
+71. The pointer thesis: the established record is the     thesis                  19
 event copied and relied on by people who didn’t
 make it, among the events about the same object
 and edition. I also claim that records the system
@@ -18672,7 +18674,7 @@ another party takes an identifiable action that
 depends on its contents, and a copy alone is not
 reliance. Whether an actual system does either is
 something to check
-71b. Prepare the two dial states of Chapter 19 with shown for the dial   19
+71b. Prepare the two dial states of Chapter 19 with       shown for the dial      19
 opposite phases. If the phase difference is wiped
 out entirely in the dial, every measurement on the
 dial alone has the same possible results with the
@@ -18683,65 +18685,64 @@ survives each tick, a suitable measurement still has
 slightly different chances in the two trials after any
 finite number of ticks. Neither comparison
 measures heat
-71c. The pointer thesis as revised after the           thesis            19
-Ethereum result: the first claim stands. A price on
-making a record buys its keeping, not its use. A
-priced record need not be relied on, but most
-transactions that pay to make records leave at least
-one that somebody else relies on. On its registered
-fresh sample, 13 of the 14 transactions that made a
-priced record left one that another sender relied on,
-so it passed there. In two controlled Battlecode
-games the opposing team received all 16 sampled
-messages. No command changed under either
-registered substitution. The revision failed that test
-and the conservative score left all 16 undecided
 474   The claim ledger
 
 
-                Claim                                                      Kind                     Chapter
-                72. Try the three-state machine with a blank, a first      shown                    19
+                Claim                                                   Kind                         Chapter
+                71c. The pointer thesis as revised after the             thesis                      19
+                Ethereum result: the first claim stands. A price on
+                making a record buys its keeping, not its use. A
+                priced record need not be relied on, but most
+                transactions that pay to make records leave at least
+                one that somebody else relies on. On its registered
+                fresh sample, 13 of the 14 transactions that made a
+                priced record left one that another sender relied on,
+                so it passed there. In two controlled Battlecode
+                games the opposing team received all 16 sampled
+                messages. No command changed under either
+                registered substitution. The revision failed that test
+                and the conservative score left all 16 undecided
+                72. Try the three-state machine with a blank, a first shown                          19
                 mark and a second mark. Going from blank to first
                 raises the chosen box. Going from first to second
                 leaves it up. The requirements that never mention
                 the box permit different prices on that second step.
                 Add the ceiling that charges only for an actual raise
                 and the price there has to be zero
-                73. Try erasing a fair bit in a memory whose two           assumed of a device,     3, 20
-                alternatives are physically alike apart from their         critics named; under
-                labels. If the device meets the heat-bath conditions       chapter twenty’s three
-                below, a full bit of lost physical uncertainty calls for   conditions it follows,
-                at least kT ln 2 of heat to the bath on average. Here      cited (Reeb and Wolf)
+                73. Try erasing a fair bit in a memory whose two         assumed of a device,        3, 20
+                alternatives are physically alike apart from their       critics named; under
+                labels. If the device meets the heat-bath conditions chapter twenty’s three
+                below, a full bit of lost physical uncertainty calls for conditions it follows,
+                at least kT ln 2 of heat to the bath on average. Here cited (Reeb and Wolf)
                 T is its absolute temperature and k is Boltzmann’s
                 constant
-                73b. Start the bath in thermal equilibrium above      cited (Reeb and Wolf,     20
-                absolute zero, independent of the memory. The         after Shizume,
-                joint step must lose no distinctions or, more         Piechocinska, and
-                generally, preserve the even spread. If a driver takesEsposito and two
-                part, start it independent of the pair and return it to
-                                                                      coauthors; for quantum
-                its own starting state every time. Then the bath      steps that keep the even
-                gains at least kT times the memory’s drop in          spread, Reeb and Wolf’s
-                uncertainty on average, with uncertainty measured     Section 5.1); shown for
-                using natural logarithms                              plain chances on finitely
-                                                                      many states
-                73c. Try leaving out one condition. A step that       cited (Vaccaro and        20
-                crowds states together by itself can erase the        Barnett; del Rio and
-                memory without a bath. Give a spin two                four coauthors); the
-                equal-energy settings and prepare it definitely       crowding step, the
-                down. Swap it with an unknown memory bit. The swap, the matching spin
-                memory is now down without any energy change, and the driver are my
-                but that prepared spin was not a thermal bath. A      illustrations, checked by
-                bath already carrying a copy can supply the missing machine, and the driver
-                distinction. A driver can also carry a clue about the also shown; below zero,
-                pair even if looking at either part alone reveals no shown
-                correlation with the driver. Below absolute zero the
-                positive-temperature heat bound no longer follows
+                73b. Start the bath in thermal equilibrium above         cited (Reeb and Wolf,       20
+                absolute zero, independent of the memory. The            after Shizume,
+                joint step must lose no distinctions or, more            Piechocinska, and
+                generally, preserve the even spread. If a driver takes Esposito and two
+                part, start it independent of the pair and return it to coauthors; for quantum
+                its own starting state every time. Then the bath         steps that keep the even
+                gains at least kT times the memory’s drop in             spread, Reeb and Wolf’s
+                uncertainty on average, with uncertainty measured Section 5.1); shown for
+                using natural logarithms                                 plain chances on finitely
+                                                                         many states
                                                                                      The claim ledger   475
 
 
-Claim                                                Kind                       Chapter
-73d. A finite bath at a positive temperature gives cited (Reeb and Wolf);       20
+Claim                                                Kind                      Chapter
+73c. Try leaving out one condition. A step that       cited (Vaccaro and        20
+crowds states together by itself can erase the        Barnett; del Rio and
+memory without a bath. Give a spin two                four coauthors); the
+equal-energy settings and prepare it definitely       crowding step, the
+down. Swap it with an unknown memory bit. The swap, the matching spin
+memory is now down without any energy change, and the driver are my
+but that prepared spin was not a thermal bath. A      illustrations, checked by
+bath already carrying a copy can supply the missing machine, and the driver
+distinction. A driver can also carry a clue about the also shown; below zero,
+pair even if looking at either part alone reveals no shown
+correlation with the driver. Below absolute zero the
+positive-temperature heat bound no longer follows
+73d. A finite bath at a positive temperature gives cited (Reeb and Wolf); 20
 every one of its finite-energy states some chance. If shown for finitely many
 it starts independently and the joint step preserves states
 the even spread, it cannot take two possible
@@ -18765,25 +18766,25 @@ conditions. If the two settings are physically        reading is mine
 different, erasing the logical label need not remove
 the same physical uncertainty as it would in a
 symmetric memory
-73g. Jun, Gavrilov and Bechhoefer’s slow bead         cited (the experiments    20
-reset gave a slow-limit average work estimate of      named in the chapter);
-(0.71 ± 0.03)kT, near kT ln 2. The chapter            the reading of the loop
-compares glass beads, magnetic bits and molecular through the third
-spins, with the reported error for each figure that   condition is mine
-has one. With unequal wells a reset to the larger
-well gave a smaller work figure and a reset to the
-smaller well a larger one. Dago and Bellon’s
-feedback loop used information about the memory.
-Their reported work lay below the
-room-temperature benchmark and near the floor at
-the loop’s effective temperature. In the laboratory
-reports I found, the payment measured was heat or
-work
 476   The claim ledger
 
 
-                Claim                                              Kind                       Chapter
-                74. Let m states already say YES and let one             shown                20
+                Claim                                                  Kind                        Chapter
+                73g. Jun, Gavrilov and Bechhoefer’s slow bead            cited (the experiments    20
+                reset gave a slow-limit average work estimate of         named in the chapter);
+                (0.71 ± 0.03)kT, near kT ln 2. The chapter               the reading of the loop
+                compares glass beads, magnetic bits and molecular through the third
+                spins, with the reported error for each figure that      condition is mine
+                has one. With unequal wells a reset to the larger
+                well gave a smaller work figure and a reset to the
+                smaller well a larger one. Dago and Bellon’s
+                feedback loop used information about the memory.
+                Their reported work lay below the
+                room-temperature benchmark and near the floor at
+                the loop’s effective temperature. In the laboratory
+                reports I found, the payment measured was heat or
+                work
+                74. Let m states already say YES and let one             shown                     20
                 instruction keep them there and bring k additional
                 states in, with both counts positive. Give all m + k
                 starts equal chances. The uncertainty lost, in bits, is
@@ -18792,44 +18793,44 @@ work
                 Pick two starts sharing one finish and toss a fair
                 coin to choose between them. The finish loses that
                 whole bit
-                75. Require the price to cover the bits of               shown                20
+                75. Require the price to cover the bits of               shown                     20
                 uncertainty lost for every choice of starting chances.
                 That gives the halving rule: an instruction priced at
                 one may send at most two starts to a single finish.
                 Bennett’s rule would still allow price one if four
                 starts all landed together
-                76. Know the starting state for certain and there        shown                20
+                76. Know the starting state for certain and there        shown                     20
                 are zero bits of initial uncertainty about that state
                 to lose. The uncertainty-loss bound gives no
                 positive heat floor in that trial
-                77. Give positive chance to one new arrival on the shown                      20
+                77. Give positive chance to one new arrival on the shown                           20
                 YES side and to every old YES state. If the
                 instruction keeps every old YES state there, two
                 starts with positive chance must meet in that finite
                 set. The resulting uncertainty loss is strictly positive
-                78. I use ordinary thermodynamics when I call the chosen (my position)        20
-                physical uncertainty loss a heat bill. That’s what
-                Earman and Norton called the sound side of their
-                dilemma: a derivation using a thermodynamic
-                premise can be valid, and thermodynamics is
-                already doing work in it
-                79. Use one fixed device to send K different inputs shown, under the stated   20
-                to the same output. Under the chapter’s entropy          physics
-                accounting and the second law, at least one input
-                has entropy production of at least k ln K. It need
-                not be the same amount on every input
-                80. Draw a fence around the detailed states your         shown                20
-                description covers. Inside it the coarse update must
-                agree with the detailed update seen through your
-                window. Suppose two different coarse starts share a
-                finish. Then either two detailed starts also meet,
-                some detailed step leaves the fence, or some run
-                from inside visits endlessly many distinct states
-                                                                                  The claim ledger   477
+                                                                                     The claim ledger   477
 
 
-Claim                                                   Kind                 Chapter
-81. For the walker that takes one step left or right    shown, under local   20
+Claim                                                   Kind                   Chapter
+78. I use ordinary thermodynamics when I call the       chosen (my position)   20
+physical uncertainty loss a heat bill. That’s what
+Earman and Norton called the sound side of their
+dilemma: a derivation using a thermodynamic
+premise can be valid, and thermodynamics is
+already doing work in it
+79. Use one fixed device to send K different inputs     shown, under the stated 20
+to the same output. Under the chapter’s entropy         physics
+accounting and the second law, at least one input
+has entropy production of at least k ln K. It need
+not be the same amount on every input
+80. Draw a fence around the detailed states your        shown                  20
+description covers. Inside it the coarse update must
+agree with the detailed update seen through your
+window. Suppose two different coarse starts share a
+finish. Then either two detailed starts also meet,
+some detailed step leaves the fence, or some run
+from inside visits endlessly many distinct states
+81. For the walker that takes one step left or right    shown, under local     20
 per tick, suppose the heat of a step is tied to its     detailed balance
 forward and reverse odds as in Chapter 20. Count
 mean heat in units of kT, time in ticks and mean
@@ -18837,40 +18838,40 @@ progress in squares. Mean heat times time is at
 least twice the square of that mean progress. The
 distance here is net progress, not a count of all the
 steps
-82. Suppose nearby changes of position and              cited (the           20
+82. Suppose nearby changes of position and              cited (the             20
 velocity alter the force by at most a fixed multiple    Picard–Lindelöf
 of their size. Two motions with the same position       theorem)
 and velocity at one instant then agree forward and
 backward for as long as both solutions exist
-83. On Norton’s dome the force changes too              shown                20
+83. On Norton’s dome the force changes too              shown                  20
 sharply near the summit for that uniqueness test.
 One ball stays at the top. Another can arrive there
 with zero velocity and stay there. Their earlier
 motions differ even though their later positions and
 velocities agree
-84. For the classical motion here add a force that is   cited (Liouville’s   20
+84. For the classical motion here add a force that is   cited (Liouville’s     20
 independent of velocity to the chapter’s regularity     theorem)
 condition on the force. Draw a patch in the diagram
 of position and velocity. The flow can change its
 shape but preserves its size
-84b. On Norton’s dome the starts that can reach         shown, and checked   20
-the summit at rest, or leave it from rest, have         end to end in Lean
-energy zero. Their positions and velocities lie on
-four curves of zero area. Off those curves each start
-has one motion, defined for all time, and the flow
-preserves area there. Two balls, one sent up each
-side on the exceptional curves, can reach the
-summit at the same time and stay
-85. The book asks whether different complete            cited                20
-histories can ever meet in our world. Norton’s
-dome, quantum measurement and black holes
-supply three different places where physicists
-debate what the complete description includes or
-what its rules allow
 478   The claim ledger
 
 
                 Claim                                                Kind                     Chapter
+                84b. On Norton’s dome the starts that can reach        shown, and checked     20
+                the summit at rest, or leave it from rest, have        end to end in Lean
+                energy zero. Their positions and velocities lie on
+                four curves of zero area. Off those curves each start
+                has one motion, defined for all time, and the flow
+                preserves area there. Two balls, one sent up each
+                side on the exceptional curves, can reach the
+                summit at the same time and stay
+                85. The book asks whether different complete           cited                  20
+                histories can ever meet in our world. Norton’s
+                dome, quantum measurement and black holes
+                supply three different places where physicists
+                debate what the complete description includes or
+                what its rules allow
                 86. Run the same lossless whole step from two          shown, given that      3, 20
                 starts with the same surroundings. If the machine nothing is ever lost
                 parts finish alike, their surroundings must finish
@@ -18895,23 +18896,23 @@ what its rules allow
                 distributions to give different final distributions is
                 weaker: the chapter’s random coin can meet that
                 demand and still acquire a permanent yes
-                90. Give each of finitely many states the same         shown                  21
-                starting share. If the YES states keep all the share
-                they began with, an extra positive chance of
-                entering from NO would leave them more than that
-                share. A chance step that preserves the even spread
-                cannot newly raise that kept answer
-                91. In a finite-dimensional quantum system,            shown                  21
-                suppose a unitary step keeps every state in the YES
-                subspace inside it. It already takes up the full
-                dimension of that subspace. Run the step backward
-                from any state wholly in YES and you land in YES
-                again. A state that began partly outside cannot
-                finish wholly inside
                                                                                        The claim ledger   479
 
 
 Claim                                                 Kind                        Chapter
+90. Give each of finitely many states the same          shown                     21
+starting share. If the YES states keep all the share
+they began with, an extra positive chance of
+entering from NO would leave them more than that
+share. A chance step that preserves the even spread
+cannot newly raise that kept answer
+91. In a finite-dimensional quantum system,             shown                     21
+suppose a unitary step keeps every state in the YES
+subspace inside it. It already takes up the full
+dimension of that subspace. Run the step backward
+from any state wholly in YES and you land in YES
+again. A state that began partly outside cannot
+finish wholly inside
 91b. Keep one half of a quantum pair in a safe.         shown, and checked in     21
 Give the box n bits to protect the other half. Each Lean given the
 tick flips the phase of each box bit independently      single-site matrix
@@ -18941,63 +18942,63 @@ at most that much. At p = 1/2 every such entry
 vanishes. Added over all the entries off the
 diagonal, the fraction of their weight lost is at least
 4p(1 − p) whenever there was weight to lose
-91d. For fixed independent phase flip chance            draft proof               21
-0 < p < 1/2 and fixed Bell overlap target strictly
-between 1/2 and one, the best sealed lifetime with
-n qubits is of order n/ ln n. The upper estimate
-allows unital controls and the construction uses
-unitaries
-91e. At fixed noise and target as in 91d, keeping       draft proof               21
-the pair for T ticks requires order ln T live wires
-and order T ln T wires counting resets too. Those
-two orders together suffice. Between ticks allow
-unital work and single-wire resets
 480   The claim ledger
 
 
-                Claim                                                Kind           Chapter
-                91f. At fixed noise and target as in 91d, the least   draft proof   21
+                Claim                                                Kind          Chapter
+                91d. For fixed independent phase flip chance         draft proof   21
+                0 < p < 1/2 and fixed Bell overlap target strictly
+                between 1/2 and one, the best sealed lifetime with
+                n qubits is of order n/ ln n. The upper estimate
+                allows unital controls and the construction uses
+                unitaries
+                91e. At fixed noise and target as in 91d, keeping    draft proof   21
+                the pair for T ticks requires order ln T live wires
+                and order T ln T wires counting resets too. Those
+                two orders together suffice. Between ticks allow
+                unital work and single-wire resets
+                91f. At fixed noise and target as in 91d, the least  draft proof   21
                 live width for the pair with unrestricted local
                 controls and for fresh cards with the same alarm
                 allowance bothp have leading term
                 ln T/(− ln(2 p(1 − p)))
-                91g. With the rules of 91f, flip chance and margin draft proof      21
+                91g. With the rules of 91f, flip chance and margin draft proof     21
                 1/4 and a million rounds, the least card width is 89
                 and the least width for the pair lies between 79 and
                 87 inclusive
-                91h. Under 91f take the largest odd L fitting the     draft proof   21
+                91h. Under 91f take the largest odd L fitting the    draft proof   21
                 width and let q be the bad majority chance on L
                 places. The least expected false alarms in T days
                 are Tq. Reader success implies pair success at the
                 same width and time with ( T − 1)( L − 1) resets
                 available. The converse fails
-                91i. Under 91h the best one-day pair score is 1 − q. draft proof    21
+                91i. Under 91h the best one-day pair score is 1 − q. draft proof   21
                 Write A = 1/2 − δ. For every sufficiently large odd
                 width n the pair can last T days using
                 ( T − 1)(n − 1) resets with T at least 1 + A/4 times
                 any feasible reader duration at that width
-                91j. In the sealed box of 91d, require a fixed score draft proof    21
+                91j. In the sealed box of 91d, require a fixed score draft proof   21
                 strictly between two thirds and one, either on every
                 pure input or on average over the six printed
                 preparations. Either way the best lifetime has order
                 n/ ln n
-                91k. Let each row vote twice in the fresh-input       draft proof   21
-                reservoir. For fixed retention 0 < q < 1 and
-                tolerance strictly between zero and one, the
-                achievable natural log depth per fresh wire rises
-                from α(q) in the one-row construction to at least
-                α(q) + α(q2 ), where α(q) = − ln(1 − q2 )/2. Any
-                fixed number of rows gives the corresponding sum
-                over their ages
-                91l. At retention 0.9 and tolerance 0.01 with         draft proof   21
-                seventeen fresh wires per tick, the 32-wire one-row
-                construction forgets by thirteen million ticks. With
-                47 wires the two-row construction still distinguishes
-                the letters after thirty-two billion ticks
                                                                            The claim ledger   481
 
 
 Claim                                                  Kind           Chapter
+91k. Let each row vote twice in the fresh-input         draft proof   21
+reservoir. For fixed retention 0 < q < 1 and
+tolerance strictly between zero and one, the
+achievable natural log depth per fresh wire rises
+from α(q) in the one-row construction to at least
+α(q) + α(q2 ), where α(q) = − ln(1 − q2 )/2. Any
+fixed number of rows gives the corresponding sum
+over their ages
+91l. At retention 0.9 and tolerance 0.01 with           draft proof   21
+seventeen fresh wires per tick, the 32-wire one-row
+construction forgets by thirteen million ticks. With
+47 wires the two-row construction still distinguishes
+the letters after thirty-two billion ticks
 91m. Pull a positive lamp test back across an           draft proof   21
 independent delivery on m settings. For the
 harmonic mean a fair coin costs nothing and a
@@ -19025,21 +19026,21 @@ drops to ∑ j≥1 q2j /(1 − q2j ). At q = 1/2, ε = 1/4
 and k = 64, W ≤ 245 , or 226 for independent
 nine-in-ten deliveries throughout the common
 stretch
-91r. Cancelling common weight requires a                draft proof   21
-normalization correction. The entropy bill bounds
-its total charge independently of the run length and
-gives W ≤ 246 at q = 1/2, ε = 1/4 and k = 64
-fresh wires a day
-91s. For fixed 0 < q, ε < 1, the limiting base-two      draft proof   21
-logarithm of optimal echo depth per fresh wire is
-∑ j≥1 q2j /(1 − q2j ). Use the same input port, one
-fixed unitary and independent depolarization on all
-wires. Combine 91q with Baumann, Stein and
-Linnhoff-Popien’s December construction
 482   The claim ledger
 
 
                 Claim                                                   Kind          Chapter
+                91r. Cancelling common weight requires a                draft proof   21
+                normalization correction. The entropy bill bounds
+                its total charge independently of the run length and
+                gives W ≤ 246 at q = 1/2, ε = 1/4 and k = 64
+                fresh wires a day
+                91s. For fixed 0 < q, ε < 1, the limiting base-two      draft proof   21
+                logarithm of optimal echo depth per fresh wire is
+                ∑ j≥1 q2j /(1 − q2j ). Use the same input port, one
+                fixed unitary and independent depolarization on all
+                wires. Combine 91q with Baumann, Stein and
+                Linnhoff-Popien’s December construction
                 91t. The same limiting rate holds when the number       draft proof   21
                 of working wires beyond the k inputs is the smallest
                 odd number at least k2 . The estimate covers each
@@ -19066,76 +19067,76 @@ Linnhoff-Popien’s December construction
                 supremum gives the least allowance covering every
                 stop and every next move. Conversely any such
                 allowance bounds every walk
-                92c. After at least one noise layer in the one-pair     shown         21
-                box of row 91b, put a = (1 − 2p)2 and
-                L = 1 − h( F ) for F > 1/2. The last layer must
-                leave room for a wash. Thus
-                ((1 − a) T + a) L ≤ a(n + 1 − U0 ) for initial
-                uncertainty U0 in bits
-                92d. The incoming counts give the exact outside         shown         21
-                room through T presses for any finite desk with
-                fixed buttons and a fixed number of ticket choices
-                per button. Without loss a Thiele machine needs at
-                least d+T whole places for d allowed starts. The
-                two four-place desks need 1+2T and 2T +1 − 1
-                settings without loss
-                                                                   The claim ledger   483
+                                                                     The claim ledger   483
 
 
-Claim                                               Kind      Chapter
-92e. With exact inside labels, a pure blank and a     shown   21
+Claim                                                   Kind    Chapter
+92c. After at least one noise layer in the one-pair     shown   21
+box of row 91b, put a = (1 − 2p)2 and
+L = 1 − h( F ) for F > 1/2. The last layer must
+leave room for a wash. Thus
+((1 − a) T + a) L ≤ a(n + 1 − U0 ) for initial
+uncertainty U0 in bits
+92d. The incoming counts give the exact outside         shown   21
+room through T presses for any finite desk with
+fixed buttons and a fixed number of ticket choices
+per button. Without loss a Thiele machine needs at
+least d+T whole places for d allowed starts. The
+two four-place desks need 1+2T and 2T +1 − 1
+settings without loss
+92e. With exact inside labels, a pure blank and a       shown   21
 fresh discarded ticket on each press, the least
 quantum wheel dimension equals the least classical
 number of settings through the same deadline
-92f. At fixed room, for a positive deadline and at    shown   21
+92f. At fixed room, for a positive deadline and at      shown   21
 least one button, the least worst conditional loss in
 bits on one known deterministic press is the base
 two logarithm of the first fitting uniform ticket
 count when all reachable ages before the deadline
 may mix
-92g. A finite wheel lasts forever exactly when        shown   21
+92g. A finite wheel lasts forever exactly when          shown   21
 nonnegative rational weights cover the starts and
 every incoming sum fits the ticket allowance times
 the destination weight
-92h. Multiplying all ticket allowances by the same shown      21
+92h. Multiplying all ticket allowances by the same      shown   21
 positive integer K lowers the long-run rate of extra
 bits per press by log base two of K down to a floor
 of zero. A strict surplus gives bounded room
-92i. With n places, d starts and W settings the fixed shown   21
+92i. With n places, d starts and W settings the fixed   shown   21
 wiring test ends after nW − d + 1 presses. For the
 two-ticket family with m + 3 places, fractional
 weights fit within three while the least integer
 wheel has (5 · 2m + (−1)m )/3 settings for every
 m≥2
-92j. With one ticket per button, mark an arrow        shown   21
-when another place reachable from its destination
-goes there on the same button. A reachable marked
-cycle forces exponential growth. Otherwise the
-most marks on a walk from an allowed start give
-the exact polynomial degree of the least wheel
-93. The display can show 0, 1 or 2. Left clears a     shown   21
-displayed 1, right clears a 2, and either leaves the
-other digits alone. Start once each at 0, 1 and 2. Up
-to T pulls, different places before a pull must stay
-different under the same lever. For T ≥ 1 the
-minimum is T + 3. Now require both orders of the
-levers to give the same whole state, even behind the
-display. The minimum is 2T + 2
-93a. Keep the commuting levers of row 93. Right shown         21
-swaps the start showing 1 with a different place
-showing 1. Left fixes the start showing 2. For T ≥ 1
-the minimum is 3T + 2 places
 484   The claim ledger
 
 
-                Claim                                                    Kind    Chapter
-                94. Write the starting state on a slip and append        shown   21
+                Claim                                                Kind      Chapter
+                92j. With one ticket per button, mark an arrow         shown   21
+                when another place reachable from its destination
+                goes there on the same button. A reachable marked
+                cycle forces exponential growth. Otherwise the
+                most marks on a walk from an allowed start give
+                the exact polynomial degree of the least wheel
+                93. The display can show 0, 1 or 2. Left clears a      shown   21
+                displayed 1, right clears a 2, and either leaves the
+                other digits alone. Start once each at 0, 1 and 2. Up
+                to T pulls, different places before a pull must stay
+                different under the same lever. For T ≥ 1 the
+                minimum is T + 3. Now require both orders of the
+                levers to give the same whole state, even behind the
+                display. The minimum is 2T + 2
+                93a. Keep the commuting levers of row 93. Right shown          21
+                swaps the start showing 1 with a different place
+                showing 1. Left fixes the start showing 2. For T ≥ 1
+                the minimum is 3T + 2 places
+                94. Write the starting state on a slip and append      shown   21
                 the next state after each move. Rub out the last
                 entry to recover the earlier slip. The update keeps
                 different slips different even when the latest states
                 on them agree. Every extra tick needs another place
                 to write
-                94a. On each tick a record may wait or climb.            shown   21
+                94a. On each tick a record may wait or climb.          shown   21
                 From every place there is a longest climb of finite
                 length. Read a history up to the tick where it
                 reaches the very top of its climb. All it can do now
@@ -19144,7 +19145,7 @@ the minimum is 3T + 2 places
                 no climb left, after any beginning one continuation
                 can wait forever and another can climb. No finite
                 beginning singles it out
-                94b. Put all those histories on the table. Take away     shown   21
+                94b. Put all those histories on the table. Take away shown     21
                 every history you can identify from a finite
                 beginning, then try again among the ones left. After
                 k rounds a history survives exactly when it has at
@@ -19154,25 +19155,25 @@ the minimum is 3T + 2 places
                 one to the remaining height for its removal round.
                 With d climbs available at the start, round d still
                 leaves a history. Round d + 1 clears the table
-                94c. Start a row of cups down and turn at most one       shown   21
-                up per tick. Fix the tick of the very first turn. From
-                then on, the remaining cups can make every history
-                of a row with one fewer cup. Choose a later first
-                turn and you get another copy. Up to the tick before
-                its first turn, each copy matches the row that waits
-                forever
-                94d. Read just the count of cups up, starting with d     shown   21
-                cups down. If at most one turns per tick, mark the
-                ticks on which the count increases. Choosing up to
-                d of the first T ticks gives exactly the different
-                beginnings. If several may turn together, record
-                each increase with repetitions of its tick. The
-                number of beginnings is at most the number of
-                ways to choose d places out of T + d
                                                                         The claim ledger   485
 
 
 Claim                                                      Kind    Chapter
+94c. Start a row of cups down and turn at most one         shown   21
+up per tick. Fix the tick of the very first turn. From
+then on, the remaining cups can make every history
+of a row with one fewer cup. Choose a later first
+turn and you get another copy. Up to the tick before
+its first turn, each copy matches the row that waits
+forever
+94d. Read just the count of cups up, starting with d       shown   21
+cups down. If at most one turns per tick, mark the
+ticks on which the count increases. Choosing up to
+d of the first T ticks gives exactly the different
+beginnings. If several may turn together, record
+each increase with repetitions of its tick. The
+number of beginnings is at most the number of
+ways to choose d places out of T + d
 94e. Now give me any finite beginning of a                 shown   21
 rewritable bit’s history. I can put 0 next, or I can put
 1 next. Both are legal, so no history stands alone.
@@ -19200,24 +19201,24 @@ press must be retraceable. With starts but no
 resting start and zero promised presses, a working
 reset still needs a place that shows zero. The
 minimum there is N + 1
-97. Give the box two lamps and start once at each          shown   21
-of their four pictures. Left turns off the first lamp.
-Right turns off the second. Through t pulls the
-same lever must keep different places apart. The
-exact minimum is 1 + (t + 2)(t + 3)/2 places. With
-two pulls the rows of one, two, three and four
-places, plus the separate blank, make eleven
-98. Return to the two levers and the three digits of       shown   21
-row 93. This time each lever must keep all places
-apart forever. Count just the places reachable from
-the three starts in at most T pulls. The least such
-count is 2T + 3 if the levers commute, T + 3
-without that requirement. The machine can have
-further places beyond the count
 486   The claim ledger
 
 
                 Claim                                                  Kind                        Chapter
+                97. Give the box two lamps and start once at each shown                            21
+                of their four pictures. Left turns off the first lamp.
+                Right turns off the second. Through t pulls the
+                same lever must keep different places apart. The
+                exact minimum is 1 + (t + 2)(t + 3)/2 places. With
+                two pulls the rows of one, two, three and four
+                places, plus the separate blank, make eleven
+                98. Return to the two levers and the three digits of shown                         21
+                row 93. This time each lever must keep all places
+                apart forever. Count just the places reachable from
+                the three starts in at most T pulls. The least such
+                count is 2T + 3 if the levers commute, T + 3
+                without that requirement. The machine can have
+                further places beyond the count
                 99. Trace a finite run of one instruction and list the shown                       21
                 different places it leaves. Whenever two of those
                 places send it to the same finish, require a charge of
@@ -19247,15 +19248,15 @@ further places beyond the count
                 more from there. No place in the finite machine can
                 show the sum. An exact total works only as long as
                 the next sum fits
-                103. A warm bit can sit on one side of an energy       cited (Kramers’s escape     21
-                barrier for a long time. Kramers calculated how        rate)
-                often thermal jostling can get a particle out of a
-                well. In that model a finite barrier gives a positive
-                escape rate even when the mean wait is very long
                                                                                       The claim ledger   487
 
 
 Claim                                                   Kind                    Chapter
+103. A warm bit can sit on one side of an energy        cited (Kramers’s escape 21
+barrier for a long time. Kramers calculated how         rate)
+often thermal jostling can get a particle out of a
+well. In that model a finite barrier gives a positive
+escape rate even when the mean wait is very long
 104. Repeat one fixed instruction on a finite box. If   shown                   21
 the flag starts down and eventually stays up, two
 different visited states have the same next state.
@@ -22071,15 +22072,16 @@ sends two states to one. The table charges each closing one, the very number I
 
 of a square whose inputs are all printed, an erasure of a register that isn’t there, or
 any paid move with no penny to spare.
-    What does the root give every Thiele machine? Three things. A reading that has
-risen never brings the run back to where it began. A finite room holding the starts
-and closed under the buttons has a priced button that raises the reading and sends
-two of the room’s states to one. If no button ever sends two states to one, some
-word repeated T times visits more than T different states. Each of these needs its
-premise. A clock that counts up forever merges nothing and settles that it has ticked;
-it pays with a new number at every tick, so the second part needs finite room. The
-latch merges and lives in two places forever, so the third part needs its premise that
-nothing merges.
+    What does the root give every Thiele machine? Three things. A reading that
+has risen never brings the run back to where it began. A finite room holding the
+starts and closed under the buttons has a priced button that raises the reading and
+sends two of the room’s states to one. If no button ever sends two states to one,
+some word repeated T times visits more than T different states. Each of these needs
+its premise. A switch whose reading can fall goes on, goes off, and is back where
+it began, so the first part needs a reading that never goes down. A counter that
+adds one forever is a Thiele machine that merges nothing at all; it pays with a new
+number at every tick, so the second part needs finite room. The latch merges and
+lives in two places forever, so the third part needs its premise that nothing merges.
     What the root doesn’t give is how big anything is. The strip’s wall, the tree’s mark
 counts, 89 against 91, and the memory ceilings all come from each game’s own
 rules. Drop a game’s rule and keep the root and the size changes. Give the registers

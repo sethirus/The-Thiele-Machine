@@ -758,9 +758,10 @@ at_one, a_closing_needs_two_tickets, the_point_needs_no_price_on_its_card, with_
 the_card_as_written_the_point_is_not_one, the_toll_lets_a_wipe_go_free and the_
 table_prices_the_wipe (research/frame/Forced.v).
 
-Remark 3.9. Part (e) is the case of the three positions blank, once and twice of Section 22: the
-toll leaves the price of smooth from once free, and cT fixes it at one. The toll prices a rise and
-cT prices a merge. On finite S every rise is a merge, not conversely.
+Remark 3.9. The three positions blank, once and twice of Section 22 give another instance of
+part (e): smooth sends once and twice to twice and raises nothing, the toll leaves its price from
+once free, and cT (smooth) = 1. The toll prices a rise and cT prices a merge. On finite S every
+rise is a merge, not conversely.
 
 Proposition 3.10 (A machine holds a point). [shown] For a in the reading’s range let Qa (s)
 be the answer to a ≤ r(s). If r never falls, each Qa that holds keeps holding, and every raising
@@ -768,7 +769,6 @@ step turns some Qa from false to true. On finite S with r never falling, the dat
 Thiele machine iff some run from S0 turns some Qa from false to true. If a predicate H on a
 finite S holds forever once it holds and some run from an allowed start with ¬H reaches H, the
 machine read by H is a Thiele machine at cT , and some instruction merges.
-
 
 
 
@@ -794,22 +794,23 @@ and any instructions.
 
  (a) If r(run(w, x)) ̸≤ r(x) then run(u, run(w, x)) ̸= x for every u.
 
-  (b) A finite set of states that contains S0 and is closed under every instruction contains s and
-      i with i raising r at s, c(i) ≥ 1, and two states of the set sent to one by i.
+ (b) A finite set of states that contains S0 and is closed under every instruction contains s and
+     i with i raising r at s, c(i) ≥ 1, and two states of the set sent to one by i.
 
-  (c) If no instruction merges, there are x ∈ S0 and a word w such that, for every T , the states
-      x, run(w, x), . . . , run(wT , x) are pairwise different.
+ (c) If no instruction merges, there are x ∈ S0 and a word w such that, for every T , the states
+     x, run(w, x), . . . , run(wT , x) are pairwise different.
 
-Each premise is needed: a counter n 7→ n + 1 with the reading “has it ticked” merges nothing
-and settles, so (b) needs a finite set; the two-state latch merges and stays within two states, so
-(c) needs that nothing merges.
+Each premise is needed: a switch b 7→ ¬b read by b raises its reading and returns, so (a) needs a
+reading that never falls; the counter n 7→ n + 1 read by n is a Thiele machine with no merging
+instruction, so (b) needs a finite set; the two-state latch merges and every run stays within two
+states, so (c) needs that nothing merges.
 
-Proof. (a) follows from monotonicity along u. For (b) take a raising step on a run from S0 ; it stays
-in the set, and an instruction injective on a finite closed set permutes it, contradicting (a). For (c)
-iterate a raising word; by (a) and injectivity the iterates differ. Coq: no_return, raise_merges,
-toll_on_the_merge, no_finite_room, room_for_turns and root (research/frame/Root.v);
-the counter is the_clock_merges_nothing and the_clock_takes_a_new_place_every_tick
-(research/frame/Forced.v).
+Proof. (a) follows from monotonicity along u. For (b) take a raising step on a run from S0 ; it
+stays in the set, and an instruction injective on a finite closed set permutes it, contradicting
+(a). For (c) iterate a raising word; by (a) and injectivity the iterates differ. Coq: no_return,
+raise_merges, toll_on_the_merge, no_finite_room, room_for_turns and root (research/
+frame/Root.v); the three examples are the_switch_returns, the_counter_merges_nothing
+and the_latch_stays_in_two_states (research/frame/RootPremises.v).
 
 Remark 3.13 (The Lean form). research/frame/Machine.lean restates Definition 3.2 and
 Theorem 3.12 in Lean, clause by clause: state set and instructions (State, Instr), update (step),
@@ -826,8 +827,7 @@ record, from the game’s own moves.
      bound the total price and are attained. The paid lifts and Commit are its only priced moves
      and each merges two states.
 
-
-                                                  16
+                                                16
  (b) The penny game on any dependency graph, with the answer at a chosen place copied into
      the record by a priced Commit, is a member whenever some play covers that place. A floor
      on the marks of plays covering a place is a floor on the total price of runs covering it. For

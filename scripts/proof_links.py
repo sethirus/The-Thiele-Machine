@@ -36,6 +36,7 @@ SUPPLEMENTS = {
     FRAME + "Connected.lean": ("BREAKTHROUGH",),
     FRAME + "Root.v": ("ROOT",),
     FRAME + "Forced.v": ("ROOT",),
+    FRAME + "RootPremises.v": ("ROOT",),
     FRAME + "Closed.v": ("ROOT",),
     FRAME + "ClosedNoisy.v": ("ROOT",),
     FRAME + "OnePress.lean": ("ROOT",),

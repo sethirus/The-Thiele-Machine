@@ -494,7 +494,7 @@ On finite $S$ a raising instruction merges by Proposition~\ref{spec:closed-world
 \end{proof}
 
 \begin{remark}
-Part (e) is the case of the three positions blank, once and twice of Section~\ref{spec:ch19}: the toll leaves the price of smooth from once free, and $\cost_T$ fixes it at one. The toll prices a rise and $\cost_T$ prices a merge. On finite $S$ every rise is a merge, not conversely.
+The three positions blank, once and twice of Section~\ref{spec:ch19} give another instance of part (e): $\mathsf{smooth}$ sends $\mathsf{once}$ and $\mathsf{twice}$ to $\mathsf{twice}$ and raises nothing, the toll leaves its price from $\mathsf{once}$ free, and $\cost_T(\mathsf{smooth})=1$. The toll prices a rise and $\cost_T$ prices a merge. On finite $S$ every rise is a merge, not conversely.
 \end{remark}
 
 \begin{proposition}[A machine holds a point]\label{spec:holds-a-point} \kind{shown}
@@ -520,11 +520,11 @@ Let $(S,S_0,I,\step,\rd,\cost)$ be a Thiele machine, with any reading and any in
 \item A finite set of states that contains $S_0$ and is closed under every instruction contains $s$ and $i$ with $i$ raising $\rd$ at $s$, $\cost(i)\ge1$, and two states of the set sent to one by $i$.
 \item If no instruction merges, there are $x\in S_0$ and a word $w$ such that, for every $T$, the states $x$, $\run(w,x)$, \dots, $\run(w^T,x)$ are pairwise different.
 \end{enumerate}
-Each premise is needed: a counter $n\mapsto n+1$ with the reading ``has it ticked'' merges nothing and settles, so (b) needs a finite set; the two-state latch merges and stays within two states, so (c) needs that nothing merges.
+Each premise is needed: a switch $b\mapsto\neg b$ read by $b$ raises its reading and returns, so (a) needs a reading that never falls; the counter $n\mapsto n+1$ read by $n$ is a Thiele machine with no merging instruction, so (b) needs a finite set; the two-state latch merges and every run stays within two states, so (c) needs that nothing merges.
 \end{theorem}
 
 \begin{proof}
-(a) follows from monotonicity along $u$. For (b) take a raising step on a run from $S_0$; it stays in the set, and an instruction injective on a finite closed set permutes it, contradicting (a). For (c) iterate a raising word; by (a) and injectivity the iterates differ. Coq: \texttt{no\_\allowbreak{}return}, \texttt{raise\_\allowbreak{}merges}, \texttt{toll\_\allowbreak{}on\_\allowbreak{}the\_\allowbreak{}merge}, \texttt{no\_\allowbreak{}finite\_\allowbreak{}room}, \texttt{room\_\allowbreak{}for\_\allowbreak{}turns} and \texttt{root} (\texttt{research/\allowbreak{}frame/\allowbreak{}Root.v}); the counter is \texttt{the\_\allowbreak{}clock\_\allowbreak{}merges\_\allowbreak{}nothing} and \texttt{the\_\allowbreak{}clock\_\allowbreak{}takes\_\allowbreak{}a\_\allowbreak{}new\_\allowbreak{}place\_\allowbreak{}every\_\allowbreak{}tick} (\texttt{research/\allowbreak{}frame/\allowbreak{}Forced.v}).
+(a) follows from monotonicity along $u$. For (b) take a raising step on a run from $S_0$; it stays in the set, and an instruction injective on a finite closed set permutes it, contradicting (a). For (c) iterate a raising word; by (a) and injectivity the iterates differ. Coq: \texttt{no\_\allowbreak{}return}, \texttt{raise\_\allowbreak{}merges}, \texttt{toll\_\allowbreak{}on\_\allowbreak{}the\_\allowbreak{}merge}, \texttt{no\_\allowbreak{}finite\_\allowbreak{}room}, \texttt{room\_\allowbreak{}for\_\allowbreak{}turns} and \texttt{root} (\texttt{research/\allowbreak{}frame/\allowbreak{}Root.v}); the three examples are \texttt{the\_\allowbreak{}switch\_\allowbreak{}returns}, \texttt{the\_\allowbreak{}counter\_\allowbreak{}merges\_\allowbreak{}nothing} and \texttt{the\_\allowbreak{}latch\_\allowbreak{}stays\_\allowbreak{}in\_\allowbreak{}two\_\allowbreak{}states} (\texttt{research/\allowbreak{}frame/\allowbreak{}RootPremises.v}).
 \end{proof}
 
 \begin{remark}[The Lean form]

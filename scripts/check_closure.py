@@ -136,7 +136,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "d65bc27c6e0e980447f2d75a6620ee478b8cc5dacb612aafb112e33bc89d6323"
+INVENTORY_DIGEST = "9a4e91c5ba9301c30851745e02b85c5450a8940601ca7a413784f6d8f8cc6265"
 
 
 # The owner can withdraw a named task. The row keeps its wording and stays
@@ -1572,9 +1572,9 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "d57cffe92e8cb705c2c50ce3ed7a8dabdbfafdbd353b9099d9d0324c928f4956",
-    SPEC: "069bf238308626c4a9b6b51d529e0cd79deabf6a068c323c8344262443aafa6b",
-    MAP: "a66570e99f4635faf484157e5a182f66f3d0a869dbaf5a53d8ee92ec50009a1b",
+    BOOK: "d7f4caa48baeb9be1684efc9165e9320547681f57a45f7bb5d6be58025b5ffb5",
+    SPEC: "6cfd36c4275b20a2eff9385297388ac5bf1106b830eaf79e35a9da9f3c98395d",
+    MAP: "490631e13d42c8741edf33bb5526068ea198b37c501e92dccf174dc2603eb11f",
 }
 
 OUTCOME_LABEL = "X:thiele_machine_math_spec:spec:outcome-label"
