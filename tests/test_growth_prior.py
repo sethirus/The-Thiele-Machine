@@ -4,7 +4,7 @@ import pytest
 
 from research.frame.growth.prior import verify
 
-OPEN = ["growth-attribution", "growth-corrections", "growth-journal", "reserve-automata"]
+OPEN = ["growth-corrections", "growth-journal"]
 
 
 def record():
@@ -37,7 +37,7 @@ def test_status_is_zero_only_when_every_clause_is_closed(tmp_path, monkeypatch):
     (tmp_path / "README.md").write_text(text)
     monkeypatch.setattr(verify, "HERE", tmp_path)
     assert verify.main([]) == 0
-    data["clauses"]["reserve-cutoff"].update(status="not verified", needs=["chung_2005"])
+    data["clauses"]["reserve-cutoff"].update(status="not verified", needs=["rothblum_whittle_1982"])
     (tmp_path / "sources.json").write_text(json.dumps(data))
     # the write-up leaves the reopened clause unmarked
     with pytest.raises(ValueError, match="reserve-cutoff"):
@@ -48,7 +48,8 @@ def test_status_is_zero_only_when_every_clause_is_closed(tmp_path, monkeypatch):
 
 @pytest.mark.parametrize("change", [
     "absent", "line", "version", "link", "date", "digest", "screen", "refusal", "unread", "search",
-    "rounding", "closed", "silent", "unrecorded", "unquoted", "verdict", "aspect", "bare", "unused", "outside"])
+    "rounding", "closed", "silent", "unrecorded", "unquoted", "verdict", "aspect", "bare", "unused", "outside",
+    "late", "reopened"])
 def test_record_mutation(change):
     data = record()
     if change == "absent":
@@ -68,7 +69,7 @@ def test_record_mutation(change):
     elif change == "refusal":
         del data["refused"]["epubs.siam.org"]
     elif change == "unread":
-        data["unread"]["friedman_1990"]["tried"] = ""
+        data["unread"]["rothblum_whittle_1982"]["tried"] = ""
     elif change == "search":
         data["searches"].pop()
     elif change == "rounding":
@@ -76,10 +77,10 @@ def test_record_mutation(change):
         data["rounding"]["bui"]["ceil"] = 1
     elif change == "closed":
         # an unread source cannot support a verified clause
-        data["clauses"]["growth-attribution"]["status"] = "verified"
+        data["clauses"]["growth-journal"]["status"] = "verified"
     elif change == "silent":
         # an open clause has to name what is missing
-        data["clauses"]["reserve-automata"]["needs"] = []
+        data["clauses"]["growth-corrections"]["needs"] = []
     elif change == "unrecorded":
         data["clauses"]["growth-base"]["prior"].append(["zijm", "66:2886"])
     elif change == "unquoted":
@@ -94,6 +95,12 @@ def test_record_mutation(change):
                 row["aspect"] = "constants"
     elif change == "bare":
         data["clauses"]["reserve-cutoff"]["prior"] = []
+    elif change == "late":
+        # a paper read on December 19 keeps that date
+        data["papers"]["bn09"]["read"] = "2026-12-17"
+    elif change == "reopened":
+        # a verified clause cannot quietly rest on a paper that was dropped
+        del data["papers"]["bn09"]
     elif change == "unused":
         for row in data["clauses"].values():
             row["prior"] = [pair for pair in row["prior"] if pair[0] != "pham"]

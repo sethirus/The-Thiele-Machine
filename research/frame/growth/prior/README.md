@@ -1,6 +1,8 @@
 # The growth law and the reserve gap against prior statements
 
-December 17, 2026. Every source below was fetched and read on that day.
+December 17, 2026. Every source below was fetched and read on that day,
+except nine read on December 19, 2026, listed under
+[Read on December 19](#read-on-december-19).
 [sources.json](sources.json) holds the link, version, SHA-256 and the
 relied-on lines for each file, the searches, the hosts that did not
 serve a file and the works that were named and not read.
@@ -31,7 +33,9 @@ exceeds one. At base one the rounded order was not found, and the
 direct reduction loses one power there, as an example below shows. The pole form of the
 exponent, the explicit first time for arbitrary starts and the strict
 threshold test differ from the sources in named ways. No source read
-has the storage reading or rounds the recursion.
+has the storage reading or rounds the recursion. That independent rows
+make the joint radius the largest radius of a member is Theorem 2 of
+Blondel and Nesterov 2009, the paper `row_play.md` credits.
 
 **DESK-RESERVE.** The whole reserve is already known under another
 name: it is the primitive period vector of a strongly connected
@@ -194,9 +198,9 @@ as stated.
 | range | `growth-times` | verified | differs in a named way | Sources give constants for a positive start. The repository names the first time `d + n` |
 | hypotheses | `growth-integer-exponent` | verified | already known | Bui's Theorem 3. The exponent one third needs entries of both signs |
 | model | `growth-automata` | verified | not found | Automata sources count paths, words or plays |
-| hypotheses | `growth-attribution` | not verified | already known | The equality is verified. Which of two unread papers states it is not |
-| range | `growth-journal` | not verified | already known | Three journal articles cited by the sources were not read |
-| constants | `growth-corrections` | not verified | not found | Journal texts and correction pages were not read |
+| hypotheses | `growth-attribution` | verified | already known | Theorem 2 and abstract of Blondel and Nesterov 2009. The minimum in the 2015 paper's equation (2) rests on the unread 2013 paper |
+| range | `growth-journal` | not verified | already known | The 1984 article defers the expansion to other work; the 1975 article proves index = longest chain. The 1982 article was not read |
+| constants | `growth-corrections` | not verified | not found | The 2008 journal text agrees with its preprint; no update notices. The 2022 and 2025 journal texts were not read |
 
 The full text of each clause, with the lines on both sides, is in
 `sources.json`.
@@ -269,6 +273,80 @@ The full text of each clause, with the lines on both sides, is in
    [arXiv:1403.5875v8](https://arxiv.org/abs/1403.5875v8). Page 1: the
    stationary distribution as the frequency of vertices in a rotor walk.
 
+### Read on December 19
+
+The first five were found on author and university pages; the last
+four were supplied by the owner, three as files and one as page images.
+All nine were read on December 19, 2026. Pages are the printed pages; the record keeps the
+file's `page:line`.
+
+1. V. D. Blondel and Yu. Nesterov, *Polynomial-time computation of the
+   joint spectral radius for some sets of nonnegative matrices*,
+   SIAM J. Matrix Anal. Appl. 31 (2009) 865-876, published text, from
+   [the first author's page](https://perso.uclouvain.be/vincent.blondel/publications/09BN.pdf).
+   Abstract, page 865, and introduction, page 866: with independent row
+   uncertainties the joint spectral radius is the largest spectral
+   radius of the matrices in the set. Theorem 2, page 872, proves it in
+   column form, with the maximum over the convex hull and, when problem
+   (2.4) has a solution, over the set itself; page 868 carries it over
+   to rows. The paper has no lower spectral radius.
+2. R. Jungers, V. Protasov and V. Blondel, the 2008 paper above,
+   Linear Algebra Appl. 428 (2008) 2296-2311, published text, from
+   [the third author's page](https://perso.uclouvain.be/vincent.blondel/publications/08JPB.pdf).
+   Theorem 3, pages 2305-2306, and the bound `k <= n - 1` state the
+   same constants and exponent as the preprint.
+3. J. Kari, *Synchronizing finite automata on Eulerian digraphs*,
+   Theoret. Comput. Sci. 295 (2003) 223-232, published text, from
+   [an ENS Lyon course page](https://perso.ens-lyon.fr/eric.thierry/Graphes2010/roadcoloring-kari.pdf).
+   Page 226: the integer weights of a graph of constant outdegree, and
+   Fig. 1, a graph of outdegree two with weights 2, 1, 2, 2. It has
+   loops and a repeated edge, so it lies outside the class of
+   `stationary.md`; no bound or cutoff is claimed.
+4. F. Chung, *Laplacians and the Cheeger inequality for directed
+   graphs*, Ann. Comb. 9 (2005) 1-19, published text, from
+   [a UC Davis page](https://math.ucdavis.edu/~saito/data/digraphs/fanchung-lapdigraphs.pdf).
+   Page 3: the bound `k^D` by outdegree and diameter, ratio one for
+   regular graphs, and Example 2.4, an exponential ratio with outdegree
+   not constant. Lemma 6.3, page 11: a further exponential example.
+5. J. Friedman, *On the road coloring problem*, the
+   [author's preprint](https://www.cs.ubc.ca/~jf/pubs/web_stuff/roadmap.pdf),
+   last modified January 26, 1989; not the journal text. Pages 1-2: the
+   integer weight vector for outdegree two, used only through its sum,
+   which is the number of places when every indegree is two.
+6. K. Eriksson, *No polynomial bound for the chip firing game on
+   directed graphs*, Proc. Amer. Math. Soc. 112 (1991) 1203-1205,
+   published text. Pages 1203-1205: a circuit with a center node, whose
+   outdegrees are not constant, and a game whose number of moves grows
+   exponentially. No integer eigenvector, ratio or cutoff appears.
+7. W. H. M. Zijm, *Generalized eigenvectors and sets of nonnegative
+   matrices*, Linear Algebra Appl. 59 (1984) 91-113, published text.
+   Page 91: the simultaneous block-triangular decomposition of a set
+   closed under interchange of rows. Page 107: for `x(n) = max Px(n−1)`
+   only a polynomial bound is stated, and the precise expansion is
+   deferred to its reference [17] and the thesis. Page 99 reports
+   Rothblum's index theorem.
+8. U. G. Rothblum, *Algebraic eigenspaces of nonnegative matrices*,
+   Linear Algebra Appl. 12 (1975) 281-292, published text. Theorem
+   3.1(2), pages 284-285: the index equals the length of the longest
+   chain of classes.
+9. J. Friedman, *On the road coloring problem*, Proc. Amer. Math. Soc.
+   110 (1990) 1133-1135, published text, read from the three JSTOR page
+   images. Pages 1133-1135 have the same weight vector and sum `W` as
+   the preprint, Theorem 2.1 and Corollaries 3.2 and 3.3, and nothing on
+   single weights, the ratio, a cutoff or a family.
+
+Versions as recorded:
+
+- SIAM J. Matrix Anal. Appl. 31 (2009) 865-876, published text
+- Linear Algebra Appl. 428 (2008) 2296-2311, published text
+- Theoret. Comput. Sci. 295 (2003) 223-232, published text
+- Ann. Comb. 9 (2005) 1-19, published text
+- author's preprint, last modified January 26, 1989
+- Proc. Amer. Math. Soc. 112 (1991) 1203-1205, published text
+- Linear Algebra Appl. 59 (1984) 91-113, published text
+- Linear Algebra Appl. 12 (1975) 281-292, published text
+- Proc. Amer. Math. Soc. 110 (1990) 1133-1135, published text, from page images
+
 ### Clause by clause
 
 | Aspect | Clause | Status | Verdict | Closest statement |
@@ -285,7 +363,7 @@ The full text of each clause, with the lines on both sides, is in
 | constants | `reserve-families` | verified | not found | Published exponential examples have unequal outdegrees, repeated edges or growing denominators, and unbounded ratio |
 | range | `reserve-sizes` | verified | differs in a named way | Sources are asymptotic over all graphs. The repository is exact for two families |
 | quantity | `reserve-denominator` | verified | not found | 2021 paper bounds denominators only |
-| model | `reserve-automata` | not verified | not found | Four papers named by the sources were not read |
+| model | `reserve-automata` | verified | not found | Friedman 1990, Eriksson 1991, Kari 2003 and Chung 2005 read: none states the cutoff or the families |
 
 `verify.py` recomputes the primitive vector from its defining equations
 for both families and for the published path. For the first family the
@@ -309,13 +387,11 @@ pages cited and are over real vectors.
 
 Works named and not read, with what each leaves open:
 
-- Blondel and Nesterov 2009 and Nesterov and Protasov 2013:
-  `growth-attribution`.
-- Zijm 1984, Rothblum and Whittle 1982, Rothblum 1975: `growth-journal`.
-- The journal texts of the 2022, 2008 and 2025 papers and the
-  publishers' correction pages: `growth-corrections`.
-- Friedman 1990, Eriksson 1991, Kari 2003, Chung 2005:
-  `reserve-automata`.
+- Nesterov and Protasov 2013: the minimum half of the 2015 paper's
+  equation (2), which no clause relies on.
+- Rothblum and Whittle 1982: `growth-journal`.
+- The journal texts of the 2022 and 2025 papers and the publishers'
+  correction pages: `growth-corrections`.
 
 Hosts that did not serve a file. No host was asked again after a 403.
 
@@ -330,6 +406,10 @@ Hosts that did not serve a file. No host was asked again after a 403.
 | dml.cz | 503 on the search page; the journal's own file was read | 1 |
 | api.crossref.org | one record served, then 429 | 2 |
 | ideas.repec.org | listing served, no working link to the paper | 1 |
+| www.sciencedirect.com | 403 for the open page of the 1984 paper, December 19 | 1 |
+| research.dial.uclouvain.be | 401, restricted file of the 2013 paper, December 19 | 1 |
+| fanchung.ucsd.edu | 403, December 19; the published PDF was read elsewhere | 1 |
+| research.tue.nl | 403 for a 1980 memorandum, a different work, December 19 | 1 |
 
 ## Proposed wording
 
@@ -348,9 +428,9 @@ text and the text that replaced it.
    >   pages 56 and 57. [Asarin and colleagues](https://arxiv.org/abs/1506.04885v3)
    >   state it as equation (2) on page 3 with a reference to Theorem 2
    >   of Nesterov and Protasov, 2013. The bibliography entry for
-   >   [Blondel and Nesterov, 2009](https://doi.org/10.1137/080723764),
-   >   lines 2393–2406, reports the same. Neither of those two papers
-   >   was read. Apply the statement to the enlarged set on reachable
+   >   [Blondel and Nesterov, 2009](https://doi.org/10.1137/080723764)
+   >   prove it as Theorem 2, page 872, and state it in their abstract.
+   >   Apply the statement to the enlarged set on reachable
    >   places. A button by itself need never realize this maximum.
 
 2. The second bullet. Present: "Here the work is to prove that
@@ -423,9 +503,10 @@ text and the text that replaced it.
    > finds the unrounded law in Zijm's 1982 thesis (Theorem 3.6) and,
    > for every finite nonnegative set, in Bui's Theorem 3. Above base
    > one the rounded order follows from them. The rounded order at base
-   > one was not found. Still to read: Blondel and Nesterov 2009,
-   > Nesterov and Protasov 2013, Zijm 1984, Rothblum and Whittle 1982,
-   > Rothblum 1975, the journal texts and the correction pages.
+   > one was not found. Blondel and Nesterov 2009 state the equality
+   > for independent rows. Zijm 1984 and Rothblum 1975 were read.
+   > Still to read: Rothblum and Whittle 1982, and the 2022 and 2025
+   > journal texts and correction pages.
 
 8. The row DESK-RESERVE. Present: "Check the original literature on
    extremal primitive vectors for constant outdegree and the fractional
@@ -436,8 +517,8 @@ text and the text that replaced it.
    > (Björner and Lovász 1992, Proposition 4.1), its tree form with
    > Lemma 2.8 of Farrell and Levine, and the real optimum with the
    > principal ratio. The cutoff at two and the two families were not
-   > found. Still to read: Friedman 1990, Eriksson 1991, Kari 2003 and
-   > Chung 2005.
+   > found. Friedman 1990, Eriksson 1991, Kari 2003 and Chung 2005
+   > were read and state neither.
 
 [reserve.md](../reserve.md) ("It makes no claim about physical heat or
 publication priority.") and [review.tex](../review.tex) ("Priority
@@ -449,13 +530,12 @@ no change.
 - That any part of either result is without precedent. The verdict
   "not found" is bounded by the sources and searches in the record.
 - Which paper first stated that independent rows make the joint radius
-  the largest radius of a member. `growth-attribution` is open.
-- That the 1984, 1982 and 1975 journal articles agree with the thesis
-  and the 1980 paper in form and date. `growth-journal` is open.
-- That no correction changes a constant or an exponent in the papers
-  read. Preprint versions were read. `growth-corrections` is open.
-- That the papers of 1990, 1991, 2003 and 2005 contain no extremal
-  statement for constant outdegree. `reserve-automata` is open.
+  the largest radius of a member. The 2009 paper states it; earlier
+  statements, such as Zijm's thesis, were not ranked by date.
+- That the 1982 article on branching decision chains agrees with the
+  thesis and the 1980 paper in form and date. `growth-journal` is open.
+- That no correction changes a constant or an exponent in the 2022 and
+  2025 papers. Their preprints were read. `growth-corrections` is open.
 - The rounding reduction as a formal proof. It is an argument of this
   note and is checked here on eight tables only. The Lean proofs do not
   use it and do not depend on any source.
@@ -475,5 +555,5 @@ python3 research/frame/growth/prior/verify.py --online   # refetch every file an
 python3 -m pytest tests/test_growth_prior.py -q
 ```
 
-The first two exit with status 2 and list the four open clauses. They
+The first two exit with status 2 and list the two open clauses. They
 exit with status 0 only when no clause is marked not verified.

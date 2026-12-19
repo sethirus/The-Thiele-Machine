@@ -158,7 +158,86 @@ PAPERS = {
     "pham": (ARXIV + "1403.5875v8", "1403.5875v8", {
         "1:3": "arXiv:1403.5875v8 [math.CO] 30 Jun 2015",
         "1:18": "on a strongly connected digraph the stationary distribution of the simple"}),
+    # Read on December 19, 2026 (LATER below).
+    "bn09": ("https://perso.uclouvain.be/vincent.blondel/publications/09BN.pdf",
+             "SIAM J. Matrix Anal. Appl. 31 (2009) 865-876, published text", {
+        "1:18": "also given by the largest spectral radius of the matrices in the set",
+        "1:72": "Copyright © by SIAM",
+        "2:103": "the JRR coincides with the JSR and with the",
+        "2:104": "largest spectral radius of the matrices in the set",
+        "4:256": "the above discussion also applies to the JRR",
+        "8:492": "Theorem 2. For a set M satisfying condition (3.1), we have",
+        "8:494": "(3.2) max ρ(A) = ρ(M) = σ(M).",
+        "8:501": "(3.3) max ρ(A) = ρ(M) = σ(M) = ρ(A∗ )."}),
+    "jpb08": ("https://perso.uclouvain.be/vincent.blondel/publications/08JPB.pdf",
+              "Linear Algebra Appl. 428 (2008) 2296-2311, published text", {
+        "1:14": "Received 11 April 2006; accepted 1 August 2007",
+        "3:134": "such that C1 t k ⩽ Ft",
+        "3:135": "rate of growth k is an integer such that 0 ⩽ k ⩽ n − 1",
+        "10:471": "Theorem 3. For any finite set",
+        "11:481": "⩽ C2 t k (4)",
+        "11:497": "In particular, k ⩽ n − 1."}),
+    "kari": ("https://perso.ens-lyon.fr/eric.thierry/Graphes2010/roadcoloring-kari.pdf",
+             "Theoret. Comput. Sci. 295 (2003) 223-232, published text", {
+        "1:30": "admissible (k-admissible, to be precise) if all",
+        "3:112": "originally presented in the Friedman paper [6]",
+        "4:162": "has a positive left eigenvector e",
+        "4:163": "chosen with relatively prime integer components",
+        "4:168": "Example 1. Consider the non-Eulerian digraph in Fig. 1",
+        "4:169": "the weight times k equals"}),
+    "chung": ("https://math.ucdavis.edu/~saito/data/digraphs/fanchung-lapdigraphs.pdf",
+              "Ann. Comb. 9 (2005) 1-19, published text", {
+        "1:1": "Annals of Combinatorics 9 (2005) 1-19",
+        "3:125": "all equal, we have φ = 1/n.",
+        "3:132": "Example 2.4. We consider a directed graph on n vertices",
+        "3:137": "the Perron vector φ of G satisfies",
+        "11:574": "can be exponentially small"}),
+    "friedman_pre": ("https://www.cs.ubc.ca/~jf/pubs/web_stuff/roadmap.pdf",
+                     "author's preprint, last modified January 26, 1989", {
+        "1:4": "Last modified: Jan 26, 1989",
+        "1:17": "has a positive left eigenvector",
+        "1:19": "components are integers with no common factor",
+        "1:21": "call w(v) the weight of v",
+        "2:53": "G has indegree 2 everywhere then W = |V |"}),
+    # Supplied by the owner on December 19, 2026 as files from these addresses.
+    "eriksson": ("https://www.ams.org/proc/1991-112-04/S0002-9939-1991-1065944-3/S0002-9939-1991-1065944-3.pdf",
+                 "Proc. Amer. Math. Soc. 112 (1991) 1203-1205, published text", {
+        "1:3": "Volume 112, Number 4, August 1991",
+        "1:17": "This paper demonstrates a game with",
+        "1:38": "Take a bidirected circuit of",
+        "1:45": "Received by the editors July 29, 1989.",
+        "3:111": "clearly showing that the growth is exponential."}),
+    "zijm84": ("https://www.sciencedirect.com/science/article/pii/0024379584901617/pdf",
+               "Linear Algebra Appl. 59 (1984) 91-113, published text", {
+        "1:1": "Generalized Eigenvectors and Sets of Nonnegative Matrices",
+        "1:24": "interchanges of corresponding rows",
+        "1:25": "A simultaneous block-triangular decomposition",
+        "9:412": "the index q(P) is equal to its degree v(P)",
+        "17:839": "is at least polynomially bounded in",
+        "17:841": "possible to give a precise polynomial expansion of x(n)",
+        "17:843": "(compare also [18])",
+        "23:1131": "Zijm, Asymptotic expansions of dynamic programming recursions with"}),
+    "rothblum75": ("https://www.sciencedirect.com/science/article/pii/0024379575900506/pdf",
+                   "Linear Algebra Appl. 12 (1975) 281-292, published text", {
+        "2:49": "Algebraic Eigenspaces of Nonnegative Matrices",
+        "2:96": "12, 281-292 (1975)",
+        "3:140": "A chain of classes is a collection of",
+        "4:149": "The length of a chain is the number",
+        "4:190": "THEOREM 3.1. Let P be a square nonnegative matrix having spectral",
+        "5:205": "(2) The index of P equals the length of its longest chain."}),
+    "friedman90": ("https://doi.org/10.2307/2047767",
+                   "Proc. Amer. Math. Soc. 110 (1990) 1133-1135, published text, from page images", {
+        "1:13": "Volume 110, Number 4, December 1990",
+        "1:58": "Received by the editors December 15, 1986",
+        "2:82": "has a positive left eigenvector",
+        "2:84": "ponents are integers with no common factor",
+        "2:86": "has indegree 2 everywhere, then W = |V|",
+        "2:100": "Theorem 2.1. There exist i and subsets",
+        "3:170": "Corollary 3.3. If W is a prime power"}),
 }
+# Papers of PAPERS read after the record's date, with the day each was read.
+LATER = dict.fromkeys(("bn09", "jpb08", "kari", "chung", "friedman_pre", "eriksson", "zijm84",
+                       "rothblum75", "friedman90"), "2026-12-19")
 # Fetched and searched for five words. None is relied on for a verdict.
 SCREENED = {
     "sladky2": "https://www.kybernetika.cz/content/1981/4/310/paper.pdf",
@@ -176,11 +255,10 @@ WORDS = ("round", "ceil", "period vector", "primitive", "exponential")
 ROUNDING = ("bui", "zijm", "sladky1", "bondarenko", "games", "jpb", "varney", "language")
 REFUSED = ("epubs.siam.org", "pubsonline.informs.org", "www.ams.org", "doi.org",
            "linkinghub.elsevier.com", "web.cs.elte.hu", "dml.cz", "api.crossref.org",
-           "ideas.repec.org")
+           "ideas.repec.org", "www.sciencedirect.com", "research.dial.uclouvain.be",
+           "fanchung.ucsd.edu", "research.tue.nl")
 # Named by a source that was read, or by a note in this repository, and not read here.
-UNREAD = ("blondel_nesterov_2009", "nesterov_protasov_2013", "zijm_1984", "rothblum_whittle_1982",
-          "rothblum_1975", "published_versions", "friedman_1990", "kari_2003", "eriksson_1991",
-          "chung_2005")
+UNREAD = ("nesterov_protasov_2013", "rothblum_whittle_1982", "published_versions")
 SEARCHES = 34
 
 OBLIGATIONS = ("DESK-GROWTH", "DESK-RESERVE")
@@ -323,7 +401,7 @@ def validate(data, online=False):
     for name, (link, version, required) in PAPERS.items():
         item = data["papers"][name]
         digest(item["sha256"])
-        if (item["link"] != link or item["version"] != version or item["read"] != READ
+        if (item["link"] != link or item["version"] != version or item["read"] != LATER.get(name, READ)
                 or not item["title"] or set(item["statements"]) != set(required)
                 or any(fragment not in item["statements"][key] for key, fragment in required.items())):
             raise ValueError(f"Source evidence differs for {name}")
