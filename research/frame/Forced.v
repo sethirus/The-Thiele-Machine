@@ -520,6 +520,52 @@ Theorem the_table_prices_the_wipe :
   forced_cost wiping pairs pair_dec keep = 1.
 Proof. split; reflexivity. Qed.
 
+(** The three positions of Chapter nineteen: blank, once and twice, with
+    the box up at once and twice.  Flip takes blank to once, smooth takes
+    once to twice, and each fixes the rest.  Smooth sends once and twice to
+    twice and never raises the box, so the toll leaves it free; the table
+    charges it 1, as it charges flip. *)
+
+Inductive position := Blank | Once | Twice.
+Inductive button := Flip | Smooth.
+
+Definition three_step (s : position) (p : button) : position :=
+  match p, s with
+  | Flip, Blank => Once
+  | Smooth, Once => Twice
+  | _, _ => s
+  end.
+
+Definition box (s : position) : bool := match s with Blank => false | _ => true end.
+
+Definition three_states : AxSys bool two_pre :=
+  mk_axsys bool two_pre position button three_step
+    (fun p => match p with Flip => 1 | Smooth => 0 end) box.
+
+Definition threes : list position := [Blank; Once; Twice].
+
+Definition three_dec : forall a b : position, {a = b} + {a <> b}.
+Proof. decide equality. Defined.
+
+Theorem smoothing_merges_and_raises_nothing :
+  ax_thiele three_states (fun s => s = Blank) /\
+  ~ ax_step_injective three_states Smooth /\
+  (forall s, ~ ax_exits (X:=three_states) s Smooth) /\
+  ax_cost bool two_pre three_states Smooth = 0 /\
+  forced_cost three_states threes three_dec Smooth = 1 /\
+  forced_cost three_states threes three_dec Flip = 1.
+Proof.
+  split; [|split; [|split; [|split; [reflexivity | split; reflexivity]]]].
+  - split; [|split].
+    + intros s [] up; simpl; [lia|].
+      exfalso. apply up. destruct s; apply bp_le_refl.
+    + intros [] []; reflexivity.
+    + exists Blank, [Flip]. split; [reflexivity|].
+      unfold bp_le. simpl. discriminate.
+  - intros inj. specialize (inj Once Twice eq_refl). discriminate.
+  - intros s up. apply up. destruct s; apply bp_le_refl.
+Qed.
+
 (** One move that keeps the answer and wipes the scratch bit sends four
     states to one.  The toll asks for 1.  The table asks for four
     tickets, which is two bits. *)
@@ -645,6 +691,7 @@ Print Assumptions the_point_needs_no_price_on_its_card.
 Print Assumptions with_the_card_as_written_the_point_is_not_one.
 Print Assumptions the_toll_lets_a_wipe_go_free.
 Print Assumptions the_table_prices_the_wipe.
+Print Assumptions smoothing_merges_and_raises_nothing.
 Print Assumptions the_clock_takes_a_new_place_every_tick.
 Print Assumptions the_tickets_a_press_needs.
 Print Assumptions free_exactly_when_one_ticket_covers.

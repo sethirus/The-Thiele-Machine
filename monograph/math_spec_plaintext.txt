@@ -758,10 +758,11 @@ at_one, a_closing_needs_two_tickets, the_point_needs_no_price_on_its_card, with_
 the_card_as_written_the_point_is_not_one, the_toll_lets_a_wipe_go_free and the_
 table_prices_the_wipe (research/frame/Forced.v).
 
-Remark 3.9. The three positions blank, once and twice of Section 22 give another instance of
-part (e): smooth sends once and twice to twice and raises nothing, the toll leaves its price from
-once free, and cT (smooth) = 1. The toll prices a rise and cT prices a merge. On finite S every
-rise is a merge, not conversely.
+Remark 3.9. The three positions blank, once and twice of Section 22 give another instance of part
+(e): smooth sends once and twice to twice and raises nothing, the toll leaves its price from once
+free, and cT (smooth) = 1. The toll prices a rise and cT prices a merge. On finite S every rise
+is a merge, not conversely. Coq: smoothing_merges_and_raises_nothing (research/frame/
+Forced.v).
 
 Proposition 3.10 (A machine holds a point). [shown] For a in the reading’s range let Qa (s)
 be the answer to a ≤ r(s). If r never falls, each Qa that holds keeps holding, and every raising
@@ -769,7 +770,6 @@ step turns some Qa from false to true. On finite S with r never falling, the dat
 Thiele machine iff some run from S0 turns some Qa from false to true. If a predicate H on a
 finite S holds forever once it holds and some run from an allowed start with ¬H reaches H, the
 machine read by H is a Thiele machine at cT , and some instruction merges.
-
 
 
                                                 15
@@ -832,7 +832,11 @@ record, from the game’s own moves.
      the record by a priced Commit, is a member whenever some play covers that place. A floor
      on the marks of plays covering a place is a floor on the total price of runs covering it. For
      complete trees of height 1 ≤ h ≤ 133 the game is a member, and for h ≥ 5 a run reaching
-     the root costs at least h − 5 and a run keeping the answer at least h − 4.
+     the root costs at least h − 5 and a run keeping the answer at least h − 4. For 1 ≤ h ≤ 133
+     the least total price of a run reaching the root is the game’s exact mark count, and one
+     more keeps the answer. A run reaching the root needs h + 2 places at any price, and for
+     1 ≤ h ≤ 132 a run of total price 0 reaches it exactly when there are h + 2 places for h ≤ 4
+     and h + 3 for h ≥ 5.
 
  (c) The registers with a priced Keep are a member whenever some run holds the answer. The
      mixing wall bounds every sum of registers by the total price and is attained, and the same
@@ -845,8 +849,10 @@ Proof. Coq: strip_member, strip_ceiling, strip_attained, reach_ceiling, reach_
 attained, commit_merges_by_the_root, every_kept_reading_is_paid (research/frame/
 RootStrip.v); graph_member, floor_transfers, gevery_kept_reading_is_paid (research/
 frame/RootGraph.v); tree_member, tree_reach_floor, tree_settle_floor (research/
-frame/RootTree.v); mix_member, mix_ceiling, mix_attained, keep_ceiling, keep_
-attained, the_89_move_run (research/frame/RootMix.v).
+frame/RootTree.v); tree_run_prices (research/frame/RootTreeAll.v); room_floor,
+room_attained, free_room (research/frame/RootTreeRoom.v); mix_member, mix_ceiling,
+mix_attained, keep_ceiling, keep_attained, the_89_move_run (research/frame/
+RootMix.v).
 
 Proposition 3.15 (The card is the table). [shown] On the strip, and on the penny game of any
 graph in which no place is its own predecessor, a move sends two different good states to one iff
@@ -875,15 +881,11 @@ and passes the size.
   Registers               sums of whole answers only      a two-bit program walks a chain of
                                                           every length with no erasure
 
-Feeding the strip’s own table to the room law of Theorem 24.11 gives the same output for two,
+                                               17
+Feeding the strip’s own table to the room law of Theorem 24.11 gives the same output for two,
 three and four slots, so that law does not return the wall either. The two programs are built as
 machines and proved members in research/uncomputation/algebraic/Kept.lean.
-
-
-
-
-                                               17
-Example 3.17 (The same input-output function with and without a check). Let f sort every
+Example 3.17 (The same input-output function with and without a check). Let f sort every
 finite list of integers into nondecreasing order. One procedure returns f (x). A second computes
 y = f (x), compares every neighboring pair of y and returns y unchanged. Both terminate and
 return the very same list for every x. On x = (7, 2, 4) only the second performs this extra
@@ -894,7 +896,6 @@ example separates input-output equality from the history of a check; it requires
 noncomputable function.
 
 Argued in Chapter 0 of the book.
-
 Definition 3.18 (Established record). [chosen] Let a machine carry a two-point reading r (the
 box), a set of claims C, for each claim κ ∈ C a set of check moves and a relation saying which
 moves touch what κ is about, and a predicate saying whether a check of κ passes at a state. A
@@ -915,12 +916,10 @@ stop at 5, so that both 4 and 5 go to 5. Watch where the two arrows meet and whi
 stay answered afterward.
 Throughout this section f : S → S is a machine with one next state and x0 ∈ S is a start. The
 run from x0 is xn = f n (x0 ) for n ∈ N.
-
 Definition 4.1 (Fresh steps, meeting on a run). [chosen] The step from xn is fresh when
      / {x0 , . . . , xn }. Two arrows meet on the run within n when there are i, j ≤ n with xi =
 xn+1 ∈                                                                                         ̸ xj
 and f (xi ) = f (xj ). Two arrows meet on the run when they meet on it within some n.
-
 Definition 4.2 (Turing’s machine). [cited] Turing’s model, in the form used here: a finite
 alphabet Σ with a blank ⊔ ∈ Σ, a finite set Q of letters, and a table, a partial function
 τ : Q × Σ ⇀ Q × Σ × {−1, 0, +1}. A configuration is a triple (q, h, w) with q ∈ Q, h ∈ Z the
@@ -928,18 +927,16 @@ head, and w : Z → Σ the tape, blank at all but finitely many cells. If τ (q,
 next configuration is (q ′ , h + d, w′ ), where w′ (h) = σ and w′ (p) = w(p) for p =
                                                                                    ̸ h. If τ (q, w(h)) is
 undefined, the configuration has no next configuration and is stopped.
-
 Remark 4.3. A configuration is the whole state: the table does not change, and the next
 configuration is a function of the configuration alone. So a Turing machine is a machine with at
 most one next state, with the configurations as states.
 The same argument works whenever a description fixes one next description. Take the descriptions
 for states and the specified update for the step. A register program needs the next instruction’s
-address as well as the register values. For a lambda expression with several possible substitutions,
-fix which to perform first. A term with no step left may stay put. This gives the shape of one
-
 
                                                    18
-step. The claims that other models of computation compute the same functions as Turing’s are
+address as well as the register values. For a lambda expression with several possible substitutions,
+fix which to perform first. A term with no step left may stay put. This gives the shape of one
+step. The claims that other models of computation compute the same functions as Turing’s are
 [cited]. The Church-Turing thesis, and the claim that every machine that can be built is covered,
 are claims about the world. The only result here that rests on one is Proposition 26.12(c), which
 takes the physical form as a stated hypothesis, Remark 26.10.
@@ -988,10 +985,9 @@ p∈/ S gives g(h) = g(p).
 Proof. The partial step has one arrow, so no two arrows meet. The statement about g is
 Proposition 4.5 for g from w. The two particular cases are direct.
 
-Argued in Chapter 1 of the book.
-
                                                   19
-Proposition 4.7 (A machine that stops, with a price on stopping, is a Thiele machine). [shown]
+Argued in Chapter 1 of the book.
+Proposition 4.7 (A machine that stops, with a price on stopping, is a Thiele machine). [shown]
 Let f : S ⇀ S be a partial step and H = S \ dom(f ) its stopped states. Let f¯(s) = f (s) for
 s∈/ H and f¯(s) = s for s ∈ H (a stopped state stays where it is). Read it through whether it has
 stopped: r(s) = yes if and only if s ∈ H. Let S0 ⊆ S, and suppose some s0 ∈ S0 \ H reaches H,
@@ -1002,8 +998,7 @@ that is, f¯n (s0 ) ∈ H for some n. Then:
 
                                        / H to f (s) ∈ H, is a step where two arrows meet: s ̸= f (s)
   (b) every step that stops it, from s ∈
-           ¯       ¯
-      and f (s) = f (f (s)).
+      and f¯(s) = f¯(f (s)).
 
 This applies to a Turing machine, with its configurations as states, and to any machine with at
 most one next state. The only datum added to the machine is the price.
@@ -1011,12 +1006,10 @@ most one next state. The only datum added to the machine is the price.
 Proof. (a) If r(s) = yes then s ∈ H and f¯(s) = s ∈ H, so clause (i) holds. The run of length n
 from s0 ends in H while s0 ∈  / H, so clause (ii) holds. Clause (iii) holds since c(t) = 1. Some step
 of that run goes from no to yes, and it is a t-step, so the toll forces c(t) ≥ 1. (b) s ∈    / H and
-                                ¯                  ¯
-f (s) ∈ H give s ̸= f (s), and f (f (s)) = f (s) = f (s).
+f (s) ∈ H give s ̸= f (s), and f¯(f (s)) = f (s) = f¯(s).
 
 Argued in Chapter 0 of the book.
 Argued in Chapter 1 of the book.
-
 Proposition 4.8 (Turing’s model makes no mark hold). [shown] In Turing’s model (Defini-
 tion 4.2), let τ be a table, (q, h, w) a configuration, and σ ∈ Σ any symbol. The table τ ′ that
 agrees with τ everywhere except at the entry (q, w(h)), where τ ′ (q, w(h)) = (q, σ, 0), is a table of
@@ -1039,11 +1032,9 @@ For a two-point reading r write Y = r−1 (yes), the done states. For a move i w
 move i is one-to-one when δi is; otherwise two arrows meet at i. A move i keeps done states
 done when δi (Y ) ⊆ Y . Clause (i) of Definition 3.2, on a two-point reading, says that every move
 keeps done states done.
-
 Proposition 5.1 (The chairs). [shown] Let (S, I, δ) be a machine with a two-point reading r,
 and Y finite. Let i be a move that keeps done states done, and s ∈    / Y with δ(s, i) ∈ Y . Then two
 arrows meet at i: there are t ̸= t′ in Y ∪ {s} with δ(t, i) = δ(t′ , i).
-
 
                                                  20
 Proof. δi maps the |Y | + 1 states of Y ∪ {s} into Y , which has |Y | states. By the pigeonhole

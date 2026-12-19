@@ -25,6 +25,7 @@ RESULTS = (
     "with_the_card_as_written_the_point_is_not_one",
     "the_toll_lets_a_wipe_go_free",
     "the_table_prices_the_wipe",
+    "smoothing_merges_and_raises_nothing",
     "the_clock_takes_a_new_place_every_tick",
     "the_tickets_a_press_needs",
     "free_exactly_when_one_ticket_covers",

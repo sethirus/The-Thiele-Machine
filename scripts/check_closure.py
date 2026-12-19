@@ -136,7 +136,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "9a4e91c5ba9301c30851745e02b85c5450a8940601ca7a413784f6d8f8cc6265"
+INVENTORY_DIGEST = "c96130400765ea39c3f8cf4c41710cd5772beaa51e0dfdbfec01c8addbb2ca87"
 
 
 # The owner can withdraw a named task. The row keeps its wording and stays
@@ -1572,9 +1572,9 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "d7f4caa48baeb9be1684efc9165e9320547681f57a45f7bb5d6be58025b5ffb5",
-    SPEC: "6cfd36c4275b20a2eff9385297388ac5bf1106b830eaf79e35a9da9f3c98395d",
-    MAP: "490631e13d42c8741edf33bb5526068ea198b37c501e92dccf174dc2603eb11f",
+    BOOK: "232aa921754c36512c5cc75bc435f8942866ed0285290491de25a01362aed2f4",
+    SPEC: "0eda52a95c85c7d5b45ed758e2fe2a4f32bf3a2b5fb638ed965ec078d4cd4231",
+    MAP: "5f63890f8c7c56d8fe7ef15f66be6e4c54b7db0d16a815d02333a3fb0cb4bd58",
 }
 
 OUTCOME_LABEL = "X:thiele_machine_math_spec:spec:outcome-label"
@@ -6579,6 +6579,61 @@ REVIEWS = {
 }
 
 
+
+# The root program: each check prints one line on success, and the tests
+# compare an independent model and reject weakened sources.
+BASE_CHECKS = {
+    "closed": (("-m", "research.frame.check_closed"),
+               "Closed: 7 results closed under the global context; coqchk passed."),
+    "forced": (("-m", "research.frame.check_forced"),
+               "Forced: 23 results closed under the global context; coqchk passed."),
+    "noisy": (("-m", "research.frame.check_closed_noisy"),
+              "ClosedNoisy: 5 results replay with the standard library's axioms only; coqchk passed."),
+    "root": (("-m", "research.frame.check_root"),
+             "Root: 11 results closed under the global context; coqchk passed."),
+    "premises": (("-m", "research.frame.check_root_premises"),
+                 "RootPremises: 3 results closed under the global context; coqchk passed."),
+    "machine": (("-m", "research.frame.check_machine"),
+                "The machine's definition matches the kernel clause by clause and the root theorem holds in Lean."),
+    "strip": (("-m", "research.frame.check_root_strip"),
+              "RootStrip: 13 results closed under the global context; coqchk passed."),
+    "graph_all": (("-m", "research.frame.check_root_graph", "--all"),
+                  "RootTreeAll: tree run prices closed under the global context through height 133; coqchk passed."),
+    "tree_room": (("-m", "research.frame.check_root_tree_room"),
+                  "RootTreeRoom: 3 results closed under the global context; coqchk passed."),
+    "mix": (("-m", "research.frame.check_root_mix"),
+            "RootMix: 17 results closed under the global context; coqchk passed."),
+    "strip_price": (("-m", "research.frame.check_strip_price"),
+                    "StripPrice: 11 results closed under the global context; coqchk passed."),
+    "graph_price": (("-m", "research.frame.check_graph_price"),
+                    "GraphPrice: 5 results closed under the global context; coqchk passed."),
+    "mix_price": (("-m", "research.frame.check_mix_price"),
+                  "MixPrice: 3 results closed under the global context; coqchk passed."),
+    "kept": (("-m", "research.uncomputation.algebraic.check_kept"),
+             "Kept: both programs are members; five results on the standard axioms only."),
+}
+
+
+def replay_base(key: str, checks: tuple[str, ...], tests: tuple[str, ...], root: Path,
+                batch=None) -> str:
+    if batch is None:
+        batch = {}
+    for name in checks:
+        command, expected = BASE_CHECKS[name]
+        if name not in batch:
+            done = subprocess.run([sys.executable, *command], cwd=root, check=True,
+                                  text=True, stdout=subprocess.PIPE)
+            batch[name] = set(done.stdout.splitlines())
+        if expected not in batch[name]:
+            raise ValueError(f"{key}: {name} did not report {expected!r}")
+        print(expected, flush=True)
+    cases = tuple(test for test in tests if ("base-tests", test) not in batch)
+    if cases:
+        room_cases(root, *cases)
+        batch.update({("base-tests", test): True for test in cases})
+    return key
+
+
 # These obligations require distinct evidence in addition to the common reserve.
 RESEARCH_DEPENDENCIES = {
     "MIX-RANGE": {"L-T30c",},
@@ -6883,7 +6938,8 @@ def check(root: Path, reviews: dict[str, Review], mode: str, partition=None) -> 
         print(f"Replaying {key}", flush=True)
         replay = review.replay
         try:
-            confirmed = replay(root, batch) if isinstance(replay, BatchReplay) else replay(root)
+            shared = isinstance(replay, BatchReplay) or getattr(replay, "func", None) is replay_base
+            confirmed = replay(root, batch) if shared else replay(root)
             if confirmed != key:
                 raise ValueError(f"{key}: verifier did not confirm this obligation")
         except Exception as error:

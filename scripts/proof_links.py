@@ -48,6 +48,7 @@ SUPPLEMENTS = {
     FRAME + "RootGraph.v": ("ROOT-TREE",),
     FRAME + "RootTree.v": ("ROOT-TREE",),
     FRAME + "RootTreeAll.v": ("ROOT-TREE",),
+    FRAME + "RootTreeRoom.v": ("ROOT-TREE",),
     FRAME + "RootMix.v": ("ROOT-MIX",),
     FRAME + "RootMixFive.v": ("ROOT-MIX",),
     FRAME + "MixPrice.v": ("ROOT-MIX",),
