@@ -2,7 +2,11 @@
 
 Without arguments this replays RootMix.v against the book's game file.
 With --five it also rebuilds the five-register time layers in the kernel
-and replays RootMixFive.v, which takes much longer."""
+and replays RootMixFive.v, which takes much longer.  The layers are checked
+by coqc with vm_compute, as in the five-register CI job.  coqchk has no
+such evaluator and would redo that computation in the kernel's reducer:
+here it ran seven hours and passed 19.9 GB without finishing, so --five
+checks what each result assumes but does not run coqchk."""
 from pathlib import Path
 import shutil
 import subprocess
@@ -25,7 +29,8 @@ RESULTS = (
 )
 FILES = {"RootMix.v": RESULTS, "RootMixFive.v": ("five_register_runs",)}
 KEY = "RootMix: %d results closed under the global context; coqchk passed."
-KEY_FIVE = "RootMixFive: the five-register shortest runs closed under the global context; coqchk passed."
+KEY_FIVE = ("RootMixFive: the five-register shortest runs closed under the global context; "
+            "checked by coqc with vm_compute.")
 
 
 def asked(source):
@@ -80,8 +85,6 @@ def check_five(tmp):
     subprocess.run(["coqc", "-q", FIVE.name], cwd=tmp, check=True,
                    stdout=subprocess.DEVNULL)
     replay(tmp, coqc, "RootMixFive.v")
-    subprocess.run(["coqchk", "-silent", "-R", "kernel", "Kernel", "RootMixFive"],
-                   cwd=tmp, check=True)
     print(KEY_FIVE, flush=True)
 
 
