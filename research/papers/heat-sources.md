@@ -37,9 +37,20 @@ Crossref holds no abstracts for any of the three.
 
 **Not read.** None of the three published PRL versions. The APS abstract page
 for 10.1103/rw6w-bskc returned HTTP 403 and was not retried; a HAL search for
-an open copy found nothing. The Gavrilov and Bechhoefer supplement (pp. 6–16
-of the preprint) was not read. Any difference between a preprint and its
-published version is unknown.
+an open copy found nothing. Any difference between a preprint and its
+published version is unknown; the book relies on the preprints read.
+
+**Gavrilov and Bechhoefer supplement, read December 19, 2026.** Pages 7–16
+of the same v2 file (page 6 is the main text's references). Nothing in it
+contradicts B2 or B11. It fixes the size ratio used in the main text: "The
+left well is twice as large as the right well (η = 2)" (p. 9, Fig. S2b
+caption). It gives the work of the thermodynamically reversible erasure as
+ln 2 for the macrostates plus ±½ ln η for the microstates (Eq. S13, p. 11),
+so one direction costs less than kT ln 2 and the other more, as B2 and B11
+say. For the direct protocol, which never resizes a well, it adds the
+irreversibility term ln((η + 1)/(2√η)) (Eqs. S14–S15, p. 11). Its protocol
+for the asymmetric bit is "lowering down the barrier, tilting the potential,
+raising the barrier, and untilting" (p. 11), the same order noted under B7.
 
 ## Where the repository states these claims
 

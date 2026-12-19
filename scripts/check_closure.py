@@ -4120,6 +4120,44 @@ def replay_reset_reports(root: Path) -> str:
     return "L-73g"
 
 
+HEAT_EVIDENCE = {
+    **WRITTEN,
+    "research/papers/check_heat.py": "c9abf34ba1be757194800fc125b62e11279b305a175154dda36bee8421892996",
+    "research/papers/heat-audit.md": "949d613dd9f27f8b407c34a11b5ef45c5f5fbbaa033c18e3d68a34373f8c46cf",
+    "research/papers/heat-sources.md": "cbefdcaef4607e09df097df2ba390c487f68b0f4cd828618cd47af37a0ee4577",
+    "scripts/bead_erasure_sim.py": "e2fa35101393c45bedece3f326a6201521f3fa0fd2a916b36269b500283e892b",
+    "tests/test_heat_audit.py": "752ccbb9e129da3ec54a1b57ab2378ffa58b7247dca92d953aeec2fcb8cdd2a8",
+    "tests/test_bead_erasure_sim.py": "c782654660f0c4d98ebe086a1cee5a052d1c62796a4db944329ad61b56fa1b87",
+    "monograph/checks/ch20_heat_floor_proof.v": "ca879b06844e7dd93b2dcb798cc043fd42a965b99fb6a47b00457e851902c965",
+    "monograph/checks/ch20_driver_and_exact_reset.v": "e6300966d785a5bbe1aa8ff0b6b62f662ccc9740d0ce208775f5cf9ada851a9c",
+    "monograph/checks/ch20_near_reset.v": "5c92890d0d399842726479b2132f01f4e1ac380d8cf8d3c60ff8d1186a5f5ba0",
+    "monograph/checks/ch20_uniform_piles.v": "ce258684df30c98fe7e600437be6aeb66d0eaa0bd7a643dca26b8987ddbf136a",
+    "research/frame/HeatTransfer.v": "c68955b696aded12d9ebe244451f337336a8199e72cf0355397c55dcfdbefe21",
+    "research/frame/HeatChecks.v": "cf2225e19cdad6ad3fe3db6c7fcc4e7938308719e8e4c69b35eaaaabb513f6f3",
+    "coq/kernel/nfi/PermanentCertificationEntropy.v": "c0151d9f52b82f949aeb53b246c54a1a0f5fd62feb9ce3f28dd6e57ff61b29dd",
+    "coq/kernel/nfi/PricingOnePremise.v": "8aafa6f445cdb367ede518bb426d5c00df94f1c2a18b55fdcd1a32f3e9a19249",
+    "coq/kernel/foundation/NecFEntropyTight.v": "7158bcf3d66fc975cd5da79490b80772879fa87d3a69fdbca46614596c949db6",
+    "monograph/checks/lean/ThieleBook/DomeMotion.lean": "1e7194bf60fd98b0cb4b3b45c979feaa469d7bf87531dc25dd6be99ba7d2e0e8",
+    "monograph/checks/lean/ThieleBook/DomeFlow.lean": "336cd7a2db63c6f676aae56f3758ee767304ea487a61f290b79c94d276f5919d",
+}
+
+
+def replay_heat(root: Path, batch=None) -> str:
+    """Rerun the printed bead simulation and every batch the heat rows rest on."""
+    if batch is None:
+        batch = {}
+    done = subprocess.run([sys.executable, "research/papers/check_heat.py"], cwd=root, check=True,
+                          text=True, stdout=subprocess.PIPE)
+    if "HEAT" not in done.stdout.splitlines():
+        raise ValueError("HEAT: check_heat.py did not finish")
+    room_cases(root, "tests/test_heat_audit.py", "tests/test_bead_erasure_sim.py")
+    for key in ("L-73b", "L-73c", "L-73d", "L-74", "L-75", "L-76"):
+        BatchReplay("research/frame/check_thermal.py", key)(root, batch)
+    BatchReplay("research/frame/check_dials.py", "L-84b")(root, batch)
+    replay_reset_reports(root)
+    return "HEAT"
+
+
 REVIEWS = {
     # Check this independent route before the long certificate searches.
     "PHASE-CODE": Review(
@@ -7153,6 +7191,14 @@ ROOT_REVIEWS = {
     ),
 }
 REVIEWS.update(ROOT_REVIEWS)
+# The heat audit reads rows registered above, so it comes after them.
+REVIEWS["HEAT"] = Review(
+    "a54e58978f61502010869c1eec1aaef3b50637cb23045d4dc8430105fcbbb386",
+    HEAT_EVIDENCE,
+    replay_heat,
+    requires=("L-73", "L-73b", "L-73c", "L-73d", "L-73e", "L-73f", "L-73g", "L-74", "L-75", "L-76",
+              "L-84", "L-84b"),
+)
 
 # These obligations require distinct evidence in addition to the common reserve.
 RESEARCH_DEPENDENCIES = {
