@@ -7200,6 +7200,33 @@ REVIEWS["HEAT"] = Review(
               "L-84", "L-84b"),
 )
 
+POINTLAND_REVIEW = "research/papers/reviews/pointland_sources"
+SPEC_POINT_REMARK = "X:thiele_machine_math_spec:remark-after-spec:pt-every"
+
+
+def replay_point_remark(root: Path) -> str:
+    # The passage record covers row P27 and the remark; --remark exits 0 only when every
+    # clause of the remark rests on a text that was read and the whole record holds.
+    subprocess.run([sys.executable, f"{POINTLAND_REVIEW}/verify.py", "--remark"], cwd=root, check=True)
+    room_cases(root, "tests/test_pointland_sources_review.py")
+    return SPEC_POINT_REMARK
+
+
+# The remark credits the propositions above to their sources, so it follows them.
+REVIEWS[SPEC_POINT_REMARK] = Review(
+    "81eceda02382d0e81eef4e95f22a5964837b7df8b1d5f7d850f3d4cc7d4054ee",
+    {
+        **WRITTEN,
+        f"{POINTLAND_REVIEW}/README.md": "d0f2ba54e93475951022496082dc24f058e029d2e9c0b5f007801894ed631a43",
+        f"{POINTLAND_REVIEW}/passages.json": "ee922302b8407b5dfc9326d97cb2c4bb4dbed4978baaa5e34b2473a71dd21289",
+        f"{POINTLAND_REVIEW}/verify.py": "a8207330f0f6bd0f359b138c3c28a4e254c8d4ca7637e331235ff2b7706ae17e",
+        "tests/test_pointland_sources_review.py": "c884e880d5c9ec5e8079ccba123a32b27506467c9a5552a1cafb3c5376bdf129",
+    },
+    replay_point_remark,
+    requires=("X:thiele_machine_math_spec:spec:pt-lost", "X:thiele_machine_math_spec:spec:pt-two-worlds",
+              "X:thiele_machine_math_spec:spec:pt-any-kept", "X:thiele_machine_math_spec:spec:pt-every"),
+)
+
 # These obligations require distinct evidence in addition to the common reserve.
 RESEARCH_DEPENDENCIES = {
     "MIX-RANGE": {"L-T30c",},

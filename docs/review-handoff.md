@@ -3,7 +3,7 @@
 The starting revision was f60d3aa. Of the 78 reviews then outstanding,
 41 now have registered checks. The register also tracks 24 additional
 results separately. It contains 808 obligations, 4 of them withdrawn.
-Of the rest, 778 have checks and 26 remain open. These are review counts.
+Of the rest, 779 have checks and 25 remain open. These are review counts.
 Several reviews can depend on the same result. The current list always
 comes from `make closure-status`. The hard gate remains
 `make closure` and requires every replay.
@@ -353,11 +353,17 @@ This review does not establish reliance on a particular entry.
   eighteen files were fetched and matched to row P27 and the remark,
   clause by clause. The clause on Anderson and Gouda said more than
   their paper, whose model has no arrival times, and the row and the
-  book now give their result as they state it. Four clauses stay
-  unverified because the source could not be obtained: the film The
-  Point!, Spencer-Brown's Laws of Form, Kleene (1952) section 64 and
-  Heylighen (1989). The validator names them and exits with status 2
-  until each has been read, so neither obligation is registered.
+  book now give their result as they state it. On December 19 the
+  author's site served Heylighen (1989); both quotations in the
+  Sources entry are his, and every clause of the remark is now carried
+  by a text that was read. The remark's obligation is registered and
+  replays `verify.py --remark`. Three clauses of row P27 stay
+  unverified: the film The Point!, Spencer-Brown's Laws of Form and
+  Kleene (1952) section 64. The film's line is carried so far only by
+  two secondary texts, the encyclopedia article and a transcript site.
+  Both books are lending copies on Open Library, which needs a
+  borrower's account. The validator names the three and exits with
+  status 2 until each has been read, so L-P27 is not registered.
 
 
 * **COVERAGE.** At `30eab12` the history check ran past the 15-second

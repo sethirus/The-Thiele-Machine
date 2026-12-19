@@ -8,15 +8,16 @@ every sentence of the row and every clause of the remark to a passage.
 [The passage record](passages.json) holds each location with a short
 identifying fragment and the SHA-256 of each file.
 
-The result in one paragraph. Eighteen files were read. Fourteen of the
-nineteen sentences of the row are carried by a text that was read, nine of
-them with a qualification that the table names. One sentence says more than
-its source: Anderson and Gouda's model has no arrival times, so it cannot be
-credited with a deadline for every pair of arrivals. Four sentences rest on
-texts that were not read: the film, Spencer-Brown's book, Kleene's book and
-Heylighen's paper. In the remark five clauses are carried with a
-qualification and the clause that credits Heylighen is unverified. Both
-obligations stay open.
+The result in one paragraph. Nineteen files were read: eighteen on
+December 17 and Heylighen's paper on December 19, when the author's site
+answered again. Fifteen of the nineteen sentences of the row are carried by
+a text that was read, nine of them with a qualification that the table
+names. One sentence says more than its source: Anderson and Gouda's model
+has no arrival times, so it cannot be credited with a deadline for every
+pair of arrivals. Three sentences rest on texts that were not read: the
+film, Spencer-Brown's book and Kleene's book. Every clause of the remark is
+carried, five of the six with a qualification. The remark's obligation is
+settled; the row's stays open.
 
 ## What was read
 
@@ -40,10 +41,11 @@ obligations stay open.
 | Leslie Lamport and Richard Palais, On the Glitch Phenomenon (1976) | [author's copy, 6 pages, undated](https://lamport.azurewebsites.net/pubs/glitch.pdf). Role: primary. | pp. 1 to 3 | `8e590b115b13212fe4c71d265fd79a00e5113768d8e90ee0dc0a97f32d14f4ca` |
 | Leslie Lamport, Buridan's Principle | [author's copy dated October 31, 1984, revised February 24, 2012, marked to appear in Foundations of Physics; a title page and pp. 1-14](https://lamport.azurewebsites.net/pubs/buridan.pdf). Role: primary. | pp. 1, 9 and 12 | `fd878a56da9f9a4ed1d48da5c2028d25bb2d64d6fa0856006b9a93a8199e1cc2` |
 | James H. Anderson and Mohamed G. Gouda, A New Explanation of the Glitch Phenomenon, Acta Informatica 28(4), 1991, pp. 297-309 | [authors' version dated August 1988, revised July 1989; a title page and pp. 1-18; the journal pages were not compared](https://www.cs.unc.edu/~anderson/papers/acta91.pdf). Role: primary, in the authors' version. | the title page and pp. 1 to 6, 8, 13 and 14 | `9c27c04d292cd9305ffd9c069f263d636420047b9ffb9d7746ffdaac3486a375` |
+| Francis Heylighen, Causality as Distinction Conservation: a theory of predictability, reversibility and time order, Cybernetics and Systems 20 (1989), pp. 361-384 | [author's copy, 17 pages with its own numbering and the journal reference at its head, fetched December 19, 2026; the journal pages were not compared](http://pespmc1.vub.ac.be/Papers/CausalityDist.pdf). Role: primary, in the author's copy. | pp. 1 to 5 | `e9f9a5c47c9efcfea65ca77cb7a0fac39253c6cb6c41972f7e33984c0097594f` |
 
 Three files hold page images only or a text layer too rough to quote:
 Varela, Scott and Landauer. Their pages were read as images, and the online
-check compares the file digest alone. For the other fifteen the online check
+check compares the file digest alone. For the other sixteen the online check
 also finds each fragment at its page or line.
 
 Some files stand in for a text of another author and are marked secondary
@@ -59,7 +61,6 @@ a claim. It settles no clause here.
 | [Harry Nilsson, The Point!, animated film directed by Fred Wolf (1971)](https://en.wikipedia.org/wiki/The_Point!) | The film was not watched. The Internet Archive lists third-party uploads of the film, which were not used. The encyclopedia article is the only text read. | Watch the scene in the Pointless Forest in a licensed copy and note the time of the line. |
 | [G. Spencer-Brown, Laws of Form (George Allen and Unwin, London, 1969)](https://archive.org/details/lawsofform0000spen) | The Internet Archive holds only lending copies, which need a borrower's account. No open copy was found. Varela's appendix reproduces the axioms and is recorded as secondary. | Read the two axioms and the initials of the primary arithmetic in the book and note the page. |
 | [Stephen Cole Kleene, Introduction to Metamathematics (North-Holland and Van Nostrand, 1952), section 64, pp. 332-340](https://archive.org/details/introductiontome0000step) | The Internet Archive holds lending copies and one third-party upload, which was not used. Kripke's footnote 18 gives the section and pages and is recorded as secondary. | Read the table for negation in section 64 and note the page. |
-| [Francis Heylighen, Causality as Distinction Conservation, Cybernetics and Systems 20 (1989), pp. 361-384](http://pespmc1.vub.ac.be/Papers/CausalityDist.pdf) | The author's site answered HTTP 503 with a page reading temporarily unavailable on five requests during the session, at pespmc1.vub.ac.be and pcp.vub.ac.be. One request to the Wayback Machine ended in a connection reset. | Read the author's copy when the site answers: the definition of distinction conservation and what the paper says about maps that send two causes to one effect. |
 | [Tommaso Toffoli, Reversible computing, ICALP 1980, Lecture Notes in Computer Science 85, pp. 632-644; also Technical Memo MIT/LCS/TM-151](https://dspace.mit.edu/handle/1721.1/148978) | The memo's file at dspace.mit.edu answered HTTP 405 with a human-verification page. Two requests to the author's page at pm1.bu.edu failed at the proxy with status 502. The Springer chapter was not requested. | Read the theorem that every finite function has an invertible realization with constant input lines and extra output lines, and note the page. |
 
 ## Hosts that refused or failed
@@ -79,6 +80,7 @@ a claim. It settles no clause here.
 No address was requested in a loop. The author's site for Heylighen was tried
 again at intervals through the session because its answer was an outage
 notice, and Toffoli's page was tried twice. No request went around the proxy.
+On December 19 the author's site served Heylighen's paper on the first request.
 
 ## Row P27, sentence by sentence
 
@@ -97,7 +99,7 @@ attribute nothing; the record lists them as headings q0 to q4.
 | c8 | Kleene's negation exchanges true and false and leaves the third value alone. | **not verified** | secondary: Kripke, p. 700 | “is true (false) if P is false (true), and undefined if P is” | Kleene's book was not obtained. Kripke, secondary for this clause, states the rule on p. 700 and gives Kleene's section 64, pp. 332-340, in footnote 18. |
 | c9 | Kripke uses it for sentences that have yet to earn either verdict. | supported with qualification | Kripke, p. 703; also Kripke, p. 700; Kripke, p. 704; Kripke, p. 712 | “certain previously undefined truth values become defined” | Kripke calls Kleene's scheme one appropriate scheme and allows others (p. 712). Undefined sentences can become defined at a later level and then keep their value. Some sentences stay undefined at every level, so yet to earn fits the levels below the fixed point. |
 | c10 | Wheeler asks whether physical things come from yes-or-no answers. | supported with qualification | Wheeler, p. 310; also Wheeler, p. 309 | “taking for working hypothesis the most effective one that has survived this” | Wheeler states it as a conclusion in the abstract and as a working hypothesis on p. 310. He does not put it as a question. Read in a reprint paginated 309-336. |
-| c11 | Heylighen asks whether different starts stay distinguishable. | **not verified** | none read |  | The paper was not obtained: the author's site was out of service during the session. |
+| c11 | Heylighen asks whether different starts stay distinguishable. | supported | Heylighen, p. 3, principle (2); also p. 4 | “distinct causes have distinct effects (and vice-versa)” | Principle (2) on p. 3 is that distinct causes have distinct effects, and p. 4 applies it to states of a mechanical system: two states distinct at one time remain distinct at all later times. |
 | c12 | Von Foerster and Kauffman study forms that reappear when you repeat an operation. | supported with qualification | von Foerster, p. 264, before equation 8; also Kauffman, p. 122; von Foerster, p. 261; von Foerster, p. 263 | “Should there exist values” | Von Foerster applies one operator again and again and names the values that satisfy the repeated equation Eigen-Values. Kauffman calls the fixed points eigenforms. Von Foerster was read in a 2002 reprint. The word form is Kauffman's. |
 | c13 | Landauer compares the two starts of an erased bit under one physical push. | supported | Landauer, p. 184, left column | “Can we then construct a single time-varying force, F(t), which when applied to the conservative system” | On p. 184 Landauer asks for one time-varying force that brings the particle to ONE from either state, and shows a conservative system has none. |
 | c14 | Bennett asks how the whole machine could run its work backward. | supported with qualification | Bennett 1973, p. 525, abstract; also Bennett 1973, p. 526; Bennett 2003, p. 1 | “results by retracing the steps of the first stage in backward order” | The row names no paper. The 1973 paper fits: its third stage retraces the first in backward order. Bennett shows this and does not ask it; the question he takes up is Landauer's, whether irreversibility can be avoided. |
@@ -115,12 +117,12 @@ attribute nothing; the record lists them as headings q0 to q4.
 | r1 | `Ordered by $\circ$ below $+$ and $-$, $W$ is Scott's flat order of truth values.` | supported with qualification | Scott, p. 638, left column | “x ⊑ y iff either x = ⊥ or x = y,” | Scott's Boolean values are true, false and the undefined, with the undefined below both and nothing else ordered. He calls it the domain of Boolean values. The word flat is not on the page read. |
 | r2 | `That a merge in a world that loses nothing shows up outside, Proposition~\ref{spec:pt-two-worlds}(b), is Landauer's and Bennett's;` | supported with qualification | Landauer, p. 187, right column; also Bennett 2003, p. 1; Landauer, p. 184 | “hence this entropy must appear elsewhere as a heating effect” | Both statements are about entropy: Landauer says the entropy a reset removes must appear elsewhere as heat (p. 187), and Bennett that it must be made up in the other degrees of freedom and the environment (p. 1). The counting form of the proposition is the specification's own. |
 | r3 | `Landauer gives the one-bit form of Proposition~\ref{spec:pt-two-worlds}(a): no single push, however it changes over time, sends a bit to one state from both of its starts.` | supported with qualification | Landauer, p. 184, left column | “it is not possible to invent a single F(t) which causes the particle to arrive at ONE” | Landauer's statement is for the conservative system of his Figure 1. In the next paragraph he says that with a lossy well the task becomes easy. The proposition carries the matching hypothesis; the sentence in the remark leaves it to the reference. |
-| r4 | `Assumption~\ref{spec:pt-lost} is Heylighen's distinction conservation.` | **not verified** | none read |  | The paper was not obtained: the author's site was out of service during the session. |
+| r4 | `Assumption~\ref{spec:pt-lost} is Heylighen's distinction conservation.` | supported with qualification | Heylighen, p. 3, principle (2) and after (3); also p. 4 | “is (bijectively) mapped upon the distinction between e1” | Heylighen's distinction conservation is principle (2), distinct causes have distinct effects and the converse, a relation mapped bijectively (p. 3). He states it as a principle of causality and treats processes that destroy distinctions as irreversible (p. 5); he does not assume it of the whole world. The assumption takes his principle as a hypothesis about the whole step. |
 | r5 | `Proposition~\ref{spec:pt-any-kept}(b) is Lecerf's and Bennett's history,` | supported with qualification | Lecerf, Property a, clause (4); also Bennett 1973, p. 525; Bennett 1973, p. 526; Lecerf, section on simulation | “represents the history of the computation of MT until time” | Lecerf's reversible machine carries a string that represents the history of the simulated computation, and Bennett's writes a history tape. Each records the rule applied at every step, where the proposition keeps the earlier states themselves. Lecerf was read in an English translation without its formulas. |
 | r6 | `and Toffoli's lossless realization of finite computations, with extra lines carried in and out, is a whole step in which the outside keeps the road.` | supported with qualification | Fredkin and Toffoli, section 3, PDF page 8; also Fredkin and Toffoli, reference list; Fredkin and Toffoli, section 4 | “This construction (Figure 5) is called a realization of f by means of” | Read in Fredkin and Toffoli (1982): a function is realized inside an invertible one by feeding constants on source lines and disregarding sink lines, and any conventional network can be so realized. Toffoli (1980) was not obtained. That the outside keeps the road is the specification's reading. |
 
 No clause of the remark says more than the texts read. No replacement is
-proposed for it. Clause r4 waits on Heylighen's paper.
+proposed for it. Every clause is carried by a text that was read.
 
 ## Proposed text
 
@@ -164,7 +166,7 @@ its SHA-256.
 | B3 | Chapter 0, table of sources and questions | Toffoli (1980) gives a circuit extra wires to keep differences. | **not verified** | The 1980 paper was not obtained. Fredkin and Toffoli (1982) cite it and give the construction with source and sink lines. |
 | B4 | Sources, Chapter 0, Anderson and Gouda | \`\`Theorem 2: No arbiter circuit is delay-bounded'' (p.~8), for circuits of gates and wires with no gate wired straight back into itself. | supported | Theorem 2 is on p. 8 and the definition of valence on p. 6 of the authors' version. The source prints the third name as Patterson. |
 | B5 | Sources, Wheeler (1989) | Also printed in Wojciech H. Zurek (ed.), Complexity, Entropy and the Physics of Information, Addison-Wesley, 1990. It from bit. | supported with qualification | The entry gives the Tokyo pages 354-368. The linked file is a reprint numbered 309-336 that names the Tokyo proceedings as its origin. A reader who follows the link sees other page numbers. |
-| B6 | Sources, Chapter 0, Heylighen | The causal relation as a distinction-conserving map, \`\`distinct causes have distinct effects''; irreversibility as \`\`distinct causes have equal (= non-distinct) effects''; the link to Spencer-Brown's distinction algebra. | **not verified** | The paper was not obtained, so the two quotations were not compared. |
+| B6 | Sources, Chapter 0, Heylighen | The causal relation as a distinction-conserving map, \`\`distinct causes have distinct effects''; irreversibility as \`\`distinct causes have equal (= non-distinct) effects''; the link to Spencer-Brown's distinction algebra. | supported | Both quotations are on the author's copy: the first is principle (2) on p. 3, which goes on with (and vice-versa); the second opens p. 5. The link to Spencer-Brown's distinction algebra is at the top of p. 4. |
 | B7 | Sources, Chapter 0, Spencer-Brown | The book's own page not seen; the axiom and its restatement are taken here from secondary reproductions. | **not verified** | The entry says what this review found: the book was not read. Varela's appendix gives the second axiom in the words recorded here. The restatement the entry quotes is not on the pages of Varela that were read. |
 | B8 | Sources, Chapter 0, Nilsson | The Pointed Man's line is quoted as the Wikipedia article gives it, not checked against the film. | **not verified** | The article's revision read here gives the line as the book quotes it. The film was not watched. |
 | B9 | Sources, Chapter 0, Scott | Scott gives a place to that possibility, \`\`an extra element called \`the undefined','' with a partial ordering read as \`\`the information'' a value carries. | supported | Both quotations are on p. 638. |
@@ -183,8 +185,9 @@ Suggested:
 
 No other Sources entry needs a change on what was read. The entries for
 Spencer-Brown and for the film already say that the book and the film were
-not seen. Three entries could not be compared with their texts: Heylighen
-(B6), Toffoli (1980) and Kleene (1952).
+not seen. Two entries could not be compared with their texts: Toffoli
+(1980) and Kleene (1952). Heylighen's entry (B6) was compared on
+December 19 and both quotations are his.
 
 The Sources quotations that were compared and found as printed: Scott,
 p. 638; Varela, p. 7; Kauffman, p. 122; Kripke, p. 700; Lamport, pp. 1 and
@@ -222,8 +225,8 @@ script, rebuilds each recorded row, the ledger line and the remark from
 their parts, and compares what the proof map, the book and the specification
 print with the recorded forms. Any other wording of row P27, of its ledger
 line or of the remark raises an error, so an edit sends the text back to
-the sources. With `--online` it also fetches the eighteen files and compares
-each SHA-256, and for the fifteen with a usable text layer finds each
+the sources. With `--online` it also fetches the nineteen files and compares
+each SHA-256, and for the sixteen with a usable text layer finds each
 fragment at its page or line. `tests/test_pointland_sources_review.py` holds
 the passing case and the changes that must fail.
 
@@ -231,5 +234,8 @@ The command exits with status 0 only when no printed clause is unsupported
 or unverified. At the base read, commit 226eb2a, it exits with status 2 and
 lists c4, c5, c8, c11 and c19 for the row and r4 for the remark. With the
 proposed sentence in place it still exits with status 2 and lists c4, c5,
-c8 and c11 for the row and r4 for the remark. Those five wait on the film,
-Laws of Form, Kleene's section 64 and Heylighen's paper.
+c8 and c11 for the row and r4 for the remark. Since Heylighen's paper was
+read on December 19 it lists c4, c5 and c8 for the row and nothing for the
+remark. Those three wait on the film, Laws of Form and Kleene's section 64.
+With `--remark` the command reports on the remark alone and exits with
+status 0.

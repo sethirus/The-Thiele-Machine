@@ -611,12 +611,45 @@
       "settles": "Read the table for negation in section 64 and note the page."
     },
     "heylighen": {
-      "citation": "Francis Heylighen, Causality as Distinction Conservation, Cybernetics and Systems 20 (1989), pp. 361-384",
+      "citation": "Francis Heylighen, Causality as Distinction Conservation: a theory of predictability, reversibility and time order, Cybernetics and Systems 20 (1989), pp. 361-384",
       "link": "http://pespmc1.vub.ac.be/Papers/CausalityDist.pdf",
-      "read": false,
-      "statements": {},
-      "reason": "The author's site answered HTTP 503 with a page reading temporarily unavailable on five requests during the session, at pespmc1.vub.ac.be and pcp.vub.ac.be. One request to the Wayback Machine ended in a connection reset.",
-      "settles": "Read the author's copy when the site answers: the definition of distinction conservation and what the paper says about maps that send two causes to one effect."
+      "version": "author's copy, 17 pages numbered 1 to 17, headed with the journal reference; its own pagination, not the journal's; fetched December 19, 2026, when the site answered again; the journal pages were not compared",
+      "sha256": "e9f9a5c47c9efcfea65ca77cb7a0fac39253c6cb6c41972f7e33984c0097594f",
+      "role": "primary, in the author's copy",
+      "read": "pp. 1 to 5",
+      "text_layer": true,
+      "statements": {
+        "HY.abstract": {
+          "where": "p. 1, abstract",
+          "pdf_page": 1,
+          "fragment": "is reformulated by defining causality as a distinction-conserving relation."
+        },
+        "HY.principle": {
+          "where": "p. 3, principle (2)",
+          "pdf_page": 3,
+          "fragment": "distinct causes have distinct effects (and vice-versa)"
+        },
+        "HY.bijective": {
+          "where": "p. 3, after (3)",
+          "pdf_page": 3,
+          "fragment": "is (bijectively) mapped upon the distinction between e1"
+        },
+        "HY.spencer": {
+          "where": "p. 4, top",
+          "pdf_page": 4,
+          "fragment": "Spencer-Brown's distinction algebra (1969). Spencer-Brown has shown that this algebra is"
+        },
+        "HY.states": {
+          "where": "p. 4, on classical mechanics",
+          "pdf_page": 4,
+          "fragment": "will remain distinct at all later times"
+        },
+        "HY.irreversible": {
+          "where": "p. 5, top",
+          "pdf_page": 5,
+          "fragment": "distinct causes have equal (= non-distinct) effects, contradicting the causality principle (2)."
+        }
+      }
     },
     "toffoli1980": {
       "citation": "Tommaso Toffoli, Reversible computing, ICALP 1980, Lecture Notes in Computer Science 85, pp. 632-644; also Technical Memo MIT/LCS/TM-151",
@@ -868,12 +901,13 @@
           "group": 2,
           "kind": "clause",
           "text": "Heylighen asks whether different starts stay distinguishable.",
-          "verdict": "not verified",
-          "statements": [],
-          "unread": [
-            "heylighen"
+          "verdict": "supported",
+          "statements": [
+            "HY.principle",
+            "HY.states"
           ],
-          "note": "The paper was not obtained: the author's site was out of service during the session."
+          "unread": [],
+          "note": "Principle (2) on p. 3 is that distinct causes have distinct effects, and p. 4 applies it to states of a mechanical system: two states distinct at one time remain distinct at all later times."
         },
         {
           "id": "c12",
@@ -1229,12 +1263,13 @@
           "group": 2,
           "kind": "clause",
           "text": "Heylighen asks whether different starts stay distinguishable.",
-          "verdict": "not verified",
-          "statements": [],
-          "unread": [
-            "heylighen"
+          "verdict": "supported",
+          "statements": [
+            "HY.principle",
+            "HY.states"
           ],
-          "note": "The paper was not obtained: the author's site was out of service during the session."
+          "unread": [],
+          "note": "Principle (2) on p. 3 is that distinct causes have distinct effects, and p. 4 applies it to states of a mechanical system: two states distinct at one time remain distinct at all later times."
         },
         {
           "id": "c12",
@@ -1458,12 +1493,14 @@
         {
           "id": "r4",
           "text": "Assumption~\\ref{spec:pt-lost} is Heylighen's distinction conservation. ",
-          "verdict": "not verified",
-          "statements": [],
-          "unread": [
-            "heylighen"
+          "verdict": "supported with qualification",
+          "statements": [
+            "HY.principle",
+            "HY.bijective",
+            "HY.states"
           ],
-          "note": "The paper was not obtained: the author's site was out of service during the session."
+          "unread": [],
+          "note": "Heylighen's distinction conservation is principle (2), distinct causes have distinct effects and the converse, a relation mapped bijectively (p. 3). He states it as a principle of causality and treats processes that destroy distinctions as irreversible (p. 5); he does not assume it of the whole world. The assumption takes his principle as a hypothesis about the whole step."
         },
         {
           "id": "r5",
@@ -1567,12 +1604,15 @@
       "id": "B6",
       "where": "Sources, Chapter 0, Heylighen",
       "text": "The causal relation as a distinction-conserving map, ``distinct causes have distinct effects''; irreversibility as ``distinct causes have equal (= non-distinct) effects''; the link to Spencer-Brown's distinction algebra.",
-      "verdict": "not verified",
-      "statements": [],
-      "unread": [
-        "heylighen"
+      "verdict": "supported",
+      "statements": [
+        "HY.abstract",
+        "HY.principle",
+        "HY.spencer",
+        "HY.irreversible"
       ],
-      "note": "The paper was not obtained, so the two quotations were not compared."
+      "unread": [],
+      "note": "Both quotations are on the author's copy: the first is principle (2) on p. 3, which goes on with (and vice-versa); the second opens p. 5. The link to Spencer-Brown's distinction algebra is at the top of p. 4."
     },
     {
       "id": "B7",

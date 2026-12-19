@@ -1,7 +1,8 @@
 """Review ledger row P27 and the remark after spec:pt-every against the texts they name.
 
 Use --online to fetch the texts again. Exit status 0: every clause printed is settled by a text
-that was read. 2: the record holds and clauses remain open.
+that was read. 2: the record holds and clauses remain open. With --remark the status covers the
+remark after spec:pt-every alone, the second obligation.
 """
 import argparse
 from hashlib import sha256
@@ -184,13 +185,22 @@ SOURCES = {
             "AG.theorem2": ("p. 8", "Theorem 2: No arbiter circuit is"),
             "AG.without": ("p. 14, on removing the feedback restriction", "then a delay-bounded arbiter exists."),
         }),
+    "heylighen": (
+        "http://pespmc1.vub.ac.be/Papers/CausalityDist.pdf",
+        "e9f9a5c47c9efcfea65ca77cb7a0fac39253c6cb6c41972f7e33984c0097594f", {
+            "HY.abstract": ("p. 1, abstract", "is reformulated by defining causality as a"),
+            "HY.principle": ("p. 3, principle (2)", "distinct causes have distinct effects (and vice-versa)"),
+            "HY.bijective": ("p. 3, after (3)", "is (bijectively) mapped upon the distinction between"),
+            "HY.spencer": ("p. 4, top", "Spencer-Brown's distinction algebra (1969)."),
+            "HY.states": ("p. 4, on classical mechanics", "will remain distinct at all later times"),
+            "HY.irreversible": ("p. 5, top", "distinct causes have equal (= non-distinct) effects"),
+        }),
 }
 # Named in the row or the remark and not read. A clause that rests on one stays open.
 UNREAD = {
     "film": "https://en.wikipedia.org/wiki/The_Point!",
     "spencer_brown": "https://archive.org/details/lawsofform0000spen",
     "kleene": "https://archive.org/details/introductiontome0000step",
-    "heylighen": "http://pespmc1.vub.ac.be/Papers/CausalityDist.pdf",
     "toffoli1980": "https://dspace.mit.edu/handle/1721.1/148978",
 }
 
@@ -198,7 +208,7 @@ UNREAD = {
 # reproduce the printed text, so an edited row or remark no longer matches.
 _ROW = {"q0": SUPPORTED, "c1": QUALIFIED, "c2": QUALIFIED, "c3": QUALIFIED, "c4": UNVERIFIED,
         "q1": SUPPORTED, "c5": UNVERIFIED, "c6": SUPPORTED, "c7": SUPPORTED, "c8": UNVERIFIED, "c9": QUALIFIED,
-        "q2": SUPPORTED, "c10": QUALIFIED, "c11": UNVERIFIED, "c12": QUALIFIED,
+        "q2": SUPPORTED, "c10": QUALIFIED, "c11": SUPPORTED, "c12": QUALIFIED,
         "q3": SUPPORTED, "c13": SUPPORTED, "c14": QUALIFIED, "c15": QUALIFIED, "c16": QUALIFIED,
         "q4": SUPPORTED, "c17": SUPPORTED, "c18": SUPPORTED, "c19": UNSUPPORTED, "k1": QUALIFIED}
 ROWS = {
@@ -209,9 +219,9 @@ ROWS = {
 LINES = {"reviewed": "7ef13eca6de640da0db723bbe0e5aa66adf116201d99e942f70e7975210689b7",
          "replacement": "468df18b4ae8f3d6f539ea45fe8028912ec8ced0f2e2a2965c5c98fc68e20c1a"}
 REMARK = ("81eceda02382d0e81eef4e95f22a5964837b7df8b1d5f7d850f3d4cc7d4054ee",
-          {"r1": QUALIFIED, "r2": QUALIFIED, "r3": QUALIFIED, "r4": UNVERIFIED, "r5": QUALIFIED, "r6": QUALIFIED})
+          {"r1": QUALIFIED, "r2": QUALIFIED, "r3": QUALIFIED, "r4": QUALIFIED, "r5": QUALIFIED, "r6": QUALIFIED})
 PASSAGES = {"B1": QUALIFIED, "B2": QUALIFIED, "B3": UNVERIFIED, "B4": SUPPORTED, "B5": QUALIFIED,
-            "B6": UNVERIFIED, "B7": UNVERIFIED, "B8": UNVERIFIED, "B9": SUPPORTED, "B10": SUPPORTED}
+            "B6": SUPPORTED, "B7": UNVERIFIED, "B8": UNVERIFIED, "B9": SUPPORTED, "B10": SUPPORTED}
 HEADINGS = ("q0", "q1", "q2", "q3", "q4")
 
 
@@ -453,6 +463,7 @@ def main(argv=None):
     """Return 0 when every printed clause is settled, 2 when the record holds and some are open."""
     parser = argparse.ArgumentParser()
     parser.add_argument("--online", action="store_true")
+    parser.add_argument("--remark", action="store_true", help="report on the remark alone")
     args = parser.parse_args(argv)
     data = json.loads((HERE / "passages.json").read_text(encoding="utf-8"))
     validate(data)
@@ -470,6 +481,8 @@ def main(argv=None):
           f"and for pt-every against the {remark} remark.")
     print(f"Row P27, not settled by the sources: {', '.join(waiting) or 'none'}.")
     print(f"Remark, not settled by the sources: {', '.join(parts) or 'none'}.")
+    if args.remark:
+        return 2 if parts else 0
     return 2 if waiting or parts else 0
 
 

@@ -21,11 +21,12 @@ def test_record():
     assert row in verify.ROWS and line in verify.LINES
     assert verify.check_spec(data, page(verify.SPEC)) == "reviewed"
     verify.check_book(data, page(verify.BOOK))
-    # The film, Spencer-Brown, Kleene and Heylighen were not read, whichever row is printed.
-    assert verify.open_clauses(data, "replacement") == ["c4", "c5", "c8", "c11"]
+    # The film, Spencer-Brown and Kleene were not read, whichever row is printed.
+    assert verify.open_clauses(data, "replacement") == ["c4", "c5", "c8"]
     # The reviewed row also credits Anderson and Gouda with a deadline for every pair of arrivals.
-    assert verify.open_clauses(data, "reviewed") == ["c4", "c5", "c8", "c11", "c19"]
-    assert verify.open_parts(data) == ["r4"]
+    assert verify.open_clauses(data, "reviewed") == ["c4", "c5", "c8", "c19"]
+    # Heylighen's paper was read on December 19, so every clause of the remark is settled.
+    assert verify.open_parts(data) == []
     for label in verify.ROWS:
         assert len(data["rows"][label]["claim"]) == 24 and len(data["rows"][label]["evidence"]) == 1
     for item in data["sources"].values():
@@ -38,7 +39,7 @@ def test_status_stays_open_while_texts_are_unread(capsys, monkeypatch):
     row = verify.check_ledger(data, page(verify.LEDGER))
     assert verify.main([]) == 2
     out = capsys.readouterr().out
-    assert f"against the {row} row" in out and "Remark, not settled by the sources: r4." in out
+    assert f"against the {row} row" in out and "Remark, not settled by the sources: none." in out
     assert ("c19" in out) == (row == "reviewed" or verify.check_line(data, page(verify.BOOK)) == "reviewed")
     # With the replacement in the proof map and in the book the Anderson and Gouda sentence closes.
     # The unread texts still keep the command from reporting success.
@@ -51,7 +52,7 @@ def test_status_stays_open_while_texts_are_unread(capsys, monkeypatch):
         text for name, text in pages.items() if str(self).endswith(name)))
     assert verify.main([]) == 2
     out = capsys.readouterr().out
-    assert "Row P27, not settled by the sources: c4, c5, c8, c11." in out
+    assert "Row P27, not settled by the sources: c4, c5, c8." in out
 
 
 def test_only_the_two_recorded_rows_pass():
@@ -139,9 +140,9 @@ def test_mutation(change):
         # The encyclopedia article cannot settle the clause about the film.
         claim["c4"]["verdict"] = verify.QUALIFIED
     elif change == "read":
-        data["sources"]["heylighen"]["read"] = "in full"
+        data["sources"]["kleene"]["read"] = "in full"
     elif change == "silent":
-        claim["c11"]["unread"] = []
+        claim["c8"]["unread"] = []
     elif change == "digest":
         data["sources"]["spencer_brown"]["sha256"] = "cd" * 32
     elif change == "row":
@@ -167,7 +168,7 @@ def test_mutation(change):
     elif change == "remark_replacement":
         data["remark"]["replacement"] = dict(data["remark"]["reviewed"])
     elif change == "passage":
-        passages["B6"]["verdict"] = verify.SUPPORTED
+        passages["B7"]["verdict"] = verify.SUPPORTED  # Spencer-Brown was not read
     elif change == "suggestion":
         passages["B9"]["suggested"] = "Another sentence."
     elif change == "location":
@@ -215,3 +216,28 @@ def test_missing_fragment_fails_online(monkeypatch):
                                                    verify.SOURCES[name][2])})
     with pytest.raises(ValueError, match="E.def1 was not found"):
         verify.online(data)
+
+
+def test_the_remark_is_settled_alone_and_the_row_is_not():
+    # The remark's own status is 0; the full status stays 2 while the row waits on three texts.
+    assert verify.main(["--remark"]) == 0
+    assert verify.main([]) == 2
+
+
+@pytest.mark.parametrize("change", ["unread", "verdict", "passage", "digest"])
+def test_the_remark_reopens_when_heylighen_is_undone(change, monkeypatch):
+    data = record()
+    part = next(p for p in data["remark"]["reviewed"]["parts"] if p["id"] == "r4")
+    if change == "unread":
+        part.update(verdict=verify.UNVERIFIED, statements=[], unread=["heylighen"])
+        with pytest.raises(ValueError):
+            verify.validate(data)  # Heylighen is recorded as read, so it cannot be named as unread
+        return
+    if change == "verdict":
+        part["verdict"] = verify.SUPPORTED  # the qualification is part of the record
+    elif change == "passage":
+        data["sources"]["heylighen"]["statements"]["HY.principle"]["fragment"] = "distinct causes may have equal effects"
+    elif change == "digest":
+        data["sources"]["heylighen"]["sha256"] = "ab" * 32
+    with pytest.raises(ValueError):
+        verify.validate(data)
