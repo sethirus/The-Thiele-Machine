@@ -7,8 +7,10 @@ from tempfile import TemporaryDirectory
 
 if __package__:
     from .check_two_budgets import HERE, LEAN
+    from .lean_output import lean_run
 else:
     from check_two_budgets import HERE, LEAN
+    from lean_output import lean_run
 
 STANDARD = "[propext, Classical.choice, Quot.sound]"
 REPORTS = {
@@ -56,11 +58,10 @@ def compile_module(tmp, module, text=None):
     if text is not None:
         source = Path(tmp) / f"{module}.lean"
         source.write_text(text)
-    done = subprocess.run(
+    done = lean_run(
         ["lake", "env", "lean", "--root", str(source.parent),
          "-o", str(Path(tmp) / f"{module}.olean"), str(source)],
-        cwd=LEAN, env=dict(os.environ, LEAN_PATH=str(tmp)), text=True,
-        stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        cwd=LEAN, env=dict(os.environ, LEAN_PATH=str(tmp)))
     return done.returncode, done.stdout
 
 

@@ -14,6 +14,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
+sys.path.append(str(HERE))
+from lean_output import lean_run  # noqa: E402
+
 LEAN = HERE.parents[1] / "monograph/checks/lean"
 EXPECTED = ["'OutsideRoom.one_press_needs_the_fan' depends on axioms: "
             "[propext, Classical.choice, Quot.sound]"]
@@ -41,9 +44,8 @@ def stated(text):
 
 
 def run(tmp, args):
-    return subprocess.run(["lake", "env", "lean", "--root", str(HERE), *args], cwd=LEAN,
-                          env=dict(os.environ, LEAN_PATH=str(tmp)), text=True,
-                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    return lean_run(["lake", "env", "lean", "--root", str(HERE), *args], cwd=LEAN,
+                    env=dict(os.environ, LEAN_PATH=str(tmp)))
 
 
 def prepare(tmp):

@@ -18,6 +18,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+sys.path.append(str(HERE))
+from lean_output import lean_run  # noqa: E402
 LEAN = ROOT / "monograph/checks/lean"
 KEY = "X:thiele_machine_math_spec:spec:thesis-consequences"
 RECORD = ROOT / "research/papers/reviews/collapse_models/passages.json"
@@ -227,8 +229,11 @@ def lean_report(room, text):
     room = Path(room)
     source = room / "ThesisConsequences.lean"
     source.write_text(text, encoding="utf-8")
-    return run(["lake", "env", "lean", "--root", str(room), str(source)], LEAN,
-               dict(tools(), LEAN_PATH=str(room)))
+    result = lean_run(["lake", "env", "lean", "--root", str(room), str(source)], cwd=LEAN,
+                      env=dict(tools(), LEAN_PATH=str(room)))
+    if result.returncode:
+        raise ValueError(f"{source.name} did not compile:\n{result.stdout[-2000:]}")
+    return result.stdout
 
 
 def collision(table):

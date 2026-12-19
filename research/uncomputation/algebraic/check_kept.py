@@ -16,6 +16,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 LEAN = ROOT / "monograph/checks/lean"
 FRAME = ROOT / "research/frame"
+sys.path.append(str(FRAME))
+from lean_output import lean_run  # noqa: E402
+
 IMPORTS = ((FRAME, "Machine"), (HERE, "Calls"), (HERE, "chains.BinaryChain"))
 REPORTS = [f"'Kept.{name}' depends on axioms: [propext, Classical.choice, Quot.sound]"
            for name in ("keep_merges", "free_moves_lose_nothing", "member", "chain", "tree")]
@@ -55,9 +58,8 @@ def lean(tmp, root, module, text=None):
         path.parent.mkdir(exist_ok=True)
         path.write_text(text, encoding="utf-8")
         root = path.parent
-    done = subprocess.run(["lake", "env", "lean", "--root", str(root), "-o", str(out), str(path)],
-                          cwd=LEAN, env=dict(os.environ, LEAN_PATH=str(tmp)),
-                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    done = lean_run(["lake", "env", "lean", "--root", str(root), "-o", str(out), str(path)],
+                    cwd=LEAN, env=dict(os.environ, LEAN_PATH=str(tmp)))
     if done.returncode:
         raise RuntimeError(f"{module} did not compile:\n{done.stdout[-3000:]}")
     return done.stdout
