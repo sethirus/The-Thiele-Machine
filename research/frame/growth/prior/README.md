@@ -485,6 +485,9 @@ text and the text that replaced it.
    > original game paper and the growth literature. It leaves four
    > clauses open.
 
+   Now reads: "...reads the original game paper and the growth
+   literature. Every clause is verified."
+
 6. [stationary.md](../stationary.md). Present: "DESK-RESERVE still
    requires comparison with the original period-vector and
    stationary-size literature." Replace with:
@@ -495,6 +498,9 @@ text and the text that replaced it.
    > [The comparison with prior statements](prior/README.md) did not
    > find the cutoff at two or the two families. Four papers named
    > there were not read, so DESK-RESERVE stays open.
+
+   Now reads: "Friedman 1990, Eriksson 1991, Kari 2003 and Chung 2005
+   were read and state neither."
 
 7. [review-handoff.md](../../../../docs/review-handoff.md), the row
    DESK-GROWTH. Present: "Kozyakin’s bibliography reports the
@@ -524,9 +530,12 @@ text and the text that replaced it.
    > were read and state neither.
 
 [reserve.md](../reserve.md) ("It makes no claim about physical heat or
-publication priority.") and [review.tex](../review.tex) ("Priority
-remains under review.") say no more than the sources support and need
-no change.
+publication priority.") says no more than the sources support. Its
+section on priority now ends with the result of this comparison. In
+[review.tex](../review.tex) "Priority remains under review." now reads
+"The comparison with prior statements finds the law without rounding in
+Zijm's 1982 thesis and in Bui's Theorem 3. The rounded order at base
+one was not found. No priority is claimed."
 
 ## What this does not establish
 

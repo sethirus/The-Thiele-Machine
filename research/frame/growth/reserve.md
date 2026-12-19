@@ -123,7 +123,7 @@ The tests exhaust all whole states and both ticket values on each
 button for m from 2 through 7, including unused outputs. They also
 exercise interval boundaries and the example above for m = 20.
 
-## Priority still to check
+## Priority
 
 [The comparison with rooted tree counts](stationary.md) gives the exact
 ratio for this family and a second family at the fractional cutoff of
@@ -140,5 +140,8 @@ vector of a directed graph with two edges leaving each vertex,
 including the Markov chain tree theorem and period vectors in
 rotor routing. Distinguish a large denominator after normalizing
 the sum to one from a large ratio between the least integer and
-fractional maxima under the start constraints. No priority claim
-is made here.
+fractional maxima under the start constraints.
+[The comparison with prior statements](prior/README.md) identifies the
+whole reserve with the primitive period vector of Björner and Lovász
+(1992, Proposition 4.1). The cutoff at two and the two families were
+not found. No priority claim is made here.

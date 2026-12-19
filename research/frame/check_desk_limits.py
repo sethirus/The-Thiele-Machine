@@ -94,6 +94,12 @@ def replay(tmp):
     subprocess.run([sys.executable, "-m", "pytest", "-q", "--strict-backends", "--require-passes",
                     "tests/test_book_ledger.py", "tests/test_desk_limits.py",
                     "tests/test_stationary.py", "tests/test_stationary_play.py", "tests/test_desk_certificates.py", "tests/test_desk_threshold.py"], check=True, cwd=ROOT)
+    # The two open obligations: the second fixed wheel, the comparison with
+    # prior statements (exit 0 only when every clause is verified) and their tests.
+    subprocess.run([sys.executable, "research/frame/check_two_wheel.py"], check=True, cwd=ROOT)
+    subprocess.run([sys.executable, "research/frame/growth/prior/verify.py"], check=True, cwd=ROOT)
+    subprocess.run([sys.executable, "-m", "pytest", "-q", "--strict-backends", "--require-passes",
+                    "tests/test_growth_prior.py", "tests/test_two_wheel.py"], check=True, cwd=ROOT)
     print("X:thiele_machine_math_spec:spec:desk-threshold")
     print("X:thiele_machine_math_spec:spec:desk-spectrum")
     print("X:thiele_machine_math_spec:spec:desk-degree")
@@ -103,6 +109,8 @@ def replay(tmp):
             "quantum-desk", "desk-loss", "desk-forever", "desk-rate", "desk-reserve", "desk-paths")):
         print(f"X:thiele_machine_math_spec:spec:{slug}")
         print(f"L-92{row}")
+    print("DESK-GROWTH")
+    print("DESK-RESERVE")
 
 
 if __name__ == "__main__":

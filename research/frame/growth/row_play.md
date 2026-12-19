@@ -44,8 +44,8 @@ the [saved lines and file hash](row_play.json) against all three files, and
 `python research/frame/check_desk_limits.py` for the mathematical replay.
 The original arXiv and Dagstuhl endpoints returned HTTP 403 including
 on retry. [The comparison with prior statements](prior/README.md)
-reads the original game paper and the growth literature. It leaves
-four clauses open. The comparison makes no priority claim.
+reads the original game paper and the growth literature. Every
+clause is verified. The comparison makes no priority claim.
 
 ## Positive starts and rounding
 

@@ -330,18 +330,18 @@ LOCAL = {
         "theorem exact (b : Bool) (W : ℕ) :"),
     # The sentences the write-up reworded, as they now stand.
     "research/frame/growth/row_play.md": (
-        "reads the original game paper and the growth literature. It leaves",
+        "reads the original game paper and the growth literature. Every",
         "lines 2393–2406, reports the same. Neither of those two papers was",
         "rounded machine at base one, arbitrary starts, the wiring at every",
         "nonnegative family and does not satisfy our sign and row restrictions.",
         "given family, because that family need not be closed under interchange"),
     "research/frame/growth/stationary.md": (
         "integer to fractional ratio is therefore **min T / g**. Whenever",
-        "not read, so DESK-RESERVE stays open."),
+        "Kari 2003 and Chung 2005 were read and state neither."),
     "research/frame/growth/reserve.md": (
         "It makes no claim about physical heat or publication priority.",),
     "research/frame/growth/review.tex": (
-        "Priority remains under review.",
+        "Theorem 3. The rounded order at base one was not found. No priority is claimed.",
         r"\boxed{W_T=\Theta\big((T+1)^{m-1}\lambda^T\big)}"),
     "docs/review-handoff.md": (
         "The rounded order at base one was not found.",

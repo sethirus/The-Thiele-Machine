@@ -182,8 +182,8 @@ text and priority of the individual bounds open.
   identity above is Lemma 2.8 of Farrell and Levine
   (arXiv:1502.04690v3, page 7).
   [The comparison with prior statements](prior/README.md) did not find
-  the cutoff at two or the two families. Four papers named there were
-  not read, so DESK-RESERVE stays open.
+  the cutoff at two or the two families. Friedman 1990, Eriksson 1991,
+  Kari 2003 and Chung 2005 were read and state neither.
 
 Run `python -m research.frame.growth.stationary --online` to compare
 the [recorded lines and full hashes](stationary.json) with both files
