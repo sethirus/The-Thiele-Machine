@@ -1344,6 +1344,29 @@ prices as premises. To prove the prices on the drawer route, use
 `--ordered-prices` in place of `--all-prices`. Both ask for exactly
 the original joint bound. The graph and drawer checks are still required.
 
+The full-supply route for twelve places needs no drawer check.
+[check_full_prices.py](checked/check_full_prices.py) builds the sides
+graph and its address proof, extracts the corrections for
+[full12.txt](checked/full12.txt) with
+[raised_rows.cpp](checked/raised_rows.cpp) (124 tables, 17,041 raised
+boards, 337,180 incoming moves) and checks them in one Coq module. It then
+proves the 603 selected prices, each bound to its printed ticket, and
+assembles them into `first_visit12`: every legal first visit to the root
+of the height-six tree with twelve places takes at least 344 moves. The
+last step is `MenuCut.direct12_all` and `Load12.minimum`, then coqchk.
+The run is resumable: a module whose compiled file sits beside an
+identical source is not rebuilt. One price takes about four minutes and
+7.5 GB, so the whole menu takes about a day on two workers.
+Until one full run has finished, the twelve-place bound stays open.
+
+```sh
+python3 checked/check_full_prices.py WORK CARDS --jobs 2
+```
+
+`CARDS` is the twelve-place card stream, the file that
+`visit_search.write_cards(out, 12)` writes before every search. The generators are in
+[full_supply_rows.py](checked/full_supply_rows.py).
+
 [FinishRows.coverage](checked/FinishCards.v) generates candidate
 finishes from the required number of occupied places. Put the lighter
 branch first. If the two branches have the same load, keep both orders.
