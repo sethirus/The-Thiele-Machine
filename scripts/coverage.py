@@ -3,7 +3,9 @@
 A sentence is a candidate when it carries a digit or one of the words in
 WORDS. The book is read in print order, following \\input files (not the
 figure files), and split into units: the chapters 0 to 23 and the
-appendices A to J. Each unit has a record in docs/coverage/<unit>.tsv with
+appendices A to J. The research notes (research/**/*.md) follow, one unit
+per note, named notes/<path>; fenced code is skipped and each table row is
+read on its own. Each unit has a record in docs/coverage/<unit>.tsv with
 one line per candidate:
 
     key <TAB> ids <TAB> note
@@ -100,6 +102,22 @@ def lines():
                 yield unit, path.name, number, text
 
     yield from walk(BOOK / "monograph.tex")
+    for note in sorted((ROOT / "research").rglob("*.md")):
+        unit = "notes/" + note.relative_to(ROOT).as_posix()
+        fenced = False
+        for number, raw in enumerate(note.read_text(encoding="utf-8").split("\n"), 1):
+            if raw.lstrip().startswith("```"):
+                fenced = not fenced
+                yield unit, note.name, number, ""
+                continue
+            if fenced:
+                continue
+            if raw.lstrip().startswith("|"):
+                yield unit, note.name, number, ""
+                yield unit, note.name, number, raw
+                yield unit, note.name, number, ""
+            else:
+                yield unit, note.name, number, raw
 
 
 def normal(sentence):
@@ -188,8 +206,8 @@ def check(inventory_keys):
             problems.append(f"{unit}: sentence {k} not read")
         for k in sorted(mapped.keys() - wanted):
             problems.append(f"{unit}: {k} is no longer in the book")
-    for record in RECORDS.glob("*.tsv"):
-        if record.stem not in table:
+    for record in RECORDS.rglob("*.tsv"):
+        if record.relative_to(RECORDS).as_posix()[:-4] not in table:
             problems.append(f"{record.name}: no such unit")
     return problems
 
@@ -197,6 +215,7 @@ def check(inventory_keys):
 def sheets(folder):
     folder.mkdir(parents=True, exist_ok=True)
     for unit, rows in units().items():
+        (folder / f"{unit}.txt").parent.mkdir(parents=True, exist_ok=True)
         with (folder / f"{unit}.txt").open("w", encoding="utf-8") as out:
             for name, start, k, sentence, label in rows:
                 out.write(f"{k}\t{name}:{start}\t{label or '-'}\t{sentence}\n")
@@ -210,8 +229,8 @@ def merge(folder, inventory_keys):
     red until each is resolved.
     """
     table = units()
-    for result in sorted(folder.glob("*.tsv")):
-        unit = result.stem
+    for result in sorted(folder.rglob("*.tsv")):
+        unit = result.relative_to(folder).as_posix()[:-4]
         rows = table[unit]
         lines = [line.split("\t") for line in result.read_text(encoding="utf-8").splitlines() if line.strip()]
         keys = [row[2] for row in rows]
@@ -227,7 +246,7 @@ def merge(folder, inventory_keys):
             if problem:
                 raise ValueError(f"{unit}: {k} {problem}")
             kept.append(f"{k}\t{ids}\t{note.strip()}")
-        RECORDS.mkdir(parents=True, exist_ok=True)
+        (RECORDS / f"{unit}.tsv").parent.mkdir(parents=True, exist_ok=True)
         (RECORDS / f"{unit}.tsv").write_text("\n".join(kept) + "\n", encoding="utf-8")
         for k, sentence, note in open_:
             print(f"{unit}\t{k}\tUNCOVERED\t{note}\t{sentence}")
