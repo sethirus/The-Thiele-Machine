@@ -62,4 +62,5 @@ def test_half_room_rows_agree():
     assert "Hypothesis Lo:2^(S (S g))+1<=s." in text
     assert "Hypothesis Hi:s<=2*2^(S (S g))." in text
     assert "Admitted" not in text and "Axiom" not in text
-    assert load().half_rows() == 8
+    assert "Theorem height3_exact s m t : 5<=s<=8 -> 1<=m -> least 2 s m t ->" in text
+    assert load().half_rows() == 12

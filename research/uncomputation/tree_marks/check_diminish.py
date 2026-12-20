@@ -18,7 +18,7 @@ SOURCES = [(ROOT / "coq/kernel/nfi/UniversalCertificationCost.v", 1),
            (HERE / "Frontier.v", 5), (HERE / "Gap.v", 3), (HERE / "Splice.v", 3),
            (HERE / "Diminish.v", 4), (HERE / "BigRoom.v", 4),
            (HERE / "LeafDrop.v", 3), (HERE / "ReachRoom.v", 3),
-           (HERE / "Zones.v", 2), (HERE / "HalfRoom.v", 2)]
+           (HERE / "Zones.v", 2), (HERE / "HalfRoom.v", 4)]
 TOO_HIGH = ("4*length (root::a++b)-1-2*room <= length w.",
             "4*length (root::a++b)-2*room <= length w.")
 SMALL_ROOM = ("Theorem targets_big s : 2^(S h)+1<=s -> targets h s.",
@@ -181,13 +181,13 @@ def half_excess(q, s, m):
 
 def half_rows():
     """Measured clean rows against HalfRoom.half_exact and half_lower: on the
-    tree with 2^h leaves, h >= 4, q = 2^(h-1), every room q+1 <= s <= 2q has
+    tree with 2^h leaves, h >= 3, q = 2^(h-1), every room q+1 <= s <= 2q has
     clean time 2N - 1 + 2 z(m) for every listed budget m >= 1, and at least
     that with no marks."""
     checked = 0
     for h, s, clean in frontiers():
         q, n = 2 ** (h - 1), 2 ** (h + 1) - 1
-        if h < 4 or not q + 1 <= s <= 2 * q:
+        if h < 3 or not q + 1 <= s <= 2 * q:
             continue
         last = None
         for m in range(max(clean) + 1):

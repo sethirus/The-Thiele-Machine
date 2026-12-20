@@ -83,7 +83,7 @@ budget and every extra mark saves nothing (`reach_savings_vanish`). The
 
 [HalfRoom.v](HalfRoom.v) settles clean plays at every number of marks
 in the rooms just below the earlier ones. Take a tree with 2q leaves,
-q = 2^(h−1) and h ≥ 4, so N = 4q − 1 sites, and a room q + 1 ≤ S ≤ 2q.
+q = 2^(h−1) and h ≥ 3, so N = 4q − 1 sites, and a room q + 1 ≤ S ≤ 2q.
 Write u = (2q − 1 − S)⁺, v = 2q + 1 − S and w = (q + 3 − S)⁺, and let the
 excess be
 
@@ -117,16 +117,25 @@ excess be
   is at most the saving from the (m + 1)st, the first comparison
   included (there the no-mark time is only bounded below, which is
   enough).
+* `height3_exact` and `height3_savings_shrink`: the same at height 3,
+  where the grandchildren are too small for the leaf-dropping visit.
+  There the lower bound is the same and the 16 plays (rooms 5 to 8,
+  one to four marks) were found by search and are checked move by move
+  inside the proof.
 
-The 8 measured rows in that range agree at every listed budget. A
+Every play built here is a split: the left child is cleaned on its
+own, the right child goes out and back, and at the turn the root is
+placed and the left child lifted with a mark. So in these rooms the
+marked clean split of [the README](README.md#laws-found-in-the-data)
+holds at every budget.
+
+The 12 measured rows in that range agree at every listed budget. A
 three-mark excess one higher fails to compile.
 
 ## What it leaves open
 
 * Rooms of at most half the leaves (S ≤ q): the exact clean time with
   two or more marks, and so the shrinking savings there.
-* Trees of height 3 in rooms between half the leaves and the leaves
-  (HalfRoom.v needs h ≥ 4).
 * First visits (reach) in rooms smaller than the number of leaves.
 * The premise `targets` in rooms below 2^h + 1, and the one room h = 1,
   s = 3 of the first comparison.

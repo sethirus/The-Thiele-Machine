@@ -465,5 +465,155 @@ Proof.
 Qed.
 End Final.
 
+(* Height three: the plays are found by search and checked move by move. *)
+Definition play_5_1 := [8; 9; 4; 8; 9; 10; 11; 5; 2; 5; 8; 10; 9; 4; 8; 9; 11; 12; 13; 6; 12; 13; 14; 15; 7; 14; 3; 15; 1; 2; 3; 12; 13; 6; 12; 13; 14; 15; 7; 14; 15].
+Definition play_5_2 := [8; 9; 4; 8; 9; 10; 11; 5; 2; 4; 5; 10; 11; 12; 13; 6; 12; 13; 14; 15; 7; 14; 3; 15; 1; 2; 3; 12; 13; 6; 12; 13; 14; 15; 7; 14; 15].
+Definition play_5_3 := [8; 9; 4; 8; 9; 10; 11; 5; 2; 4; 5; 10; 11; 12; 13; 6; 12; 13; 14; 15; 7; 14; 3; 15; 1; 2; 3; 6; 14; 15; 7; 14; 15].
+Definition play_5_4 := [8; 9; 4; 8; 9; 10; 11; 5; 2; 4; 5; 10; 11; 12; 13; 6; 12; 13; 14; 15; 7; 14; 3; 15; 1; 2; 3; 6; 7].
+Definition play_6_1 := [8; 9; 4; 8; 10; 11; 5; 2; 5; 8; 4; 8; 9; 10; 11; 12; 13; 6; 12; 13; 14; 15; 7; 3; 7; 1; 2; 7; 3; 7; 12; 13; 6; 12; 13; 14; 15].
+Definition play_6_2 := [8; 9; 4; 8; 10; 11; 5; 2; 5; 8; 4; 8; 9; 10; 11; 12; 13; 6; 12; 13; 14; 15; 7; 3; 7; 1; 2; 7; 3; 6; 7; 14; 15].
+Definition play_6_3 := [8; 9; 4; 8; 9; 10; 11; 5; 2; 4; 5; 10; 11; 12; 13; 6; 12; 13; 14; 15; 7; 3; 7; 1; 2; 7; 3; 6; 7; 14; 15].
+Definition play_6_4 := [8; 9; 4; 8; 9; 10; 11; 5; 2; 4; 5; 10; 11; 12; 13; 6; 12; 13; 14; 15; 7; 3; 6; 1; 2; 3; 7; 14; 15].
+Definition play_7_1 := [8; 9; 4; 10; 11; 5; 2; 4; 5; 8; 9; 10; 11; 12; 13; 6; 12; 13; 14; 15; 7; 3; 1; 2; 3; 7; 12; 13; 6; 12; 13; 14; 15].
+Definition play_7_2 := [8; 9; 4; 10; 11; 5; 2; 4; 5; 8; 9; 10; 11; 12; 13; 6; 12; 13; 14; 15; 7; 3; 1; 2; 3; 6; 7; 14; 15].
+Definition play_7_3 := [8; 9; 4; 8; 9; 10; 11; 5; 2; 4; 5; 10; 11; 12; 13; 6; 12; 13; 14; 15; 7; 3; 1; 2; 3; 6; 7; 14; 15].
+Definition play_7_4 := [8; 9; 4; 8; 9; 10; 11; 5; 2; 4; 5; 10; 11; 12; 13; 6; 12; 13; 14; 15; 7; 3; 1; 2; 3; 6; 7; 14; 15].
+Definition play_8_1 := [8; 9; 4; 10; 11; 5; 2; 4; 5; 8; 9; 10; 11; 12; 13; 6; 12; 14; 15; 7; 3; 1; 2; 3; 7; 12; 6; 12; 13; 14; 15].
+Definition play_8_2 := [8; 9; 4; 8; 9; 12; 13; 6; 14; 15; 7; 3; 6; 7; 10; 11; 12; 5; 13; 2; 14; 1; 2; 3; 4; 5; 10; 11; 15].
+Definition play_8_3 := [8; 9; 4; 8; 9; 10; 11; 5; 2; 4; 5; 10; 11; 12; 13; 6; 12; 13; 14; 15; 7; 3; 1; 2; 3; 6; 7; 14; 15].
+Definition play_8_4 := [8; 9; 4; 8; 9; 10; 11; 5; 2; 4; 5; 10; 11; 12; 13; 6; 12; 13; 14; 15; 7; 3; 1; 2; 3; 6; 7; 14; 15].
+
+Lemma at_5_1 : exists w, gplay (tpreds 3) 5 [] w 1 [1] /\ length w=41.
+Proof.
+ assert (E:CountedPlays.replay (tpreds 3) 5 [] play_5_1=Some (1,[1])) by (vm_compute;reflexivity).
+ destruct (CountedPlays.replay_sound _ _ _ _ _ _ E) as (w&P&L). exists w. split;[exact P|rewrite L;reflexivity].
+Qed.
+Lemma at_5_2 : exists w, gplay (tpreds 3) 5 [] w 2 [1] /\ length w=37.
+Proof.
+ assert (E:CountedPlays.replay (tpreds 3) 5 [] play_5_2=Some (2,[1])) by (vm_compute;reflexivity).
+ destruct (CountedPlays.replay_sound _ _ _ _ _ _ E) as (w&P&L). exists w. split;[exact P|rewrite L;reflexivity].
+Qed.
+Lemma at_5_3 : exists w, gplay (tpreds 3) 5 [] w 3 [1] /\ length w=33.
+Proof.
+ assert (E:CountedPlays.replay (tpreds 3) 5 [] play_5_3=Some (3,[1])) by (vm_compute;reflexivity).
+ destruct (CountedPlays.replay_sound _ _ _ _ _ _ E) as (w&P&L). exists w. split;[exact P|rewrite L;reflexivity].
+Qed.
+Lemma at_5_4 : exists w, gplay (tpreds 3) 5 [] w 4 [1] /\ length w=29.
+Proof.
+ assert (E:CountedPlays.replay (tpreds 3) 5 [] play_5_4=Some (4,[1])) by (vm_compute;reflexivity).
+ destruct (CountedPlays.replay_sound _ _ _ _ _ _ E) as (w&P&L). exists w. split;[exact P|rewrite L;reflexivity].
+Qed.
+Lemma at_6_1 : exists w, gplay (tpreds 3) 6 [] w 1 [1] /\ length w=37.
+Proof.
+ assert (E:CountedPlays.replay (tpreds 3) 6 [] play_6_1=Some (1,[1])) by (vm_compute;reflexivity).
+ destruct (CountedPlays.replay_sound _ _ _ _ _ _ E) as (w&P&L). exists w. split;[exact P|rewrite L;reflexivity].
+Qed.
+Lemma at_6_2 : exists w, gplay (tpreds 3) 6 [] w 2 [1] /\ length w=33.
+Proof.
+ assert (E:CountedPlays.replay (tpreds 3) 6 [] play_6_2=Some (2,[1])) by (vm_compute;reflexivity).
+ destruct (CountedPlays.replay_sound _ _ _ _ _ _ E) as (w&P&L). exists w. split;[exact P|rewrite L;reflexivity].
+Qed.
+Lemma at_6_3 : exists w, gplay (tpreds 3) 6 [] w 3 [1] /\ length w=31.
+Proof.
+ assert (E:CountedPlays.replay (tpreds 3) 6 [] play_6_3=Some (3,[1])) by (vm_compute;reflexivity).
+ destruct (CountedPlays.replay_sound _ _ _ _ _ _ E) as (w&P&L). exists w. split;[exact P|rewrite L;reflexivity].
+Qed.
+Lemma at_6_4 : exists w, gplay (tpreds 3) 6 [] w 4 [1] /\ length w=29.
+Proof.
+ assert (E:CountedPlays.replay (tpreds 3) 6 [] play_6_4=Some (4,[1])) by (vm_compute;reflexivity).
+ destruct (CountedPlays.replay_sound _ _ _ _ _ _ E) as (w&P&L). exists w. split;[exact P|rewrite L;reflexivity].
+Qed.
+Lemma at_7_1 : exists w, gplay (tpreds 3) 7 [] w 1 [1] /\ length w=33.
+Proof.
+ assert (E:CountedPlays.replay (tpreds 3) 7 [] play_7_1=Some (1,[1])) by (vm_compute;reflexivity).
+ destruct (CountedPlays.replay_sound _ _ _ _ _ _ E) as (w&P&L). exists w. split;[exact P|rewrite L;reflexivity].
+Qed.
+Lemma at_7_2 : exists w, gplay (tpreds 3) 7 [] w 2 [1] /\ length w=29.
+Proof.
+ assert (E:CountedPlays.replay (tpreds 3) 7 [] play_7_2=Some (2,[1])) by (vm_compute;reflexivity).
+ destruct (CountedPlays.replay_sound _ _ _ _ _ _ E) as (w&P&L). exists w. split;[exact P|rewrite L;reflexivity].
+Qed.
+Lemma at_7_3 : exists w, gplay (tpreds 3) 7 [] w 3 [1] /\ length w=29.
+Proof.
+ assert (E:CountedPlays.replay (tpreds 3) 7 [] play_7_3=Some (3,[1])) by (vm_compute;reflexivity).
+ destruct (CountedPlays.replay_sound _ _ _ _ _ _ E) as (w&P&L). exists w. split;[exact P|rewrite L;reflexivity].
+Qed.
+Lemma at_7_4 : exists w, gplay (tpreds 3) 7 [] w 3 [1] /\ length w=29.
+Proof.
+ assert (E:CountedPlays.replay (tpreds 3) 7 [] play_7_4=Some (3,[1])) by (vm_compute;reflexivity).
+ destruct (CountedPlays.replay_sound _ _ _ _ _ _ E) as (w&P&L). exists w. split;[exact P|rewrite L;reflexivity].
+Qed.
+Lemma at_8_1 : exists w, gplay (tpreds 3) 8 [] w 1 [1] /\ length w=31.
+Proof.
+ assert (E:CountedPlays.replay (tpreds 3) 8 [] play_8_1=Some (1,[1])) by (vm_compute;reflexivity).
+ destruct (CountedPlays.replay_sound _ _ _ _ _ _ E) as (w&P&L). exists w. split;[exact P|rewrite L;reflexivity].
+Qed.
+Lemma at_8_2 : exists w, gplay (tpreds 3) 8 [] w 2 [1] /\ length w=29.
+Proof.
+ assert (E:CountedPlays.replay (tpreds 3) 8 [] play_8_2=Some (2,[1])) by (vm_compute;reflexivity).
+ destruct (CountedPlays.replay_sound _ _ _ _ _ _ E) as (w&P&L). exists w. split;[exact P|rewrite L;reflexivity].
+Qed.
+Lemma at_8_3 : exists w, gplay (tpreds 3) 8 [] w 3 [1] /\ length w=29.
+Proof.
+ assert (E:CountedPlays.replay (tpreds 3) 8 [] play_8_3=Some (3,[1])) by (vm_compute;reflexivity).
+ destruct (CountedPlays.replay_sound _ _ _ _ _ _ E) as (w&P&L). exists w. split;[exact P|rewrite L;reflexivity].
+Qed.
+Lemma at_8_4 : exists w, gplay (tpreds 3) 8 [] w 3 [1] /\ length w=29.
+Proof.
+ assert (E:CountedPlays.replay (tpreds 3) 8 [] play_8_4=Some (3,[1])) by (vm_compute;reflexivity).
+ destruct (CountedPlays.replay_sound _ _ _ _ _ _ E) as (w&P&L). exists w. split;[exact P|rewrite L;reflexivity].
+Qed.
+
+Theorem height3_upper s m : 5<=s<=8 -> 1<=m -> exists w k, gplay (tpreds 3) s [] w k [1] /\ k<=m /\
+ length w=2*(2^4-1)-1+2*half_excess 1 s m.
+Proof.
+ intros R M. assert (E:s=5\/s=6\/s=7\/s=8) by lia.
+ assert (F:m=1\/m=2\/m=3\/4<=m) by lia.
+ assert (Z:forall s m, 4<=m -> half_excess 1 s m=0)
+   by (intros s0 m0 K;destruct m0 as [|[|[|[|m0]]]];[lia|lia|lia|lia|reflexivity]).
+ destruct E as [-> | [-> | [-> | ->]]];destruct F as [-> | [-> | [-> | F]]];try (rewrite (Z _ _ F)).
+ - destruct at_5_1 as (w&P&L). exists w,1. split;[exact P|split;[lia|rewrite L;reflexivity]].
+ - destruct at_5_2 as (w&P&L). exists w,2. split;[exact P|split;[lia|rewrite L;reflexivity]].
+ - destruct at_5_3 as (w&P&L). exists w,3. split;[exact P|split;[lia|rewrite L;reflexivity]].
+ - destruct at_5_4 as (w&P&L). exists w,4. split;[exact P|split;[lia|rewrite L;reflexivity]].
+ - destruct at_6_1 as (w&P&L). exists w,1. split;[exact P|split;[lia|rewrite L;reflexivity]].
+ - destruct at_6_2 as (w&P&L). exists w,2. split;[exact P|split;[lia|rewrite L;reflexivity]].
+ - destruct at_6_3 as (w&P&L). exists w,3. split;[exact P|split;[lia|rewrite L;reflexivity]].
+ - destruct at_6_4 as (w&P&L). exists w,4. split;[exact P|split;[lia|rewrite L;reflexivity]].
+ - destruct at_7_1 as (w&P&L). exists w,1. split;[exact P|split;[lia|rewrite L;reflexivity]].
+ - destruct at_7_2 as (w&P&L). exists w,2. split;[exact P|split;[lia|rewrite L;reflexivity]].
+ - destruct at_7_3 as (w&P&L). exists w,3. split;[exact P|split;[lia|rewrite L;reflexivity]].
+ - destruct at_7_4 as (w&P&L). exists w,3. split;[exact P|split;[lia|rewrite L;reflexivity]].
+ - destruct at_8_1 as (w&P&L). exists w,1. split;[exact P|split;[lia|rewrite L;reflexivity]].
+ - destruct at_8_2 as (w&P&L). exists w,2. split;[exact P|split;[lia|rewrite L;reflexivity]].
+ - destruct at_8_3 as (w&P&L). exists w,3. split;[exact P|split;[lia|rewrite L;reflexivity]].
+ - destruct at_8_4 as (w&P&L). exists w,3. split;[exact P|split;[lia|rewrite L;reflexivity]].
+Qed.
+
+Theorem height3_exact s m t : 5<=s<=8 -> 1<=m -> least 2 s m t ->
+ t=2*(2^4-1)-1+2*half_excess 1 s m.
+Proof.
+ intros R M [(w&k&P&K&<-) Low].
+ destruct (height3_upper s m R M) as (v&j&Q&J&LV).
+ pose proof (tree_gap s 3 k w P (half_excess 1 s m)
+   (fun a kk x Mn A => half_bound 1 s m ltac:(lia) ltac:(simpl;lia) ltac:(simpl;lia) a kk x Mn ltac:(lia))).
+ specialize (Low v j Q J). lia.
+Qed.
+
+Theorem height3_savings_shrink s m t0 t1 t2 : 5<=s<=8 ->
+ least 2 s m t0 -> least 2 s (S m) t1 -> least 2 s (S (S m)) t2 -> t1-t2<=t0-t1.
+Proof.
+ intros R A B C.
+ rewrite (height3_exact s (S m) t1 R ltac:(lia) B),(height3_exact s (S (S m)) t2 R ltac:(lia) C).
+ assert (L0:2*(2^4-1)-1+2*half_excess 1 s m<=t0).
+ { destruct A as [(w&k&P&K&<-) _].
+   exact (tree_gap s 3 k w P _ (fun a kk x Mn A => half_bound 1 s m ltac:(lia) ltac:(simpl;lia)
+     ltac:(simpl;lia) a kk x Mn ltac:(lia))). }
+ unfold half_excess in *. cbv zeta in *. simpl Nat.pow in *.
+ destruct m as [|[|[|[|m]]]];lia.
+Qed.
+
 Print Assumptions half_exact.
 Print Assumptions half_savings_shrink.
+Print Assumptions height3_exact.
+Print Assumptions height3_savings_shrink.
