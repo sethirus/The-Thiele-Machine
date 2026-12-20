@@ -6351,6 +6351,26 @@ REVIEWS = {
         BatchReplay("research/frame/check_tree_reading.py", "X:thiele_machine_math_spec:spec:tree-poly-reading"),
         requires=(TREE_TIME, TREE_SPACE, "T35-ROOM", "X:thiele_machine_math_spec:spec:anygraph"),
     ),
+    # The searches behind the chapter's numbers: the check beside the
+    # chapter and the full labelled grid census for the height-six tables.
+    "X:thiele_machine_math_spec:spec:wide-numbers": Review(
+        "8d8e863a1be5bf4dc02b90ec55eed5071e8cedc44173b64ce81ac13ea34fedd8",
+        {
+            **WRITTEN,
+            "research/frame/check_wide_numbers.py": "dda79817e61c08fef9583f647bd19e76ab6f7f290252190fd58ca2a220c24464",
+            "monograph/checks/ch22_wide.py": "247bc9d562faa3bc1623f82ba1cc50bd9c9c96131c76a19f4528534c0d3bd242",
+            "coq/kernel/nfi/UniversalCertificationCost.v": "77e044962562770fe1c5dbc417aacd21d810962c05c468d859d7148a014889cf",
+            "monograph/checks/ch22_toll.v": "1cc6f52480bac27bd7d6f16cf398731f2333a18b2dc06b3027ea23a3ebc94e2f",
+            "research/uncomputation/decomposition/graphs/grid_clock.py": "db017f53c5b54621772a0be549c565c42f9198280e8c58646bb1a54a7593db1e",
+            "research/uncomputation/decomposition/graphs/grid_clock.cpp": "b3ea7915e308ab390a96b27361a88945caf04a716b075bf890ce87cff0ea3a48",
+            "research/uncomputation/decomposition/graphs/grid_counts.txt": "dd2246cab1861355e9da47be37a302c62dbbbf0f40e0c97abd8a7c494b1d51c0",
+            "research/uncomputation/decomposition/graphs/grid_clock.md": "7015d3149301b093368f01ee2c3b222096b0fa382fa0331065dcfe4b835eb96f",
+            "tests/test_grid_clocks.py": "0a225f67b068cf6fc5a5273f6b246613a7003187bce48f4147de41c719dab4e5",
+        },
+        BatchReplay("research/frame/check_wide_numbers.py", "X:thiele_machine_math_spec:spec:wide-numbers"),
+        requires=(TREE_SPACE, TREE_TIME, "T35-ROOM", "X:thiele_machine_math_spec:spec:anygraph",
+                  "X:thiele_machine_math_spec:spec:wide"),
+    ),
     "L-T30c": Review(
         "7a6263512cd9205486bca6c5e9ab64911eb45a10c4b9fdb63363dd995502ef5b",
         {
