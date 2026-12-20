@@ -1,4 +1,4 @@
-"""Replay Diminish.v and BigRoom.v: the first mark comparison at every height.
+"""Replay Diminish.v, BigRoom.v and LeafDrop.v: the first mark comparison at every height.
 
 Compiles the marks proofs it rests on in an empty directory, checks each
 module's assumption reports, reruns coqchk, and confirms that a floor one
@@ -16,11 +16,14 @@ ROOT = HERE.parents[2]
 SOURCES = [(ROOT / "coq/kernel/nfi/UniversalCertificationCost.v", 1),
            (ROOT / "monograph/checks/ch22_toll.v", None),
            (HERE / "Frontier.v", 5), (HERE / "Gap.v", 3), (HERE / "Splice.v", 3),
-           (HERE / "Diminish.v", 4), (HERE / "BigRoom.v", 4)]
+           (HERE / "Diminish.v", 4), (HERE / "BigRoom.v", 4),
+           (HERE / "LeafDrop.v", 3)]
 TOO_HIGH = ("4*length (root::a++b)-1-2*room <= length w.",
             "4*length (root::a++b)-2*room <= length w.")
 SMALL_ROOM = ("Theorem targets_big s : 2^(S h)+1<=s -> targets h s.",
               "Theorem targets_big s : 2^(S h)<=s -> targets h s.")
+HALF_ROOM = ("Theorem targets_from h s : 0<h -> 2^h+1<=s -> 4<=s -> targets h s.",
+             "Theorem targets_from h s : 0<h -> 2^h<=s -> 4<=s -> targets h s.")
 
 
 def compile_all(work, sources):
@@ -57,6 +60,17 @@ def proofs():
                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         if bad.returncode == 0:
             raise ValueError("The targets were accepted in a room one site smaller")
+        (work / "BigRoom.v").write_text(big)
+        subprocess.run(["coqc", "-q", "-noglob", "BigRoom.v"], cwd=work, check=True,
+                       stdout=subprocess.PIPE)
+        drop = (HERE / "LeafDrop.v").read_text()
+        if drop.count(HALF_ROOM[0]) != 1:
+            raise ValueError("Mutation target missing in LeafDrop.v")
+        (work / "LeafDrop.v").write_text(drop.replace(*HALF_ROOM))
+        bad = subprocess.run(["coqc", "-q", "-noglob", "LeafDrop.v"], cwd=work,
+                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        if bad.returncode == 0:
+            raise ValueError("The targets were accepted in a room of 2^h")
 
 
 def frontiers():
@@ -94,8 +108,26 @@ def data():
     return checked
 
 
+def one_mark_rows():
+    """Measured one-mark clean times against Splice.price wherever
+    LeafDrop.one_mark_time applies: outer height H >= 2, s >= 2^(H-1) + 1
+    and s >= 4."""
+    sub = lambda x, y: max(x - y, 0)
+    checked = 0
+    for big_h, s, clean in frontiers():
+        if big_h < 2 or 1 not in clean or s < 2 ** (big_h - 1) + 1 or s < 4:
+            continue
+        a = 2 ** big_h
+        t1 = min(v for m, v in clean.items() if m <= 1)
+        assert t1 == 2 * (2 * a - 1) - 1 + 2 * max(sub(2 * a, 2 * s), sub(a + 1, s)), (big_h, s)
+        checked += 1
+    return checked
+
+
 if __name__ == "__main__":
     proofs()
-    print("Diminish.v and BigRoom.v closed under the global context; coqchk passed; "
-          "a floor one move too high and a room one site smaller are rejected.")
+    print("Diminish.v, BigRoom.v and LeafDrop.v closed under the global context; "
+          "coqchk passed; a floor one move too high, a full room one site smaller "
+          "and a room of 2^h are rejected.")
     print(f"Measured rows consistent with the proved statements: {data()}")
+    print(f"Measured one-mark times equal to the proved price: {one_mark_rows()}")

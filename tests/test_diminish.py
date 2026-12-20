@@ -32,3 +32,15 @@ def test_big_room_needs_no_premise():
     assert "Theorem savings_vanish_big s m t0 t1 t2 : 0<h -> a+1<=s ->" in text
     assert "Admitted" not in text and "Axiom" not in text
     assert load().SMALL_ROOM[0] in text
+
+
+def test_targets_from_half_room():
+    text = (HERE / "LeafDrop.v").read_text()
+    assert load().HALF_ROOM[0] in text
+    assert "Theorem first_comparison s t0 t1 t2 : 0<h -> 4<=s -> 2*a+1<=3*s ->" in text
+    assert "Theorem one_mark_time s : 0<h -> 2^h+1<=s -> 4<=s -> optimal (S h) s." in text
+    assert "Admitted" not in text and "Axiom" not in text
+
+
+def test_one_mark_rows_agree():
+    assert load().one_mark_rows() == 35

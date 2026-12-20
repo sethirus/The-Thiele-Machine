@@ -46,6 +46,28 @@ budget of one or more marks gives the floor 2(2a − 1) − 1
 before it (`savings_vanish_big`), with no premise left. A room one site
 smaller breaks the proof.
 
+## The premise from half the leaves
+
+[LeafDrop.v](LeafDrop.v) proves `targets` in every room of at least
+2^h + 1 pennies, and at least 4 (`targets_from`). A leaf is dropped as soon
+as its parent is placed and put back just before its parent is lifted.
+Leaves are always free to place and lift, so each dropped leaf saves one
+penny for two moves, which is the floor's own exchange rate. Dropping the
+highest leaves first keeps every board a union of index intervals.
+
+So, with no premise:
+
+* `one_mark_time`: on the tree of height h + 1, in every room of at least
+  2^h + 1 pennies (more than half the leaves) and at least 4, the fastest
+  clean play with at most one mark takes exactly Splice.price moves. The
+  35 measured rows in that range agree.
+* `first_comparison`: wherever 3s ≥ 2a + 1 and s ≥ 4, the second mark
+  saves no more than the first. That is the whole range of
+  `second_mark_saves_no_more` except the one room h = 1, s = 3, where
+  `targets` is false (two pennies cannot place the root).
+
+A room of 2^h breaks the proof.
+
 ## What it leaves open
 
 * Rooms with 3s ≤ 2a: here the floors alone don't decide the first
@@ -53,8 +75,8 @@ smaller breaks the proof.
 * Comparisons starting at one or more marks in rooms below a + 1,
   where the exact time with two or more marks is not known in general.
 * First visits (reach) rather than clean finishes.
-* The premise `targets` in rooms below 2^(h+1) + 1. It is a statement
-  about the unmarked game one height down.
+* The premise `targets` in rooms below 2^h + 1, and the one room h = 1,
+  s = 3 of the first comparison.
 
 The proved statements agree with all 31 measured clean rows they cover
 in [frontiers.txt](frontiers.txt).
