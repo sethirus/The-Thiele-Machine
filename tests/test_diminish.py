@@ -44,3 +44,11 @@ def test_targets_from_half_room():
 
 def test_one_mark_rows_agree():
     assert load().one_mark_rows() == 35
+
+
+def test_reach_rows_agree():
+    text = (HERE / "ReachRoom.v").read_text()
+    assert load().REACH_HIGH[0] in text
+    assert "Theorem reach_savings_vanish s m t0 t1 t2 : 1<=h -> a<=s ->" in text
+    assert "Admitted" not in text and "Axiom" not in text
+    assert load().reach_rows() == 25

@@ -68,13 +68,24 @@ So, with no premise:
 
 A room of 2^h breaks the proof.
 
+## First visits in a room as large as the leaves
+
+[ReachRoom.v](ReachRoom.v) settles the visit side in those rooms. Every
+site must be placed and every placement not still on the final board
+lifted again, so every visit to the root, with any number of marks,
+takes at least 2N − min(S, N) moves (`reach_floor`). Once S is at least
+the number of leaves, the leaf-dropping fill meets that floor with no
+mark (`reach_build`). So the least visit time is the same at every
+budget and every extra mark saves nothing (`reach_savings_vanish`). The
+25 measured visit rows in that range agree.
+
 ## What it leaves open
 
 * Rooms with 3s ≤ 2a: here the floors alone don't decide the first
   comparison.
 * Comparisons starting at one or more marks in rooms below a + 1,
   where the exact time with two or more marks is not known in general.
-* First visits (reach) rather than clean finishes.
+* First visits (reach) in rooms smaller than the number of leaves.
 * The premise `targets` in rooms below 2^h + 1, and the one room h = 1,
   s = 3 of the first comparison.
 

@@ -1,4 +1,4 @@
-"""Replay Diminish.v, BigRoom.v and LeafDrop.v: the first mark comparison at every height.
+"""Replay Diminish.v, BigRoom.v, LeafDrop.v and ReachRoom.v: the first mark comparison at every height.
 
 Compiles the marks proofs it rests on in an empty directory, checks each
 module's assumption reports, reruns coqchk, and confirms that a floor one
@@ -17,11 +17,13 @@ SOURCES = [(ROOT / "coq/kernel/nfi/UniversalCertificationCost.v", 1),
            (ROOT / "monograph/checks/ch22_toll.v", None),
            (HERE / "Frontier.v", 5), (HERE / "Gap.v", 3), (HERE / "Splice.v", 3),
            (HERE / "Diminish.v", 4), (HERE / "BigRoom.v", 4),
-           (HERE / "LeafDrop.v", 3)]
+           (HERE / "LeafDrop.v", 3), (HERE / "ReachRoom.v", 3)]
 TOO_HIGH = ("4*length (root::a++b)-1-2*room <= length w.",
             "4*length (root::a++b)-2*room <= length w.")
 SMALL_ROOM = ("Theorem targets_big s : 2^(S h)+1<=s -> targets h s.",
               "Theorem targets_big s : 2^(S h)<=s -> targets h s.")
+REACH_HIGH = (" 2*(2*a-1) - Nat.min s (2*a-1) <= length w.",
+              " 2*(2*a-1) - Nat.min s (2*a-1) < length w.")
 HALF_ROOM = ("Theorem targets_from h s : 0<h -> 2^h+1<=s -> 4<=s -> targets h s.",
              "Theorem targets_from h s : 0<h -> 2^h<=s -> 4<=s -> targets h s.")
 
@@ -71,6 +73,17 @@ def proofs():
                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         if bad.returncode == 0:
             raise ValueError("The targets were accepted in a room of 2^h")
+        (work / "LeafDrop.v").write_text(drop)
+        subprocess.run(["coqc", "-q", "-noglob", "LeafDrop.v"], cwd=work, check=True,
+                       stdout=subprocess.PIPE)
+        reach = (HERE / "ReachRoom.v").read_text()
+        if reach.count(REACH_HIGH[0]) != 1:
+            raise ValueError("Mutation target missing in ReachRoom.v")
+        (work / "ReachRoom.v").write_text(reach.replace(*REACH_HIGH))
+        bad = subprocess.run(["coqc", "-q", "-noglob", "ReachRoom.v"], cwd=work,
+                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        if bad.returncode == 0:
+            raise ValueError("A visit floor one move too high was accepted")
 
 
 def frontiers():
@@ -124,10 +137,34 @@ def one_mark_rows():
     return checked
 
 
+def reach_rows():
+    """Measured first-visit rows against ReachRoom.reach_exact: on the tree
+    with 2^h leaves, h >= 2, every room of at least 2^h pennies visits the
+    root in 2N - min(S, N) moves at every budget."""
+    rows = []
+    h = None
+    for line in (HERE / "frontiers.txt").read_text().splitlines():
+        if line.startswith("## h="):
+            h = int(line.split()[1][2:])
+        elif line.startswith("S=") and "reach[" in line:
+            s = int(line[2:].split()[0])
+            reach = line.split("reach[")[1].split("]")[0]
+            rows.append((h, s, dict(tuple(map(int, p.split(":"))) for p in reach.split(", "))))
+    checked = 0
+    for h, s, reach in rows:
+        n = 2 ** (h + 1) - 1
+        if h < 2 or s < 2 ** h:
+            continue
+        assert set(reach.values()) == {2 * n - min(s, n)}, (h, s)
+        checked += 1
+    return checked
+
+
 if __name__ == "__main__":
     proofs()
-    print("Diminish.v, BigRoom.v and LeafDrop.v closed under the global context; "
-          "coqchk passed; a floor one move too high, a full room one site smaller "
-          "and a room of 2^h are rejected.")
+    print("Diminish.v, BigRoom.v, LeafDrop.v and ReachRoom.v closed under the global "
+          "context; coqchk passed; a floor one move too high, a full room one site "
+          "smaller, a room of 2^h and a visit floor one move too high are rejected.")
     print(f"Measured rows consistent with the proved statements: {data()}")
     print(f"Measured one-mark times equal to the proved price: {one_mark_rows()}")
+    print(f"Measured first visits equal to the proved floor: {reach_rows()}")
