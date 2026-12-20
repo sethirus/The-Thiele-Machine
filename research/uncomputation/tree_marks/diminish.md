@@ -79,12 +79,54 @@ mark (`reach_build`). So the least visit time is the same at every
 budget and every extra mark saves nothing (`reach_savings_vanish`). The
 25 measured visit rows in that range agree.
 
+## Every budget from half the leaves to the leaves
+
+[HalfRoom.v](HalfRoom.v) settles clean plays at every number of marks
+in the rooms just below the earlier ones. Take a tree with 2q leaves,
+q = 2^(h−1) and h ≥ 4, so N = 4q − 1 sites, and a room q + 1 ≤ S ≤ 2q.
+Write u = (2q − 1 − S)⁺, v = 2q + 1 − S and w = (q + 3 − S)⁺, and let the
+excess be
+
+| marks m | excess z(m) |
+| --- | --- |
+| 0 (floor only) | 4q − 1 − S |
+| 1 | u + v |
+| 2 | min(v, u + w) |
+| 3 | w |
+| 4 or more | 0 |
+
+* `half_lower`: every clean play with at most m marks takes at least
+  2N − 1 + 2z(m) moves. The proof runs the group charge of
+  [Zones.v](Zones.v) (`tree_gap`) with three facts about the charge
+  table one level down: a child with no mark is one open group of
+  2q − 1 sites, a child with one mark is either open with at least
+  q + 1 sites or closed whole at a cost of u, and every row has at least
+  one open site (`half_bound`).
+* `half_upper`: for every m ≥ 1 there is a clean play with at most m
+  marks that meets that floor. One mark is `one_mark_time`. With two,
+  the left child is cleaned with no mark and the right child keeps one
+  grandchild visited, cleans the other and lifts it with a mark
+  (`right_one`). With three, the left child gets the one-mark play
+  instead. With four or more, both grandchildren on the right are
+  cleaned and lifted (`right_two`). They are joined by `splice2`, the
+  splice of Splice.v with marks allowed on the left and any return on
+  the right.
+* `half_exact`: so with m ≥ 1 marks the least clean time is exactly
+  2N − 1 + 2z(m).
+* `half_savings_shrink`: for every m, the saving from the (m + 2)nd mark
+  is at most the saving from the (m + 1)st, the first comparison
+  included (there the no-mark time is only bounded below, which is
+  enough).
+
+The 8 measured rows in that range agree at every listed budget. A
+three-mark excess one higher fails to compile.
+
 ## What it leaves open
 
-* Rooms with 3s ≤ 2a: here the floors alone don't decide the first
-  comparison.
-* Comparisons starting at one or more marks in rooms below a + 1,
-  where the exact time with two or more marks is not known in general.
+* Rooms of at most half the leaves (S ≤ q): the exact clean time with
+  two or more marks, and so the shrinking savings there.
+* Trees of height 3 in rooms between half the leaves and the leaves
+  (HalfRoom.v needs h ≥ 4).
 * First visits (reach) in rooms smaller than the number of leaves.
 * The premise `targets` in rooms below 2^h + 1, and the one room h = 1,
   s = 3 of the first comparison.

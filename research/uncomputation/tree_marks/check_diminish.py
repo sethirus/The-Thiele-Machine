@@ -1,4 +1,4 @@
-"""Replay Diminish.v, BigRoom.v, LeafDrop.v and ReachRoom.v: the first mark comparison at every height.
+"""Replay Diminish.v, BigRoom.v, LeafDrop.v, ReachRoom.v and HalfRoom.v: mark savings on complete trees.
 
 Compiles the marks proofs it rests on in an empty directory, checks each
 module's assumption reports, reruns coqchk, and confirms that a floor one
@@ -17,13 +17,15 @@ SOURCES = [(ROOT / "coq/kernel/nfi/UniversalCertificationCost.v", 1),
            (ROOT / "monograph/checks/ch22_toll.v", None),
            (HERE / "Frontier.v", 5), (HERE / "Gap.v", 3), (HERE / "Splice.v", 3),
            (HERE / "Diminish.v", 4), (HERE / "BigRoom.v", 4),
-           (HERE / "LeafDrop.v", 3), (HERE / "ReachRoom.v", 3)]
+           (HERE / "LeafDrop.v", 3), (HERE / "ReachRoom.v", 3),
+           (HERE / "Zones.v", 2), (HERE / "HalfRoom.v", 2)]
 TOO_HIGH = ("4*length (root::a++b)-1-2*room <= length w.",
             "4*length (root::a++b)-2*room <= length w.")
 SMALL_ROOM = ("Theorem targets_big s : 2^(S h)+1<=s -> targets h s.",
               "Theorem targets_big s : 2^(S h)<=s -> targets h s.")
 REACH_HIGH = (" 2*(2*a-1) - Nat.min s (2*a-1) <= length w.",
               " 2*(2*a-1) - Nat.min s (2*a-1) < length w.")
+HALF_EXCESS = (" | 3 => w\n", " | 3 => w+1\n")
 HALF_ROOM = ("Theorem targets_from h s : 0<h -> 2^h+1<=s -> 4<=s -> targets h s.",
              "Theorem targets_from h s : 0<h -> 2^h<=s -> 4<=s -> targets h s.")
 
@@ -84,6 +86,17 @@ def proofs():
                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         if bad.returncode == 0:
             raise ValueError("A visit floor one move too high was accepted")
+        (work / "ReachRoom.v").write_text(reach)
+        subprocess.run(["coqc", "-q", "-noglob", "ReachRoom.v"], cwd=work, check=True,
+                       stdout=subprocess.PIPE)
+        half = (HERE / "HalfRoom.v").read_text()
+        if half.count(HALF_EXCESS[0]) != 1:
+            raise ValueError("Mutation target missing in HalfRoom.v")
+        (work / "HalfRoom.v").write_text(half.replace(*HALF_EXCESS))
+        bad = subprocess.run(["coqc", "-q", "-noglob", "HalfRoom.v"], cwd=work,
+                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        if bad.returncode == 0:
+            raise ValueError("A three-mark excess one too high was accepted")
 
 
 def frontiers():
@@ -160,11 +173,42 @@ def reach_rows():
     return checked
 
 
+def half_excess(q, s, m):
+    sub = lambda x, y: max(x - y, 0)
+    u, v, w = sub(2 * q - 1, s), sub(2 * q + 1, s), sub(q + 3, s)
+    return [4 * q - 1 - s, u + v, min(v, u + w), w][m] if m < 4 else 0
+
+
+def half_rows():
+    """Measured clean rows against HalfRoom.half_exact and half_lower: on the
+    tree with 2^h leaves, h >= 4, q = 2^(h-1), every room q+1 <= s <= 2q has
+    clean time 2N - 1 + 2 z(m) for every listed budget m >= 1, and at least
+    that with no marks."""
+    checked = 0
+    for h, s, clean in frontiers():
+        q, n = 2 ** (h - 1), 2 ** (h + 1) - 1
+        if h < 4 or not q + 1 <= s <= 2 * q:
+            continue
+        last = None
+        for m in range(max(clean) + 1):
+            last = clean.get(m, last)
+            if last is None:
+                continue
+            if m == 0:
+                assert last >= 2 * n - 1 + 2 * half_excess(q, s, 0), (h, s)
+            else:
+                assert last == 2 * n - 1 + 2 * half_excess(q, s, m), (h, s, m)
+        checked += 1
+    return checked
+
+
 if __name__ == "__main__":
     proofs()
-    print("Diminish.v, BigRoom.v, LeafDrop.v and ReachRoom.v closed under the global "
-          "context; coqchk passed; a floor one move too high, a full room one site "
-          "smaller, a room of 2^h and a visit floor one move too high are rejected.")
+    print("Diminish.v, BigRoom.v, LeafDrop.v, ReachRoom.v, Zones.v and HalfRoom.v closed "
+          "under the global context; coqchk passed; a floor one move too high, a full "
+          "room one site smaller, a room of 2^h, a visit floor one move too high and a "
+          "three-mark excess one too high are rejected.")
     print(f"Measured rows consistent with the proved statements: {data()}")
     print(f"Measured one-mark times equal to the proved price: {one_mark_rows()}")
     print(f"Measured first visits equal to the proved floor: {reach_rows()}")
+    print(f"Measured half-room rows equal to the proved times: {half_rows()}")

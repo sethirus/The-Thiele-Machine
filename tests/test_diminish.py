@@ -52,3 +52,14 @@ def test_reach_rows_agree():
     assert "Theorem reach_savings_vanish s m t0 t1 t2 : 1<=h -> a<=s ->" in text
     assert "Admitted" not in text and "Axiom" not in text
     assert load().reach_rows() == 25
+
+
+def test_half_room_rows_agree():
+    text = (HERE / "HalfRoom.v").read_text()
+    assert load().HALF_EXCESS[0] in text
+    assert "Theorem half_exact m t : 1<=m -> least (S (S g)) s m t ->" in text
+    assert "Theorem half_savings_shrink m t0 t1 t2 :" in text
+    assert "Hypothesis Lo:2^(S (S g))+1<=s." in text
+    assert "Hypothesis Hi:s<=2*2^(S (S g))." in text
+    assert "Admitted" not in text and "Axiom" not in text
+    assert load().half_rows() == 8
