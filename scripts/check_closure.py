@@ -142,7 +142,7 @@ INVENTORY_DIGEST = "c96130400765ea39c3f8cf4c41710cd5772beaa51e0dfdbfec01c8addbb2
 # The owner can withdraw a named task. The row keeps its wording and stays
 # in the table. Every withdrawal is pinned here, so one cannot be added or
 # reworded without changing this line. Never withdraw a row to avoid a proof.
-WITHDRAWN_DIGEST = "52a9b06427d7204fbe096c1488cbadaa70ac94120d77e44aaedd07425cee3400"
+WITHDRAWN_DIGEST = "c177c0c79572c459c93c1c2aca9f1a3faf07fca8e94e15f9313597fa8ea8866f"
 
 
 def withdrawn(root: Path, items: dict[str, Obligation]) -> dict[str, tuple[str, str, str]]:
@@ -1574,7 +1574,7 @@ def replay_voting(root: Path) -> str:
 WRITTEN = {
     BOOK: "3aa4f51a95600193eb4e87e65666cc04470cbeecd8c079eb49dd448831cba250",
     SPEC: "0eda52a95c85c7d5b45ed758e2fe2a4f32bf3a2b5fb638ed965ec078d4cd4231",
-    MAP: "5f63890f8c7c56d8fe7ef15f66be6e4c54b7db0d16a815d02333a3fb0cb4bd58",
+    MAP: "913b61f0137afe58d622ae8817460f4d57e66d6c0a37968e0a582de56b0b49c7",
 }
 
 OUTCOME_LABEL = "X:thiele_machine_math_spec:spec:outcome-label"
@@ -7417,9 +7417,11 @@ def validate(root: Path, items: dict[str, Obligation], reviews: dict[str, Review
                 raise ValueError(f"{key}: missing formal evidence")
         # Correcting the printed claim at 133 must not drop the original
         # review. The h+3 theorem does not settle the 137-place case.
+        # T35-DIST was withdrawn by the owner; the two first visits it
+        # covered are printed as attained, with minimality by search only.
         if key in {"L-T35", "X:thiele_machine_math_spec:spec:tree-floors"}:
-            if not {"T35-ROOM", "T35-DIST"}.issubset(review.requires):
-                raise ValueError(f"{key}: need original split through 133 and distance checks")
+            if "T35-ROOM" not in review.requires:
+                raise ValueError(f"{key}: need original split through 133")
         for name, expected in review.files.items():
             if name not in hashes:
                 stamps[name] = evidence_stamp(root, name)

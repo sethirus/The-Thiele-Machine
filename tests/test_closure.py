@@ -2781,7 +2781,7 @@ def test_split_one_mark_replays_in_both_editions_and_leaves_exact_question_open(
 def test_withdrawn_tasks_keep_their_rows_and_name_a_real_commit():
     items = gate.inventory(gate.ROOT)
     gone = gate.withdrawn(gate.ROOT, items)
-    assert set(gone) == {"ROOT-ALARM", "ROOT-MEMORY", "ROOT-RESERVOIR", "ROOT-LINK"}
+    assert set(gone) == {"ROOT-ALARM", "ROOT-MEMORY", "ROOT-RESERVOIR", "ROOT-LINK", "T35-DIST"}
     assert not gone.keys() & gate.REVIEWS.keys()
     for key, (date, commit, reason) in gone.items():
         assert items[key].track == "Proof" and items[key].scope

@@ -203,6 +203,7 @@ A named task can be withdrawn by the owner. Its row stays above with its wording
 | ROOT-MEMORY | 2026-12-18 | ce3c31a | The row could be met only by taking entropy as the reading and the noise tick as the priced step. Noise destroying a memory is not a kept record, and the total price was the tick count under another name. The machine was built and removed. Both ceilings stand in Linked.lean and Lifetime.lean on their own premises. |
 | ROOT-RESERVOIR | 2026-12-18 | ce3c31a | The row could be met only by taking the damage to the pair as the reading. The machine built for it also let any channel count as a delivery, where the book's supply is a fresh blank or a wipe. It was removed and the claim made from it is withdrawn. The paid rate stands in Refill.lean. |
 | ROOT-LINK | 2026-12-18 | ce3c31a | The row asks that every headline theorem reach the definition and the root. The sizes do not: each rests on its model's own counting. The check now records which results reach the base and which do not, and fails when one changes side. |
+| T35-DIST | 2026-12-20 | 4d6def4 | The remaining work was a kernel check of the lower prices for two height-six first visits, 369 moves in eleven pennies and 344 in twelve. No printed claim states those minimums as proved: the plays are checked, the minimums rest on exhaustive search, and the T35 ledger row now says so. About six hundred separate proofs of an hour or more each would only confirm a search result, so the owner withdrew the task. |
 <!-- withdrawn:end -->
 
 ### Work log
