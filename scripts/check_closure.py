@@ -4040,8 +4040,8 @@ STOCK_EVIDENCE = {
     "research/frame/TreeStocks.v": "b3fb13361e1926872c0f2c6f5a74cfc56277f45cf8bab5bd4156d50a37121772",
     "research/frame/EarlierTree.v": "6710a0f80519e88e3e80b1a24ea0864fd10ec733cd6fda56f139728088358fd5",
     "research/frame/TreeTimes.v": "0fb10eac7ee5aa72e5d7b5c924dde10fd7575fd518bb065919be75b0297ac8e5",
-    "research/frame/check_tree_stocks.py": "b408e691d0de840739e197e36a9a46c35600d5ab27171c09b126c1722bbc9216",
-    "research/frame/check_tree_comparison.py": "efa1dfefa7f7d4bddfad2b59eec54f6ad39830d92024c06ddd7faafd9d648d4d",
+    "research/frame/check_tree_stocks.py": "a44eb7eaac6d664029a855201db6dc893d98ffb27c8d0b31d69bf26e3d4437e9",
+    "research/frame/check_tree_comparison.py": "076f9cdeb4f3ad34ce011f26a2a69663955bee0e9ddc4e7fc50d1e7ec7dbb2d0",
     "research/frame/tree_stocks.md": "5d8c3033861c4bec47ebc467e80872f6b9fff32b7db9e671c45e4986f9f54f7b",
 }
 
@@ -6334,6 +6334,22 @@ REVIEWS = {
         STOCK_EVIDENCE,
         BatchReplay(STOCK_REPLAY, TREE_TIME),
         requires=(TREE_SPACE, "L-T25", "L-T25b", "TREE-PREFIX"),
+    ),
+    # The reading of the polynomial bound: both papers by digest and page,
+    # the summed recurrence, the Lean bound elsewhere, the searched clocks
+    # and the Coq play bound 3^(h-6)(2375+h). The exact clocks through
+    # height six come from T35-ROOM; the floors from the any-graph count.
+    "X:thiele_machine_math_spec:spec:tree-poly-reading": Review(
+        "993cb58a3137f57b41e5051d25806a78906ed15a3c3584d488f8ed3c8dbc9064",
+        {
+            **STOCK_EVIDENCE,
+            "research/frame/check_tree_reading.py": "26d64384d0357c92ed753c4af93586e7b7d47b2bec3f69e738798ed7b053f395",
+            "monograph/checks/ch22_wide.py": "247bc9d562faa3bc1623f82ba1cc50bd9c9c96131c76a19f4528534c0d3bd242",
+            "monograph/checks/ch22_toll.v": "1cc6f52480bac27bd7d6f16cf398731f2333a18b2dc06b3027ea23a3ebc94e2f",
+            "tests/test_paper_clocks.py": "7c2818df51e53e42d4375695c36c171cafaa0489cc9ebf4098e81163e2180158",
+        },
+        BatchReplay("research/frame/check_tree_reading.py", "X:thiele_machine_math_spec:spec:tree-poly-reading"),
+        requires=(TREE_TIME, TREE_SPACE, "T35-ROOM", "X:thiele_machine_math_spec:spec:anygraph"),
     ),
     "L-T30c": Review(
         "7a6263512cd9205486bca6c5e9ab64911eb45a10c4b9fdb63363dd995502ef5b",

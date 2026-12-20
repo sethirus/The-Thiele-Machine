@@ -7,6 +7,7 @@ import json
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
+from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[2]
 CHECKED = ROOT / "research/uncomputation/tree_clock_tools/checked"
@@ -54,8 +55,14 @@ def scan(data, digest, anchors):
 
 def online():
     for repo, rev, name, digest, anchors in SOURCES:
-        raw = subprocess.check_output(["gh", "api", f"repos/{repo}/contents/{name}?ref={rev}"])
-        scan(b64decode(json.loads(raw)["content"]), digest, anchors)
+        try:
+            raw = subprocess.check_output(["gh", "api", f"repos/{repo}/contents/{name}?ref={rev}"], stderr=subprocess.DEVNULL)
+            data = b64decode(json.loads(raw)["content"])
+        except (OSError, subprocess.CalledProcessError):
+            # The same file at the same pinned revision from the public raw host.
+            with urlopen(f"https://raw.githubusercontent.com/{repo}/{rev}/{name}", timeout=120) as response:
+                data = response.read()
+        scan(data, digest, anchors)
 
 
 def source(name):

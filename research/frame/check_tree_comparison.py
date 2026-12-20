@@ -4,6 +4,7 @@ from pathlib import Path
 import os
 import subprocess
 from tempfile import TemporaryDirectory
+from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[2]
 REV = "6ee99d6b692ebb57702f49697058593b6686d2d9"
@@ -20,7 +21,14 @@ RESULTS = ("M_Rb_le_three_pow", "cbt_M_le", "cbt_M_le_card_pow", "cbt_M_le_rpow"
 
 def source(path, digest):
     url = f"repos/yokoyama-lab/reversible-pebbling/contents/projects/{path}?ref={REV}"
-    data = subprocess.check_output(["gh", "api", "-H", "Accept: application/vnd.github.raw+json", url])
+    try:
+        data = subprocess.check_output(["gh", "api", "-H", "Accept: application/vnd.github.raw+json", url], stderr=subprocess.DEVNULL)
+    except (OSError, subprocess.CalledProcessError):
+        # The same file at the same pinned revision from the public raw host.
+        # The digest below decides either way.
+        raw = f"https://raw.githubusercontent.com/yokoyama-lab/reversible-pebbling/{REV}/projects/{path}"
+        with urlopen(raw, timeout=60) as response:
+            data = response.read()
     if sha256(data).hexdigest() != digest:
         raise ValueError(f"Source mismatch in {path}")
     return data
