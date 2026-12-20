@@ -167,15 +167,51 @@ def sheets(folder):
                 out.write(f"{k}\t{name}:{start}\t{label or '-'}\t{sentence}\n")
 
 
+def merge(folder, inventory_keys):
+    """Write records from reader output in folder, checked line by line.
+
+    A reader file must list exactly the unit's keys in order. Lines marked
+    UNCOVERED are kept out of the record and printed, so the check stays
+    red until each is resolved.
+    """
+    table = units()
+    for result in sorted(folder.glob("*.tsv")):
+        unit = result.stem
+        rows = table[unit]
+        lines = [line.split("\t") for line in result.read_text(encoding="utf-8").splitlines() if line.strip()]
+        keys = [row[2] for row in rows]
+        if [line[0] for line in lines] != keys:
+            raise ValueError(f"{unit}: reader keys do not match the unit")
+        kept, open_ = [], []
+        for (k, ids, note), row in zip(lines, rows):
+            ids = ids.strip()
+            if ids == "UNCOVERED":
+                open_.append((k, row[3], note))
+                continue
+            if ids not in ("story",):
+                bad = [i for i in ids.split(",") if i not in inventory_keys]
+                if bad:
+                    raise ValueError(f"{unit}: {k} unknown IDs {bad}")
+            kept.append(f"{k}\t{ids}\t{note.strip()}")
+        RECORDS.mkdir(parents=True, exist_ok=True)
+        (RECORDS / f"{unit}.tsv").write_text("\n".join(kept) + "\n", encoding="utf-8")
+        for k, sentence, note in open_:
+            print(f"{unit}\t{k}\tUNCOVERED\t{note}\t{sentence}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--sheets", type=Path)
+    parser.add_argument("--merge", type=Path)
     args = parser.parse_args()
     if args.sheets:
         sheets(args.sheets)
         return
     sys.path.insert(0, str(ROOT / "scripts"))
     import check_closure as gate
+    if args.merge:
+        merge(args.merge, set(gate.inventory(ROOT)))
+        return
     problems = check(set(gate.inventory(ROOT)))
     for problem in problems[:50]:
         print(problem)
