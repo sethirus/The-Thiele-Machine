@@ -34,6 +34,18 @@ reaches the floor.
 Both floors are proved here in the same move model as the one-mark
 result (`gplay` on `tpreds`), for every height.
 
+## The premise in a large room
+
+[BigRoom.v](BigRoom.v) proves the premise `targets` outright at every
+height once s ≥ 2^(h+1) + 1 (`targets_big`). The room then holds every
+site of the tree one height down, so both plays are direct: place every
+site from the last index down to 1, then lift sites 2, 3, …, n in order.
+So in those rooms the one-mark time is exact (`one_mark_time_big`), every
+budget of one or more marks gives the floor 2(2a − 1) − 1
+(`marks_after_the_first_big`), and every later saving is at most the one
+before it (`savings_vanish_big`), with no premise left. A room one site
+smaller breaks the proof.
+
 ## What it leaves open
 
 * Rooms with 3s ≤ 2a: here the floors alone don't decide the first
@@ -41,8 +53,8 @@ result (`gplay` on `tpreds`), for every height.
 * Comparisons starting at one or more marks in rooms below a + 1,
   where the exact time with two or more marks is not known in general.
 * First visits (reach) rather than clean finishes.
-* The premise `targets` at every height. It is a statement about the
-  unmarked game one height down.
+* The premise `targets` in rooms below 2^(h+1) + 1. It is a statement
+  about the unmarked game one height down.
 
 The proved statements agree with all 31 measured clean rows they cover
 in [frontiers.txt](frontiers.txt).

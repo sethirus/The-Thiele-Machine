@@ -1,4 +1,4 @@
-"""Replay Diminish.v: the first mark comparison at every height.
+"""Replay Diminish.v and BigRoom.v: the first mark comparison at every height.
 
 Compiles the marks proofs it rests on in an empty directory, checks each
 module's assumption reports, reruns coqchk, and confirms that a floor one
@@ -16,9 +16,11 @@ ROOT = HERE.parents[2]
 SOURCES = [(ROOT / "coq/kernel/nfi/UniversalCertificationCost.v", 1),
            (ROOT / "monograph/checks/ch22_toll.v", None),
            (HERE / "Frontier.v", 5), (HERE / "Gap.v", 3), (HERE / "Splice.v", 3),
-           (HERE / "Diminish.v", 4)]
+           (HERE / "Diminish.v", 4), (HERE / "BigRoom.v", 4)]
 TOO_HIGH = ("4*length (root::a++b)-1-2*room <= length w.",
             "4*length (root::a++b)-2*room <= length w.")
+SMALL_ROOM = ("Theorem targets_big s : 2^(S h)+1<=s -> targets h s.",
+              "Theorem targets_big s : 2^(S h)<=s -> targets h s.")
 
 
 def compile_all(work, sources):
@@ -44,6 +46,17 @@ def proofs():
                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         if bad.returncode == 0:
             raise ValueError("A floor one move too high was accepted")
+        (work / "Diminish.v").write_text(text)
+        subprocess.run(["coqc", "-q", "-noglob", "Diminish.v"], cwd=work, check=True,
+                       stdout=subprocess.PIPE)
+        big = (HERE / "BigRoom.v").read_text()
+        if big.count(SMALL_ROOM[0]) != 1:
+            raise ValueError("Mutation target missing in BigRoom.v")
+        (work / "BigRoom.v").write_text(big.replace(*SMALL_ROOM))
+        bad = subprocess.run(["coqc", "-q", "-noglob", "BigRoom.v"], cwd=work,
+                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        if bad.returncode == 0:
+            raise ValueError("The targets were accepted in a room one site smaller")
 
 
 def frontiers():
@@ -83,6 +96,6 @@ def data():
 
 if __name__ == "__main__":
     proofs()
-    print("Diminish.v closed under the global context; coqchk passed; "
-          "a floor one move too high is rejected.")
+    print("Diminish.v and BigRoom.v closed under the global context; coqchk passed; "
+          "a floor one move too high and a room one site smaller are rejected.")
     print(f"Measured rows consistent with the proved statements: {data()}")

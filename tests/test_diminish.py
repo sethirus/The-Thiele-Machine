@@ -24,3 +24,11 @@ def test_statements_are_the_ones_described():
     assert "2*length (root::a++b)-1 <= length w." in text
     assert "Admitted" not in text and "Axiom" not in text
     assert load().TOO_HIGH[0] in text
+
+
+def test_big_room_needs_no_premise():
+    text = (HERE / "BigRoom.v").read_text()
+    assert "Theorem targets_big s : 2^(S h)+1<=s -> targets h s." in text
+    assert "Theorem savings_vanish_big s m t0 t1 t2 : 0<h -> a+1<=s ->" in text
+    assert "Admitted" not in text and "Axiom" not in text
+    assert load().SMALL_ROOM[0] in text
