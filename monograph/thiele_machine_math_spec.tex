@@ -5855,8 +5855,10 @@ It computes the recipe and the price list and finds them equal for $S\le8$ and
 $M\le3$, plays the recipe's moves on the board for $S\le6$, and compares the recipe with a search of the
 whole game for $S\le4$ with marks and $S=5$ with one. Searches too large for that file, run while writing,
 agreed for $S=6$ with two marks and for $S=7$ with none, over 427{,}562{,}462 boards.
-Kr\'a\v{l}ovi\v{c}'s Theorem 3.6 reaches $\binom{p}{2}$ at Turing's pace with $p$ pebbles in a game that
-also clears the chain and pays a pebble for its first node, which is $S(S+1)/2$ in the counting here.
+Kr\'a\v{l}ovi\v{c}'s chain has a free first node, as square 1 is here, so his $p$ pebbles are $S$ pennies and
+his wall $2^p-1$ is the free wall above. His Theorem 3.6 with $k=2$ gives a run that also clears the chain in at
+most $4n$ moves over $\binom{S}{2}$ squares. The Turing-pace play to $S(S+1)/2$ followed by its reverse clears
+the strip in $4N-2S$ moves, so his count is a floor and not the exact reach.
 \end{remark}
 
 \input{why_three.tex}

@@ -12068,11 +12068,14 @@ ends with one penny alone and the shorter list of (ii), with its length. The cou
 equal to 4 is proved here only. It computes the recipe and the price list and finds them equal for
 S ≤ 8 and M ≤ 3, plays the recipe’s moves on the board for S ≤ 6, and compares the recipe
 with a search of the whole game for S ≤ 4 with marks and S = 5 with one. Searches too large
-for that file, run while writing, agreed for S = 6 with two  marks and for S = 7 with none, over
-                                                          p
-427,562,462 boards. Kráľovič’s Theorem 3.6 reaches 2 at Turing’s pace with p pebbles in a
-game that also clears the chain and pays a pebble for its first node, which is S(S + 1)/2 in the
-counting here.
+for that file, run while writing, agreed for S = 6 with two marks and for S = 7 with none, over
+427,562,462 boards. Kráľovič’s chain has a free first node, as square 1 is here, so his p pebbles
+are S pennies and his wall 2p − 1 is the free wall above. His     Theorem 3.6 with k = 2 gives a
+run that also clears the chain in at most 4n moves over S2 squares. The Turing-pace play to
+                                                              
+
+S(S + 1)/2 followed by its reverse clears the strip in 4N − 2S moves, so his count is a floor and
+not the exact reach.
 
 How do we know Bennett never catches up? Take the list for leaving one penny alone. Call its
 length r and add its entries to get A. The next list includes the entire old list. So its cheapest r
@@ -12087,11 +12090,12 @@ those bills is smaller and none is larger.
 
 Would another ten ticks save an erasure? With ten pennies we can reach square one
 million in 1,999,990 ticks if we spend 111,105 marks. Suppose I offer you a round two million
-ticks. I’d have expected a little change back on a purchase that large.
-Try 111,104 marks. The starting list has 55 entries cheaper than four ticks. They cost 100 ticks
+
 
                                                     232
-in all. Each mark supplies nine more at two ticks apiece. That gives us
+ticks. I’d have expected a little change back on a purchase that large.
+Try 111,104 marks. The starting list has 55 entries cheaper than four ticks. They cost 100 ticks
+in all. Each mark supplies nine more at two ticks apiece. That gives us
 
                                       55 + 9 · 111,104 = 999,991
 
@@ -12128,12 +12132,10 @@ trip dearer.
                              10,000,000       5,646   18               9,999,418
                            No deadline        3,903   44              14,979,728
 
-
 Why can’t we pay one mark less? We tried that on the first row. For the next four rows put
 M − 1 into the same calculation with the same v. The lower bounds exceed their deadlines by
 16, 176, 6 and 834 ticks respectively. With no deadline we can count squares alone. The limit is
 1,023 + 256M . With 3,902 marks it comes to 999,935, still 65 squares short.
-
 Proposition 25.39 (A chain inside any graph). [shown] Let G be a finite directed acyclic
 graph whose sources are permanently held and cost nothing, and play the game on G with S
 pennies: place v while every predecessor of v is held, remove v for nothing while every predecessor
@@ -12144,8 +12146,6 @@ least Tmin (N, S, M ) ticks if its mark budget is M . An infinite minimum means 
 cannot be reached. Take every non-source empty at the start. For S ≥ 2, the mark floor is
 max(0, ⌈(N − 2S + 1)/2S−2 ⌉). If the whole play takes at most 2N − S ticks with N ≥ S, it also
 needs at least max(0, ⌈(N − S(S + 1)/2)/(S − 1)⌉) marks.
-
-
 
                                                   233
 Proof. Drop off-path moves. Each remaining placement or free lift has the preceding path vertex

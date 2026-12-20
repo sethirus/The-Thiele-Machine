@@ -1,0 +1,154 @@
+ed40fbdab207	L-92d	fixed-wiring desk growth obstruction
+3d905f530a45	L-92d	d+T whole places
+d3ae77433020	L-92d	1+2T and 2^(T+1)-1 settings
+978a23b95064	check:1+2*10<=21 and 1+2*11>21 and 2**4-1<=21 and 2**5-1>21	10 presses and 3 presses at 21 settings
+14abbbe754ea	L-92d	claim 92d obstruction and construction
+7386a4cdef84	ECHO-FIVE,SOURCES	2^95 ceiling (ECHO-FIVE); December draft's 2^245 is an outside estimate
+9d1a048591c2	story	question
+51e97c789959	story	pointer to register
+1ddb8e8f5880	SYNTHESIS	SYNTHESIS task scope text
+c3994c647f13	SYNTHESIS	SYNTHESIS task scope text
+b0676c986ed0	SYNTHESIS	SYNTHESIS task scope text
+60ac90b81345	BREAKTHROUGH	BREAKTHROUGH task scope text
+4d8ea999015e	ADVANCE	ADVANCE rule on priority search
+e07cd8d4e045	L-92b	reserve covers stop and every next step
+e2ba9c16dce0	L-92b	least upper bound of route costs
+40988ca0c304	L-92b	least allowance satisfying local rule
+8a3e5c5f5f67	SYNTHESIS	decoder pullback monotonicity; carried only by synthesis.md evidence of SYNTHESIS
+2c2861f42f01	SYNTHESIS	drops sum to at most initial minus final; synthesis.md evidence
+0fc76d4aa6a0	story	methodological caution
+ee4273fccb52	PHASE-ORBITS	phase_orbits draft two-qubit example
+aadbbad9e649	story	setup of parameters
+dde3c61e52ca	MIRROR,SYNTHESIS	asymmetric comparison with K
+6d51e37049b3	MIRROR	first comparison proof
+72635eb04c27	SYNTHESIS	loss form a exp(-b u)
+5e031a262514	SYNTHESIS	consequence T ln(2aT) <= b sum u (TwoBudgets)
+b0ed17651ea2	SYNTHESIS	two programs supply no loss or duration input
+691b5c6eb810	SYNTHESIS,PHASE-CUT	fair test row: 1/2 and delta/2
+af8afe5ce523	SYNTHESIS,PHASE-GENERAL	later local ops cannot recover negative mass
+1e3363bbc2d4	SYNTHESIS,L-91d	room spent: n ln 2 and (n+1) ln 2
+7f06ffa783c5	SYNTHESIS,L-91d	total at most (n+1) ln 2
+27e13ab2a545	SYNTHESIS	alarm finish row
+fd06eba549a0	SYNTHESIS,PHASE-GENERAL	Bell test return row
+ba4dfc29a4b0	SYNTHESIS,MIRROR	r>=1/2 gives a=1/4,b=2K
+bb92fe05dccf	SYNTHESIS	clocks fixed in advance, different widths
+d5b225842ae0	SYNTHESIS	expected count not probability of one alarm
+db08952e007c	PHASE-CUT	Charge.paid price of retained parts
+693960e730e9	PHASE-CUT,SYNTHESIS	constants a,b in Joined.payment
+8b31ad852aec	L-91b,PHASE-ORBITS	u_i >= 4p(1-p) times incoming coherence; 1-a=4p(1-p)
+534a54e27aaa	L-91d,SYNTHESIS	order at most n/ln n in both columns
+eef0ab1ee8cc	SYNTHESIS	alarm schedule: cards start at zero
+39cd3d2e063b	SYNTHESIS	half of fair replacements ring
+59dd1772bfff	SYNTHESIS	tail calculation sum at most 1/2-delta
+4c69c26feed2	PHASE-CODE,SYNTHESIS	cards consume T l ln2; run fits 1+T(l-1) wires
+98e1fe120a38	story	example parameters
+53e39ee4eed9	check:abs((10*81+5*9+1)/100000-107/12500)<1e-12	tail probability arithmetic
+458f6719a56a	check:abs(20*107/12500-107/625)<1e-12 and 20*5==100	expected false alarms 107/625; 100 digits
+4da3ceca1991	check:1+20*(5-1)==81	wires 1+T(l-1)
+c73e470568e0	PHASE-CODE	guarantee 1-Tq with Tq=107/625
+37cf66d405c0	check:107/625<=1/2-3/10 and 1-107/625>=1/2+3/10	both targets met at delta=3/10
+c0ce0d7a90d5	SYNTHESIS	converse fails at delta=34/100; test_alarm_schedule.py; verified 107/625>0.16 and even prob 0.8539>0.84
+5512ebe3275b	check:107/625>16/100	bell exceeds 16/100
+5c34fc14533f	SYNTHESIS	even minus odd = (1-2q)^20; test_alarm_schedule.py
+0de54420adea	check:0.85398<(1+(1-2*107/12500)**20)/2<0.85399	even probability bounds
+48b51e41c59d	story	question
+19fbca98b979	MIRROR	commuting mirrors, 0<p<1/2
+2d1452ab364c	MIRROR	comparison with K(p)
+4809a06d41f0	MIRROR	left side by continuity
+03d0b647ed3b	MIRROR	washing both sides proves a different inequality
+733633f0ebfa	MIRROR	data processing for one bit
+f962d1189cea	MIRROR,SYNTHESIS	mirror on strings
+7e28cbfc59a0	SYNTHESIS,MIRROR	q >= exp(-2KC)/4 when uniform gives half the mass
+5549273f6ddc	SYNTHESIS	washed law cannot tell uniform from all zeros
+7afe8816a5f4	SYNTHESIS	first chance exactly one half
+89769cb186f4	SYNTHESIS,L-91f	second chance at most (2 sqrt(p(1-p)))^n
+b66b68c06a45	SYNTHESIS	proof by mean of ((1-p)/p)^(j-n/2)
+79c142288095	SYNTHESIS	Rivals majority separation for every odd length
+9697f7a7e7c9	SYNTHESIS	card-only rule equal probabilities on both channels
+90ae7ba0c7b8	SYNTHESIS,PHASE-CODE	exact 28/1000 in phase_lifetime.tex and test_card_record.py
+46448b48213b	SYNTHESIS,PHASE-CUT	weighted yes chance after washing >= delta/2
+67394d75d15b	SYNTHESIS,PHASE-CUT	yes chance after noise at most drop in negative mass
+3ac8d0f5a7a2	PHASE-GENERAL,L-91d	return condition Bell test 1/2+delta
+bd10b70686e3	SYNTHESIS,PHASE-ORBITS	correlated flips counterexample 00 and 11
+bac0a710882f	PHASE-CODE	odd length 2*ceil(ln n/(-ln b))+1
+ddce95b84b3d	PHASE-CODE	R and epsilon definitions
+e9c03f25fbfb	PHASE-CODE	at least n/(2R ln n) votes with error sum at most eps
+81c5d4eeb6ba	PHASE-CODE	Vote.lean sign basis orthogonality
+9f964527a4c0	PHASE-CODE	phase channel action on entries
+151ee269dfd5	L-91d	lower half of 91d
+9fa102fd3606	PHASE-CODE,L-91d	1+T(l-1) wires suffice; overlap >= 1-Tq
+a2795c793cc0	PHASE-CODE,L-91d	final Bell overlap at least 1-Tq
+1d2fd549e098	PHASE-CODE	l=1 no reserve
+06877fa714c1	L-91d,PHASE-CODE	c n/ln n ticks at overlap >= F
+d52add3b8c7c	PHASE-CODE	formal statement permits delta <= 0
+c2e8d6190488	PHASE-CODE,L-91d	controls unitary and unital
+348588edf941	PHASE-CODE	basis change on logical qubit
+1901e5e128b5	PHASE-CODE	Store labels reserve by T-1 notes
+5b5664126317	PHASE-CODE	swapping in order leaves later slots blank
+db5a97631d4f	PHASE-CODE	count l+(T-1)(l-1)
+3a8e962c3085	PHASE-CODE	Round follows joint density matrix
+8f358a762831	PHASE-CODE	reserve factors equal one
+3f3386b9f1d5	PHASE-CODE	induction guarantee 1-kq
+32a0cf4bba14	PHASE-CODE	wrong vote score >= 0
+8e2c2c1202d9	PHASE-CODE	averaging gives 1-(k+1)q
+32e069235dd1	PHASE-CODE	last correct vote returns pair
+e3cc85356e47	PHASE-CODE	1+T(l-1) <= Tl
+cf6182bfe8ab	story	what the tests include
+89e9a16b1d67	PHASE-CUT	two observers agree on probabilities, differ on ties
+d12a3d639238	PHASE-CUT	W-X, W+X positive and Tr W=2
+cf0028c9d20b	PHASE-CUT	a=4/delta, M=D+aW
+0481abc49f2f	PHASE-CUT	kernel of M inside kernel of D
+9917b294d2be	PHASE-CUT	expansion identity
+4ca1d2bda83c	PHASE-CUT	combined loss at most Tr W/a = delta/2
+a30e16946116	PHASE-CUT	0<w<=2
+f1e4eede2244	PHASE-CUT	G=(W+W)/4 via Fresh channel
+3cadfd62674e	PHASE-CUT	p=w/(4a) decomposition
+dffffd002f72	PHASE-CUT	entropy identity
+c1705b4f8d8b	PHASE-CUT	relative entropy at most negative log weight
+385e6af3e923	PHASE-CUT	right side at most ln 2
+f2176dcf3d5a	PHASE-CUT	discard nonnegative term
+8ae81ea89950	PHASE-CUT	w C(L) <= 4a(C(rho)+ln 2)
+4b9ca33bb2b1	PHASE-CUT	Charge.lean premise
+fee553ddf467	PHASE-GENERAL,PHASE-CUT	Spill.lean spectral projection and monotonicity
+7a7626f229c8	PHASE-GENERAL	PairTest order bounds for transposed Bell projector
+882782190552	PHASE-GENERAL	exact negative mass, positivity after wash
+3353388eb468	PHASE-GENERAL	overlap bounds mass at earlier ticks
+b3825bc7ec12	PHASE-GENERAL	Events.lean telescoping
+555388f028f6	PHASE-GENERAL	Joined.lean conditional ceiling
+733814e69be3	PHASE-GENERAL,L-91d	finite inequality T ln(2AT) <= slope (n+1)
+508eab07cb7b	MIRROR	K=M^-1, D=M+zV setup
+dca6309220d8	MIRROR	convexity of inversion
+e5c1cdb88300	MIRROR	square bound for excess over 2K
+92a7f375daee	MIRROR	log need never be evaluated at zero
+4a628469f628	MIRROR,L-91b	z=1-2p gives (1-2p)^2
+db0e3490cf3e	MIRROR	dial twice check of (1)
+0f8f8720e721	MIRROR	0<t<=u, u=g/4
+3a5fc71f73b8	MIRROR	definitions L_t,H_z
+fe020d42b425	MIRROR	concavity bound on log B_t
+f688b0faafc4	MIRROR	positivity at both settings
+0ca7fb74393b	MIRROR	monotonicity of log bound
+d75fae4dad9c	MIRROR	2tL_t <= ... bound
+31ddf3c21b6a	MIRROR	ln x <= x-1 step
+9b331c129df6	MIRROR	H_s <= b(t) I
+61b492714f9b	MIRROR	reflection interchange, R reads zero
+fac0ca59f538	MIRROR	receipts (3),(4) with b(t)
+c3ceff19e6ce	MIRROR	Dial.lean reflection identity
+76124924e21a	MIRROR	Tilt.lean binary inequality
+d6200daa01db	MIRROR	incoming relative entropy rises by at most ln(1/(1-t))
+16a7acf422b7	MIRROR	Axes: diagonal entries +-1
+069f2f624958	MIRROR	Reflect.lean
+982a16c34ac6	MIRROR	output fixed entrywise
+1877ad2102e8	MIRROR	Series.one
+e790d4dbfa48	MIRROR	Fixed.lean local facts
+be1fbd064c28	MIRROR	three-position noncommuting example: final 1/2,1/4,1/4 (verified)
+adca7f4cd446	check:abs(-(0.5*math.log2(0.5)+2*0.25*math.log2(0.25))-1.5)<1e-9 and abs(math.log2(1/0.5)-1)<1e-9	entropy 3/2 bits, relative entropy 1 bit
+d51528757fda	MIRROR	reversed order gives 1/2,1/2,0 (verified)
+53b57d5ea3f9	L-91d	fixed p
+2ba150ae07c4	L-91d	fixed Bell target 1/2+delta
+f4a5c46674e4	L-91d	two statements for n>=N
+6b0a4de9c61a	L-91d,PHASE-CODE	lower bound c n/ln n
+7ad4fde2fb9d	L-91d,PHASE-GENERAL	upper bound C n/ln n
+eaf96d1371d8	story	reproduction instruction
+7fddae7fc8e3	ADVANCE	recheck against primary source and later bounds; open under ADVANCE
+7cdfa5df791c	story	record of failed fetch
+56551c1460bc	story	record of failed fetch

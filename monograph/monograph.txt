@@ -39253,8 +39253,11 @@ rem 3.1, the wall 2 p − 1 with a reference to Li, Tromp and Vitányi, Corollar
 that the fewest moves at the fewest pebbles grow at most like nlog2 3 and at least
 like n log n, Theorem 3.6, that a clean run in time at most 2k n reaches a chain of ( kp)
 with p pebbles, and Corollary 3.7, that about n1/k pebbles give a clean linear-time
-run. His pebbles pay for the first node, which this chapter’s square 0 does not, so his
-p is this chapter’s S + 1. Read also for section 4 on complete binary trees: Lemma
+run. His first node needs no predecessor, like this chapter’s square 1 beside the
+held square 0, so his p is this chapter’s S and his wall is the same 2S − 1. With
+k = 2 Theorem 3.6 gives (S2) squares; this chapter’s Turing-pace play to S(S + 1)/2,
+followed by its reverse, clears the strip in 4N − 2S moves, so his count is a floor
+and not the exact reach. Read also for section 4 on complete binary trees: Lemma
 4.3, that leaving only the root pebbled on the tree one level taller takes two pebbles
 more than a run that pebbles the root and clears the tree, and Theorem 4.9, that
 both take the height plus a number that grows like the iterated logarithm.
@@ -39262,12 +39265,12 @@ Klaus-Jörn Lange, Pierre McKenzie and Alain Tapp (2000). Reversible space equal
 deterministic space. Journal of Computer and System Sciences 60(2), pp. 354–367.
 DOI: 10.1006/jcss.1999.1672. Known here by its title and through Buhrman, Tromp
 and Vitányi’s account of it; not read.
-Ming Li, John Tromp and Paul Vitányi (1998). Reversible simulation of irre-
-versible computation. Physica D 120(1–2), pp. 168–176. DOI: 10.1016/S0167-
-2789(98)00052-9; arXiv: quant-ph/9703009, there titled Reversible simulation of
 974   Sources
 
 
+                Ming Li, John Tromp and Paul Vitányi (1998). Reversible simulation of irre-
+                versible computation. Physica D 120(1–2), pp. 168–176. DOI: 10.1016/S0167-
+                2789(98)00052-9; arXiv: quant-ph/9703009, there titled Reversible simulation of
                 irreversible computation by pebble games. Read in the arXiv text (version 3) for
                 the game of section 6, with the fixed pebble on node 0 and a pebble placed on or
                 removed from node i + 1 only while node i is occupied, Theorem 1 and its proof, that
@@ -39304,12 +39307,12 @@ versible computation. Physica D 120(1–2), pp. 168–176. DOI: 10.1016/S0167-
                 against Bennett’s nlog2 3 , and section 4.4, the recursion for the fewest moves that
                 first reach a node without cleaning up. The paper reports its results checked in Lean
                 4; I did not run that check.
-                Tetsuo Yokoyama (November 2026). Erasure-budgeted clean chain pebbling, in his
-                reversible-pebbling proof collection. I checked the statements of the clean-distance
-                and fastest-clean-play theorems in the published Lean source. He writes the greatest
                                                                                           Sources   975
 
 
+Tetsuo Yokoyama (November 2026). Erasure-budgeted clean chain pebbling, in his
+reversible-pebbling proof collection. I checked the statements of the clean-distance
+and fastest-clean-play theorems in the published Lean source. He writes the greatest
 clean distance as (e + 2)2 p−2 for p ≥ 2 pennies and e erasures. Multiply out the
 brackets: that’s our 2S−1 + M2S−2 with the same finishing rule. Both leave one
 penny alone at the far end. A play allowed to stop with other pennies still down
@@ -39331,7 +39334,6 @@ genuine quantum feature.”
 
 
 Chapter 23. What’s shown, what’s chosen, what’s argued
-
 Elie M. Adam (2019). Generativity and Interactional Effects: an Overview. arXiv:
 1911.10406. Read in the arXiv text. Definition 3 (p. 6) calls an order-preserving
 observation map a veil. Definition 4 gives you two orders in which to try things. First
@@ -39346,13 +39348,13 @@ and velocity of information, and a quiet background outside a finite region.
 Xavier Coiteux-Roy and Stefan Wolf (2022). Key Agreement and Oblivious Transfer
 from Free-Energy Limitations. arXiv: 2206.01501. Read in the arXiv text, pp. 8–14.
 Definition 1 (p. 8) is a logically reversible Turing machine with an “initially blank
-free-energy tape” among its tapes, and Definition 2 measures what a run consumes
-by how far along that tape its last 1 sits.
-Anne Condon, David Doty, Niels Kornerup, David Soloveichik and David Wolpert
-(2026). The Thermodynamic Complexity of Circuits. arXiv: 2610.33193. Read in
 976   Sources
 
 
+                free-energy tape” among its tapes, and Definition 2 measures what a run consumes
+                by how far along that tape its last 1 sits.
+                Anne Condon, David Doty, Niels Kornerup, David Soloveichik and David Wolpert
+                (2026). The Thermodynamic Complexity of Circuits. arXiv: 2610.33193. Read in
                 the arXiv text (version 1). Each gate has a heat function giving its expected heat on
                 each input. A heat function is valid when the entropy produced is never negative on
                 any distribution of that gate’s inputs (p. 10), and Lemma 3.1 derives the best one for
@@ -39386,13 +39388,13 @@ Anne Condon, David Doty, Niels Kornerup, David Soloveichik and David Wolpert
                 dollars each; P versus NP is listed as unsolved and Navier–Stokes as active.
                 Ming Li and Paul Vitányi (1996). Reversibility and adiabatic computation: trading
                 time and space for energy. Proceedings of the Royal Society of London A 452, pp.
-                769–789. DOI: 10.1098/rspa.1996.0039; arXiv: quant-ph/9703022. One unit of
-                price for each bit erased or taken in irreversibly, and nothing for reversible steps.
-                Stefan Wolf (2018). Second Thoughts on the Second Law. In Adventures Between
-                Lower Bounds and Higher Altitudes, Lecture Notes in Computer Science 11011,
                                                                                            Sources   977
 
 
+769–789. DOI: 10.1098/rspa.1996.0039; arXiv: quant-ph/9703022. One unit of
+price for each bit erased or taken in irreversibly, and nothing for reversible steps.
+Stefan Wolf (2018). Second Thoughts on the Second Law. In Adventures Between
+Lower Bounds and Higher Altitudes, Lecture Notes in Computer Science 11011,
 Springer. arXiv: 1810.05276. Read in the arXiv text. On p. 6 the tape of the
 universal machine “is assumed to be finite,” since there would be infinite work value
 on it otherwise.
@@ -39407,7 +39409,6 @@ and the journal’s text wasn’t read.
 
 
 Afterword
-
 Meta (2021). Introducing Meta: A Social Technology Company. Meta Newsroom,
 28 October 2021. Announcement at about.fb.com, facebook-company-is-now-meta.
 Facebook’s parent company takes the name Meta.
@@ -39428,13 +39429,13 @@ Seeing every name on it today still doesn’t tell me that nobody else will join
 the list so no one can add to it, and now I can answer a different question: who,
 exactly, is on it? In the authors’ words, once a cell is frozen, “it becomes possible to
 discover the exact value of the LVar.”
-Robert K. Merton (1957). Priorities in Scientific Discovery: A Chapter in the
-Sociology of Science. American Sociological Review 22(6), pp. 635–659. DOI:
-10.2307/2089193. What happens when two people find the same thing and each
-has a reason to think they got there first? Those are the fights Merton studied.
 978   Sources
 
 
+                Robert K. Merton (1957). Priorities in Scientific Discovery: A Chapter in the
+                Sociology of Science. American Sociological Review 22(6), pp. 635–659. DOI:
+                10.2307/2089193. What happens when two people find the same thing and each
+                has a reason to think they got there first? Those are the fights Merton studied.
                 Stephen M. Stigler (1980). Stigler’s Law of Eponymy. Transactions of the New
                 York Academy of Sciences 39(1 Series II), pp. 147–157. DOI: 10.1111/j.2164-
                 0947.1980.tb02775.x. An eponym is somebody’s name attached to a thing. Stigler’s

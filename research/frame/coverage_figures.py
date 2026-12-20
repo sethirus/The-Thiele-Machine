@@ -5,7 +5,13 @@ Each is recomputed here from scratch and the COVERAGE review replays this file.
 1. Chapter 23 recap (monograph.tex, "On square 11 itself the fastest play goes from twenty moves
    to eighteen"): four pennies on the strip of chapter 22, fewest ticks until square 11 first
    holds a penny, with no marks and with one mark.
-2. Chapter 16, boards that keep drawing new stops (point_at_handoff.tex): the halting reduction
+2. Appendix J, "Turn the tree around" (tree_swaps.tex): on the fifteen-place tree with five
+   pennies and no marks, the numbers of boards first reached on ticks 0..29, and the two boards
+   holding the root on tick 29.
+3. research/frame/growth/row_play.md, the two four-place desks: the shut entry's updates
+   u -> max(u, 1 + u/2) and u -> u + 1/2 from u = 1 give largest row sums 2^(t+1) - 1 and
+   2^t (1 + t/2) after clearing denominators; the first stays below two after dividing by 2^t.
+4. Chapter 16, boards that keep drawing new stops (point_at_handoff.tex): the halting reduction
    is proved in research/frame/DrawerHalting.v; compile it and check it is closed.
 """
 import subprocess, sys, tempfile, shutil
@@ -48,10 +54,61 @@ def fewest(S, cap, marks, target):
 if not (fewest(4, 20, 0, 15) and fewest(4, 20, 0, 16) is None
         and fewest(4, 20, 1, 19) and fewest(4, 20, 1, 20) is None):
     fails.append("walls of the strip model")
+# Appendix J's note on Kralovic: S pennies reach S(S+1)/2 at Turing's pace 2N-S (row T8), so the
+# play and its reverse clear that strip in 4N-2S moves, more than his binom(S,2) floor at k=2.
+for S in range(2, 6):
+    N = S * (S + 1) // 2
+    if fewest(S, N + 1, 0, N) != 2 * N - S or not S * (S - 1) // 2 < N:
+        fails.append(f"Turing pace with {S} pennies")
 if (fewest(4, 16, 0, 11), fewest(4, 16, 1, 11)) != (20, 18):
     fails.append("square 11 with four pennies")
 else:
     print("square 11, four pennies: 20 ticks with no mark, 18 with one")
+
+
+
+def first_reached(places, S):
+    """Boards first reached on each tick, numbering the tree 1..places with children 2v, 2v+1.
+    A leaf moves freely; any other place needs both children held (no marks)."""
+    leaves = places // 2 + 1
+    seen = {frozenset()}
+    layer, counts, roots = [frozenset()], [1], []
+    while layer:
+        new = []
+        for b in layer:
+            for v in range(1, places + 1):
+                if v < leaves and not (2 * v in b and 2 * v + 1 in b):
+                    continue
+                c = b - {v} if v in b else (b | {v} if len(b) < S else None)
+                if c is not None and c not in seen:
+                    seen.add(c)
+                    new.append(c)
+        if not new:
+            break
+        counts.append(len(new))
+        roots.append(sum(1 for c in new if 1 in c))
+        layer = new
+    return counts, roots
+
+
+PRINTED = [1, 8, 28, 60, 102, 168, 144, 244, 116, 240, 114, 234, 96, 192, 92, 258, 84, 222, 104,
+           180, 52, 178, 68, 64, 4, 4, 8, 50, 10, 22]
+counts, roots = first_reached(15, 5)
+if counts[:30] != PRINTED or any(roots[:28]) or roots[28] != 2:
+    fails.append("tree_swaps board counts")
+else:
+    print("fifteen-place tree, five pennies: printed board counts and two root boards at tick 29")
+
+from fractions import Fraction
+first = second = Fraction(1)
+for t in range(1, 41):
+    first, second = max(first, 1 + first / 2), second + Fraction(1, 2)
+    if not (first * 2**t == 2**(t + 1) - 1 and second * 2**t == 2**t * (1 + Fraction(t, 2))
+            and first < 2):
+        fails.append(f"row play at t={t}")
+        break
+else:
+    print("row play: row sums 2^(t+1)-1 and 2^t(1+t/2) through t=40")
 
 with tempfile.TemporaryDirectory() as tmp:
     shutil.copy(ROOT / "research/frame/DrawerHalting.v", tmp)

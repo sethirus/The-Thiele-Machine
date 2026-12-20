@@ -1,0 +1,108 @@
+189fdab7183e	L-T7,X:thiele_machine_math_spec:spec:pacewall	S=3 no mark 6 = S(S+1)/2; one mark 6+2=8
+a0fa331acf9a	L-T2,L-T3	2^3-1=7; +2 per mark = 9
+80c0aa4d0879	X:thiele_machine_math_spec:spec:lone,X:thiele_machine_math_spec:spec:prices,L-T9	lone penny: 2^(S-1)=4 entries, +2 per mark = 6
+bb4f7e02af42	L-T29,L-T33	mixing 2^3-1=7; 7+2+2=11
+1433249263f1	story	pointer to chapter and appendix
+f97c605e607c	story	pointer to what the spec proves
+7b131f0d1b31	story	framing sentence
+c1d81e3a4ed7	X:thiele_machine_math_spec:spec:prices,X:thiele_machine_math_spec:spec:pacewall	count S(S+1)/2+(S-1)M of price entries <=2
+b6fea9147a58	L-T8,X:thiele_machine_math_spec:spec:pacewall	cheapest trip at most S+2(N-S) ticks between S and the free limit
+b37c2b32fe6f	L-T6,L-T8	lower bound 2N-S
+fbdd88a6d76f	L-T6,X:thiele_machine_math_spec:spec:pace	N placements, N-S removals
+c6f02d15703d	L-T8,X:thiele_machine_math_spec:spec:pacewall	budget test both directions
+cbb10d87ad45	X:thiele_machine_math_spec:spec:prices,X:thiele_machine_math_spec:spec:wall,L-T3	S=1: P(1,M)=(1); one penny limit square 1
+45baf9cbcc5b	L-T8,X:thiele_machine_math_spec:spec:pacewall	StripChecks.v proves budget test; same review group
+451a0c7770f8	L-T5	pinning argument step on squares 4,5
+b34fdc70cf20	story	question
+2377a759134c	L-T5,X:thiele_machine_math_spec:spec:pin-free	a free lift of 5 needs 4 down
+71cff7edc365	L-T7	gap allowance S-i-1 per mark
+90ae150ea6bd	L-T7	t marks at most t+1 pieces
+20542e00e8da	L-T7	gap spans S-i+t(S-i-1)
+13e13be273f2	L-T17,X:thiele_machine_math_spec:spec:sorting-floor	floors 3,16,29; 3!,8!,12! between powers of 2
+513365f2971d	L-T17	all 8! orders through 19- and 24-comparator networks
+04beff2fd804	L-T17	19 and 24 comparators suffice
+acba2e095b28	SOURCES	minima 19 comparators and 30 adaptive comparisons are cited results (Wells search)
+bc4318d80d20	L-T29,X:thiele_machine_math_spec:spec:mix-read	board table distinguishes span vectors
+9659b779ad0f	L-T29,X:thiele_machine_math_spec:spec:mix-normal	every whole answer occurs in the positions
+facb57b62b88	X:thiele_machine_math_spec:spec:mixing-exact	bit-string realization with cutoff
+a7f97c8c4eca	X:thiele_machine_math_spec:spec:mixing-exact	caveat on bit-string equality reading
+334f5c1d0af0	story	reproduction instruction
+3a53c8222172	story	heading
+4ea2d400a141	check:2*1000000-10==1999990	full pace 2N-S
+781244e5ec17	check:55+9*111104==999991	arithmetic
+78eaa1e1886d	check:100+18*111104==1999972	arithmetic
+86ef8c9b0816	check:1000000-999991==9	arithmetic
+9598225c428e	check:1999972+9*4==2000008 and 2000008-2000000==8	arithmetic
+99128af5f7ba	L-T15	mark floor 111,105 at 2 ticks per link
+e81f15975b66	L-T15	same minimum for deadlines 1,999,990 and 2,000,000; recomputed from price list
+8858d627ef95	story	method description
+3ed7e0859732	L-T15,X:thiele_machine_math_spec:spec:prices	table row v=2 recomputed from price list
+cadbf714a018	L-T15,X:thiele_machine_math_spec:spec:prices	table row v=4 recomputed from price list
+79e908a205a4	L-T15,X:thiele_machine_math_spec:spec:prices	table row v=8 recomputed from price list
+58b436561bdf	L-T15,X:thiele_machine_math_spec:spec:prices	table row v=18 recomputed from price list
+b02ffe789cf5	L-T15,X:thiele_machine_math_spec:spec:prices	table row v=44 recomputed from price list
+081e672de8ff	L-T15,X:thiele_machine_math_spec:spec:prices	exact time formula B+v(1e6-A)
+b1f3cc6e1914	L-T15,X:thiele_machine_math_spec:spec:prices	fill rest at v
+bd0b02fefb59	L-T15,X:thiele_machine_math_spec:spec:prices	deadline 1,999,990 row recomputed from price list
+4d7ebfb03533	L-T15,X:thiele_machine_math_spec:spec:prices	deadline 3,000,000 row recomputed from price list
+10903faa21f2	L-T15,X:thiele_machine_math_spec:spec:prices	deadline 4,000,000 row recomputed from price list
+2236ec14dd6b	L-T15,X:thiele_machine_math_spec:spec:prices	deadline 6,000,000 row recomputed from price list
+ed8bdecb8bc6	L-T15,X:thiele_machine_math_spec:spec:prices	deadline 10,000,000 row recomputed from price list
+2438bed7fbe0	L-T15,X:thiele_machine_math_spec:spec:prices	deadline no deadline row recomputed from price list
+bec9e71662e8	L-T15	M-1 exceeds each deadline; recomputed
+cb9852fdc209	L-T15	first row check at v=4; 2,000,008 recomputed
+2320109d9be2	X:thiele_machine_math_spec:spec:wall,L-T3	reach limit 2^10-1+256M
+74b506c1fbab	L-T15	DeadlineChecks.v counting rule; same review group
+552573c39ed5	L-T19,L-T10	cut condition for doing the next job
+64bcbf6fd150	L-T19,L-T10	floor 2*jobs-1 attained
+f402bde2b101	L-T25,L-T25b	proof identifies clock counts and move list
+7f94695a1094	L-T25	quadratic bound N^2 and sharper bound through 133
+1a1328e59ceb	L-T30b,X:thiele_machine_math_spec:spec:mixing-clock	five-register play for 29; five_register_clock.tex
+7fa68c88b44b	L-T30	7 with three places: price sum 13
+d66eb5d58599	L-T30	register also 13 ticks
+b579b74346bc	L-T30,X:thiele_machine_math_spec:spec:mixing-clock	free addition seven takes 12; ch22_mixclock.py and mixing-clock remark
+fe839bafdede	L-T30,L-T29	prefix runs to 3,7,15 at two,three,four places
+3416fd9c971a	L-T30b	five places ties through 28
+4445063db6c5	L-T30b	five_exact_replayed in plain_five_replay.v
+ef029e60f5b2	L-T30b	kernel rebuilds layers through tick 104
+f962c554ee36	L-T22	241 at seven pennies, height five, one mark
+704577ed6442	L-T22	zero marks impossible at seven pennies
+4fd02eccd75c	story	scope pointer
+44fb38aab14a	check:(2*2*4)%15==1 and (6*5)%15==0	modular example weight 2 d=4 works; weight 3 gives 6 non-unit
+d0c2ece774dd	check:(3*5)%15==0	weight 3 times 5 vanishes mod 15
+d856a32aa986	X:thiele_machine_math_spec:spec:mix-read,X:thiele_machine_math_spec:spec:mix-walk	reading rule proof step
+744e46f19cec	X:thiele_machine_math_spec:spec:mix-read,X:thiele_machine_math_spec:spec:mix-walk	reading rule proof step
+df746a36b107	X:thiele_machine_math_spec:spec:mix-read,X:thiele_machine_math_spec:spec:mix-walk	reading rule proof step
+7d2f70967741	X:thiele_machine_math_spec:spec:mix-read,X:thiele_machine_math_spec:spec:mix-walk	reading rule proof step
+a574a1edde4d	story	file pointer
+496ae957993c	X:thiele_machine_math_spec:spec:mix-play	walk checks dimensions and query counts
+8b3df446c088	story	convention
+2d3821bcd2bb	X:thiele_machine_math_spec:spec:mix-play	carry charges at most one more place
+e7764008023a	X:thiele_machine_math_spec:spec:mix-play	coordinate limit in ladder lemmas
+c6622e9bef98	X:thiele_machine_math_spec:spec:mix-normal	stable proves necessity
+bb20c2e4909d	X:thiele_machine_math_spec:spec:mix-normal	ceiling and attain
+878c88469545	X:thiele_machine_math_spec:spec:mix-normal	certification reading constant on frozen part
+2903b924ec16	story	heading
+03732f8b09a5	story	example setup
+3e667945c099	story	motivation
+6cba82e8e3f3	story	pointer to chapter and spec
+a1deaaba2a79	X:thiele_machine_math_spec:spec:mixing-exact	named-row preparation argument
+939cf03e10df	X:thiele_machine_math_spec:spec:mixing-exact	named-row argument
+adb534af4563	X:thiele_machine_math_spec:spec:mixing-exact	retained: lower whole answers stay whole
+34ce0468f2fe	story	heading
+8b49647eb413	story	example setup
+765816bee439	X:thiele_machine_math_spec:spec:mix-walk	frozen answers 15 and 8 (verified by definition)
+d5c84541ab59	X:thiele_machine_math_spec:spec:mix-walk	dropping 15 freezes 19 (verified)
+181ef1d8c733	X:thiele_machine_math_spec:spec:mix-walk,X:thiele_machine_math_spec:spec:mixing-exact	reach 26 vs 18 (verified phi)
+d57ce3886739	X:thiele_machine_math_spec:spec:mix-walk	one_mark check list
+2c787cd01ad0	X:thiele_machine_math_spec:spec:mixing-exact	invariant in ch22_mixexact.v
+c74be5952286	X:thiele_machine_math_spec:spec:mixing-exact	marks minimum between walls
+dcc10b743e47	story	what was run
+34dfe96ecef5	X:thiele_machine_math_spec:spec:mixing-exact,L-T33	highest whole answer 17 at 3 registers 4 marks
+f63530ba4d41	L-T33,X:thiele_machine_math_spec:spec:mixing-exact	279,482 boards check_strips.py count; classes sum verified
+290677804c1d	L-T33,X:thiele_machine_math_spec:spec:mixing-exact	S=3 M=1: 7+2+2=11
+e72ab7a7d67b	L-T33,X:thiele_machine_math_spec:spec:mixing-exact	S=3 M=2: 13
+0099329a48fa	L-T33,X:thiele_machine_math_spec:spec:mixing-exact	S=3 M=3: 15
+cceaf46cbdd8	L-T33,X:thiele_machine_math_spec:spec:mixing-exact	S=3 M=4: 17; boards sum to 279,482
+fb747bf8fe17	story	what was run
+cebdbd779c92	story	meta remark on samples

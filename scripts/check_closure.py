@@ -136,7 +136,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "e766c35652ee8115a3a178cee5709d79b60bc26b9c3df622606c8dc1673dea53"
+INVENTORY_DIGEST = "7f5dbdf5fb83bc73ffed9242c4dd7c5d9c39fea5d26b1060ae858bccdb2b199f"
 
 
 # The owner can withdraw a named task. The row keeps its wording and stays
@@ -1572,8 +1572,8 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "3698831522684c075cd80388c9b3b5ecfe9d8dbfecf6a0b761544c9aece237a6",
-    SPEC: "ad55e51cac61539c7f8fa378a4afc56809f17b639bd095330527c01bab194d3c",
+    BOOK: "eb4af98d210bf823b837d86b488206d9091bb50c4222c3204516a170f7ee5550",
+    SPEC: "08b49f199cb1810a7ec8d02ece5c116d930b4c9fd3026354b71912c382b88f4a",
     MAP: "913b61f0137afe58d622ae8817460f4d57e66d6c0a37968e0a582de56b0b49c7",
 }
 
@@ -3912,7 +3912,7 @@ LAYER_AUDIT_SCOPES = {
          "X:thiele_machine_math_spec:spec:pin-normal",
          "L-T13",)),
     "X:thiele_machine_math_spec:spec:staircase": (
-        "878ca92035afdedb83b2ad5ae9f2a2c0ef79ca745057183e30041a33add2f535",
+        "33071f5b7353611405c4b3129bc54ce0375a9e1290c204ace637d197ca218e98",
         ("X:thiele_machine_math_spec:spec:wall-prior",
          "X:thiele_machine_math_spec:spec:pacewall",
          "X:thiele_machine_math_spec:spec:cut",
