@@ -1367,6 +1367,23 @@ python3 checked/check_full_prices.py WORK CARDS --jobs 2
 `visit_search.write_cards(out, 12)` writes before every search. The generators are in
 [full_supply_rows.py](checked/full_supply_rows.py).
 
+[check_full_eleven.py](checked/check_full_eleven.py) does the same at
+eleven places: 268 prices, cap 251, `MenuCut.direct11_all` and
+`Load11.minimum`, giving 369 moves. Its corrections are about sixty times
+larger (89 tables, 1,033,413 raised boards, 16,705,109 incoming moves),
+so each table is its own module with its own location proof, and a price
+module loads only its own table. Some finishes at eleven places have no
+address in the grid. [raised_full.cpp](checked/raised_full.cpp) is
+`raised_rows.cpp` with the search's full-supply switch on, so it skips
+them as `visit_search --full-supply` does; the indexing proof rules them
+out in Coq. At twelve places it writes exactly the same corrections as
+`raised_rows.cpp`. Until a full run has finished, the eleven-place bound
+stays open too.
+
+```sh
+python3 checked/check_full_eleven.py WORK CARDS11 --jobs 2   # CARDS11 from write_cards(out, 11)
+```
+
 [FinishRows.coverage](checked/FinishCards.v) generates candidate
 finishes from the required number of occupied places. Put the lighter
 branch first. If the two branches have the same load, keep both orders.

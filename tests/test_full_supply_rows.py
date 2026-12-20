@@ -64,3 +64,41 @@ def test_menu_theorem_lists_every_price_once():
 def test_corrections_total_is_fixed():
     assert (check_full_prices.FIXED["tables"], check_full_prices.FIXED["rows"],
             check_full_prices.FIXED["moves"]) == (124, 17041, 337180)
+
+
+def test_eleven_prices_bind_their_own_table(monkeypatch):
+    from research.uncomputation.tree_clock_tools.checked import check_full_eleven as c
+    monkeypatch.setattr(c, "tariff", lambda graph, stock, limits: "TARIFF")
+    monkeypatch.setattr(c, "walk", lambda graph, stock: "WALK")
+    keys = list(c.price_basis(11, full=True))
+    assert len(keys) == c.PRICES == 268 and len(set(keys)) == 268
+    price, limits = f.ticket("D" + keys[0], 11, c.MENU)
+    plan = ";".join(map(str, limits))
+    corrected = c.render({}, keys[0], True)
+    assert f"Require D{keys[0]} Loc{keys[0]}." in corrected
+    assert f"Address11.corrections D{keys[0]}.task D{keys[0]}.enough Loc{keys[0]}.location" in corrected
+    assert f"fst (fst D{keys[0]}.task) = [{plan}]" in corrected
+    assert f"Definition target := ({price},fst (fst D{keys[0]}.task))." in corrected
+    plain = c.render({}, keys[0], False)
+    assert f"Definition task : Bundle.row := ([{plan}],[],[])." in plain
+    assert "Example located : Address11.correct task=true." in plain and "Require Loc" not in plain
+    assert f"Lemma location : correct D{keys[0]}.task=true." in c.location(keys[0])
+
+
+def test_eleven_menu_theorem_lists_every_price_once():
+    from research.uncomputation.tree_clock_tools.checked import check_full_eleven as c
+    keys = list(c.price_basis(11, full=True))
+    text = c.menu(keys)
+    assert text.count("apply cons_paid;[exact PriceF11_") == 268
+    assert "Example same_direct : listed = MenuCut.direct11." in text
+    assert "VisitBranch.lower 5 11 251" in text and "369<=length ms" in text
+    assert "apply Load11.minimum. apply MenuCut.direct11_all." in text
+    assert "Admitted" not in text and "Axiom" not in text
+    assert c.FIXED == (89, 1033413, 16705109)
+
+
+def test_full_extractor_only_switches_the_full_supply_flag():
+    text = (f.HERE / "raised_full.cpp").read_text()
+    code = [line for line in text.splitlines() if line and not line.startswith("//")]
+    assert code == ['#include "raised_rows.cpp"',
+                    "static const bool full_menu = (full_supply = true);"]
