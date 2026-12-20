@@ -1,0 +1,188 @@
+"""Claim coverage for the book: every claim-bearing sentence has an ID.
+
+A sentence is a candidate when it carries a digit or one of the words in
+WORDS. The book is read in print order, following \\input files (not the
+figure files), and split into units: the chapters 0 to 23 and the
+appendices A to J. Each unit has a record in docs/coverage/<unit>.tsv with
+one line per candidate:
+
+    key <TAB> ids <TAB> note
+
+The key is the first 12 hex digits of the SHA-256 of the sentence with
+TeX commands and spacing normalized. ``ids`` is either a comma-separated
+list of register keys (ledger rows as L-<ID>, statements as X:..., named
+tasks) that carry the claim, or ``story`` for a sentence that asserts
+nothing checkable (narrative, a question, an instruction, a figure of
+speech, a pointer to elsewhere). The note says briefly why.
+
+    python3 -m scripts.coverage --sheets DIR   write one worksheet a unit
+    python3 -m scripts.coverage                check every record
+
+A changed sentence gets a new key, so the check fails until it is read
+again. A link to an ID says the claim is in that ID's scope; it does not
+review it.
+"""
+import argparse
+from collections import Counter
+from hashlib import sha256
+from pathlib import Path
+import re
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+BOOK = ROOT / "monograph"
+RECORDS = ROOT / "docs/coverage"
+WORDS = re.compile(r"\b(every|at least|at most|exactly|fewest|no fewer|minimum|least|optimal|"
+                   r"impossible|always|never|cannot|can't|proves?|proved)\b", re.I)
+APPENDICES = "ABCDEFGHIJ"
+
+
+def lines():
+    """Yield (unit, file, line number, text) in print order."""
+    unit = None
+    sections = 0
+    appendix = False
+
+    def walk(path):
+        nonlocal unit, sections, appendix
+        for number, raw in enumerate(path.read_text(encoding="utf-8").split("\n"), 1):
+            text = re.sub(r"(?<!\\)%.*", "", raw)
+            if path.name == "monograph.tex":
+                if "\\appendix" in text:
+                    appendix, sections = True, 0
+                if re.search(r"\\section\{", text) and not text.lstrip().startswith("\\section*"):
+                    unit = APPENDICES[sections] if appendix else str(sections)
+                    sections += 1
+            found = re.search(r"\\input\{([^}]+)\}", text)
+            if found and not found.group(1).startswith("figs/"):
+                name = found.group(1)
+                child = BOOK / (name if name.endswith(".tex") else name + ".tex")
+                if child.exists():
+                    yield from walk(child)
+                    continue
+            if unit is not None:
+                yield unit, path.name, number, text
+
+    yield from walk(BOOK / "monograph.tex")
+
+
+def normal(sentence):
+    return " ".join(sentence.split())
+
+
+def key(sentence):
+    return sha256(normal(sentence).encode()).hexdigest()[:12]
+
+
+def candidates():
+    """Yield (unit, file, first line, key, sentence, ledger ID or None).
+
+    Sentences are split within paragraphs. A paragraph that opens with a
+    printed ledger ID, as in ``T35.\\enspace``, carries that ID.
+    """
+    paragraph, start, current = [], None, None
+    for unit, name, number, text in lines():
+        row = re.match(r"[A-Z]*[0-9]+[a-z]*\.\\enspace", text)
+        if (unit, name) != current or not text.strip() or row:
+            yield from split(current, start, paragraph)
+            paragraph, current = [], (unit, name)
+            if not text.strip():
+                continue
+        if not paragraph:
+            start = number
+        paragraph.append(text)
+    yield from split(current, start, paragraph)
+
+
+SEEN = Counter()
+
+
+def split(current, start, paragraph):
+    if not current or not paragraph:
+        return
+    unit, name = current
+    body = " ".join(paragraph)
+    label = re.match(r"([A-Z]*[0-9]+[a-z]*)\.\\enspace", body.lstrip())
+    label = label.group(1) if label else None
+    for sentence in re.split(r"(?<=[.!?])\s+", body):
+        sentence = normal(sentence)
+        if len(sentence) <= 20 or sentence.startswith("\\") and " " not in sentence:
+            continue
+        if re.search(r"\d", sentence) or WORDS.search(sentence):
+            k = key(sentence)
+            SEEN[(unit, k)] += 1
+            n = SEEN[(unit, k)]
+            # Repeated sentences in one unit get distinct keys by occurrence.
+            yield unit, name, start, (k if n == 1 else f"{k}.{n}"), sentence, label
+
+
+def units():
+    SEEN.clear()
+    table = {}
+    for unit, name, start, k, sentence, label in candidates():
+        table.setdefault(unit, []).append((name, start, k, sentence, label))
+    return table
+
+
+def check(inventory_keys):
+    problems = []
+    table = units()
+    for unit, rows in table.items():
+        record = RECORDS / f"{unit}.tsv"
+        if not record.exists():
+            problems.append(f"{unit}: no record")
+            continue
+        mapped = {}
+        for number, line in enumerate(record.read_text(encoding="utf-8").splitlines(), 1):
+            if not line.strip() or line.startswith("#"):
+                continue
+            parts = line.split("\t")
+            if len(parts) != 3 or not parts[2].strip():
+                problems.append(f"{unit}:{number}: need key, ids and a note")
+                continue
+            k, ids, _ = parts
+            if k in mapped:
+                problems.append(f"{unit}:{number}: {k} twice")
+            mapped[k] = ids
+            if ids != "story":
+                unknown = [i for i in ids.split(",") if i not in inventory_keys]
+                if unknown:
+                    problems.append(f"{unit}:{number}: unknown IDs {unknown}")
+        wanted = {row[2] for row in rows}
+        for k in sorted(wanted - mapped.keys()):
+            problems.append(f"{unit}: sentence {k} not read")
+        for k in sorted(mapped.keys() - wanted):
+            problems.append(f"{unit}: {k} is no longer in the book")
+    for record in RECORDS.glob("*.tsv"):
+        if record.stem not in table:
+            problems.append(f"{record.name}: no such unit")
+    return problems
+
+
+def sheets(folder):
+    folder.mkdir(parents=True, exist_ok=True)
+    for unit, rows in units().items():
+        with (folder / f"{unit}.txt").open("w", encoding="utf-8") as out:
+            for name, start, k, sentence, label in rows:
+                out.write(f"{k}\t{name}:{start}\t{label or '-'}\t{sentence}\n")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--sheets", type=Path)
+    args = parser.parse_args()
+    if args.sheets:
+        sheets(args.sheets)
+        return
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import check_closure as gate
+    problems = check(set(gate.inventory(ROOT)))
+    for problem in problems[:50]:
+        print(problem)
+    total = sum(len(rows) for rows in units().values())
+    print(f"{total} candidate sentences, {len(problems)} problems")
+    sys.exit(1 if problems else 0)
+
+
+if __name__ == "__main__":
+    main()
