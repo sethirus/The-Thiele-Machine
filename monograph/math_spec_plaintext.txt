@@ -13212,9 +13212,10 @@ upper bound N 2 holds at every height.
 
 Proposition 25.54 (Two floors, and the exact clocks on small trees). [shown for (i) and (ii);
 search and checked bounds for (iii); attaining plays checked through height nine in (iv), and
-checked at height seven in (v); Coq checks the recursion in (iv) and the split in (v) for stock
-h + 3 at h ≥ 7. The least-stock case at height 133 is open] Play with no marks and S pennies on
-a graph in which every node is needed for the target v ∗ , and let N count those nodes.
+checked at height seven in (v); Coq checks the recursion in (iv) and proves the split in (v) in the
+least room at every height h ≥ 2; the clock at height 133 is not computed] Play with no marks
+and S pennies on a graph in which every node is needed for the target v ∗ , and let N count those
+nodes.
 
   (i) A play that puts a penny on v ∗ takes at least 2N − S ticks.
 
@@ -13233,7 +13234,6 @@ a graph in which every node is needed for the target v ∗ , and let N count tho
      using up to S pennies, reaches the right child with the other S − 1 and at least one of those
      free at the end of that stage, and places the root. In particular the fastest reach of T7 in
      ten pennies takes 1001 + 532 + 1 = 1534 ticks.
-
 
                                                    253
 Proof. (i) is Proposition 25.42(i). (ii) Look at the last placement of v ∗ . Before it every

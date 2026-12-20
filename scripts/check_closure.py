@@ -136,7 +136,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "c96130400765ea39c3f8cf4c41710cd5772beaa51e0dfdbfec01c8addbb2ca87"
+INVENTORY_DIGEST = "e766c35652ee8115a3a178cee5709d79b60bc26b9c3df622606c8dc1673dea53"
 
 
 # The owner can withdraw a named task. The row keeps its wording and stays
@@ -1573,7 +1573,7 @@ def replay_voting(root: Path) -> str:
 
 WRITTEN = {
     BOOK: "3aa4f51a95600193eb4e87e65666cc04470cbeecd8c079eb49dd448831cba250",
-    SPEC: "0eda52a95c85c7d5b45ed758e2fe2a4f32bf3a2b5fb638ed965ec078d4cd4231",
+    SPEC: "ad55e51cac61539c7f8fa378a4afc56809f17b639bd095330527c01bab194d3c",
     MAP: "913b61f0137afe58d622ae8817460f4d57e66d6c0a37968e0a582de56b0b49c7",
 }
 
@@ -6350,6 +6350,48 @@ REVIEWS = {
         },
         BatchReplay("research/frame/check_tree_reading.py", "X:thiele_machine_math_spec:spec:tree-poly-reading"),
         requires=(TREE_TIME, TREE_SPACE, "T35-ROOM", "X:thiele_machine_math_spec:spec:anygraph"),
+    ),
+    # The two floors, the small-tree clocks and the split of (v) in the
+    # least room at every height. The clock at height 133 is not claimed.
+    # The first visits in eleven and twelve places are attained by checked
+    # plays; their minimality rests on search after T35-DIST was withdrawn.
+    "L-T35": Review(
+        "2f47b81f9261c8488dcdcf91eec411dcacb617075f8e967f29df321b2fd2e3cf",
+        {
+            **WRITTEN,
+            "research/uncomputation/tree_clock_tools/checked/certification.py": "979e8db47999930437d1b62a3cb4cde885760282a8227cc24331382330caea67",
+            "research/uncomputation/tree_clock_tools/checked/check_ten.py": "a0fae34ff68c389d0fc9d4c05ee4ec71eda9728b096058289780b5f6a4c43393",
+            "research/uncomputation/tree_clock_tools/checked/make_bounds.py": "4d06e23629ffc61253a095875ee8b3379778acfc2e1b2dafedd57a83acaf69d0",
+            "research/uncomputation/tree_clock_tools/checked/formula_rows.py": "28d55b4dd83cbd0fde9fc723a01cf81c4e75d4b54ed5038a63d90efd92908682",
+            "research/frame/check_tree_floors.py": "38ff4634c1f3bfa3dc869f8178c05edc1eeebaed2a2b0ba686f027f8ebaa7a84",
+            "research/uncomputation/tree_clock_tools/checked/check_across.py": "6ddc04a3b1f26a3042f4d2f2db095f0d1e3afb7f99a1eba4c18b044d03c6a361",
+            "research/uncomputation/tree_clock_tools/checked/Divide.v": "cda84421174b19107f2335e54119cc2a030f88040f7cf3cef9663f2c54fd6253",
+            "monograph/checks/ch22_tree_floors.v": "2599d58d7119f8b8617035878b4546a8ea46205315a6cb69a474b27666e7a09a",
+            "monograph/checks/ch22_wide.py": "247bc9d562faa3bc1623f82ba1cc50bd9c9c96131c76a19f4528534c0d3bd242",
+            "coq/kernel/nfi/UniversalCertificationCost.v": "77e044962562770fe1c5dbc417aacd21d810962c05c468d859d7148a014889cf",
+        },
+        BatchReplay("research/frame/check_tree_floors.py", "L-T35"),
+        requires=("T35-ROOM", "TREE-CARDS", "TREE-NINE", "TREE-TEN", "TREE-ELEVEN", "TREE-TWELVE",
+                  TREE_SPACE, "X:thiele_machine_math_spec:spec:anygraph"),
+    ),
+    "X:thiele_machine_math_spec:spec:tree-floors": Review(
+        "2d7abd982c0ad4746ab590fca90f89380197142c67a2df09613763dcf88c3fc3",
+        {
+            **WRITTEN,
+            "research/uncomputation/tree_clock_tools/checked/certification.py": "979e8db47999930437d1b62a3cb4cde885760282a8227cc24331382330caea67",
+            "research/uncomputation/tree_clock_tools/checked/check_ten.py": "a0fae34ff68c389d0fc9d4c05ee4ec71eda9728b096058289780b5f6a4c43393",
+            "research/uncomputation/tree_clock_tools/checked/make_bounds.py": "4d06e23629ffc61253a095875ee8b3379778acfc2e1b2dafedd57a83acaf69d0",
+            "research/uncomputation/tree_clock_tools/checked/formula_rows.py": "28d55b4dd83cbd0fde9fc723a01cf81c4e75d4b54ed5038a63d90efd92908682",
+            "research/frame/check_tree_floors.py": "38ff4634c1f3bfa3dc869f8178c05edc1eeebaed2a2b0ba686f027f8ebaa7a84",
+            "research/uncomputation/tree_clock_tools/checked/check_across.py": "6ddc04a3b1f26a3042f4d2f2db095f0d1e3afb7f99a1eba4c18b044d03c6a361",
+            "research/uncomputation/tree_clock_tools/checked/Divide.v": "cda84421174b19107f2335e54119cc2a030f88040f7cf3cef9663f2c54fd6253",
+            "monograph/checks/ch22_tree_floors.v": "2599d58d7119f8b8617035878b4546a8ea46205315a6cb69a474b27666e7a09a",
+            "monograph/checks/ch22_wide.py": "247bc9d562faa3bc1623f82ba1cc50bd9c9c96131c76a19f4528534c0d3bd242",
+            "coq/kernel/nfi/UniversalCertificationCost.v": "77e044962562770fe1c5dbc417aacd21d810962c05c468d859d7148a014889cf",
+        },
+        BatchReplay("research/frame/check_tree_floors.py", "X:thiele_machine_math_spec:spec:tree-floors"),
+        requires=("T35-ROOM", "TREE-CARDS", "TREE-NINE", "TREE-TEN", "TREE-ELEVEN", "TREE-TWELVE",
+                  TREE_SPACE, "X:thiele_machine_math_spec:spec:anygraph"),
     ),
     # The searches behind the chapter's numbers: the check beside the
     # chapter and the full labelled grid census for the height-six tables.
