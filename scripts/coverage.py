@@ -23,7 +23,9 @@ again. A link to an ID says the claim is in that ID's scope; it does not
 review it.
 """
 import argparse
+import ast
 from collections import Counter
+import math
 from hashlib import sha256
 from pathlib import Path
 import re
@@ -35,6 +37,40 @@ RECORDS = ROOT / "docs/coverage"
 WORDS = re.compile(r"\b(every|at least|at most|exactly|fewest|no fewer|minimum|least|optimal|"
                    r"impossible|always|never|cannot|can't|proves?|proved)\b", re.I)
 APPENDICES = "ABCDEFGHIJ"
+
+
+ALLOWED = {"abs": abs, "min": min, "max": max, "round": round, "sum": sum, "math": math}
+
+
+def arithmetic(expression):
+    """Evaluate a plain arithmetic claim; only numbers, operators and ALLOWED."""
+    tree = ast.parse(expression, mode="eval")
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Attribute):
+            if not (isinstance(node.value, ast.Name) and node.value.id == "math"
+                    and node.attr in {"factorial", "comb", "log2", "sqrt", "log", "exp"}):
+                return False
+        elif isinstance(node, ast.Name):
+            if node.id not in ALLOWED:
+                return False
+        elif not isinstance(node, (ast.Expression, ast.BinOp, ast.UnaryOp, ast.Compare, ast.Call,
+                                   ast.Constant, ast.operator, ast.unaryop, ast.cmpop, ast.Load,
+                                   ast.BoolOp, ast.boolop, ast.Tuple, ast.List)):
+            return False
+    return eval(compile(tree, "<claim>", "eval"), {"__builtins__": {}}, ALLOWED) is True
+
+
+def valid(ids, inventory_keys):
+    """Return a problem with an ids field, or None."""
+    if ids == "story":
+        return None
+    if ids.startswith("check:"):
+        try:
+            return None if arithmetic(ids[6:]) else f"arithmetic fails: {ids[6:]}"
+        except Exception as error:  # a malformed claim is a problem, not a crash
+            return f"arithmetic unreadable: {ids[6:]} ({error})"
+    unknown = [i for i in ids.split(",") if i not in inventory_keys]
+    return f"unknown IDs {unknown}" if unknown else None
 
 
 def lines():
@@ -144,10 +180,9 @@ def check(inventory_keys):
             if k in mapped:
                 problems.append(f"{unit}:{number}: {k} twice")
             mapped[k] = ids
-            if ids != "story":
-                unknown = [i for i in ids.split(",") if i not in inventory_keys]
-                if unknown:
-                    problems.append(f"{unit}:{number}: unknown IDs {unknown}")
+            problem = valid(ids, inventory_keys)
+            if problem:
+                problems.append(f"{unit}:{number}: {problem}")
         wanted = {row[2] for row in rows}
         for k in sorted(wanted - mapped.keys()):
             problems.append(f"{unit}: sentence {k} not read")
@@ -188,10 +223,9 @@ def merge(folder, inventory_keys):
             if ids == "UNCOVERED":
                 open_.append((k, row[3], note))
                 continue
-            if ids not in ("story",):
-                bad = [i for i in ids.split(",") if i not in inventory_keys]
-                if bad:
-                    raise ValueError(f"{unit}: {k} unknown IDs {bad}")
+            problem = valid(ids, inventory_keys)
+            if problem:
+                raise ValueError(f"{unit}: {k} {problem}")
             kept.append(f"{k}\t{ids}\t{note.strip()}")
         RECORDS.mkdir(parents=True, exist_ok=True)
         (RECORDS / f"{unit}.tsv").write_text("\n".join(kept) + "\n", encoding="utf-8")
