@@ -31,7 +31,6 @@ SUPPLEMENTS = {
     **{path: ids for path, (_, ids) in EXAMPLES.items()},
     BOOK + "lean/ThieleBook.lean": ("BUILD",),
     FRAME + "OneBath.v": ("L-116b",),
-    FRAME + "DrawerHalting.v": ("COVERAGE",),
     FRAME + "advance/Kept.lean": ("ADVANCE",),
     FRAME + "Connected.lean": ("BREAKTHROUGH",),
     FRAME + "OnePress.lean": ("ROOT",),

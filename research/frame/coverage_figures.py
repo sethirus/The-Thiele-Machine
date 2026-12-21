@@ -13,6 +13,13 @@ Each is recomputed here from scratch and the COVERAGE review replays this file.
    2^t (1 + t/2) after clearing denominators; the first stays below two after dividing by 2^t.
 4. Chapter 16, boards that keep drawing new stops (point_at_handoff.tex): the halting reduction
    is proved in research/frame/DrawerHalting.v; compile it and check it is closed.
+5. research/uncomputation/tree-clock.md, "Against the known constructions": the planner column
+   (17, 57, 173, 523, 1,375) and the planner's reach (11, 29, 88, 230, 689). The planner,
+   research/uncomputation/tree_schedule.py, was kept out of this release at f2cf798 and is read
+   from commit be7a112, so this check needs the repository's history.
+6. research/uncomputation/tree-clock.md, the search table: reach, clean and boards visited for
+   every row that research/uncomputation/tree_clock.cpp finishes in under a minute (height 5
+   with up to ten slots). The four larger rows are run statistics and are not rerun here.
 """
 import subprocess, sys, tempfile, shutil
 from collections import deque
@@ -117,6 +124,45 @@ with tempfile.TemporaryDirectory() as tmp:
         fails.append("DrawerHalting.v: " + out.stdout[-400:] + out.stderr[-400:])
     else:
         print("DrawerHalting.v: bounded_iff_runs_forever and least_drawer closed")
+
+PLANNER_COMMIT = "be7a112"
+with tempfile.TemporaryDirectory() as tmp:
+    src = subprocess.run(["git", "show", PLANNER_COMMIT + ":research/uncomputation/tree_schedule.py"],
+                         cwd=ROOT, capture_output=True, text=True)
+    if src.returncode:
+        fails.append("planner: commit " + PLANNER_COMMIT + " is not in this clone's history")
+    else:
+        (Path(tmp) / "tree_schedule.py").write_text(src.stdout)
+        probe = ("import tree_schedule as t\n"
+                 "for h in range(2, 7):\n"
+                 "    print(len(t.plan(h, h + t.d_of(h))), len(t.oracle_play(h, h - 1 + t.d_of(h + 1))))\n")
+        out = subprocess.run([sys.executable, "-I", "-c", "import sys; sys.path.insert(0, '.')\n" + probe],
+                             cwd=tmp, capture_output=True, text=True)
+        got = [tuple(map(int, line.split())) for line in out.stdout.splitlines()]
+        if got != [(17, 11), (57, 29), (173, 88), (523, 230), (1375, 689)]:
+            fails.append(f"planner columns: {got} {out.stderr[-300:]}")
+        else:
+            print("planner (be7a112): clean 17, 57, 173, 523, 1375; reach 11, 29, 88, 230, 689")
+
+TABLE = [(1, 3, 3, 5, 6), (2, 4, 10, -1, 20), (2, 5, 9, 17, 38), (3, 5, 29, -1, 197),
+         (3, 6, 24, 53, 584), (3, 7, 23, 45, 903), (4, 6, 84, -1, 4185), (4, 7, 63, 155, 17112),
+         (4, 8, 54, 115, 45129), (4, 9, 53, 105, 98837), (5, 8, 190, 429, 826432),
+         (5, 9, 161, 339, 3406088), (5, 10, 140, 295, 12042209)]
+with tempfile.TemporaryDirectory() as tmp:
+    exe = Path(tmp) / "tree_clock"
+    built = subprocess.run(["g++", "-O2", "-o", str(exe), str(ROOT / "research/uncomputation/tree_clock.cpp")],
+                           capture_output=True, text=True)
+    if built.returncode:
+        fails.append("tree_clock.cpp: " + built.stderr[-300:])
+    else:
+        for h, S, reach, clean, boards in TABLE:
+            words = subprocess.run([str(exe), str(h), str(S)], capture_output=True, text=True).stdout.split()
+            got = {words[i]: words[i + 1] for i in range(0, 10, 2)}
+            if (int(got["reach"]), int(got["clean"]), int(got["boards"])) != (reach, clean, boards):
+                fails.append(f"tree search at height {h}, {S} slots: {got}")
+                break
+        else:
+            print(f"tree search: reach, clean and boards visited match {len(TABLE)} printed rows")
 
 if fails:
     print("FAILED:", *fails, sep="\n  ")

@@ -42,7 +42,16 @@ The research supplements have separate replays for the
 and [board addresses and prices](../research/uncomputation/tree_clock_tools/README.md).
 The Lean book entry point collects imports for BUILD.
 COVERAGE also requires a claim-by-claim reading of the surrounding
-prose, data, assumptions, and code.
+prose, data, assumptions, and code. `python -m scripts.coverage` splits
+every chapter and appendix of the book and every research note into
+sentences and table rows and requires one record per sentence in
+`docs/coverage`: register IDs, the Sources review, a checked arithmetic
+expression, or `story` for narrative and process lines. An edited
+sentence has a new key, so the check fails until it is read again.
+`research/frame/check_coverage.py` replays the reading, the figures no
+other review carries (`research/frame/coverage_figures.py`), the file
+links above, and a scan of every active Coq and Lean file for axioms,
+`Admitted`, `admit`, `sorry` and undischarged parameters.
 
 ## Executable verification
 

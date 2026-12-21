@@ -214,8 +214,8 @@ move between cards in both directions. [Join](checked/Join.v) checks
 the price for every pair that could occur at the cut, using the same
 cards for both trips. Any shortcuts introduced by grouping cards can
 only make these prices lower. Separate numbered plays attain the
-lower bounds. The remaining height-six distance checks belong to
-T35-DIST.
+lower bounds. The remaining height-six distance checks were the task
+T35-DIST, withdrawn on December 20; those lower bounds rest on the search.
 
 ## Nine places at height six
 
@@ -280,8 +280,8 @@ python3 research/uncomputation/tree_clock_tools/checked/check_routes.py
 python3 -m pytest tests/test_tree_routes.py
 ```
 
-These witnesses prove upper bounds. Excluding faster routes remains a
-separate task under T35-DIST.
+These witnesses prove upper bounds. Excluding faster routes rests on the
+search; its kernel check (T35-DIST) was withdrawn on December 20.
 
 ## Two clocks in ten places
 
@@ -833,8 +833,8 @@ and an actual matching walk.
 ## Eleven and twelve places at height six
 
 The eleven-place proof has passed the recursive kernel check. The
-[lower bound](../../../monograph/tree_eleven.tex) appears in both editions. Twelve places remains
-under review, including the kernel check. Both belong to T35-DIST. The commands start in empty temporary directories. They can
+[lower bound](../../../monograph/tree_eleven.tex) appears in both editions. Twelve places rests on the
+search: its kernel check (T35-DIST) was withdrawn on December 20. The commands start in empty temporary directories. They can
 take hours and use many gigabytes of memory. Use one at a time.
 
 ```sh
@@ -922,7 +922,7 @@ claim.
 The [search](visit_search.cpp) works on these two supplies only.
 The two Coq plays show the times are attainable. Coq also checks
 the final comparisons for the lower bounds. Three premises about
-the branches remain open in T35-DIST. Rebuild the graphs and run the search with
+the branches rest on the search; their kernel check (T35-DIST) was withdrawn on December 20. Rebuild the graphs and run the search with
 
 ```sh
 python3 visit_search.py 11
@@ -1159,7 +1159,7 @@ handles child order. The two graph replays supply the indexed joins. The drawer 
 the price tables and the remaining
 address and price premises below still need numerical kernel checks. BoardPrice.eleven and BoardPrice.twelve
 are conditional on those inputs. The C++ run
-alone cannot close T35-DIST.
+is a search, not a kernel proof; the kernel check (T35-DIST) was withdrawn on December 20.
 
 ### Which board corrections can stand alone?
 

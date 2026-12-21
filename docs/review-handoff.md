@@ -59,13 +59,22 @@ the layout on book pages 801–802 and specification pages 262–263.
 Text reflows through 851 and 290 respectively. The book's reference
 on page 398 now points to 810. Both paper layouts are unchanged.
 
-[COVERAGE](ASSURANCE.md#proof-files-beside-the-book) now maps 747
-Coq and Lean sources in the book and research directories. At this
-revision 729 occur in review file lists. The remaining 18 have explicit
-links to related reviews. A separate rebuild and coqchk verified the six
-companion files beside the book with 146 closed assumption reports.
-This identifies files to inspect. It cannot establish complete
-statement coverage.
+[COVERAGE](ASSURANCE.md#proof-files-beside-the-book) is registered for
+replay (`research/frame/check_coverage.py`). `scripts/coverage.py`
+splits the book's chapters and appendices and every research note into
+18,842 sentences and table rows, and `docs/coverage` holds one record for
+each: register IDs, the Sources review, a checked arithmetic expression,
+or `story` for narrative and process lines. A changed sentence changes
+its key, so `tests/test_coverage.py` fails until it is read again. The
+figures that no other review carried are recomputed in
+`research/frame/coverage_figures.py`, including the halting reduction
+in `research/frame/DrawerHalting.v`. `scripts/proof_links.py` maps all
+786 Coq and Lean sources to the obligations that pin them, and the
+replay scans every active proof file for axioms, `Admitted`, `admit`,
+`sorry` and undischarged parameters. Run counts that only describe how
+large a search was (boards visited, table sizes) are recorded as
+statistics of the run and are not rerun, except where the run takes
+under a minute.
 
 [PRICE](../research/pointer/paid/README.md) tested the revised second
 prediction in two controlled matches under the prior registration at
