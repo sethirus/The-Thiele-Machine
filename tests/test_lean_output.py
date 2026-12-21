@@ -7,7 +7,7 @@ REPORT = "'Kept.member' depends on axioms: [propext, Classical.choice, Quot.soun
 
 
 def emit(out, err, code=0):
-    script = f"import sys; print({out!r}); sys.stderr.write({err!r}); sys.exit({code})"
+    script = f"import sys; sys.stdout.write({out + chr(10)!r}); sys.stderr.write({err!r}); sys.exit({code})"
     return lean_run([sys.executable, "-c", script])
 
 
