@@ -1,0 +1,35 @@
+name: Prepare a twelve-place tree stage
+description: Install Coq and Python, then add the temporary swap the twelve-place proof needs.
+runs:
+  using: composite
+  steps:
+    - uses: ./.github/actions/apt-install
+      with:
+        packages: coq ocaml ocaml-findlib
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+        cache: pip
+        cache-dependency-path: requirements.txt
+    - shell: bash
+      run: |
+        python -m pip install -q -r requirements.txt
+        python -m pip install -q -e . --no-deps
+    # Compact12 exceeded 17 GB locally. Only the disposable hosted VM
+    # needs extra space during coqc and coqchk.
+    - name: Provide temporary swap for the twelve-place proof
+      if: runner.environment == 'github-hosted'
+      shell: bash
+      run: |
+        free -h
+        df -h "$RUNNER_TEMP"
+        total_kib=$(awk '/^(MemTotal|SwapTotal):/ {total += $2} END {print total}' /proc/meminfo)
+        need_mib=$((24 * 1024 - total_kib / 1024))
+        if (( need_mib > 0 )); then
+          file=$(mktemp "$RUNNER_TEMP/tree-swap.XXXXXX")
+          dd if=/dev/zero of="$file" bs=1M count="$need_mib" status=none
+          sudo chown root:root "$file"
+          sudo mkswap "$file"
+          sudo swapon "$file"
+          free -h
+        fi

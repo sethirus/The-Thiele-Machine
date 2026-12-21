@@ -2035,14 +2035,24 @@ def test_five_event_count_rejects_changed_cells_or_missing_qualifiers():
 def test_progress_workflow_runs_every_partition_and_requires_all_results():
     workflow = (gate.ROOT / ".github/workflows/ci.yml").read_text()
     jobs = dict(re.findall(r"^  ([a-z-]+):\n((?:    .*\n|\n)+)", workflow, re.M))
-    assert "partition: [" + ", ".join(gate.TREE_JOBS) + "]" in jobs["tree-replay"]
+    # The twelve-place proof has its own job, fed by two build stages.
+    matrix = [part for part in gate.TREE_JOBS if part != "tree-12"]
+    assert "partition: [" + ", ".join(matrix) + "]" in jobs["tree-replay"]
     needs = re.search(r"^    needs: \[(.+)\]$", jobs["verify-summary"], re.M)[1].split(", ")
     assert gate.replay_partition("FUTURE-ROW") == "book"
     for name, part in (("five-register-replay", "five"), ("book-lean", "book"),
                        ("reservoir-replay", "reservoir"),
-                       ("tree-replay", '"${{ matrix.partition }}"')):
+                       ("tree-replay", '"${{ matrix.partition }}"'),
+                       ("tree-twelve", "tree-12")):
         assert name in needs
         assert f"--mode replay --partition {part}" in jobs[name]
+    stages = ("tree-twelve-tables", "tree-twelve-compact", "tree-twelve")
+    for earlier, later in zip(stages, stages[1:]):
+        assert f"    needs: {earlier}\n" in jobs[later]
+        assert f"          name: {earlier}\n" in jobs[earlier]
+        assert f"          name: {earlier}\n" in jobs[later]
+    assert "stage_twelve.py" in jobs[stages[0]] and "stage_twelve.py" in jobs[stages[1]]
+    assert f'{gate.TREE_TWELVE_STAGES}="$RUNNER_TEMP/twelve" python scripts/check_closure.py' in jobs[stages[2]]
     missing = dict(gate.REVIEWS)
     del missing["TREE-TWELVE"]
     with pytest.raises(ValueError, match="incomplete tree registration"):

@@ -410,7 +410,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        partition: [tree-9, tree-10, tree-11, tree-12, tree-thresholds, tree-marks, tree-meeting]
+        partition: [tree-9, tree-10, tree-11, tree-thresholds, tree-marks, tree-meeting]
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/apt-install
@@ -424,33 +424,84 @@ jobs:
       - run: |
           python -m pip install -q -r requirements.txt
           python -m pip install -q -e . --no-deps
-      # Compact12 exceeded 17 GB locally. Only the disposable hosted VM
-      # for this partition needs extra space during coqc and coqchk.
-      - name: Provide temporary swap for the twelve-place proof
-        if: matrix.partition == 'tree-12' && runner.environment == 'github-hosted'
-        shell: bash
-        run: |
-          free -h
-          df -h "$RUNNER_TEMP"
-          total_kib=$(awk '/^(MemTotal|SwapTotal):/ {total += $2} END {print total}' /proc/meminfo)
-          need_mib=$((24 * 1024 - total_kib / 1024))
-          if (( need_mib > 0 )); then
-            file=$(mktemp "$RUNNER_TEMP/tree-swap.XXXXXX")
-            dd if=/dev/zero of="$file" bs=1M count="$need_mib" status=none
-            sudo chown root:root "$file"
-            sudo mkswap "$file"
-            sudo swapon "$file"
-            free -h
-          fi
       - name: Rebuild and verify this tree result from source
         shell: bash
+        run: python scripts/check_closure.py --mode replay --partition "${{ matrix.partition }}"
+
+  # The twelve-place proof takes five to six hours on a hosted machine, and
+  # a hosted job ends after six. Three jobs build it in turn on the same
+  # commit. Each later job refuses a compiled file or a source that differs
+  # from the record the earlier job left, and the last one runs coqchk on
+  # the whole set. Sign-off still runs the proof in one process.
+  tree-twelve-tables:
+    name: Tree kernel (tree-12, tables)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/tree-twelve-setup
+      - name: Build the tables and the split
+        shell: bash
         run: |
-          if [[ "${{ matrix.partition }}" == tree-12 ]]; then
-            (while sleep 300; do free -h; ps -C coqc,coqchk -o comm,etime,rss || true; done) &
-            monitor=$!
-            trap 'kill "$monitor" 2>/dev/null || true' EXIT
-          fi
-          python scripts/check_closure.py --mode replay --partition "${{ matrix.partition }}"
+          (while sleep 300; do free -h; ps -C coqc,coqchk -o comm,etime,rss || true; done) &
+          monitor=$!
+          trap 'kill "$monitor" 2>/dev/null || true' EXIT
+          python research/uncomputation/tree_clock_tools/checked/stage_twelve.py "$RUNNER_TEMP/twelve" --until Compact12
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tree-twelve-tables
+          path: |
+            ${{ runner.temp }}/twelve/*.vo
+            ${{ runner.temp }}/twelve/stage.json
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 1
+
+  tree-twelve-compact:
+    name: Tree kernel (tree-12, compact)
+    runs-on: ubuntu-24.04
+    needs: tree-twelve-tables
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/tree-twelve-setup
+      - uses: actions/download-artifact@v4
+        with:
+          name: tree-twelve-tables
+          path: ${{ runner.temp }}/twelve
+      - name: Compile the compact proof on the recorded tables
+        shell: bash
+        run: |
+          (while sleep 300; do free -h; ps -C coqc,coqchk -o comm,etime,rss || true; done) &
+          monitor=$!
+          trap 'kill "$monitor" 2>/dev/null || true' EXIT
+          python research/uncomputation/tree_clock_tools/checked/stage_twelve.py "$RUNNER_TEMP/twelve" --until coqchk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tree-twelve-compact
+          path: |
+            ${{ runner.temp }}/twelve/*.vo
+            ${{ runner.temp }}/twelve/stage.json
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 1
+
+  tree-twelve:
+    name: Tree kernel (tree-12)
+    runs-on: ubuntu-24.04
+    needs: tree-twelve-compact
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/tree-twelve-setup
+      - uses: actions/download-artifact@v4
+        with:
+          name: tree-twelve-compact
+          path: ${{ runner.temp }}/twelve
+      - name: Check the whole twelve-place proof with coqchk
+        shell: bash
+        run: |
+          (while sleep 300; do free -h; ps -C coqc,coqchk -o comm,etime,rss || true; done) &
+          monitor=$!
+          trap 'kill "$monitor" 2>/dev/null || true' EXIT
+          TREE_TWELVE_STAGES="$RUNNER_TEMP/twelve" python scripts/check_closure.py --mode replay --partition tree-12
 
   # Build all four publications from source before exposing the downloadable copies.
   book-build:
@@ -632,7 +683,7 @@ jobs:
   verify-summary:
     name: Verification Summary
     runs-on: ubuntu-24.04
-    needs: [build-coq, proof-check, proof-repro-gate, python-tests, five-register-replay, tree-replay, book-build, book-lean, reservoir-replay, dependencies]
+    needs: [build-coq, proof-check, proof-repro-gate, python-tests, five-register-replay, tree-replay, tree-twelve, book-build, book-lean, reservoir-replay, dependencies]
     if: always()
     steps:
       - name: Check job results
@@ -649,14 +700,16 @@ jobs:
           | Proof reproducibility gate (clean rebuild + coqchk) | ${{ needs.proof-repro-gate.result }} |
           | Python Tests | ${{ needs.python-tests.result }} |
           | Five-register replay (Coq kernel) | ${{ needs.five-register-replay.result }} |
-          | Tree kernels (9–12 places, thresholds, marked clocks and shared endpoints) | ${{ needs.tree-replay.result }} |
+          | Tree kernels (9–11 places, thresholds, marked clocks and shared endpoints) | ${{ needs.tree-replay.result }} |
+          | Tree kernel (12 places, in three stages) | ${{ needs.tree-twelve.result }} |
           | Book proofs (Lean) | ${{ needs.book-lean.result }} |
           | Reservoir proofs (Lean) | ${{ needs.reservoir-replay.result }} |
           | Book build | ${{ needs.book-build.result }} |
           | Dependency Scan | ${{ needs.dependencies.result }} |
 
           Critical path: build-coq → proof-check, in parallel with
-          proof-repro-gate, python-tests, five-register-replay, tree-replay, book-build,
+          proof-repro-gate, python-tests, five-register-replay, tree-replay,
+          tree-twelve (after its two build stages), book-build,
           book-lean, reservoir-replay, dependencies.
 
           The nightly CI (Full) adds the full kernel-conversion vacuity sweep.

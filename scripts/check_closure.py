@@ -6,6 +6,7 @@ import argparse
 from dataclasses import dataclass
 from functools import partial
 from hashlib import sha256
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -1280,8 +1281,12 @@ def replay_tree_eleven(root: Path) -> str:
 
 
 def replay_tree_twelve(root: Path) -> str:
-    command = root / "research/uncomputation/tree_clock_tools/checked/check_twelve.py"
-    subprocess.run([sys.executable, str(command)], cwd=root, check=True)
+    checked = root / "research/uncomputation/tree_clock_tools/checked"
+    # A hosted CI job ends after six hours. The progress job can finish from
+    # stages built by earlier jobs on the same commit. Sign-off cannot.
+    staged = os.environ.get(TREE_TWELVE_STAGES)
+    command = [str(checked / "stage_twelve.py"), staged] if staged else [str(checked / "check_twelve.py")]
+    subprocess.run([sys.executable, *command], cwd=root, check=True)
     room_cases(root, "tests/test_wide_tree_cards.py", "tests/test_tree_ranks.py")
     return "TREE-TWELVE"
 
@@ -7757,6 +7762,9 @@ RESERVOIR_JOB = ("L-91o", "RESERVOIR-LIMIT", "L-91p", "L-91q", "L-91r",
 PARTITIONS = ("five", "book", "reservoir", *TREE_JOBS)
 
 
+TREE_TWELVE_STAGES = "TREE_TWELVE_STAGES"
+
+
 def replay_partition(key):
     if key in FIVE_CLOCK:
         return "five"
@@ -7766,6 +7774,8 @@ def replay_partition(key):
 
 
 def check(root: Path, reviews: dict[str, Review], mode: str, partition=None) -> int:
+    if os.environ.get(TREE_TWELVE_STAGES) and partition != "tree-12":
+        raise ValueError("staged tree files serve the tree-12 progress job alone")
     if partition is not None:
         if mode != "replay" or partition not in PARTITIONS:
             raise ValueError("only a full replay can certify closure")
