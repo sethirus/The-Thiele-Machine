@@ -4162,7 +4162,7 @@ COVERAGE_EVIDENCE = {
     "docs/ASSURANCE.md": "b603d9f5fb44bc14de289e4d09a48ed2f9543b1a45798da5cd2eff114bc3223f",
     "scripts/coverage.py": "c57e18ed5564d2cc72db16733fe9d475ccbcaa31a57a406b934d0fb3e1ae49d1",
     "research/frame/check_coverage.py": "4a80463cc4b53eaef61159a829f86ff282aae7cb447aeb06cd59536932b0c5bc",
-    "research/frame/coverage_figures.py": "b8cfa48e4f7f00e676c72c6f27aed8b5303026e7101b0b27a41f2fba426e4405",
+    "research/frame/coverage_figures.py": "dbf9c2886eeac9a0d6bbe0162967fa13de0fbafd53568536126dd527b8d6b046",
     "research/frame/DrawerHalting.v": "9aa68fc0479412603c867afb8226f517b002c800c7c3c76b440a8798260d0f5c",
     "tests/test_coverage.py": "e1b71eca2ad19f4f575638b84c896c0fee55a668918b83ea58d47951afad1ce4",
     "tests/test_clock_comparison.py": "2b6872d6a56062719db3663a6e44b8f4d1996a5918e9c0b4b8bcc4ee26e9da0b",
