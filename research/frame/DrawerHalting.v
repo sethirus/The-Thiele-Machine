@@ -1,3 +1,6 @@
+(* SCOPE NOTE: standalone proof scope. This is arithmetic on the board of
+   Chapter 16: it assumes one arrival per labelled arrow and a drawer limit,
+   and derives the least number of settings and its growth per tick. *)
 (** Chapter 16, "What if a clerk can keep drawing new stops?" (monograph/point_at_handoff.tex).
 
     The board for a program and its input: one new stop per program step, a single way forward

@@ -42,13 +42,15 @@ def test_long_proof_requirements_are_preserved(records):
     for k in ("TREE-TWELVE", "L-T30b", "MEMORY", "T35-ROOM", "JOINT-TEST"):
         reviews = {key: value for key, value in gate.REVIEWS.items() if key != k}
         assert k in scope.check(text, inventory, reviews)
-    # The clock table has two entries at height six. Both additional first
-    # visits in the book keep their own lower-bound obligation.
+    # The clock table has two entries at height six. The owner withdrew the
+    # kernel check of their lower bounds; its row stays, and the room review
+    # is still required.
     assert "height 6 in 9–12 slots" in inventory["T35-DIST"].scope
     assert "T35-DIST" in text
+    assert "T35-DIST" in gate.withdrawn(gate.ROOT, inventory)
     for key in ("L-T35", scope.SPEC+"tree-floors"):
-        if key in gate.REVIEWS:
-            assert {"T35-DIST", "T35-ROOM"}.issubset(gate.REVIEWS[key].requires)
+        assert "T35-ROOM" in gate.REVIEWS[key].requires
+        assert "T35-DIST" not in gate.REVIEWS[key].requires
 
 
 def test_printed_checks_and_tables_cover_both_papers(records, monkeypatch):

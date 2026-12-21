@@ -16,7 +16,7 @@
         The contents give the book’s chapter number beside each title. Theorem numbers belong
     to this volume. A tag beside a statement tells you whether the author chose a rule, assumed
     something about the world, cited a source or proved the result. The book’s claim ledger is
-    on page 448 of the manuscript. Large language models drafted the statements, proofs and
+    on page 446 of the manuscript. Large language models drafted the statements, proofs and
     companion checks under the author’s direction.
 
 
@@ -875,9 +875,9 @@ and passes the size.
   Game                    Its own rule                    A member that drops it
   Strip                   a square holds one whole an-    the registers: with M ≥ 1 marks they
                           swer                            reach as far as pennies with M + 1
-  Complete tree           a penny holds one whole an-     Ben-Or and Cleve’s three-bit pro-
-                          swer                            gram reaches the root of every height
-                                                          with no erasure
+  Complete tree           a penny holds one whole an-     a three-bit register program after
+                          swer                            Ben-Or and Cleve reaches the root
+                                                          of every height with no erasure
   Registers               sums of whole answers only      a two-bit program walks a chain of
                                                           every length with no erasure
 
@@ -3295,10 +3295,10 @@ draw the arrows at the current stop the clerk need only do one ordinary program 
 whether it halted. If it runs forever, at each tick there has been just one possible history. One
 drawer setting suffices. If it halts, the final lamp starts with one setting. From x ≥ 1 settings it
 gets (K + 1)x arrivals, too many to fit back into x settings even at K per setting. It gains at
-least one setting per tick forever. A test that always answered whether a finite drawer suffices
-on boards given this way would therefore decide whether any supplied program halts. Turing’s
-halting argument rules that out. The finite-board test has an exact boundary even when every
-individual move on the larger board is easy to execute.
+least one setting per tick forever. A test that always answered whether a finite drawer suffices on
+boards given this way would therefore decide whether any supplied program halts. The halting
+result that follows from Turing’s 1936 argument rules that out. The finite-board test has an
+exact boundary even when every individual move on the larger board is easy to execute.
 
 
 19.5    I forgot to give you the camera
@@ -11158,10 +11158,10 @@ three bits that’s eight. The reasoning even lets a read choose an arbitrary pe
 registers.
 
 
-How to spend the eight. Use the three-bit construction of Ben-Or and Cleve. Write the
-table as a + bx + cy + dxy with addition modulo two. Call the two borrowed contents x, y. Add
-the following four quantities to the answer bit, reading x, y as they stand at the time. After
-each addition toggle the indicated register by the indicated leaf.
+How to spend the eight. Use three bits in a register program of the kind Ben-Or and Cleve
+introduced. Write the table as a + bx + cy + dxy with addition modulo two. Call the two
+borrowed contents x, y. Add the following four quantities to the answer bit, reading x, y as they
+stand at the time. After each addition toggle the indicated register by the indicated leaf.
 
                                     add           then toggle
                                 dxy + bx + a x by the left leaf
@@ -11705,8 +11705,8 @@ product again, flip b′ by v. The four products add modulo two to
 
 Each smaller flip can borrow the other two of the same three bits. None appears in the
 tests. Induction proves restoration, and at depth d = ⌈log2 max(1, q)⌉ the count is at most
-4d + 4(4d − 1)/3, by four smaller calls and four products. This is the three-register trick of
-Ben-Or and Cleve.
+4d + 4(4d − 1)/3, by four smaller calls and four products. This is a three-register program of the
+kind Ben-Or and Cleve introduced.
 To exchange two addresses that differ in one bit, flip that bit when the rest match. For more
 differences, change one differing bit at a time to draw a path. Exchange neighbours all the way
 along the path, then retrace all but the last exchange. The first value travels to the far end and

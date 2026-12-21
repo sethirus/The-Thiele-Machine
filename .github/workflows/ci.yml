@@ -274,9 +274,9 @@ jobs:
   python-tests:
     name: Python unit tests
     runs-on: ubuntu-24.04
-    # A cold Coq build on this job takes about 36 minutes and the full suite
-    # about 16, so 40 cancelled every run that missed the build cache.
-    timeout-minutes: 75
+    # A cold Coq build on this job takes about 36 minutes. The full suite ran
+    # past 74 minutes on December 21, so 75 cancelled every run.
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
         with:
@@ -542,7 +542,8 @@ jobs:
       # mathcomp.analysis.forms. This job gets its own clean runner.
       - uses: ./.github/actions/apt-install
         with:
-          packages: coq coinor-csdp libcoq-mathcomp-field libcoq-mathcomp-analysis ocaml ocaml-findlib
+          # poppler-utils gives pdftotext, which the source replays read papers with.
+          packages: coq coinor-csdp libcoq-mathcomp-field libcoq-mathcomp-analysis ocaml ocaml-findlib poppler-utils
       - name: Check the quantum replay imports before running the register
         run: |
           echo 'From mathcomp Require Import all_ssreflect all_algebra all_field.' > "$RUNNER_TEMP/CheckImports.v"

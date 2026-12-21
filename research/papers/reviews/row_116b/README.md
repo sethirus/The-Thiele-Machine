@@ -156,14 +156,14 @@ for the fragments. An earlier pass recorded HTTP 403 for the arXiv files
 | B9 | Chapter 23 | Charles Bennett wrote in 1982 that erasing a random tape takes energy "equal to the fuel value of the blank tape it produced." | supported | Bennett p. 935, exact |
 | B10 | Chapter 23 | Stefan Wolf made the tape finite in his model so that the supply of blanks couldn't arrive with an infinite work value. | supported with qualification | Wolf p. 6; "supply of blanks" is the book's gloss; preprint read |
 | B11 | Chapter 23 | With Xavier Coiteux-Roy he put a meter on a separate "free-energy tape." | supported with qualification | Definitions 1 and 2, p. 8; "meter" is the book's word; preprint read |
-| B12 | Chapter 23 | David Wolpert compared a reversible computation prepared for a single run with Maxwell's demon. | supported with qualification | p. 71 of arXiv version 3 only |
+| B12 | Chapter 23 | In a 2025 revision of his 2019 review, David Wolpert compared a finite-time reversible computation prepared for a single run with Maxwell's demon. | supported with qualification | p. 71 of arXiv version 3 only |
 | B13 | Chapter 23 | The demon is the little sorting agent whose memory has to be ready again for the next load. | supported | Wolpert p. 44, all versions; Bennett pp. 906, 927 |
 | B14 | Chapter 23 | Jeffrey Bub, following Leo Szilard, put a computer inside that would-be engine. | supported with qualification | Bub p. 2; preprint read |
 | B15 | Chapter 23 | The question I wanted to ask of Turing's own tape was what it could keep doing every round if writing a fresh blank were free. | supported | marked as the author's question |
 | B16 | Ledger line 116b in the book | the row, as printed in `monograph.tex` | **not supported as written** | as e1 |
 | B17 | Chapter sources table | Turing (1936) kept the figures his clerk printed and gave it separate squares for rough work. | supported | Turing pp. 232, 234 |
 | B18 | Chapter sources table | Bennett (1982), Wolf (2018), and Coiteux-Roy and Wolf (2022) treat a supply of blank tape as a resource. | supported | Bennett p. 935, Wolf p. 5, Coiteux-Roy and Wolf p. 7 |
-| B19 | Chapter sources table | Wolpert (2019) distinguishes a cost on one run from repeating the job. | supported with qualification | the cyclic device of p. 44 in the 2019 text; the sharp sentence is in the 2025 version |
+| B19 | Chapter sources table | Wolpert (2019, in its 2025 revision) distinguishes a cost on one run from repeating the job. | supported with qualification | the cyclic device of p. 44 in the 2019 text; the sharp sentence is in the 2025 version |
 | B20 | Sources, Bennett | The demon taken apart one step at a time, with the cost moved from the look to the wipe. | supported | pp. 906, 927–929 |
 | B21 | Sources, Bennett | Read in full. On pp. 934–935, a tape full of zeros as a fuel, and erasing a random tape as costing "the fuel value of the blank tape it produced." | supported with qualification | pages and quotation match; "Read in full" is the author's statement, and this review read the pages listed above |
 | B22 | Sources, Bub | Bub describes the earlier argument of Szilard and Brillouin, which puts an entropy cost of at least k ln 2 per bit at the measurement. | supported with qualification | p. 3 of the preprint, written k log 2 |

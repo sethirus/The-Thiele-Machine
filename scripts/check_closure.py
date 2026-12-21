@@ -136,7 +136,7 @@ def inventory_digest(items: dict[str, Obligation]) -> str:
 
 
 # Review inventory additions explicitly. Never rebaseline to remove an obligation.
-INVENTORY_DIGEST = "7f5dbdf5fb83bc73ffed9242c4dd7c5d9c39fea5d26b1060ae858bccdb2b199f"
+INVENTORY_DIGEST = "82510f40861297b01c142b01947d02743a2c121e13e3ead54c3939f8c4d2bbee"
 
 
 # The owner can withdraw a named task. The row keeps its wording and stays
@@ -1572,9 +1572,9 @@ def replay_voting(root: Path) -> str:
 
 
 WRITTEN = {
-    BOOK: "eb4af98d210bf823b837d86b488206d9091bb50c4222c3204516a170f7ee5550",
-    SPEC: "08b49f199cb1810a7ec8d02ece5c116d930b4c9fd3026354b71912c382b88f4a",
-    MAP: "913b61f0137afe58d622ae8817460f4d57e66d6c0a37968e0a582de56b0b49c7",
+    BOOK: "297a6feeb5c6e7ce3d94de87937d0c6455ae700172a573372394d7e046043334",
+    SPEC: "6b94584111d7e71377bde3025971657d8579fc462d6aa31351562153efad5a3d",
+    MAP: "59280429b5960b3a95a725483e2fe7ac9a1ca9bfac64ddf341e07b1cd7eedb7f",
 }
 
 OUTCOME_LABEL = "X:thiele_machine_math_spec:spec:outcome-label"
@@ -1971,7 +1971,7 @@ HANDOFF_EVIDENCE = {
     "monograph/checks/ch16_reusable_drawer.v": "e4a9b45476ebc22713e673156f0a94dbce48ad23305142875d76a0753087f758",
     "monograph/checks/ch16_drawer_halting.v": "366ca96256207fa4107f0b6135aa3b7460443f4a9926a7864cd67b2679863029",
     "monograph/checks/ch16_reusable_drawer.py": "4e1bb6d501a68002247cf519d8fa84b1114f1a5f90628d7f242a0cf0e97cf19b",
-    "monograph/point_at_handoff.tex": "1b577d12cbf0e57fbcd6e367ecf1f31ea31c1b224cedbacbbd42804ebba93d2d",
+    "monograph/point_at_handoff.tex": "301feba309fac98422c637545813d70d80865b6bcbc9046aba2f955fa3635afb",
     "research/frame/CheckAndKeep.v": "2ea3fe2d4f58f97015cabcb4a3df65d2a042b2aca4bf44ec68ae718d56394826",
     "research/frame/DrawerLimit.v": "acf0ec48bd494d7805e8efe48d54086d045fe4f2b4ed98ac880dc4eddb6d43d0",
     "research/frame/check_handoff.py": "5bb7c4d4851366db37e4ab97bdd4933e69b3ba1dfa90a32a0332d586704f6a6c",
@@ -2520,7 +2520,7 @@ THERMAL_SCOPES = {
     "X:thiele_machine_math_spec:spec:thermal-floor": "9a27d3bac220bc32f7df511a62be546bb6245b8d1ae2acfa86eef18fd1266847",
     "L-73d": "81c8069b4e2704b1d74e2580dfdbe738009d17be3769971d15a24382df04d91e",
     "L-73c": "eda6fbbe28e8f170b73bd355359aae433db18e0021688867febc06d6b17d6b2b",
-    "L-73b": "59ba85b7efc620edbd4752fe465d7d354341781554b6ea98268a7ab309b1d8a9",
+    "L-73b": "3d6e10c64d6585d7f57c57e1739ab56bf49ab08e480b01079e23e262b78d2afd",
     "X:thiele_machine_math_spec:spec:leaky-answer": "66122d1569eb91c3750e9b955a02df5ee1bbe9fcaf18f331e244d6066454f526",
     "X:thiele_machine_math_spec:spec:noisy": "baa9f71238b2784622b46fc1e0dbed6c0407cc07c8e6b20eaba1d51a36d2cd49",
     "X:thiele_machine_math_spec:spec:quantum": "3db7614928958ccc7f340748e59d1e6bab5880cba2fbf8b01653a46770d276c5",
@@ -2875,7 +2875,7 @@ STRIP_SCOPES = {
     "L-T10": "7825353f8da106fced4ba6250a87e501f8970d5e912345ebb6cc592c3db88930",
     "L-T12": "387df96c2aba9f6c2d0eacedcc046e82a323469edd2402c9b52fd93365436ea1",
     "L-T16": "7692c9e26f9d8bc178cc8aeb67aa54cbdc714a6ce8640b36f9d0625443ab163a",
-    "L-T23": "2f390b151f900382db352c5e1fc7e188ab32390bd12fe9667582d18e68cae735",
+    "L-T23": "01981babc788a0716e8fbc32137a017155f9f9fb89dbdfde2766508e7ca1b78e",
     "L-T15": "4a0f68da0a0adfa3f3f68ed443bac1be271ec689a5f7fcca83def4768dae0e61",
     "L-T19": "58e461fba64dfc6ed219f7859cfe580c1fd75375717f0663ad47cf659392305f",
     "L-T20": "ebf60dfb20d8405d083cb73885d87229d101fd36fcabd28553c36854b8bf3be1",
@@ -4158,12 +4158,22 @@ def replay_heat(root: Path, batch=None) -> str:
     return "HEAT"
 
 
+SOURCES_EVIDENCE = {
+    "research/papers/source-check.md": "cd0eeb5c7cf2bef9d4c53047f6f3fecd19a0e50a04ab89cec896ce34fcf96c0d",
+    "research/papers/sources/README.md": "12b8d4e1d013cc194a7d03905fe4ed63423cd59fc50ab7d7fd6923ec3a4b20b0",
+    "research/papers/sources/verify.py": "922353645a77b233e0d45a5e9e11d10ffe40773a7e39952e21cfacf44eae1d50",
+    "research/papers/sources/records.json": "54bf407af2d9e6b82663a67d321151b05dbc4b7c5af7719f5a72b37483c8977b",
+    "research/papers/sources/mentions.json": "81c06024915c958c48290860797e175e6627ea1d0db090dcbe8562dddaad7702",
+    "tests/test_sources.py": "e0d6291273878476f5ffc4b31d805f424ebf6a59c8336d89255aa0fb33e1dc44",
+}
+
+
 COVERAGE_EVIDENCE = {
     "docs/ASSURANCE.md": "b603d9f5fb44bc14de289e4d09a48ed2f9543b1a45798da5cd2eff114bc3223f",
     "scripts/coverage.py": "c57e18ed5564d2cc72db16733fe9d475ccbcaa31a57a406b934d0fb3e1ae49d1",
     "research/frame/check_coverage.py": "4a80463cc4b53eaef61159a829f86ff282aae7cb447aeb06cd59536932b0c5bc",
     "research/frame/coverage_figures.py": "dbf9c2886eeac9a0d6bbe0162967fa13de0fbafd53568536126dd527b8d6b046",
-    "research/frame/DrawerHalting.v": "9aa68fc0479412603c867afb8226f517b002c800c7c3c76b440a8798260d0f5c",
+    "research/frame/DrawerHalting.v": "da08c4d79024a793fc46b2976aa5d6eafbbb8bfd4287ffcff7effd62dc643937",
     "tests/test_coverage.py": "e1b71eca2ad19f4f575638b84c896c0fee55a668918b83ea58d47951afad1ce4",
     "tests/test_clock_comparison.py": "2b6872d6a56062719db3663a6e44b8f4d1996a5918e9c0b4b8bcc4ee26e9da0b",
     "research/frame/comparison.md": "311c44f9401cf5bcb377be5ea85a4b644f8dcd8ef7f376699d11c388861e502e",
@@ -4177,39 +4187,40 @@ COVERAGE_EVIDENCE = {
 # Every coverage record, so a changed mapping is reviewed again.
 COVERAGE_RECORDS = {
     "docs/coverage/0.tsv": "fde0e463297a481d12e2ba73da900fd65df4b84b54ea89ba4ee20c11a17dc5cd",
-    "docs/coverage/1.tsv": "2d4fb3c335da767db8d41dd7291601349e78348e6a2e386d8115bfb9710d2e1c",
-    "docs/coverage/10.tsv": "3f17ae14f79bb6a5c223d14bcd14c192339a49e4ccf59ead6e6b845e7d2c9813",
-    "docs/coverage/11.tsv": "4820cef516b286237a4e6c17219d5b8aa7589720f633793222c994fa3ca706d4",
-    "docs/coverage/12.tsv": "47bef8ee80b9ef1b67ed5d5519486f6e358973fec2a7ce1f589aec4285089d10",
-    "docs/coverage/13.tsv": "056027754a1f2b594cee7cabe7fbebbb1b68382a79be632a6c47878785e4fc97",
-    "docs/coverage/14.tsv": "6105d68353686717477938843d8a101865bb604eca670b6b5b46bfebfb9ec4e9",
+    "docs/coverage/1.tsv": "7eb9e988913e83a2d236dd0a9dc9dbfbdb25fd7929603ab59c7cd83684928791",
+    "docs/coverage/10.tsv": "a31f3170ba457375e045f72f8436ac34be259bd9059bf6bea978d187d2f88e39",
+    "docs/coverage/11.tsv": "a39bec475e986ff5d2735b0087071d219a99f76603686d845dbb5ed23752130a",
+    "docs/coverage/12.tsv": "8b060d15e20c84cf79b5de51293137eebe966a02b3db65950656b4e4583bf115",
+    "docs/coverage/13.tsv": "6ab18b10c0417dd4d6c8e47d817c8cb74e48dc87e0740e5ce5e6147ede1f24bb",
+    "docs/coverage/14.tsv": "1b6fa5510ce7fb491812fd336336ba26c024e26cd4f0bd7ef2dd47a7dd97f6fc",
     "docs/coverage/15.tsv": "49f1813da290209666e24c7c16c7e637cfcb86fa89a0cde01ec4fe6530328d0a",
-    "docs/coverage/16.tsv": "bdd88293b7eca545f1aad8bf263d37cecc1beb853176f92f9ec9c0a259192a68",
-    "docs/coverage/17.tsv": "154aa34169495dfe945a6b7204ed2de43af4e6499691f5111f1671fde951fe2f",
-    "docs/coverage/18.tsv": "59a43c6ed3c8b887068d84ad8aeadb429f40cca85c9e33ad756d187096a3e710",
-    "docs/coverage/19.tsv": "a08ed7483c35134dc696e5db626c90075fe0d86101d6b70ed59645821f2cf0ba",
-    "docs/coverage/2.tsv": "c36ff87303d12ee908a52b405434b7719f652a7595f4420908d3c2e68c23e908",
-    "docs/coverage/20.tsv": "210c188e10369281b5123f2c45d947779446e660d7bd707fdca6c85e48dc176b",
-    "docs/coverage/21.tsv": "1443ba35c59f61e87c572538175b2726ae9b5b404bc3eb7fbb42470b0e2adb21",
-    "docs/coverage/22.tsv": "dd62bdd9e79703bdc772b66ed52d7ea0d5d090fa1a360fdd7c3fbe7ed19f02bf",
-    "docs/coverage/23.tsv": "9eb67b77ca77b3b11ace716a6d724fb21c5185b3197b436e59c0ecd69e455b53",
+    "docs/coverage/16.tsv": "32705872ea593655f10b3b80765a58c5c0b929eafe40c5bee18b76c904fd33a8",
+    "docs/coverage/17.tsv": "893ee904075f323c86f900cfea36438b3bd71cb8769eb19d766ed86aea523849",
+    "docs/coverage/18.tsv": "4e3db5ae1364fd001b3ef9cd4a447f00342b4239eb1e0b435fcee7e2fd611097",
+    "docs/coverage/19.tsv": "d80569b00e5c2dd3b98e3e6f2bddb4c5be585a60e875b37ba5c1ebaa698821ac",
+    "docs/coverage/2.tsv": "e2e6f9fe0529100b974355c78e444ba8ea25a7d6c8e391975757a1a4bcb29b1a",
+    "docs/coverage/20.tsv": "3715ff7aad6565cf806015569e348700e3af3e0e50be2e0928ae87eef4bbce24",
+    "docs/coverage/21.tsv": "4c01a4e53c09c93b1c502311abc23ea9b6d0168b6981c09c99edf0e6899a683c",
+    "docs/coverage/22.tsv": "3745ec21e422960a4e48238a2b849c4ab924684f4277820a3a252f8b6c981337",
+    "docs/coverage/23.tsv": "762242062608497b644842e06081ecff31ff59f85a1fc83dbf30472aa762ff55",
     "docs/coverage/3.tsv": "a74f2e96d3e1277e9d93b241c049c535d9808e793bbae7798310fea1e05a1f28",
-    "docs/coverage/4.tsv": "128e88fdd7cc5bf667dcf96455e6e60fb012da50ceec9682281bced0747c1945",
+    "docs/coverage/4.tsv": "5a78f555ab4c3477988b0746f350fb762bed599a470b6496efcd6a89d80c525c",
     "docs/coverage/5.tsv": "577a8c8b38856f15cae7e28c4091c767fabc8e6d7fe2fe3de2286ee57e96c4c1",
-    "docs/coverage/6.tsv": "7e35b33163107d01484eb322319e5b2e40eff211cfdef3539a5d9b65784ca718",
-    "docs/coverage/7.tsv": "2e8788971969f9bce978f0faf20699cdbd39752708ed2a62d67c6bec21803672",
-    "docs/coverage/8.tsv": "0197ff9582ae61226efd387b917e8f355a69c657ce5e7947312a1cbe6a205388",
-    "docs/coverage/9.tsv": "92ff87c902e5366cf2671ba6c6eef7f66bfc45c6ef25bf60ba34acd2877ae771",
+    "docs/coverage/6.tsv": "20da2d8f9aef1c5eb4a75fe75937361a7799efa31236f327755a2e91e6ac400f",
+    "docs/coverage/7.tsv": "17346832bcd34d954c1fb6b899ca892ab44f911715a0263881e140c2926ad2e5",
+    "docs/coverage/8.tsv": "9842baf63a505ad464ac59ced3ec4e1df324f03900690fc056f72775d642ec0d",
+    "docs/coverage/9.tsv": "0c0c751b3714aafbb7ee2c68509e0c306a450df76d63925b06763841549e202a",
     "docs/coverage/A.tsv": "6afa37b6d7fa56d34717fc47ff59b79b948e6f3cdbf8d7958bf551d249bcd7b9",
     "docs/coverage/B.tsv": "5f2849590ae00aadc97882629bcf4a082faf981221d23e25eea8c11453221e57",
-    "docs/coverage/C.tsv": "15f149e1e87e1009123f5fef2a7ed027fca75503e40704c310784a33ba5750ab",
+    "docs/coverage/C.tsv": "e05c16608af8fcc0d321c2d83bf88303e26b03f64377d29c8d04171cea8a7a1f",
     "docs/coverage/D.tsv": "c30c1299e1d1715b9aec930d24417882ff89c92dcca9cb898cdaa2b643b01c8a",
-    "docs/coverage/E.tsv": "d62448ef6227c3d165bb5f15dcd0c95fa1a8669d53a612ff7a16f97cb9600117",
+    "docs/coverage/E.tsv": "8bd610b648c97b3926f80ca13d126971b17a99fdbffb72906e8af79345cb880b",
     "docs/coverage/F.tsv": "c078f1f1b71d2b5a27ba8462cb05d7f39307c8c3a87e19b5c7fd77716eee87ee",
-    "docs/coverage/G.tsv": "dcf84a4cc1ac19f92e95d231263846cbe5ff50224b65e601de681009aa8d73fc",
+    "docs/coverage/G.tsv": "e28477bdf2edb4886ca42d7de84377ecc453bc98dc350bf5a25d4e11ee8793df",
     "docs/coverage/H.tsv": "11fdc21f32a7988fa86ce642e091d464d0a67213bd513c2af281c6ddc020f582",
-    "docs/coverage/I.tsv": "803f1e9524debf9ae73b80ce6712b3002ab621fc1f067605274d6a1e8170d3b2",
-    "docs/coverage/J.tsv": "509373be416b41bafd67c7fe2b6c6f18e33218bfb49216899a078e9581021050",
+    "docs/coverage/I.tsv": "f72dbb7bc59e6e4d9f4b6eb71f5347b076f2f485f30e711940882a92c283ad88",
+    "docs/coverage/J.tsv": "66e21d82bf0e02f9d2dc182552a87504925591720d912729f7d1d03421f835ea",
+    "docs/coverage/notes/research/papers/sources/README.md.tsv": "bebbb60fea2e98717b40cb545540fc71f38cfdde48fcaeecce4a4ad688b63568",
     "docs/coverage/notes/research/borrowed_room/README.md.tsv": "348a487a1e35fc1a1a0b1c989f2a2b7a7ba140f6fa7875cea027eac190592bbb",
     "docs/coverage/notes/research/borrowed_room/and-tree.md.tsv": "87b1e794ed5bee381a973c500292f24b9673f029d4c45ccd3d8b77115eac2d4b",
     "docs/coverage/notes/research/frame/advance/README.md.tsv": "2b51bf76070603646053df058667c3ae2b0eebccd2b0e47f82ec58d6651b7b61",
@@ -4285,9 +4296,9 @@ COVERAGE_RECORDS = {
     "docs/coverage/notes/research/papers/reviews/collapse_models/README.md.tsv": "6d75adcaceb9bfebf7d7de7c0d7244e9437f4528043b036f77b2c3ed3080289e",
     "docs/coverage/notes/research/papers/reviews/machine_models/README.md.tsv": "d75db8fea6a2415c0fccc7fafd7e3fdd51537302289f31e891a8b5f87b6f858c",
     "docs/coverage/notes/research/papers/reviews/pebbling_hardness/README.md.tsv": "2ccbb31cd575ecf0b7801bf2ce4056688c73868e8197eaac089563e7fdd7589e",
-    "docs/coverage/notes/research/papers/reviews/pointland_sources/README.md.tsv": "634597523eaccfe3128f4780d2418e87cce26aba60146ee19303bdf4538a7f4c",
-    "docs/coverage/notes/research/papers/reviews/reset_experiments/README.md.tsv": "64888490817bf0c5f560d87074aa3b134278d3b7a2d7e9f0b950188b23be4a63",
-    "docs/coverage/notes/research/papers/reviews/row_116b/README.md.tsv": "c01611556b1cd206442abe9845c3705d3d5171138a8b1c7a7dbbab417eef252d",
+    "docs/coverage/notes/research/papers/reviews/pointland_sources/README.md.tsv": "eff021671f3d9f0f9062bb624ae52de9dc7c48383f3588276e96e7958acbeb5f",
+    "docs/coverage/notes/research/papers/reviews/reset_experiments/README.md.tsv": "52eb61b059519991825d4f5a44b92e840f921ec7d91c6690b8c7386bc55b0983",
+    "docs/coverage/notes/research/papers/reviews/row_116b/README.md.tsv": "392c6ee771177e84a57b0be470c795cb42c59b37bb4f3b3cca56483e3c72fbdb",
     "docs/coverage/notes/research/papers/source-check.md.tsv": "8a0558010af8028ad264dd73144683c493afc3642f1c1eebb75f3e22a98ef0e3",
     "docs/coverage/notes/research/pointer/amendment-1.md.tsv": "2cea975cf524cdecbe31ab21ec2d992415e999237883d64571cdeccf2a063ac5",
     "docs/coverage/notes/research/pointer/amendment-2.md.tsv": "bcfcd64087b7c285a8e01e7d0754a43029d0f656a7b58445c4654469797337b8",
@@ -4452,7 +4463,7 @@ REVIEWS = {
         requires=("L-91q",),
     ),
     "L-91s": Review(
-        "09427867a2f0737737e68fb8b6029752e599f134a52dccd014e105058324ae85",
+        "961407e23cb95fa0852435a347a878c5b09abaacaa8bea24d9a3d21435f3e34f",
         SIGN_EVIDENCE,
         BatchReplay("research/frame/check_read.py", "L-91s"),
         requires=("L-91q",),
@@ -4559,7 +4570,7 @@ REVIEWS = {
             **WRITTEN,
             **{name: pin for name, pin in ROOM_EVIDENCE.items() if name.startswith(LEAN + "/")},
             "tests/conftest.py": ROOM_EVIDENCE["tests/conftest.py"],
-            "monograph/tree_calls.tex": "eabe8a17dc48ef683cdea922a3d26e7cad27233fc7a3d2bd9cf33f74644874ff",
+            "monograph/tree_calls.tex": "1801175545af341a1688ee5e9c2168e553e65f5267a231da20d280dd945b7011",
             "research/uncomputation/algebraic/Calls.lean": "56f504acd604134ac328460da93e47af04d948bd611853c90b8279bf9b67d857",
             "research/uncomputation/algebraic/regprog.py": "fb0c20cae0ec9387f49707b60cd3ff5ee06e6533a328f743b2bb633ba92e78f3",
             "research/uncomputation/algebraic/ThreeReads.cpp": "4bfe7f7f909bd4d7659424f3ac302560e375713285f285796a991e7620bd2478",
@@ -4577,7 +4588,7 @@ REVIEWS = {
             "research/uncomputation/algebraic/chains/logspace.md": "f09ecc298740a28b6ea9f77bbd273d50b764db1806e21e1818f1a2ac73c134cf",
             "research/uncomputation/algebraic/chains/logspace.py": "ae75cc1acb328329701789484499ac953ecf9279604ebc09299fa8ad045ee277",
             "research/uncomputation/algebraic/chains/bit_tour.py": "8b91de2ed8d0ef4482b80885824f10cd16512622b9562cbd544c58f9cb7bf70e",
-            "monograph/chain_tour.tex": "49f57e750c3003464a642c2f08634a5119696182559c36b25a9bfd44bf0ded4d",
+            "monograph/chain_tour.tex": "0f99b03f651be46249cdbc2bd9c9dd26fa76dceb227faabe3fe3d34f77709b58",
             "tests/test_bit_tour.py": "b792a4707eb4fbf3454088c93f60359c74f305c06695dd23af63b0e1c9c501ba",
             "research/frame/ChainTour.v": "311e43a95ca4f006f2b3a472cdf76599cdc43210166d9092060c02d132370813",
             "research/frame/LocalTurns.v": "49644f496e00e206d784e8ca851c5adbfea00510e3330609052f7b586e93f112",
@@ -6224,7 +6235,7 @@ REVIEWS = {
         {
             **WRITTEN,
             **{name: pin for name, pin in ROOM_EVIDENCE.items() if name.startswith(LEAN + "/")},
-            "monograph/tree_calls.tex": "eabe8a17dc48ef683cdea922a3d26e7cad27233fc7a3d2bd9cf33f74644874ff",
+            "monograph/tree_calls.tex": "1801175545af341a1688ee5e9c2168e553e65f5267a231da20d280dd945b7011",
             "tests/test_partial_calls.py": "2a166bdfebb5ab3c638f1940e6caba6e2f6a710c1fc7192266e11aa2984bfa2a",
             "research/uncomputation/algebraic/Carry.lean": "6747736a0b48fdcaac0823cf9c041e8f9db243b2c882195b9d3aec5e4a87e84a",
             "research/uncomputation/algebraic/Four.lean": "bca83d98e1a48184521224ef4dacec9a0a9dc4b31a8b450f2e13b8e2b0864e05",
@@ -6693,7 +6704,7 @@ REVIEWS = {
             "scripts/paper_scope.py": "a71a4504e06877f4a607d22cb6c8ebd64c4ddd06a18a3034f5ddd3c278566e00",
             "tests/test_joint_floor.py": "065af00a12ec56c22b8c79745129fd4ad02b8e0852729af58f0048befeff5ddd",
             "tests/test_paper_clocks.py": "7c2818df51e53e42d4375695c36c171cafaa0489cc9ebf4098e81163e2180158",
-            "tests/test_paper_scope.py": "d73397b0dd0072a55e6f3feae19001dabcc8f8d57bad3ec223ff7232b9bc7f7b",
+            "tests/test_paper_scope.py": "18033bd6c6c132ced5b402f14449641fda092c2cac1aad8b54dd79184c9068bc",
             "tests/test_paper_tables.py": "5a4d6abcf2b553fe2a13a39ee4183bc0b5ae20ec51cc514ac74e1435484bd58e",
             "tests/test_sealed_paper.py": "8d5b203d16af400092c79a181d48ef288bae8c127782455cc7a6c57ac6e58ea3",
             "tests/test_threshold_reports.py": "dd128ac84e99ae3361e90aae830f611ac2a54fd420db05f56b1f2e228ac0b43f",
@@ -6846,8 +6857,8 @@ REVIEWS = {
         "800091c4fd5af10242913d8efbe8115db7b9114f51b372fcd5c9a3068a5d6f9e",
         {
             **WRITTEN,
-            "research/papers/reviews/reset_experiments/README.md": "5687b652b0fcbc55b668bd52add5a116f8929833634c2caf604b663d60946d6f",
-            "research/papers/reviews/reset_experiments/passages.json": "45768606c86bb5d659fb4ee3af1058ea92733291a29c7baa775d387b28f2df69",
+            "research/papers/reviews/reset_experiments/README.md": "f4e4704b700c6ffa5cca232aa957fc4ec805d74789648218a21a427e3eb3adc7",
+            "research/papers/reviews/reset_experiments/passages.json": "c9dd96a6b6294f2dae1f09102f48ffb44ea6137c0226ff8f497ca3d4ce0effda",
             "research/papers/reviews/reset_experiments/verify.py": "21f8123e1f697ad29a7c3bd9440299ff3109506b43c88588c5fee9934d5e87a1",
             "tests/test_reset_experiments_review.py": "821d5c1a88709a7df05170be770d78f6e9b5db5bf9d2832649b22410686c1db0",
             "monograph/checks/ch20_heat.py": "c7e2a298d0f044dd9601471668531df110ee49d161a6edd27761f636b804f4f8",
@@ -6869,8 +6880,8 @@ REVIEWS = {
         "74890a2b56c3324059e0a92731cc98d2e9db256264168479447dd11ed633d87e",
         {
             **WRITTEN,
-            "research/papers/reviews/row_116b/README.md": "90d4256deb357518d4f097eaf651b83a3f08978bcef8bcf2cf248fe29754f964",
-            "research/papers/reviews/row_116b/passages.json": "eed440a116c7f18444c0bc76f5b24346a473aa2131c40815b0d0c13254ae5d3c",
+            "research/papers/reviews/row_116b/README.md": "c5fb52fdbb967cec0862f73469326f78adf4edad2b9a4945878f72a3bfe4bc31",
+            "research/papers/reviews/row_116b/passages.json": "42269382b7af1b2581314d39fd1f24e12091419feb9e1b14d5218feadc29f6a6",
             "research/papers/reviews/row_116b/verify.py": "d9514cd3d91120f5b1ea3fd0488532ec0c87bc18b8ed4bfbe1e605a06e3272be",
             "tests/test_row_116b_review.py": "29434b9d9df7b9d0e0ac3f5d5a6b0029a893c425f6b49903b27e4473503b18e4",
         },
@@ -6898,6 +6909,11 @@ REVIEWS = {
         "4c05701d95f39a9c282775a633e777fc09d456c4cd46fcb711bd758f6d42cb6e",
         {**WRITTEN, **COVERAGE_EVIDENCE, **COVERAGE_RECORDS},
         BatchReplay("research/frame/check_coverage.py", "COVERAGE"),
+    ),
+    "SOURCES": Review(
+        "771445a153e3e5fea41fb3aa8584cf7418528e044333725033cb31f8a70d4084",
+        {**WRITTEN, **SOURCES_EVIDENCE},
+        BatchReplay("research/papers/sources/verify.py", "SOURCES"),
     ),
 }
 
@@ -7426,7 +7442,7 @@ ROOT_REVIEWS = {
         requires=('ROOT-STRIP', 'ROOT-TREE', 'ROOT-MIX'),
     ),
     'X:thiele_machine_math_spec:spec:base-and-models': Review(
-        '92fa4516dd9f7d20d5d3efd5f8fdc037419dd84f05278b262079cabbf9eaad8b',
+        'c955f413a8d4ae1a65671a0216f9660220d863948d297e1af39206385bad16b0',
         {**WRITTEN,
          'research/uncomputation/algebraic/Kept.lean': '2cc80cc0c8414a0f1a0ad93f8266c14c49bbb385c2a238d13ad439a5fff8a27a',
          'research/uncomputation/algebraic/check_kept.py': 'b9654cbba7dfb13858ddbd14bba68b37d77eabdf1f078cbeeff5fa57c465564f',
@@ -7474,8 +7490,8 @@ REVIEWS[SPEC_POINT_REMARK] = Review(
     "81eceda02382d0e81eef4e95f22a5964837b7df8b1d5f7d850f3d4cc7d4054ee",
     {
         **WRITTEN,
-        f"{POINTLAND_REVIEW}/README.md": "d0f2ba54e93475951022496082dc24f058e029d2e9c0b5f007801894ed631a43",
-        f"{POINTLAND_REVIEW}/passages.json": "ee922302b8407b5dfc9326d97cb2c4bb4dbed4978baaa5e34b2473a71dd21289",
+        f"{POINTLAND_REVIEW}/README.md": "faff7b79f5b5ebd9686d873ca5c76eb536dd141a27f6c91b0ed041ccf52a2a41",
+        f"{POINTLAND_REVIEW}/passages.json": "c1f6c56b513aa12f8effc3ff7c0b5726021ca3ea6428c6534cc26f207044ef47",
         f"{POINTLAND_REVIEW}/verify.py": "a8207330f0f6bd0f359b138c3c28a4e254c8d4ca7637e331235ff2b7706ae17e",
         "tests/test_pointland_sources_review.py": "c884e880d5c9ec5e8079ccba123a32b27506467c9a5552a1cafb3c5376bdf129",
     },

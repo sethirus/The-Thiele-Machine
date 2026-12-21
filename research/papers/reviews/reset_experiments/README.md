@@ -134,9 +134,12 @@ Notes that are not mismatches:
 * "In Sergio Ciliberto's laboratory" is the book's phrase. The pages
   read give the Lyon address and list Ciliberto and Lutz as authors of
   the 2012 report.
-* "Two teams derived that grouped relation independently": the 2013
-  paper credits Vaikuntanathan and Jarzynski, and Kawai and coworkers.
-  The word independently is not in the pages read.
+* "Two teams derived that grouped relation independently" was the
+  book's sentence until December 21, 2026. The 2013 paper credits
+  Vaikuntanathan and Jarzynski, and Kawai and coworkers. The word
+  independently is not in the pages read. The book now names Kawai,
+  Parrondo and Van den Broeck with the year 2007, and says the 2013
+  paper also cites Vaikuntanathan and Jarzynski's 2009 paper.
 * For the unequal wells the measured 0.25 ± 0.07 lies 1.4 errors below
   the paper's own equation 1 at size ratio two, which gives 0.347. The
   paper says its virtual potential adds corrections described in the
