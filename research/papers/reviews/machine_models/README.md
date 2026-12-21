@@ -7,6 +7,8 @@ This review read the texts on December 17, 2026 and matched each sentence
 of the row. [The passage record](passages.json) holds every location with
 a short identifying fragment and the SHA-256 of each file.
 
+**Status on December 20, 2026.** The text proposed below is now in the book and the ledger, and `verify.py` exits with status 0 on the current text. The verdicts and the quoted "now" text record the book as read at the review's base commit.
+
 The result in one paragraph. Turing's 1937 paper was read in full and it
 proves less than the row credits to it: it treats only functions that
 have a value at every number. The paper by Shepherdson and Sturgis was

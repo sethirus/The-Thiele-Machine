@@ -11,9 +11,9 @@ here and the worked examples.
 
 No obligation is discharged by this note. It supplies the comparison
 that DESK-GROWTH and DESK-RESERVE ask for and names what it leaves open.
-Four of its 28 clauses rest on works that could not be read. They are
-marked not verified, and `verify.py` exits with status 2 while any
-clause is so marked.
+All 28 of its clauses have a verdict from works that were read; the
+last four were read on December 19 (below). `verify.py` exits with
+status 2 if any clause is marked not verified.
 
 A search can document what it found. It cannot certify that no one else
 has done something. "Not found" below always means: not found in the

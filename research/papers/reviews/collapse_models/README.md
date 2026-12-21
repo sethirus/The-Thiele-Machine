@@ -8,6 +8,8 @@ records what each paper says, where, and in which version. It gives each
 printed sentence a verdict, writes out the calculations, and lists exact
 replacement text where a sentence says more than its source.
 
+**Status on December 20, 2026.** The text proposed below is now in the book and the ledger, and `verify.py` exits with status 0 on the current text. The verdicts and the quoted "now" text record the book as read at the review's base commit.
+
 [The passage record](passages.json) holds the links, versions, digests and
 short identifying fragments. [The checker](verify.py) compares that record
 with the current text of the rows and the remark and runs the finite

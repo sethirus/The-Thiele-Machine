@@ -6,6 +6,8 @@ matched every sentence of the row and every figure the chapter prints.
 [The passage record](passages.json) holds each location with a short
 identifying fragment and the SHA-256 of each file.
 
+**Status on December 20, 2026.** The replacements P5, P10, P15, P18 and P19 and the addition P22 are now in the book and the ledger, and the row's second sentence was narrowed to the figures that carry an error; the additions P8 and P9 were not made. `verify.py` exits with status 0 on the current text. The verdicts and the quoted "now" text record the book as read at the review's base commit.
+
 The result in one paragraph. Every figure the chapter prints is in its
 source with the same value, error, unit and quantity. Two sentences of
 the row say more than the sources carry. "With the reported errors" does

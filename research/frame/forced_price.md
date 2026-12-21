@@ -78,8 +78,10 @@ proves this on good boards for any number of slots.
   proved at every size ([StripPrice.v](StripPrice.v), see the section
   below). For the tree and register games the card's price equals the
   table's price on every board counted, and the two programs in
-  [Kept.lean](../uncomputation/algebraic/Kept.lean) prove it. A proof
-  for those two games at every size is not written.
+  [Kept.lean](../uncomputation/algebraic/Kept.lean) prove it. At every
+  size it is proved for any dependency graph with no place feeding
+  itself ([GraphPrice.v](GraphPrice.v)) and for the registers
+  ([MixPrice.v](MixPrice.v)); ledger row T36d.
 - In endless room a rise may cost a new place and no merge. One
   definition that charges for either is not written. The two-way
   string of row P18i, where every state also has a predecessor, is not

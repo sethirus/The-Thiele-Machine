@@ -6,6 +6,8 @@ the passage both editions share, to a located statement. It was read on
 December 17, 2026. The record is [passages.json](passages.json), and
 [verify.py](verify.py) checks it against the current wording of the claims.
 
+**Status on December 20, 2026.** Every proposal below is now in the book, the specification, the ledger and the visit note, and `verify.py` exits with status 0 on the current text. The verdicts and the quoted text record them as read at the review's base commit. The verdicts and the quoted "now" text record the book as read at the review's base commit.
+
 ## What was read
 
 **Chan, Lauria, Nordström and Vinyals, full version.**

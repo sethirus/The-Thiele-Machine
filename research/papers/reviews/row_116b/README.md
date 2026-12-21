@@ -13,6 +13,8 @@ same claims, and the Sources entries for these authors.
 [The passage record](passages.json) holds each location with a fragment
 of at most 110 characters and the SHA-256 of each file.
 
+**Status on December 20, 2026.** The text proposed below is now in the book and the ledger, and `verify.py` exits with status 0 on the current text. The verdicts and the quoted "now" text record the book as read at the review's base commit.
+
 The register's rule for this kind of evidence: "A citation needs the
 passage, version and attribution. A belief must be identified as such."
 
