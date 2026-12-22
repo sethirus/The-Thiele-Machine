@@ -84,6 +84,6 @@ def test_integer_certificates_for_printed_ceilings(d, lo, hi, rate, old, new):
         assert (1001-reserve) // charge == new
     root = Path(__file__).resolve().parents[1]
     paper = (root / "research/papers/sealed_dephasing.tex").read_text()
-    book = (root / "monograph/monograph.tex").read_text()
+    book = (root / "monograph/workings.tex").read_text()
     assert f"0.{100-100//d} & 0.{rate:06d} & {old:,} & {new:,}" in paper
     assert f"{new:,}" in book

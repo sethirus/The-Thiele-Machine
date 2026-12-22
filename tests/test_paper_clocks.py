@@ -115,7 +115,7 @@ def minimum_room_rows(book, spec, paper):
 
 
 def test_least_space_rows_in_book_and_spec():
-    book = (gate.ROOT / gate.BOOK).read_text()
+    book = (gate.ROOT / gate.WORKINGS).read_text()
     spec = (gate.ROOT / gate.SPEC).read_text()
     paper = SOURCE.read_text()
     minimum_room_rows(book, spec, paper)

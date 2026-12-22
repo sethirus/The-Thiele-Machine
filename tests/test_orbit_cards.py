@@ -1,4 +1,4 @@
-"""Exact checks of the two filing rules in Appendix H."""
+"""Exact checks of the two filing rules in the first part of Workings."""
 from collections import Counter
 from fractions import Fraction as F
 from math import comb

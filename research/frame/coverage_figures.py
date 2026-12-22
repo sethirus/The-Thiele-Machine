@@ -2,10 +2,10 @@
 
 Each is recomputed here from scratch and the COVERAGE review replays this file.
 
-1. Chapter 23 recap (monograph.tex, "On square 11 itself the fastest play goes from twenty moves
+1. Chapter 22 closing summary (monograph.tex, "On square 11 itself the fastest play goes from twenty moves
    to eighteen"): four pennies on the strip of chapter 22, fewest ticks until square 11 first
    holds a penny, with no marks and with one mark.
-2. Appendix J, "Turn the tree around" (tree_swaps.tex): on the fifteen-place tree with five
+2. Workings, second part, "Turn the tree around" (tree_swaps.tex): on the fifteen-place tree with five
    pennies and no marks, the numbers of boards first reached on ticks 0..29, and the two boards
    holding the root on tick 29.
 3. research/frame/growth/row_play.md, the two four-place desks: the shut entry's updates
@@ -61,7 +61,7 @@ def fewest(S, cap, marks, target):
 if not (fewest(4, 20, 0, 15) and fewest(4, 20, 0, 16) is None
         and fewest(4, 20, 1, 19) and fewest(4, 20, 1, 20) is None):
     fails.append("walls of the strip model")
-# Appendix J's note on Kralovic: S pennies reach S(S+1)/2 at Turing's pace 2N-S (row T8), so the
+# The note on Kralovic in the second part of Workings: S pennies reach S(S+1)/2 at Turing's pace 2N-S (row T8), so the
 # play and its reverse clear that strip in 4N-2S moves, more than his binom(S,2) floor at k=2.
 for S in range(2, 6):
     N = S * (S + 1) // 2

@@ -68,7 +68,7 @@ def test_drawer_and_its_reverse_order():
     source = (ROOT / "monograph/tree_hills.tex").read_text()
     for row in (x, y):
         assert "&".join(map(str, row)) in source
-    for name in ("monograph", "thiele_machine_math_spec"):
+    for name in ("workings", "thiele_machine_math_spec"):
         text = (ROOT / f"monograph/{name}.tex").read_text()
         assert text.count(r"\input{tree_hills.tex}") == 1
         assert text.index("sharing.tex") < text.index("tree_hills.tex") < text.index("tree_join.tex")

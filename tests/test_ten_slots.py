@@ -20,7 +20,7 @@ def test_highs():
 
 
 def test_bills_on_page():
-    for name in ('monograph.tex', 'thiele_machine_math_spec.tex'):
+    for name in ('workings.tex', 'thiele_machine_math_spec.tex'):
         src = (ROOT / 'monograph' / name).read_text()
         assert src.count(r'\input{tree_ten.tex}') == 1
         assert src.index('tree_routes.tex') < src.index('tree_ten.tex')

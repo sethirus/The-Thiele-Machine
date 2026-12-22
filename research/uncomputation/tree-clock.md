@@ -6,7 +6,7 @@ A tree of height h has N = 2^(h+1) − 1 nodes. A leaf can be placed or lifted a
 
 ## Four exact clocks at arbitrary stock and budget
 
-[Appendix I.25 and §25.14 of the specification](../../monograph/forest_clock.tex)
+[The second part of *Workings* and §25.14 of the specification](../../monograph/forest_clock.tex)
 give one recurrence for all heights. Remove the root. The table remembers
 the exact occupied squares in the two branches together. At a picture with
 both child roots and a spare penny, place the root. For a visit, stop here.

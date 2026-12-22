@@ -38,7 +38,7 @@ def test_spare_is_only_needed_at_the_handoff():
     assert boards[-1] == boards[-2] - {14} and len(boards[-1]) == 8
     assert {29, 30} <= boards[-1]
     assert max(map(len, boards)) == 9
-    for name in ('monograph.tex', 'thiele_machine_math_spec.tex'):
+    for name in ('workings.tex', 'thiele_machine_math_spec.tex'):
         src = (ROOT / 'monograph' / name).read_text()
         assert src.count(r'\input{tree_spare.tex}') == 1
         assert 'never more than eight down' not in src

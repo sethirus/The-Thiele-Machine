@@ -18,7 +18,7 @@ then has the same length in either game.
 
 ## Which trips fit the clock?
 
-Chapter 22 and Appendix I give the penny construction and the price list.
+Chapter 22 and the second part of *Workings* give the penny construction and the price list.
 The specification proves the pin rules, the cut, the recipes for reaching
 and clearing, and the sorted prices. The paper repeats the cut and both
 recipes with their prices. Here is the step from a count of inexpensive
@@ -247,7 +247,7 @@ frozen_is_cleared. Both choices therefore generate the same next span.
 
 Use the same numbered squares and the same number of registers on both
 sides. In this question rows can be added to one another, so a board is
-the space they span. No erasure is allowed. Appendix I asks “Can you
+the space they span. No erasure is allowed. The second part of *Workings* asks “Can you
 actually get there?” The specification splits the argument into
 `mix-play` and `mix-normal`.
 

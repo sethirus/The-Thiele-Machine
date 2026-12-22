@@ -17,6 +17,9 @@ must be tied to a record of an entry with that first author, or be listed in men
 the reason it is not a claim about that work. Editing such a sentence changes its key, so it has
 to be checked again.
 
+Every entry in the Sources list of the companion volume, Workings, must be a copy of an entry
+in the book's list, so the book's record covers it.
+
 With --online every copy is fetched again and its SHA-256 compared with the record.
 """
 import argparse
@@ -31,12 +34,14 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 BOOK = ROOT / "monograph/monograph.tex"
+# The companion volume repeats the book's entries for the sources its two parts cite.
+WORKINGS = ROOT / "monograph/workings.tex"
 SETTLED = {"supported", "attribution-only"}
 STATUSES = {"read", "review", "unread"}
 
 
-def entries():
-    lines = BOOK.read_text(encoding="utf-8").splitlines()
+def entries(volume=BOOK):
+    lines = volume.read_text(encoding="utf-8").splitlines()
     start = next(i for i, line in enumerate(lines) if line.startswith("\\section*{Sources}"))
     return [line for line in lines[start:] if line.startswith("\\noindent")]
 
@@ -127,7 +132,7 @@ def unmentioned(records, mentions, sentences=None):
     covered = {(m["surname"], m["where"]) for m in mentions}
     sentences = sentences or all_sentences(with_lines=True)
     body = [(f"{u}:{k}", plain(t)) for u, k, t, f, ln in sentences
-            if not (f == "monograph.tex" and ln >= start)]
+            if not (f == "monograph.tex" and ln >= start) and u != "W-sources"]
     words = [(where, set(re.findall(r"\w+", text)), text) for where, text in body]
     missing = []
     for name in sorted({x for x in names.values() if x}):
@@ -157,6 +162,9 @@ def check(records, mentions=None):
             problems.append(f"Sources entry {number}: no record (entry text changed or new)")
     for key in set(by_digest) - set(wanted):
         problems.append(f"record {by_digest[key]['work']}: entry no longer in the book")
+    for number, entry in enumerate(entries(WORKINGS), 1):
+        if digest(entry) not in wanted:
+            problems.append(f"Workings Sources entry {number}: not a copy of an entry in the book")
     sentences = all_sentences(with_lines=True)
     keys = {(unit, key) for unit, key, *_ in sentences}
     for record in records:

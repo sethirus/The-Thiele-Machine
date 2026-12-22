@@ -2,9 +2,11 @@
 
 A sentence is a candidate when it carries a digit or one of the words in
 WORDS. The book is read in print order, following \\input files (not the
-figure files), and split into units: the chapters 0 to 23 and the
-appendices A to J. The research notes (research/**/*.md) follow, one unit
-per note, named notes/<path>; fenced code is skipped and each table row is
+figure files), and split into units: the opening pages from the table of
+contents on (front), the chapters 0 to 23, the appendices A to H and the
+Sources (sources). The companion volume, Workings, follows in the same way:
+W-front, its two parts W1 and W2, and W-sources. The research notes
+(research/**/*.md) follow, one unit per note, named notes/<path>; fenced code is skipped and each table row is
 read on its own. Each unit has a record in docs/coverage/<unit>.tsv with
 one line per candidate:
 
@@ -38,7 +40,9 @@ BOOK = ROOT / "monograph"
 RECORDS = ROOT / "docs/coverage"
 WORDS = re.compile(r"\b(every|at least|at most|exactly|fewest|no fewer|minimum|least|optimal|"
                    r"impossible|always|never|cannot|can't|proves?|proved)\b", re.I)
-APPENDICES = "ABCDEFGHIJ"
+APPENDICES = "ABCDEFGH"
+# Each volume is walked in print order; its units carry this prefix.
+VOLUMES = (("monograph.tex", ""), ("workings.tex", "W"))
 
 
 ALLOWED = {"abs": abs, "min": min, "max": max, "round": round, "sum": sum, "math": math}
@@ -81,27 +85,36 @@ def lines():
     sections = 0
     appendix = False
 
-    def walk(path):
+    def walk(path, prefix):
         nonlocal unit, sections, appendix
         for number, raw in enumerate(path.read_text(encoding="utf-8").split("\n"), 1):
             text = re.sub(r"(?<!\\)%.*", "", raw)
-            if path.name == "monograph.tex":
+            if path.name in dict(VOLUMES):
+                if "\\tableofcontents" in text and unit is None:
+                    unit = prefix + ("-" if prefix else "") + "front"
                 if "\\appendix" in text:
                     appendix, sections = True, 0
+                if re.search(r"\\section\*\{Sources\}", text):
+                    unit = prefix + ("-" if prefix else "") + "sources"
                 if re.search(r"\\section\{", text) and not text.lstrip().startswith("\\section*"):
-                    unit = APPENDICES[sections] if appendix else str(sections)
+                    if prefix:
+                        unit = prefix + str(sections + 1)
+                    else:
+                        unit = APPENDICES[sections] if appendix else str(sections)
                     sections += 1
             found = re.search(r"\\input\{([^}]+)\}", text)
             if found and not found.group(1).startswith("figs/"):
                 name = found.group(1)
                 child = BOOK / (name if name.endswith(".tex") else name + ".tex")
                 if child.exists():
-                    yield from walk(child)
+                    yield from walk(child, prefix)
                     continue
             if unit is not None:
                 yield unit, path.name, number, text
 
-    yield from walk(BOOK / "monograph.tex")
+    for volume, prefix in VOLUMES:
+        unit, sections, appendix = None, 0, False
+        yield from walk(BOOK / volume, prefix)
     for note in sorted((ROOT / "research").rglob("*.md")):
         unit = "notes/" + note.relative_to(ROOT).as_posix()
         fenced = False

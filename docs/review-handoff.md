@@ -2,8 +2,8 @@
 
 The starting revision was f60d3aa. Of the 78 reviews then outstanding,
 41 now have registered checks. The register also tracks 24 additional
-results separately. It contains 808 obligations, 4 of them withdrawn.
-Of the rest, 779 have checks and 25 remain open. These are review counts.
+results separately. It contains 808 obligations, 5 of them withdrawn.
+Of the rest, 785 have checks and 18 remain open. These are review counts.
 Several reviews can depend on the same result. The current list always
 comes from `make closure-status`. The hard gate remains
 `make closure` and requires every replay.
@@ -11,6 +11,26 @@ comes from `make closure-status`. The hard gate remains
 [Proof and experiment notes](../research/frame/completion_pass.md) ·
 [Paper crosswalk](../research/papers/review-map.md) ·
 [Original requirements](../PROJECT_INDEX.md#tier-1)
+
+## The book and its companion volume
+
+The last two appendices of the book, the count for a sealed quantum
+memory and the working for the strip, the tree and the registers, now
+form a separate volume, [Workings](../monograph/workings.tex). Its text
+is unchanged apart from one pointer that said "this appendix". The book
+reports their results in Chapters 21 and 22, its claim ledger still
+lists every claim, and its pointers name the companion. The book now
+opens with a one-page statement of its claim, closes Chapter 23 on what
+that claim is made of, and ends Chapter 22 with the summary of the
+penny, register, tree and quantum counts that used to sit in Chapter 23.
+
+The register pins `monograph/workings.tex` beside the book, the
+specification and the proof map. Coverage reads it as the units
+W-front, W1, W2 and W-sources, and also reads the book's opening pages
+(front) and its Sources (sources). The Sources entries in Workings must
+be exact copies of the book's entries. The build script compiles
+Workings first so the book's and the specification's references to it
+resolve.
 
 ## What depends on what?
 

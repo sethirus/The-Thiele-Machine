@@ -7,8 +7,9 @@ for tool in pdflatex pdftotext pdfinfo; do
     command -v "$tool" >/dev/null || { echo "Missing publication tool: $tool" >&2; exit 1; }
 done
 
-# The specification reads the book's labels. Build both in the same fresh
-# directory so an obsolete label in the checkout cannot resolve a reference.
+# The book reads the companion volume's labels and the specification reads
+# both. Build all three in the same fresh directory so an obsolete label in
+# the checkout cannot resolve a reference.
 stage=$(mktemp -d)
 trap 'rm -rf -- "$stage"' EXIT
 mkdir "$stage/book" "$stage/papers"
@@ -43,6 +44,7 @@ build_document() {
 }
 
 cd "$stage/book"
+build_document workings workings.txt
 build_document monograph monograph.txt
 build_document thiele_machine_math_spec math_spec_plaintext.txt
 cd "$stage/papers"
@@ -50,6 +52,6 @@ build_document sealed_dephasing
 build_document room_time_erasure
 
 # A LaTeX failure in any volume leaves the published copies intact.
-cp "$stage/book/"{monograph.pdf,monograph.txt,thiele_machine_math_spec.pdf,math_spec_plaintext.txt} "$source_dir/"
+cp "$stage/book/"{workings.pdf,workings.txt,monograph.pdf,monograph.txt,thiele_machine_math_spec.pdf,math_spec_plaintext.txt} "$source_dir/"
 cp "$stage/papers/"{sealed_dephasing.pdf,room_time_erasure.pdf} "$papers_dir/"
-echo "Built all four publications and both text editions."
+echo "Built all five publications and all three text editions."

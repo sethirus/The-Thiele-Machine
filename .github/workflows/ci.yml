@@ -503,9 +503,9 @@ jobs:
           trap 'kill "$monitor" 2>/dev/null || true' EXIT
           TREE_TWELVE_STAGES="$RUNNER_TEMP/twelve" python scripts/check_closure.py --mode replay --partition tree-12
 
-  # Build all four publications from source before exposing the downloadable copies.
+  # Build all five publications from source before exposing the downloadable copies.
   book-build:
-    name: Book build (monograph + math spec)
+    name: Book build (monograph, workings + math spec)
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -516,7 +516,7 @@ jobs:
         with:
           packages: texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-pictures texlive-science lmodern poppler-utils
 
-      - name: Build the book, specification and specialist papers
+      - name: Build the book, its companion volume, the specification and specialist papers
         run: bash monograph/build_monograph.sh
 
       - name: Check the committed publications against the fresh build
@@ -525,13 +525,15 @@ jobs:
         # or missing its author or source version, fails here.
         run: python3 scripts/check_published_copies.py
 
-      - name: Upload the four publications and both text editions
+      - name: Upload the five publications and all three text editions
         uses: actions/upload-artifact@v4
         with:
           name: book-build
           path: |
             monograph/monograph.pdf
             monograph/monograph.txt
+            monograph/workings.pdf
+            monograph/workings.txt
             monograph/thiele_machine_math_spec.pdf
             monograph/math_spec_plaintext.txt
             research/papers/sealed_dephasing.pdf

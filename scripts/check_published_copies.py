@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Check that the committed publications match a fresh build of their sources.
 
-Run after ``monograph/build_monograph.sh``. The build overwrites the four PDFs
-and both text editions in the working tree, so the committed copies are read
+Run after ``monograph/build_monograph.sh``. The build overwrites the five PDFs
+and all three text editions in the working tree, so the committed copies are read
 from Git (``HEAD`` by default) and compared with the fresh ones.
 
 Different TeX Live releases space letters and order figure labels differently,
@@ -32,12 +32,14 @@ ROOT = Path(__file__).resolve().parents[1]
 AUTHOR = "Devon Thiele"
 PUBLICATIONS = (
     "monograph/monograph.pdf",
+    "monograph/workings.pdf",
     "monograph/thiele_machine_math_spec.pdf",
     "research/papers/sealed_dephasing.pdf",
     "research/papers/room_time_erasure.pdf",
 )
 TEXT_EDITIONS = {
     "monograph/monograph.txt": "monograph/monograph.pdf",
+    "monograph/workings.txt": "monograph/workings.pdf",
     "monograph/math_spec_plaintext.txt": "monograph/thiele_machine_math_spec.pdf",
 }
 OPENING_PAGES = 5

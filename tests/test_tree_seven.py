@@ -73,7 +73,7 @@ def test_switching_and_empty_restarts_on_a_smaller_tree():
 def test_wrong_stock_and_its_correction():
     book = (ROOT / "monograph/tree_seven.tex").read_text()
     spec = (ROOT / "monograph/thiele_machine_math_spec.tex").read_text()
-    text = (ROOT / "monograph/monograph.tex").read_text()
+    text = (ROOT / "monograph/workings.tex").read_text()
     paper = (ROOT / "research/papers/room_time_erasure.tex").read_text()
     for edition in (text, spec):
         assert edition.count(r"\input{tree_seven.tex}") == 1

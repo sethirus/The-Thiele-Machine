@@ -12,6 +12,7 @@
 \usepackage{thiele-hand}
 \usepackage{xr-hyper}
 \externaldocument[B-]{monograph}
+\externaldocument[W-]{workings}
 \usepackage{hyperref}
 \hypersetup{pdftitle={The Thiele Machine: Exact Statements},pdfauthor={Devon Thiele},colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black}
 \usepackage{mathtools}
@@ -48,6 +49,8 @@
 \newcommand{\inv}{^{-1}}
 % Pointer to where the book argues a result.
 \newcommand{\argued}[1]{\par\noindent\textit{Argued in Chapter~\ref{B-#1} of the book.}\par}
+% Pointer to where the companion volume works a result out.
+\newcommand{\worked}[1]{\par\noindent\textit{Worked out in Section~\ref{W-#1} of \emph{Workings}, the book's companion volume.}\par}
 \newcommand{\kind}[1]{\textup{[#1]}}
 
 \title{The Thiele Machine\\[0.3em]\large Exact Statements}
@@ -4147,7 +4150,7 @@ Before layer $j$ take allowance $a(M-S_j+u_m-u_j)$. It covers the charge and the
 
 For Theorem~\ref{spec:dephasing}(b) with one pair take $M=n+1$, $a=(1-2p)^2$, $u_j=0$ and $L=1-h(F)$ for $F>1/2$. Coherence is the increase of entropy on completely washing the box. Noise preserves that washed state, giving the equality, and its entropy is at most $M$. The single-site contraction carried through the commuting washes gives $D_j\le aC_j$. The washed comparison is separable and stays so under the remaining local operations. Its final overlap is at most half, so binary data processing gives $D_j\ge L$. Unital controls cannot lower entropy, including any initial control. At $a=0$ a positive length is impossible. The last comparison precedes decoding, which need not be unital.
 \end{proof}
-\argued{sec:last-layer}
+\worked{sec:last-layer}
 
 \begin{definition}[Two levers]\label{spec:levers-def} \kind{chosen}
 A \emph{two-lever box} is a set $S$ with a reading $\rd:S\to\{0,1,2\}$ and maps $F,G:S\to S$ with

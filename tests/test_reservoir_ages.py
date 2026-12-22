@@ -109,7 +109,7 @@ def test_card_independent_one_step():
     printed = re.findall(r"^(\d+)&(\d{18})&(\d+)&(\d{18})\\\\$", paper, re.M)
     pairs = [(int(k), int(n)) for i, a, j, b in printed for k, n in [(i, a), (j, b)]]
     assert sorted(pairs) == list(enumerate(raw))
-    for name in ["monograph.tex", "thiele_machine_math_spec.tex"]:
+    for name in ["workings.tex", "thiele_machine_math_spec.tex"]:
         assert (editions / name).read_text().count(r"\input{second_vote.tex}") == 1
     assert r"\lambda=1-140128867/D" in paper
     assert r"\frac{749393255921}{4096000000000000000}" in paper

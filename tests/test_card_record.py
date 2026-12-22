@@ -1,4 +1,4 @@
-"""Independent check of the card and slip in Appendix H, including the forbidden view."""
+"""Independent check of the card and slip in the first part of Workings, including the forbidden view."""
 from fractions import Fraction as Q
 from itertools import product
 from math import prod

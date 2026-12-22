@@ -51,7 +51,7 @@ move is one to one.
   different provers, so the match is between statements, not one formal
   proof.
 - Noise and quantum steps are joined in the next section. The quantum
-  memory lifetimes of Appendix H are not.
+  memory lifetimes worked out in the first part of *Workings* are not.
 - The sizes of the games still come from each game's own rule. What is
   new is that the rule is a premise about which moves are allowed
   ([opaque_registers.md](opaque_registers.md)).
@@ -83,7 +83,7 @@ states), and that small tables keeping the even spread never enter a
 part they never leave.
 
 The quantum theorem here is the coordinate statement of QuantumVisits.v.
-How long a sealed quantum memory keeps a distinction (Appendix H) is a
+How long a sealed quantum memory keeps a distinction (the first part of *Workings*) is a
 different question, about how fast, not whether, and is not joined.
 
 ## A memory, the right way up
@@ -111,5 +111,5 @@ same two bits the code's two parity checks hold.
 copies need n − 1 bits a round for n = 1, 3, 5 and 7.
 
 This is a classical memory with one round of correction. The quantum
-memory bounds of Appendix H, the sealed box and the box with supplies,
+memory bounds of the first part of *Workings*, the sealed box and the box with supplies,
 are proved in Lean on their own terms and are not joined to this file.

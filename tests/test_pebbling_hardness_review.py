@@ -146,12 +146,20 @@ def test_match_tries_every_alternative():
     assert not verify.match("a", clauses)
 
 
+VOLUMES = (verify.BOOK, "monograph/workings.tex")
+
+
 def copy_book(tmp_path, old, new):
-    text = (verify.ROOT / verify.BOOK).read_text()
-    assert text.count(old) == 1
-    target = tmp_path / verify.BOOK
-    target.parent.mkdir(parents=True)
-    target.write_text(text.replace(old, new))
+    """Copy the book and its companion volume, editing every copy of the passage."""
+    found = 0
+    for volume in VOLUMES:
+        text = (verify.ROOT / volume).read_text()
+        assert text.count(old) <= 1
+        found += text.count(old)
+        target = tmp_path / volume
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(text.replace(old, new))
+    assert found >= 1
     return tmp_path
 
 

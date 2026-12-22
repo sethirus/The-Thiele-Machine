@@ -100,7 +100,7 @@ def test_twelve():
 
 def test_printed_meetings():
     root = HERE.parents[3]
-    for name in ("monograph.tex", "thiele_machine_math_spec.tex"):
+    for name in ("workings.tex", "thiele_machine_math_spec.tex"):
         edition = (root / "monograph" / name).read_text()
         assert edition.count(r"\input{tree_routes.tex}") == 1
     paper = (root / "research/papers/room_time_erasure.tex").read_text()

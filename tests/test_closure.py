@@ -2177,7 +2177,7 @@ def test_borrowed_wire_checks_cover_both_lists_and_the_loan(monkeypatch):
     evidence = gate.REVIEWS["WIRES"]
     assert "research/borrowed_room/Wires.v" in evidence.files
     assert "monograph/occupied_wire.tex" in evidence.files
-    for source in (gate.BOOK, gate.SPEC):
+    for source in (gate.WORKINGS, gate.SPEC):
         assert (gate.ROOT / source).read_text().count(r"\input{occupied_wire.tex}") == 1
     assert [(name, len(gates), loan) for name, gates, _, loan in w.lists()] == [
         ("balanced", 56, False), ("regrouped", 54, False), ("loaned", 56, True)]
@@ -2396,14 +2396,14 @@ def test_tour_requires_both_printed_proofs_and_the_wire_replay(tmp_path, monkeyp
     assert {"research/frame/TourProgram.v", "research/frame/TourLayout.v",
             "research/uncomputation/algebraic/chains/bit_tour.py",
             "monograph/chain_tour.tex", "tests/test_bit_tour.py"} <= proof.files.keys()
-    (tmp_path / gate.BOOK).parent.mkdir()
-    for name in (gate.BOOK, gate.SPEC):
+    (tmp_path / gate.WORKINGS).parent.mkdir()
+    for name in (gate.WORKINGS, gate.SPEC):
         (tmp_path / name).write_text(r"\input{chain_tour.tex}")
     calls = []
     monkeypatch.setattr(gate, "room_cases", lambda *args: calls.append(args))
     assert gate.replay_tour(tmp_path) == "TOUR"
     assert calls == [(tmp_path, "tests/test_bit_tour.py")]
-    for name in (gate.BOOK, gate.SPEC):
+    for name in (gate.WORKINGS, gate.SPEC):
         (tmp_path / name).write_text("")
         with pytest.raises(ValueError, match="missing tour proof"):
             gate.replay_tour(tmp_path)
@@ -2439,10 +2439,10 @@ def test_binary_chain_rejects_missing_edition_and_incomplete_assumptions(tmp_pat
     assert {"monograph/binary_chain.tex", "research/uncomputation/algebraic/chains/BinaryChain.lean",
             "research/uncomputation/algebraic/chains/blocks.py", "tests/test_chain_blocks.py"} <= proof.files.keys()
     assert "BINARY-CHAIN" in gate.RESEARCH_DEPENDENCIES["ALG-CHAIN"]
-    (tmp_path / gate.BOOK).parent.mkdir()
-    for name in (gate.BOOK, gate.SPEC):
+    (tmp_path / gate.WORKINGS).parent.mkdir()
+    for name in (gate.WORKINGS, gate.SPEC):
         (tmp_path / name).write_text("")
-    for name in (gate.BOOK, gate.SPEC):
+    for name in (gate.WORKINGS, gate.SPEC):
         with pytest.raises(ValueError, match="missing binary chain"):
             proof.replay(tmp_path)
         (tmp_path / name).write_text(r"\input{binary_chain.tex}")
@@ -2462,10 +2462,10 @@ def test_tree_calls_rejects_missing_edition_and_incomplete_assumptions(tmp_path,
             "tests/test_three_reads.py"} <= proof.files.keys()
     assert {"monograph/tree_calls.tex", "research/uncomputation/algebraic/Calls.lean",
             "research/uncomputation/algebraic/regprog.py", "tests/test_tree_calls.py"} <= proof.files.keys()
-    (tmp_path / gate.BOOK).parent.mkdir()
-    for name in (gate.BOOK, gate.SPEC):
+    (tmp_path / gate.WORKINGS).parent.mkdir()
+    for name in (gate.WORKINGS, gate.SPEC):
         (tmp_path / name).write_text("")
-    for name in (gate.BOOK, gate.SPEC):
+    for name in (gate.WORKINGS, gate.SPEC):
         with pytest.raises(ValueError, match="missing whole-call proof"):
             proof.replay(tmp_path)
         (tmp_path / name).write_text(r"\input{tree_calls.tex}")
@@ -2560,10 +2560,10 @@ def test_chain_comparisons_require_all_endpoints_and_the_actual_gate_checks(tmp_
     assert required <= set(review.requires)
     assert required <= gate.RESEARCH_DEPENDENCIES["ALG-CHAIN"]
     assert "monograph/chain_reads.tex" in gate.REVIEWS["TWO-READS"].files
-    (tmp_path / gate.BOOK).parent.mkdir()
-    for edition in (gate.BOOK, gate.SPEC):
+    (tmp_path / gate.WORKINGS).parent.mkdir()
+    for edition in (gate.WORKINGS, gate.SPEC):
         (tmp_path / edition).write_text("")
-    for edition in (gate.BOOK, gate.SPEC):
+    for edition in (gate.WORKINGS, gate.SPEC):
         with pytest.raises(ValueError, match="missing two readings"):
             gate.replay_two_reads(tmp_path)
         (tmp_path / edition).write_text(r"\input{chain_reads.tex}")
@@ -2574,11 +2574,11 @@ def test_chain_comparisons_require_all_endpoints_and_the_actual_gate_checks(tmp_
         review.replay(tmp_path)
 
 
-@pytest.mark.parametrize("edition", [gate.BOOK, gate.SPEC])
+@pytest.mark.parametrize("edition", [gate.WORKINGS, gate.SPEC])
 @pytest.mark.parametrize("copies", [0, 2])
 def test_timed_visit_needs_one_proof_in_each_edition(tmp_path, edition, copies):
     (tmp_path / "monograph").mkdir()
-    for path in (gate.BOOK, gate.SPEC):
+    for path in (gate.WORKINGS, gate.SPEC):
         (tmp_path / path).write_text("\\input{tree_handoff.tex}\n" * (copies if path == edition else 1))
     with pytest.raises(ValueError, match="missing timed visit proof"):
         gate.REVIEWS["TREE-PREFIX"].replay(tmp_path)
@@ -2631,8 +2631,8 @@ def test_algebraic_tree_needs_the_growth_proof_and_all_comparisons(tmp_path, mon
     assert len([p for p in proof.files if "/out/play_" in p]) == 18
     for file in ("Four.lean", "Carry.lean", "carry.py", "results.csv", "results_hybrid.csv"):
         assert "research/uncomputation/algebraic/" + file in proof.files
-    (tmp_path / gate.BOOK).parent.mkdir()
-    for edition in (gate.BOOK, gate.SPEC):
+    (tmp_path / gate.WORKINGS).parent.mkdir()
+    for edition in (gate.WORKINGS, gate.SPEC):
         (tmp_path / edition).write_text(r"\input{tree_calls.tex}")
 
     def truncated(*args, **kwargs):
@@ -2801,13 +2801,13 @@ def test_split_one_mark_replays_in_both_editions_and_leaves_exact_question_open(
     calls = []
     monkeypatch.setattr(gate, "check_mark_proofs", lambda root, args: calls.append(args))
     monkeypatch.setattr(gate, "room_cases", lambda root, name: calls.append(name))
-    for edition in (gate.BOOK, gate.SPEC):
+    for edition in (gate.WORKINGS, gate.SPEC):
         target = tmp_path / edition
         target.parent.mkdir(exist_ok=True)
         target.write_text((gate.ROOT / edition).read_text())
     assert review.replay(tmp_path) == "MARK-ONE"
     assert calls == [(("FirstSplit.v", 6),), "tests/test_one_more_mark.py"]
-    for edition in (gate.BOOK, gate.SPEC):
+    for edition in (gate.WORKINGS, gate.SPEC):
         target = tmp_path / edition
         text = target.read_text()
         for copies in (0, 2):

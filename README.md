@@ -8,7 +8,7 @@ Can a Turing machine keep track of the spare square too? Give the clerk its star
 
 This repository holds the exact statements, a formal development that checks them, the tooling and tests that keep that development honest, the record of the earlier builds, and the defensive publication that keeps all of it free to use.
 
-[Read The Thiele Machine (PDF)](monograph/monograph.pdf) · [Exact statements](monograph/thiele_machine_math_spec.pdf) · [Plain-text introduction](THIELE_MACHINE.txt) · [Formal development](coq/README.md) · [Reproduction](docs/REPRODUCTION.md)
+[Read The Thiele Machine (PDF)](monograph/monograph.pdf) · [Workings, the companion volume (PDF)](monograph/workings.pdf) · [Exact statements](monograph/thiele_machine_math_spec.pdf) · [Plain-text introduction](THIELE_MACHINE.txt) · [Formal development](coq/README.md) · [Reproduction](docs/REPRODUCTION.md)
 
 ## What it shows
 
