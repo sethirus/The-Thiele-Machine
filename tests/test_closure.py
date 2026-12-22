@@ -2040,7 +2040,9 @@ def test_progress_workflow_runs_every_partition_and_requires_all_results():
     assert "partition: [" + ", ".join(matrix) + "]" in jobs["tree-replay"]
     needs = re.search(r"^    needs: \[(.+)\]$", jobs["verify-summary"], re.M)[1].split(", ")
     assert gate.replay_partition("FUTURE-ROW") == "book"
-    for name, part in (("five-register-replay", "five"), ("book-lean", "book"),
+    assert "part: [" + ", ".join(gate.BOOK_PARTS) + "]" in jobs["book-lean"]
+    assert "PART: ${{ matrix.part }}" in jobs["book-lean"]
+    for name, part in (("five-register-replay", "five"), ("book-lean", '"$PART"'),
                        ("reservoir-replay", "reservoir"),
                        ("tree-replay", '"${{ matrix.partition }}"'),
                        ("tree-twelve", "tree-12")):
@@ -2057,6 +2059,34 @@ def test_progress_workflow_runs_every_partition_and_requires_all_results():
     del missing["TREE-TWELVE"]
     with pytest.raises(ValueError, match="incomplete tree registration"):
         gate.check(gate.ROOT, missing, "replay", "tree-12")
+
+
+def test_book_parts_cover_every_review_and_keep_shared_replays_together():
+    parts = {key: gate.replay_partition(key) for key in gate.REVIEWS}
+    assert set(parts.values()) <= set(gate.PARTITIONS)
+    assert set(gate.BOOK_PARTS) <= set(parts.values())
+    assert set(gate.BOOK_SPLITS) <= gate.REVIEWS.keys()
+    shared = {}
+    for key, review in gate.REVIEWS.items():
+        replay = review.replay
+        if isinstance(replay, gate.BatchReplay):
+            shared.setdefault(replay.script, set()).add(parts[key])
+        elif getattr(replay, "func", None) is gate.replay_base:
+            shared.setdefault("base", set()).add(parts[key])
+    assert shared and all(len(found) == 1 for found in shared.values())
+    order = list(gate.REVIEWS)
+    first = order.index(gate.BOOK_SPLITS[0])
+    assert all(parts[key] == "book" for key in order[:first]
+               if parts[key].startswith("book") and gate.shared_anchor(key) == key)
+    reviews = dict(gate.REVIEWS)
+    del reviews[gate.BOOK_SPLITS[1]]
+    original = gate.REVIEWS
+    try:
+        gate.REVIEWS = reviews
+        with pytest.raises(ValueError, match="a book split point is not registered"):
+            gate.check(gate.ROOT, reviews, "replay", "book-2")
+    finally:
+        gate.REVIEWS = original
 
 
 def test_reservoir_job_keeps_the_shared_proof_replay_together():

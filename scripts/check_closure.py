@@ -7759,10 +7759,40 @@ TREE_JOBS = {"tree-9": "TREE-NINE", "tree-10": "TREE-TEN",
 # nine obligations together and cannot grant a closure verdict.
 RESERVOIR_JOB = ("L-91o", "RESERVOIR-LIMIT", "L-91p", "L-91q", "L-91r",
                  "L-91s", "L-91t", "RATE-LIMIT", "ECHO-FIVE")
-PARTITIONS = ("five", "book", "reservoir", *TREE_JOBS)
+# The book replay needs about ten hours on a hosted runner, past the six
+# hour job limit. It runs as four jobs of about two and a half hours each,
+# split at these reviews in register order (measured from CI logs of
+# 21 and 22 December 2026). A review checked by a shared batch script, or
+# by the shared base checks, runs in the job of the first review that uses
+# it, so a batch is never run twice.
+BOOK_PARTS = ("book", "book-2", "book-3", "book-4")
+BOOK_SPLITS = ("L-91b", "TREE-CARDS", "L-P28")
+PARTITIONS = ("five", *BOOK_PARTS, "reservoir", *TREE_JOBS)
 
 
 TREE_TWELVE_STAGES = "TREE_TWELVE_STAGES"
+
+
+def shared_anchor(key):
+    """The first review run by the same shared replay as key, or key."""
+    replay = REVIEWS[key].replay
+
+    def same(other):
+        theirs = REVIEWS[other].replay
+        if isinstance(replay, BatchReplay):
+            return isinstance(theirs, BatchReplay) and theirs.script == replay.script
+        return getattr(theirs, "func", None) is replay_base
+    if isinstance(replay, BatchReplay) or getattr(replay, "func", None) is replay_base:
+        return next(other for other in REVIEWS if same(other))
+    return key
+
+
+def book_part(key):
+    if key not in REVIEWS:
+        return BOOK_PARTS[0]
+    order = list(REVIEWS)
+    place = order.index(shared_anchor(key))
+    return BOOK_PARTS[sum(place >= order.index(split) for split in BOOK_SPLITS)]
 
 
 def replay_partition(key):
@@ -7770,7 +7800,8 @@ def replay_partition(key):
         return "five"
     if key in RESERVOIR_JOB:
         return "reservoir"
-    return next((job for job, item in TREE_JOBS.items() if item == key), "book")
+    job = next((job for job, item in TREE_JOBS.items() if item == key), None)
+    return job or book_part(key)
 
 
 def check(root: Path, reviews: dict[str, Review], mode: str, partition=None) -> int:
@@ -7785,6 +7816,8 @@ def check(root: Path, reviews: dict[str, Review], mode: str, partition=None) -> 
             raise ValueError("incomplete tree registration")
         if not set(RESERVOIR_JOB) <= reviews.keys():
             raise ValueError("incomplete reservoir registration")
+        if not set(BOOK_SPLITS) <= REVIEWS.keys():
+            raise ValueError("a book split point is not registered")
         print(f"Partial CI replay ({partition}). All partitions are required. No final sign-off.")
     items = inventory(root)
     validate(root, items, reviews)

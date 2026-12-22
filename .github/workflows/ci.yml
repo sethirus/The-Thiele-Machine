@@ -542,8 +542,14 @@ jobs:
   book-lean:
     outputs:
       closure_revision: ${{ steps.closure.outputs.revision }}
-    name: Book proofs (Lean)
+    name: Book proofs (Lean, ${{ matrix.part }})
     runs-on: ubuntu-24.04
+    # The book's register replay takes about ten hours, so it runs in four
+    # parts (BOOK_PARTS in scripts/check_closure.py), each on its own runner.
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [book, book-2, book-3, book-4]
     steps:
       - uses: actions/checkout@v4
       - &lean-space
@@ -607,11 +613,13 @@ jobs:
         run: python -m pip install -r requirements.txt
 
       - name: Run the Lean replays the Python job sets aside
+        if: matrix.part == 'book'
         run: |
           python -m pytest tests/ -q --tb=short --strict-backends --require-passes \
             -p scripts.pytest_lean_split --lean-job
 
       - name: Verify the persistent-to-visiting reduction for unrestricted graphs
+        if: matrix.part == 'book'
         run: python -m research.frame.check_visit_reduction
 
       - name: Prepare isolated Unqomp baseline for compiler replay
@@ -626,14 +634,18 @@ jobs:
         id: closure
         env:
           REQUIRE_CLOSURE: ${{ inputs.require_closure }}
+          PART: ${{ matrix.part }}
         run: |
           set -eo pipefail
           if [[ "$REQUIRE_CLOSURE" == true ]]; then
-            test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-            make closure | tee -a "$GITHUB_STEP_SUMMARY"
-            echo "revision=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+            # The strict replay runs every review in one process, in the first part only.
+            if [[ "$PART" == book ]]; then
+              test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+              make closure | tee -a "$GITHUB_STEP_SUMMARY"
+              echo "revision=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+            fi
           else
-            python scripts/check_closure.py --mode replay --partition book | tee -a "$GITHUB_STEP_SUMMARY"
+            python scripts/check_closure.py --mode replay --partition "$PART" | tee -a "$GITHUB_STEP_SUMMARY"
           fi
 
   # These proofs import Lean and Mathlib directly. They share one
