@@ -1,4 +1,4 @@
-"""Replay Diminish.v, BigRoom.v, LeafDrop.v, ReachRoom.v, HalfRoom.v, ReachSplit.v, VisitBridge.v, SmallRoom.v and Spine.v: mark savings on complete trees.
+"""Replay Diminish.v, BigRoom.v, LeafDrop.v, ReachRoom.v, HalfRoom.v, ReachSplit.v, VisitBridge.v, SmallRoom.v, Spine.v and CleanBridge.v: mark savings on complete trees.
 
 Compiles the marks proofs it rests on in an empty directory, with the
 clock tools' visit thresholds that VisitBridge.v uses, checks each
@@ -29,7 +29,8 @@ THRESHOLD_SOURCES = [(ROOT / "monograph/checks/ch22_tree_floors.v", 8)] + [
         ("Fill", 4), ("CleanFill", 2), ("Weave", 3), ("Hills", 1), ("Match", 4),
         ("Finish", 5), ("Prune", 4), ("Corners", 4), ("Packed", 2), ("Plan", 4),
         ("Totals", 7), ("Assign", 5), ("Pending", 7), ("Extract", 1), ("Converse", 4),
-        ("Least", 1))] + [(HERE / "VisitBridge.v", 3), (HERE / "SmallRoom.v", 3), (HERE / "Spine.v", 3)]
+        ("Least", 1))] + [(HERE / "VisitBridge.v", 3), (HERE / "SmallRoom.v", 3), (HERE / "Spine.v", 3),
+                                (HERE / "CleanBridge.v", 3)]
 TOO_HIGH = ("4*length (root::a++b)-1-2*room <= length w.",
             "4*length (root::a++b)-2*room <= length w.")
 SMALL_ROOM = ("Theorem targets_big s : 2^(S h)+1<=s -> targets h s.",
@@ -52,6 +53,11 @@ GROUP_HIGH = ("Lemma marks_bound h m : 1 <= s -> bound s h m (2^(S h) - 1 + m - 
               "Lemma marks_bound h m : 1 <= s -> bound s h m (2^(S h) + m - S m * s).")
 SPINE_LOW = (" 2*best b + 1 <= s -> best (S b + j) + 2 <= s -> s <= 2^(S (S b)) - 1 ->",
              " 2*best b + 1 <= s -> best (S b + j) + 1 <= s -> s <= 2^(S (S b)) - 1 ->")
+CLEAN_LOW = (" | 2 => 5 | 3 => 7 | 4 => 9 | 5 => 13 | 6 => 19 | 7 => 27\n",
+             " | 2 => 5 | 3 => 7 | 4 => 9 | 5 => 12 | 6 => 19 | 7 => 27\n")
+BRIDGE_LOW = (" cfloor B <= s -> best (B + m) + 2 <= s -> s <= 2^(S B) - 1 ->",
+              " cfloor B <= s -> best (B + m) + 1 <= s -> s <= 2^(S B) - 1 ->")
+CLEAN_STOCKS = {2: 5, 3: 7, 4: 9, 5: 13, 6: 19, 7: 27}
 SPLIT_ROOM = ("Theorem odd_height t s mm t0 t1 t2 : S h = 2*t+1 -> 2^(t+2) - 1 <= s -> s <= N ->",
               "Theorem odd_height t s mm t0 t1 t2 : S h = 2*t+1 -> 2^(t+2) - 2 <= s -> s <= N ->")
 
@@ -164,6 +170,19 @@ def proofs():
                 raise ValueError("Mutation target missing in Spine.v")
             (work / "Spine.v").write_text(spine.replace(*target))
             bad = subprocess.run(["coqc", "-q", "-noglob", "Spine.v"], cwd=work,
+                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            if bad.returncode == 0:
+                raise ValueError(message)
+        (work / "Spine.v").write_text(spine)
+        subprocess.run(["coqc", "-q", "-noglob", "Spine.v"], cwd=work, check=True,
+                       stdout=subprocess.PIPE)
+        bridge = (HERE / "CleanBridge.v").read_text()
+        for target, message in ((CLEAN_LOW, "A height-five clean threshold one place lower was accepted"),
+                                (BRIDGE_LOW, "A lower base one visit place lower was accepted")):
+            if bridge.count(target[0]) != 1:
+                raise ValueError("Mutation target missing in CleanBridge.v")
+            (work / "CleanBridge.v").write_text(bridge.replace(*target))
+            bad = subprocess.run(["coqc", "-q", "-noglob", "CleanBridge.v"], cwd=work,
                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
             if bad.returncode == 0:
                 raise ValueError(message)
@@ -387,6 +406,39 @@ def spine_ranges(top=12):
     return ranges
 
 
+def cfloor(height):
+    """CleanBridge.cfloor: the least room of a proved unmarked clean floor."""
+    return CLEAN_STOCKS.get(height, 2 * best(height - 1) + 1)
+
+
+def bridge_ranges(top=12):
+    """CleanBridge.comparison_low: on the tree with 2^T leaves, the
+    comparison with middle budget k holds in every room from
+    max(cfloor(T-k), best(T-1) + 2) up to 2^(T-k+1) - 1; listed up to half
+    the leaves."""
+    ranges = []
+    for height in range(3, top + 1):
+        for k in range(1, height - 1):
+            b = height - k
+            low = max(cfloor(b), best(height - 1) + 2)
+            high = min(2 ** (b + 1) - 1, 2 ** (height - 1))
+            if low <= high:
+                ranges.append((height, k, low, high))
+    return ranges
+
+
+def bridge_rows():
+    """Measured middle times in the ranges of comparison_low equal the group floor."""
+    exact = 0
+    ranges = bridge_ranges()
+    for h, s, clean in frontiers():
+        for height, k, low, high in ranges:
+            if height == h and low <= s <= high and k in clean:
+                assert clean[k] == group_floor(h, s, k), (h, s, k)
+                exact += 1
+    return exact
+
+
 def spine_rows():
     """Measured clean rows against Spine.v: every measured time is at or
     above the group floor, and in the ranges of comparison_small the
@@ -407,14 +459,16 @@ def spine_rows():
 if __name__ == "__main__":
     proofs()
     print("Diminish.v, BigRoom.v, LeafDrop.v, ReachRoom.v, Zones.v, HalfRoom.v, "
-          "ReachSplit.v, VisitBridge.v, SmallRoom.v and Spine.v closed under the global context; "
+          "ReachSplit.v, VisitBridge.v, SmallRoom.v, Spine.v and CleanBridge.v closed under the "
+          "global context; "
           "coqchk passed; "
           "a floor one move too high, a full room one site smaller, a room of 2^h, a visit floor "
           "one move too high, a three-mark excess one too high, a split visit one move below the "
           "floor, an odd-height split one place lower, a height-six visit threshold one place "
           "lower, a two-mark floor one repeat too high, a height-five visit floor one place "
-          "lower, a group floor one repeat too high and a spine one visit place lower are "
-          "rejected.")
+          "lower, a group floor one repeat too high, a spine one visit place lower, a "
+          "height-five clean threshold one place lower and a lower base one visit place lower "
+          "are rejected.")
     print(f"Measured rows consistent with the proved statements: {data()}")
     print(f"Measured one-mark times equal to the proved price: {one_mark_rows()}")
     print(f"Measured first visits equal to the proved floor: {reach_rows()}")
@@ -433,3 +487,7 @@ if __name__ == "__main__":
           f"middle times in the spine ranges equal to it: {exact}")
     print("Spine ranges (height, middle budget, from, to): "
           + ", ".join(f"{h}/{k}: {lo}-{hi}" for h, k, lo, hi in spine_ranges()))
+    print(f"Measured middle times in the ranges from the clean thresholds equal to the group "
+          f"floor: {bridge_rows()}")
+    print("Ranges from the clean thresholds (height, middle budget, from, to): "
+          + ", ".join(f"{h}/{k}: {lo}-{hi}" for h, k, lo, hi in bridge_ranges()))

@@ -127,3 +127,22 @@ def test_measured_one_mark_times_meet_the_group_floor_below_the_ranges():
         assert rows[(5, s)][1] == module.group_floor(5, s, 1)
         assert not any(h == 5 and k == 1 and lo <= s <= hi for h, k, lo, hi in module.spine_ranges())
     assert rows[(5, 9)][1] > module.group_floor(5, 9, 1)
+
+
+def test_clean_threshold_base_rows_agree():
+    text = (HERE / "CleanBridge.v").read_text()
+    module = load()
+    assert module.CLEAN_LOW[0] in text and module.BRIDGE_LOW[0] in text
+    assert "Theorem clean_at h s : 1 <= h <= 6 -> VisitBridge.clean_stock h <= s -> s <= 4*2^h - 1 ->" in text
+    assert "Theorem comparison_low B m s t0 t1 t2 : 2 <= B ->" in text
+    assert "Admitted" not in text and "Axiom" not in text
+    bridge = {(h, k): (lo, hi) for h, k, lo, hi in module.bridge_ranges()}
+    for h, k, lo, hi in module.spine_ranges():
+        assert bridge[(h, k)][0] <= lo and hi <= bridge[(h, k)][1]
+    assert [r for r in module.bridge_ranges() if r[1] == 1][:5] == [
+        (4, 1, 8, 8), (5, 1, 10, 16), (6, 1, 15, 32), (7, 1, 20, 64), (8, 1, 28, 128)]
+    spine = {(h, k): (lo, hi) for h, k, lo, hi in module.spine_ranges()}
+    for (h, k), pair in bridge.items():
+        if k >= 2 or h >= 9:
+            assert spine[(h, k)] == pair
+    assert module.bridge_rows() == 5

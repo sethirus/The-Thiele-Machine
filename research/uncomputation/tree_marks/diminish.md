@@ -276,11 +276,40 @@ All 211 measured clean times are at or above the group floor. Two
 measured middle times lie in the new ranges, at height 5 with 10 and
 11 places and two marks (195 and 189), and both equal F(2).
 
+## A lower base from the clean thresholds
+
+The clock tools prove the least room in which an unmarked clean play
+meets its floor at heights 2 to 7: 5, 7, 9, 13, 19 and 27 places.
+[CleanBridge.v](CleanBridge.v) carries those plays into this game, the
+same way [VisitBridge.v](VisitBridge.v) carries the visits. Their room
+test only asks that the plan fit, so the floor holds in every larger
+room as well (`cleans_more`, `clean_at`).
+
+That gives the spine a lower base at those heights. On the tree with
+2^T leaves the comparison with middle budget k holds in every room from
+max(cfloor(T − k), best(T − 1) + 2) up to 2^(T − k + 1) − 1
+(`comparison_low`). Here cfloor is the clean threshold at heights 2 to
+7 and 2·best(B − 1) + 1 above. The first comparison gains the rooms
+below:
+
+| Height | First comparison, from |
+|---|---|
+| 4 | 8 (one room, half the leaves) |
+| 5 | 10, was 13 |
+| 6 | 15, was 17 |
+| 7 | 20, was 27 |
+| 8 | 28, was 37 |
+
+Later budgets and greater heights are unchanged, since there the visit
+bound best(T − 1) + 2 already decides. Five measured middle times lie in
+these ranges, at height 4 with 8 places and at height 5 with 10 and 11
+places, and all five equal the group floor.
+
 ## What it leaves open
 
 * Rooms of at most half the leaves (S ≤ q): the exact clean times at
   every budget, and the shrinking savings outside the ranges of
-  SmallRoom.v and Spine.v. Those ranges stop where the spine's
+  SmallRoom.v, Spine.v and CleanBridge.v. Those ranges stop where the spine's
   conditions fail: its base needs two first visits at their floors, and
   each level needs a first visit at its floor in two fewer places. The
   measured times meet the group floor in some rooms below the ranges
