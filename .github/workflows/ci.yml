@@ -610,7 +610,11 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install the test runner and numerical checks for the proof replay
-        run: python -m pip install -r requirements.txt
+        # COVERAGE (book-3) runs research/frame/growth/check.py, which needs SymPy,
+        # and scripts/proof_links.py, which imports the installed scripts package.
+        run: |
+          python -m pip install -r requirements.txt sympy==1.14.0
+          python -m pip install -e . --no-deps
 
       - name: Run the Lean replays the Python job sets aside
         if: matrix.part == 'book'
