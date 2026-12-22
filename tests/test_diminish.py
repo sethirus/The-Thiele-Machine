@@ -88,3 +88,18 @@ def test_threshold_visit_rows_agree():
     assert "Admitted" not in text and "Axiom" not in text
     assert module.STOCKS == {2: 4, 3: 6, 4: 8, 5: 13, 6: 18, 7: 26}
     assert module.threshold_rows() == (35, 9)
+
+
+def test_small_room_comparison_rows_agree():
+    text = (HERE / "SmallRoom.v").read_text()
+    module = load()
+    assert module.TWO_HIGH[0] in text and module.BEST_LOW[0] in text
+    assert "Theorem first_comparison s t0 t1 t2 : targets (S h) s -> 2 <= s ->" in text
+    assert "Theorem first_comparison_small h s t0 t1 t2 : 2 <= h ->" in text
+    assert " 2*best h + 1 <= s -> best (S h) + 2 <= s -> s <= 2^(S h) ->" in text
+    assert "Theorem clean_of_reaches h f1 f2 R1 B1 R2 B2 :" in text
+    assert "Admitted" not in text and "Axiom" not in text
+    assert [module.best(h) for h in range(2, 13)] == [4, 6, 8, 13, 18, 26, 46, 63, 94, 127, 190]
+    assert module.small_ranges() == [(5, 13, 16), (6, 17, 32), (7, 27, 64), (8, 37, 128),
+                                     (9, 53, 256), (10, 93, 512), (11, 127, 1024), (12, 189, 2048)]
+    assert module.two_mark_rows() == (42, 39)

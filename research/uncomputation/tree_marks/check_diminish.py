@@ -1,4 +1,4 @@
-"""Replay Diminish.v, BigRoom.v, LeafDrop.v, ReachRoom.v, HalfRoom.v, ReachSplit.v and VisitBridge.v: mark savings on complete trees.
+"""Replay Diminish.v, BigRoom.v, LeafDrop.v, ReachRoom.v, HalfRoom.v, ReachSplit.v, VisitBridge.v and SmallRoom.v: mark savings on complete trees.
 
 Compiles the marks proofs it rests on in an empty directory, with the
 clock tools' visit thresholds that VisitBridge.v uses, checks each
@@ -29,7 +29,7 @@ THRESHOLD_SOURCES = [(ROOT / "monograph/checks/ch22_tree_floors.v", 8)] + [
         ("Fill", 4), ("CleanFill", 2), ("Weave", 3), ("Hills", 1), ("Match", 4),
         ("Finish", 5), ("Prune", 4), ("Corners", 4), ("Packed", 2), ("Plan", 4),
         ("Totals", 7), ("Assign", 5), ("Pending", 7), ("Extract", 1), ("Converse", 4),
-        ("Least", 1))] + [(HERE / "VisitBridge.v", 3)]
+        ("Least", 1))] + [(HERE / "VisitBridge.v", 3), (HERE / "SmallRoom.v", 3)]
 TOO_HIGH = ("4*length (root::a++b)-1-2*room <= length w.",
             "4*length (root::a++b)-2*room <= length w.")
 SMALL_ROOM = ("Theorem targets_big s : 2^(S h)+1<=s -> targets h s.",
@@ -44,6 +44,10 @@ SPLIT_LOW = (" exists w B, gplay tree s [] w 0 B /\\ In 1 B /\\ length w = 2*N -
 STOCK_LOW = ("Definition stock h := match h with 1 => 4 | 2 => 6 | 3 => 8 | 4 => 13 | 5 => 18 | _ => 26 end.",
              "Definition stock h := match h with 1 => 4 | 2 => 6 | 3 => 8 | 4 => 13 | 5 => 17 | _ => 26 end.")
 STOCKS = {2: 4, 3: 6, 4: 8, 5: 13, 6: 18, 7: 26}
+TWO_HIGH = ("Lemma two_bound h : 1 <= s -> bound s h 2 (2^(S h) + 1 - 3*s).",
+            "Lemma two_bound h : 1 <= s -> bound s h 2 (2^(S h) + 2 - 3*s).")
+BEST_LOW = (" | 2 => 4 | 3 => 6 | 4 => 8 | 5 => 13 | 6 => 18 | 7 => 26\n",
+            " | 2 => 4 | 3 => 6 | 4 => 8 | 5 => 12 | 6 => 18 | 7 => 26\n")
 SPLIT_ROOM = ("Theorem odd_height t s mm t0 t1 t2 : S h = 2*t+1 -> 2^(t+2) - 1 <= s -> s <= N ->",
               "Theorem odd_height t s mm t0 t1 t2 : S h = 2*t+1 -> 2^(t+2) - 2 <= s -> s <= N ->")
 
@@ -136,6 +140,16 @@ def proofs():
                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         if bad.returncode == 0:
             raise ValueError("A height-six visit threshold one place lower was accepted")
+        small = (HERE / "SmallRoom.v").read_text()
+        for target, message in ((TWO_HIGH, "A two-mark floor one repeat too high was accepted"),
+                                (BEST_LOW, "A height-five visit floor one place lower was accepted")):
+            if small.count(target[0]) != 1:
+                raise ValueError("Mutation target missing in SmallRoom.v")
+            (work / "SmallRoom.v").write_text(small.replace(*target))
+            bad = subprocess.run(["coqc", "-q", "-noglob", "SmallRoom.v"], cwd=work,
+                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            if bad.returncode == 0:
+                raise ValueError(message)
 
 
 def frontiers():
@@ -293,14 +307,56 @@ def half_rows():
     return checked
 
 
+def best(height):
+    """SmallRoom.best: the least room of a proved first-visit floor at height >= 2."""
+    if height in STOCKS:
+        return STOCKS[height]
+    t = height // 2
+    return 3 * 2 ** t - 2 if height % 2 == 0 else 2 ** (t + 2) - 1
+
+
+def small_ranges(top=12):
+    """SmallRoom.first_comparison_small: on the tree with 2^H leaves, the
+    second mark saves no more than the first in every room from
+    max(2 best(H-2) + 1, best(H-1) + 2) up to half the leaves."""
+    ranges = []
+    for height in range(4, top + 1):
+        low, high = max(2 * best(height - 2) + 1, best(height - 1) + 2), 2 ** (height - 1)
+        if low <= high:
+            ranges.append((height, low, high))
+    return ranges
+
+
+def two_mark_rows():
+    """Measured clean rows against SmallRoom.two_marks_small and the first
+    comparison: with at most two marks the clean time is at least
+    2N - 1 + 2 (2a + 1 - 3S), and wherever t0, t1 and t2 are all measured,
+    t1 - t2 <= t0 - t1."""
+    floors = compared = 0
+    for h, s, clean in frontiers():
+        a, n = 2 ** h, 2 ** (h + 1) - 1
+        times, last = {}, None
+        for m in range(3):
+            last = clean.get(m, last)
+            times[m] = last
+        if times[2] is not None:
+            assert times[2] >= 2 * n - 1 + 2 * max(0, 2 * a + 1 - 3 * s), (h, s)
+            floors += 1
+        if None not in times.values():
+            assert times[1] - times[2] <= times[0] - times[1], (h, s)
+            compared += 1
+    return floors, compared
+
+
 if __name__ == "__main__":
     proofs()
     print("Diminish.v, BigRoom.v, LeafDrop.v, ReachRoom.v, Zones.v, HalfRoom.v, "
-          "ReachSplit.v and VisitBridge.v closed under the global context; coqchk passed; a floor one move too "
-          "high, a full room one site smaller, a room of 2^h, a visit floor one move too high, "
-          "a three-mark excess one too high, a split visit one move below the floor, an "
-          "odd-height split one place lower and a height-six visit threshold one place lower "
-          "are rejected.")
+          "ReachSplit.v, VisitBridge.v and SmallRoom.v closed under the global context; coqchk passed; "
+          "a floor one move too high, a full room one site smaller, a room of 2^h, a visit floor "
+          "one move too high, a three-mark excess one too high, a split visit one move below the "
+          "floor, an odd-height split one place lower, a height-six visit threshold one place "
+          "lower, a two-mark floor one repeat too high and a height-five visit floor one place "
+          "lower are rejected.")
     print(f"Measured rows consistent with the proved statements: {data()}")
     print(f"Measured one-mark times equal to the proved price: {one_mark_rows()}")
     print(f"Measured first visits equal to the proved floor: {reach_rows()}")
@@ -309,3 +365,8 @@ if __name__ == "__main__":
     met, missed = threshold_rows()
     print(f"Measured first visits at or above the thresholds equal to the floor: {met}; "
           f"below them with no mark, above it: {missed}")
+    floors, compared = two_mark_rows()
+    print(f"Measured two-mark clean times at or above the proved floor: {floors}; "
+          f"rows where the second mark saves no more than the first: {compared}")
+    print("Rooms where the first comparison is now proved (height, from, to): "
+          + ", ".join(f"{h}: {lo}-{hi}" for h, lo, hi in small_ranges()))

@@ -184,17 +184,68 @@ holds at every budget.
 The 12 measured rows in that range agree at every listed budget. A
 three-mark excess one higher fails to compile.
 
+## The first comparison below half the leaves
+
+[SmallRoom.v](SmallRoom.v) proves the comparison starting at zero marks,
+t₁ − t₂ ≤ t₀ − t₁, in rooms of at most half the leaves. Write a for the
+leaves of the tree and N = 2a − 1 for its sites.
+
+* **Two marks.** Two paid sites start two groups besides the root's
+  group. Every site is in one group, and each paid site is also counted
+  in the group above it, so the three sizes add to N + 2. The shortages
+  above the room therefore add to at least N + 2 − 3s, and two marks take
+  at least 2N − 1 + 2(2a + 1 − 3s) moves (`two_marks_small`, from the
+  group bound of [Zones.v](Zones.v)).
+* **The comparison.** When 3s ≤ 2a + 1 and one mark is exact, the three
+  floors add up with no slack. The unmarked floor is 4N − 1 − 2s and the
+  one-mark time is 2N − 1 + 2(2a − 2s). So 2t₁ ≤ t₀ + t₂ wherever the
+  one-mark time is exact (`first_comparison`). Above 3s = 2a + 1,
+  [Diminish.v](Diminish.v) already gives it.
+* **When one mark is exact.** The premise `targets` asks for an unmarked
+  clean play one height down at its floor, and a first visit one height
+  down at its floor. The clean play is built from two first visits two
+  heights down (`clean_of_reaches`). Visit the left child at its floor,
+  visit the right child beside it, place the parent, then undo both
+  visits in reverse with the parent held. It places again only the sites
+  the two visits lifted, so it meets the unmarked clean floor one height
+  down. The visit floors come from
+  [ReachSplit.v](ReachSplit.v), and from [VisitBridge.v](VisitBridge.v)
+  at heights 2 to 7 (`best`).
+
+So on the tree with 2^H leaves the second mark saves no more than the
+first in every room from max(2·best(H − 2) + 1, best(H − 1) + 2) up to
+half the leaves (`first_comparison_small`). [HalfRoom.v](HalfRoom.v)
+covers the rooms above half the leaves.
+
+| Height | Rooms newly covered |
+|---|---|
+| 5 | 13 to 16 |
+| 6 | 17 to 32 |
+| 7 | 27 to 64 |
+| 8 | 37 to 128 |
+| 9 | 53 to 256 |
+| 10 | 93 to 512 |
+| 11 | 127 to 1,024 |
+| 12 | 189 to 2,048 |
+
+At height 4 the range is empty. The least room grows like 2^(H/2), so the
+fraction of rooms left out shrinks with the height. None of the measured
+rows lies in the new ranges. All 42 measured clean times with two marks
+are at or above the new floor, and all 39 rows with three measured times
+satisfy the comparison.
+
 ## What it leaves open
 
 * Rooms of at most half the leaves (S ≤ q): the exact clean times at
-  every budget, and so the shrinking savings there, the comparison
-  starting at zero marks included.
+  every budget, and the shrinking savings for every comparison after
+  the first. The first comparison is open only below the rooms of
+  SmallRoom.v.
 * First visits (reach) in rooms below the thresholds at heights 2 to 7,
   and below the bounds of ReachSplit.v at greater heights. In the rooms
   below the thresholds marks do save time, and the shrinking savings
   there are unproved.
-* The premise `targets` in rooms below 2^h + 1, and the one room h = 1,
-  s = 3 of the first comparison.
+* The premise `targets` below the rooms of SmallRoom.v, and the one
+  room h = 1, s = 3 of the first comparison.
 
 The proved statements agree with all 31 measured clean rows they cover
 in [frontiers.txt](frontiers.txt).
