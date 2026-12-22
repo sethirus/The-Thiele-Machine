@@ -64,3 +64,27 @@ def test_half_room_rows_agree():
     assert "Admitted" not in text and "Axiom" not in text
     assert "Theorem height3_exact s m t : 5<=s<=8 -> 1<=m -> least 2 s m t ->" in text
     assert load().half_rows() == 12
+
+
+def test_split_visit_rows_agree():
+    text = (HERE / "ReachSplit.v").read_text()
+    module = load()
+    assert module.SPLIT_LOW[0] in text and module.SPLIT_ROOM[0] in text
+    assert "Theorem split_savings_vanish s mm t0 t1 t2 : 2*m - 1 <= s -> m - 1 + T <= s -> s <= N ->" in text
+    assert "Theorem even_height t s mm t0 t1 t2 : S h = 2*t -> 3*2^t - 2 <= s -> s <= N ->" in text
+    assert "Hypothesis H1 : 1 <= h." in text
+    assert "Admitted" not in text and "Axiom" not in text
+    assert [module.split_room(h) for h in range(2, 8)] == [4, 7, 10, 15, 22, 31]
+    assert module.split_rows() == 32
+
+
+def test_threshold_visit_rows_agree():
+    text = (HERE / "VisitBridge.v").read_text()
+    module = load()
+    assert module.STOCK_LOW[0] in text
+    assert "Theorem savings_from_thresholds h s mm t0 t1 t2 : 1 <= h <= 6 ->" in text
+    assert "Theorem misses_below_thresholds h s w D : 1 <= h <= 6 -> 1 <= s -> s < stock h ->" in text
+    assert "Theorem visit_savings_vanish s s' mm t0 t1 t2 : Assign.visits h s -> s <= s' -> s' <= N ->" in text
+    assert "Admitted" not in text and "Axiom" not in text
+    assert module.STOCKS == {2: 4, 3: 6, 4: 8, 5: 13, 6: 18, 7: 26}
+    assert module.threshold_rows() == (35, 9)

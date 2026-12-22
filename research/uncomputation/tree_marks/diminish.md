@@ -79,6 +79,58 @@ mark (`reach_build`). So the least visit time is the same at every
 budget and every extra mark saves nothing (`reach_savings_vanish`). The
 25 measured visit rows in that range agree.
 
+## First visits far below the leaves
+
+[ReachSplit.v](ReachSplit.v) meets the visit floor with no mark in much
+smaller rooms. Split the tree at a depth d, with m = 2^d sites at that
+depth. For each of them in turn, place its whole subtree from the bottom
+up, then lift everything under it from the top down, leaving it alone.
+Then place the top d levels. Every site is placed once, and the board
+never holds more than the larger of 2m − 1 and m − 1 plus the size of one
+subtree below depth d.
+
+A play that places every site once and ends with fewer pennies than the
+room can drop its last lift, because only placements of other sites
+follow it (`omit`, `fill_more`). So the construction gives a visit of
+exactly 2N − S moves in every room S from its peak up to N
+(`split_reach`). With `reach_floor` that is the least visit time at every
+budget (`split_exact`), so every extra mark saves nothing
+(`split_savings_vanish`).
+
+The best depth is half the height, rounded up. It covers every room of
+at least 3 · 2^t − 2 on a tree of height 2t (`even_height`) and at least
+2^(t+2) − 1 on a tree of height 2t + 1 (`odd_height`). For heights 2 to 7
+that is 4, 7, 10, 15, 22 and 31 places, against 4, 8, 16, 32, 64 and 128
+leaves. The 32 measured visit rows in that range agree. A visit one move
+below the floor, or the odd-height room one place lower, fails to
+compile.
+
+## First visits from the thresholds up, at heights 2 to 7
+
+[VisitBridge.v](VisitBridge.v) closes the gap at the heights where the
+visit thresholds are proved. The clock tools play the same game as
+toggles on a heap-numbered board, and their proofs give the least room
+in which an unmarked visit meets the floor: 4, 6, 8, 13, 18 and 26
+places at heights 2 to 7 (`Totals.v` and `Least.v` in
+[the clock tools](../tree_clock_tools/checked)). Toggling node i there
+is placing or lifting site i + 1 here, with the same children, the same
+room and no mark, so the two models have the same unmarked visits
+(`forward`, `backward`).
+
+So at heights 2 to 7:
+
+* `savings_from_thresholds`: in every room from the threshold to N, the
+  least visit time is 2N − S at every number of marks, and every extra
+  mark saves nothing.
+* `misses_below_thresholds`: in every smaller room, every unmarked visit
+  takes more than 2N − S moves.
+
+At any height, `visit_savings_vanish` gives the same from any room
+where the clock tools' unmarked visit meets the floor. The 35 measured
+visit rows at or above the thresholds agree, and the 9 measured unmarked
+visits below them all miss the floor. A height-six threshold one place
+lower fails to compile.
+
 ## Every budget from half the leaves to the leaves
 
 [HalfRoom.v](HalfRoom.v) settles clean plays at every number of marks
@@ -134,9 +186,13 @@ three-mark excess one higher fails to compile.
 
 ## What it leaves open
 
-* Rooms of at most half the leaves (S ≤ q): the exact clean time with
-  two or more marks, and so the shrinking savings there.
-* First visits (reach) in rooms smaller than the number of leaves.
+* Rooms of at most half the leaves (S ≤ q): the exact clean times at
+  every budget, and so the shrinking savings there, the comparison
+  starting at zero marks included.
+* First visits (reach) in rooms below the thresholds at heights 2 to 7,
+  and below the bounds of ReachSplit.v at greater heights. In the rooms
+  below the thresholds marks do save time, and the shrinking savings
+  there are unproved.
 * The premise `targets` in rooms below 2^h + 1, and the one room h = 1,
   s = 3 of the first comparison.
 

@@ -4185,7 +4185,7 @@ COVERAGE_EVIDENCE = {
     "research/frame/growth/check.py": "2466f225c68946f47033621942fd2ec22338735241129dc784480c33c2cccc40",
     "research/frame/growth/poles.py": "0094fe30f848c3e157eee48338caf83e2018077901e2779981a33b98e2401b3c",
     "research/frame/growth/poles.md": "37fd6fe0e08d58d294de42d87f6d4554108c62e2504d631dde19b4148f437066",
-    "scripts/proof_links.py": "646f3a0a81454af7a2502e3c1caa99322e43cb01a9ede10620c58176f30c704c",
+    "scripts/proof_links.py": "9b0dd8b7cce3f602305fecf91860f3f13d3463e2b3bd465301c64abab03d04bf",
     "research/uncomputation/tree_clock.cpp": "589e8f93eb43bd230470637c045286c0fd25a5eecbbb1e1c917657a0dfe31d31",
 }
 
@@ -4340,7 +4340,7 @@ COVERAGE_RECORDS = {
     "docs/coverage/notes/research/uncomputation/tree_marks/census.md.tsv": "8348d556b126035f2fe423f2eeb27b301a06e1f567227dc02859fd9d0a12d0b7",
     "docs/coverage/notes/research/uncomputation/tree_marks/clocks.md.tsv": "a1f5623392004551af174277b5fca04284525cda73687d2e6c8b3b976ff12ee8",
     "docs/coverage/notes/research/uncomputation/tree_marks/cut_price.md.tsv": "d330d81f94615cd2cbfaa648076903b8da9695a449da513eb99ee837b3993903",
-    "docs/coverage/notes/research/uncomputation/tree_marks/diminish.md.tsv": "6181c8a32cd5ec7159a39175e960fc277faa9a02c87737f736a8c872c3e47d75",
+    "docs/coverage/notes/research/uncomputation/tree_marks/diminish.md.tsv": "4cb2f54c4498d29a16ffbd6ee2df4f9c6bbb04fd6d9d46bd40fcdfd0d8ad2678",
     "docs/coverage/notes/research/uncomputation/tree_marks/gaps.md.tsv": "81876588029a31c294c39ce806356bd7740d59d9d397641d1959dea8f4adb3b9",
     "docs/coverage/notes/research/uncomputation/tree_marks/marginal.md.tsv": "ef930ea68780908225e3adc9f365259aa95f9d9b937a9c714ada6d7067b5be53",
     "docs/coverage/notes/research/uncomputation/tree_marks/speed.md.tsv": "6bb7eea405c51b82359b98bc693494a2ace037c9dcfc619e933976f64d34b688",

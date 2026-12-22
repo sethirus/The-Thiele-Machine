@@ -1,6 +1,7 @@
-"""Replay Diminish.v, BigRoom.v, LeafDrop.v, ReachRoom.v and HalfRoom.v: mark savings on complete trees.
+"""Replay Diminish.v, BigRoom.v, LeafDrop.v, ReachRoom.v, HalfRoom.v, ReachSplit.v and VisitBridge.v: mark savings on complete trees.
 
-Compiles the marks proofs it rests on in an empty directory, checks each
+Compiles the marks proofs it rests on in an empty directory, with the
+clock tools' visit thresholds that VisitBridge.v uses, checks each
 module's assumption reports, reruns coqchk, and confirms that a floor one
 move too high is rejected. Then compares the proved statements with the
 measured clean frontiers in frontiers.txt.
@@ -18,7 +19,17 @@ SOURCES = [(ROOT / "coq/kernel/nfi/UniversalCertificationCost.v", 1),
            (HERE / "Frontier.v", 5), (HERE / "Gap.v", 3), (HERE / "Splice.v", 3),
            (HERE / "Diminish.v", 4), (HERE / "BigRoom.v", 4),
            (HERE / "LeafDrop.v", 3), (HERE / "ReachRoom.v", 3),
-           (HERE / "Zones.v", 2), (HERE / "HalfRoom.v", 4)]
+           (HERE / "Zones.v", 2), (HERE / "HalfRoom.v", 4),
+           (HERE / "ReachSplit.v", 4)]
+CLOCKS = HERE.parent / "tree_clock_tools/checked"
+# The visit thresholds of the clock tools, in the order check_corners.py builds them.
+THRESHOLD_SOURCES = [(ROOT / "monograph/checks/ch22_tree_floors.v", 8)] + [
+    (CLOCKS / (name + ".v"), count) for name, count in (
+        ("TreeView", 2), ("Fold", 2), ("Crossing", 1), ("Recover", 1), ("Early", 2),
+        ("Fill", 4), ("CleanFill", 2), ("Weave", 3), ("Hills", 1), ("Match", 4),
+        ("Finish", 5), ("Prune", 4), ("Corners", 4), ("Packed", 2), ("Plan", 4),
+        ("Totals", 7), ("Assign", 5), ("Pending", 7), ("Extract", 1), ("Converse", 4),
+        ("Least", 1))] + [(HERE / "VisitBridge.v", 3)]
 TOO_HIGH = ("4*length (root::a++b)-1-2*room <= length w.",
             "4*length (root::a++b)-2*room <= length w.")
 SMALL_ROOM = ("Theorem targets_big s : 2^(S h)+1<=s -> targets h s.",
@@ -28,6 +39,13 @@ REACH_HIGH = (" 2*(2*a-1) - Nat.min s (2*a-1) <= length w.",
 HALF_EXCESS = (" | 3 => w\n", " | 3 => w+1\n")
 HALF_ROOM = ("Theorem targets_from h s : 0<h -> 2^h+1<=s -> 4<=s -> targets h s.",
              "Theorem targets_from h s : 0<h -> 2^h<=s -> 4<=s -> targets h s.")
+SPLIT_LOW = (" exists w B, gplay tree s [] w 0 B /\\ In 1 B /\\ length w = 2*N - s.",
+             " exists w B, gplay tree s [] w 0 B /\\ In 1 B /\\ length w = 2*N - s - 1.")
+STOCK_LOW = ("Definition stock h := match h with 1 => 4 | 2 => 6 | 3 => 8 | 4 => 13 | 5 => 18 | _ => 26 end.",
+             "Definition stock h := match h with 1 => 4 | 2 => 6 | 3 => 8 | 4 => 13 | 5 => 17 | _ => 26 end.")
+STOCKS = {2: 4, 3: 6, 4: 8, 5: 13, 6: 18, 7: 26}
+SPLIT_ROOM = ("Theorem odd_height t s mm t0 t1 t2 : S h = 2*t+1 -> 2^(t+2) - 1 <= s -> s <= N ->",
+              "Theorem odd_height t s mm t0 t1 t2 : S h = 2*t+1 -> 2^(t+2) - 2 <= s -> s <= N ->")
 
 
 def compile_all(work, sources):
@@ -42,9 +60,9 @@ def compile_all(work, sources):
 def proofs():
     with tempfile.TemporaryDirectory(prefix="diminish-") as tmp:
         work = Path(tmp)
-        compile_all(work, SOURCES)
+        compile_all(work, SOURCES + THRESHOLD_SOURCES)
         subprocess.run(["coqchk", "-silent", "-bytecode-compiler", "yes",
-                        *(s.stem for s, _ in SOURCES)], cwd=work, check=True)
+                        *(s.stem for s, _ in SOURCES + THRESHOLD_SOURCES)], cwd=work, check=True)
         text = (HERE / "Diminish.v").read_text()
         if text.count(TOO_HIGH[0]) != 1:
             raise ValueError("Mutation target missing")
@@ -97,6 +115,27 @@ def proofs():
                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         if bad.returncode == 0:
             raise ValueError("A three-mark excess one too high was accepted")
+        (work / "HalfRoom.v").write_text(half)
+        subprocess.run(["coqc", "-q", "-noglob", "HalfRoom.v"], cwd=work, check=True,
+                       stdout=subprocess.PIPE)
+        split = (HERE / "ReachSplit.v").read_text()
+        for target, message in ((SPLIT_LOW, "A split visit one move below the floor was accepted"),
+                                (SPLIT_ROOM, "The odd-height split was accepted one place lower")):
+            if split.count(target[0]) != 1:
+                raise ValueError("Mutation target missing in ReachSplit.v")
+            (work / "ReachSplit.v").write_text(split.replace(*target))
+            bad = subprocess.run(["coqc", "-q", "-noglob", "ReachSplit.v"], cwd=work,
+                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            if bad.returncode == 0:
+                raise ValueError(message)
+        bridge = (HERE / "VisitBridge.v").read_text()
+        if bridge.count(STOCK_LOW[0]) != 1:
+            raise ValueError("Mutation target missing in VisitBridge.v")
+        (work / "VisitBridge.v").write_text(bridge.replace(*STOCK_LOW))
+        bad = subprocess.run(["coqc", "-q", "-noglob", "VisitBridge.v"], cwd=work,
+                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        if bad.returncode == 0:
+            raise ValueError("A height-six visit threshold one place lower was accepted")
 
 
 def frontiers():
@@ -173,6 +212,58 @@ def reach_rows():
     return checked
 
 
+def split_room(h):
+    """The least room ReachSplit.v covers on the tree with 2^h leaves, h >= 2:
+    3 * 2^t - 2 when h = 2t and 2^(t+2) - 1 when h = 2t + 1."""
+    t = h // 2
+    return 3 * 2 ** t - 2 if h % 2 == 0 else 2 ** (t + 2) - 1
+
+
+def split_rows():
+    """Measured first-visit rows against ReachSplit.even_height and odd_height:
+    on the tree with 2^h leaves, h >= 2, every room from split_room(h) to N
+    visits the root in 2N - S moves at every budget, as split_exact gives."""
+    checked = 0
+    h = None
+    for line in (HERE / "frontiers.txt").read_text().splitlines():
+        if line.startswith("## h="):
+            h = int(line.split()[1][2:])
+        elif line.startswith("S=") and "reach[" in line:
+            s = int(line[2:].split()[0])
+            n = 2 ** (h + 1) - 1
+            if h < 2 or not split_room(h) <= s <= n:
+                continue
+            reach = line.split("reach[")[1].split("]")[0]
+            values = {int(p.split(":")[1]) for p in reach.split(", ")}
+            assert values == {2 * n - s}, (h, s)
+            checked += 1
+    return checked
+
+
+def threshold_rows():
+    """Measured first-visit rows against VisitBridge.savings_from_thresholds and
+    misses_below_thresholds: on the tree with 2^h leaves, 2 <= h <= 7, every
+    room from the threshold to N visits the root in 2N - S moves at every
+    budget, and every smaller room with a measured unmarked visit takes more."""
+    met = missed = 0
+    h = None
+    for line in (HERE / "frontiers.txt").read_text().splitlines():
+        if line.startswith("## h="):
+            h = int(line.split()[1][2:])
+        elif line.startswith("S=") and "reach[" in line and h in STOCKS:
+            s = int(line[2:].split()[0])
+            n = 2 ** (h + 1) - 1
+            reach = line.split("reach[")[1].split("]")[0]
+            times = dict(tuple(map(int, p.split(":"))) for p in reach.split(", "))
+            if STOCKS[h] <= s <= n:
+                assert set(times.values()) == {2 * n - s}, (h, s)
+                met += 1
+            elif 0 in times:
+                assert times[0] > 2 * n - s, (h, s)
+                missed += 1
+    return met, missed
+
+
 def half_excess(q, s, m):
     sub = lambda x, y: max(x - y, 0)
     u, v, w = sub(2 * q - 1, s), sub(2 * q + 1, s), sub(q + 3, s)
@@ -204,11 +295,17 @@ def half_rows():
 
 if __name__ == "__main__":
     proofs()
-    print("Diminish.v, BigRoom.v, LeafDrop.v, ReachRoom.v, Zones.v and HalfRoom.v closed "
-          "under the global context; coqchk passed; a floor one move too high, a full "
-          "room one site smaller, a room of 2^h, a visit floor one move too high and a "
-          "three-mark excess one too high are rejected.")
+    print("Diminish.v, BigRoom.v, LeafDrop.v, ReachRoom.v, Zones.v, HalfRoom.v, "
+          "ReachSplit.v and VisitBridge.v closed under the global context; coqchk passed; a floor one move too "
+          "high, a full room one site smaller, a room of 2^h, a visit floor one move too high, "
+          "a three-mark excess one too high, a split visit one move below the floor, an "
+          "odd-height split one place lower and a height-six visit threshold one place lower "
+          "are rejected.")
     print(f"Measured rows consistent with the proved statements: {data()}")
     print(f"Measured one-mark times equal to the proved price: {one_mark_rows()}")
     print(f"Measured first visits equal to the proved floor: {reach_rows()}")
     print(f"Measured half-room rows equal to the proved times: {half_rows()}")
+    print(f"Measured first visits equal to the split floor: {split_rows()}")
+    met, missed = threshold_rows()
+    print(f"Measured first visits at or above the thresholds equal to the floor: {met}; "
+          f"below them with no mark, above it: {missed}")
