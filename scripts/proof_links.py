@@ -40,7 +40,7 @@ SUPPLEMENTS = {
     "research/uncomputation/tree_marks/Marginal.v": ("MARK-SPEED",),
     **{"research/uncomputation/tree_marks/" + name + ".v": ("MARK-SPEED",) for name in
        ("BigRoom", "Diminish", "HalfRoom", "LeafDrop", "ReachRoom", "ReachSplit",
-        "SmallRoom", "VisitBridge")},
+        "SmallRoom", "Spine", "VisitBridge")},
     **{CLOCKS + name + ".v": ("TREE-SLOT",) for name in
        ("Slot13", "SlotCertify", "SlotGen", "SlotJoin", "SlotOffers", "SlotPairs")},
     **{CLOCKS + name + ".v": ("T35-DIST",) for name in

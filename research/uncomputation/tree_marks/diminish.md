@@ -234,12 +234,57 @@ rows lies in the new ranges. All 42 measured clean times with two marks
 are at or above the new floor, and all 39 rows with three measured times
 satisfy the comparison.
 
+## Later comparisons where the middle time meets its floor
+
+[Spine.v](Spine.v) extends the argument to every budget. In a room of s
+on a tree with N sites, write F(m) = 4N − 1 + 2m − 2(m + 1)s.
+
+* **The group floor.** With m marks the m + 1 groups hold every site
+  once and each paid site twice, so their shortages add to at least
+  N + m − (m + 1)s. Every clean play with at most m marks takes at
+  least 2N − 1 + 2(N + m − (m + 1)s) moves, which is F(m) whenever it
+  is above 2N − 1 (`marks_floor`).
+* **The comparison.** F drops by the same 2(s − 1) at every mark. So
+  wherever the middle time t₍ₘ₊₁₎ equals F(m + 1), the floors at m and
+  m + 2 give t₍ₘ₊₁₎ − t₍ₘ₊₂₎ ≤ tₘ − t₍ₘ₊₁₎ (`comparison_at`). Only
+  the middle time has to be known.
+* **The spine.** The middle time meets its floor along the left edge
+  of the tree (`spine_step`, `spine`). Clean the left child with m
+  marks at its floor, visit the right child at its floor in two fewer
+  places, place the parent, pay to lift the left child, and undo the
+  visit (`HalfRoom.splice2`). The bottom of the spine is an unmarked
+  clean play at its floor, built from two first visits as above.
+
+On the tree with 2^T leaves, the comparison with middle budget k
+therefore holds in every room from max(2·best(T − k − 1) + 1,
+best(T − 1) + 2) up to 2^(T − k + 1) − 1 (`comparison_small`). The
+first comparison is the case k = 1. In rooms of at most half the
+leaves:
+
+| Height | k = 2 | k = 3 | k = 4 | k = 5 |
+|---|---|---|---|---|
+| 5 | 10 to 15 | | | |
+| 6 | 15 to 31 | 15 | | |
+| 7 | 20 to 63 | 20 to 31 | | |
+| 8 | 28 to 127 | 28 to 63 | 28 to 31 | |
+| 9 | 48 to 255 | 48 to 127 | 48 to 63 | |
+| 10 | 65 to 511 | 65 to 255 | 65 to 127 | |
+| 11 | 96 to 1,023 | 96 to 511 | 96 to 255 | 96 to 127 |
+| 12 | 129 to 2,047 | 129 to 1,023 | 129 to 511 | 129 to 255 |
+
+All 211 measured clean times are at or above the group floor. Two
+measured middle times lie in the new ranges, at height 5 with 10 and
+11 places and two marks (195 and 189), and both equal F(2).
+
 ## What it leaves open
 
 * Rooms of at most half the leaves (S ≤ q): the exact clean times at
-  every budget, and the shrinking savings for every comparison after
-  the first. The first comparison is open only below the rooms of
-  SmallRoom.v.
+  every budget, and the shrinking savings outside the ranges of
+  SmallRoom.v and Spine.v. Those ranges stop where the spine's
+  conditions fail: its base needs two first visits at their floors, and
+  each level needs a first visit at its floor in two fewer places. The
+  measured times meet the group floor in some rooms below the ranges
+  too, at height 5 with 10 and 11 places and one mark.
 * First visits (reach) in rooms below the thresholds at heights 2 to 7,
   and below the bounds of ReachSplit.v at greater heights. In the rooms
   below the thresholds marks do save time, and the shrinking savings
